@@ -17,6 +17,7 @@ import {
 	captureSerialization,
 	isSerializationOperationError,
 } from "../serialization/serializationFailure";
+import type { CancelledOperation } from "../shared/cancelledOperation";
 import type { GameObjectPersistence } from "./gameObjectPersistence";
 import {
 	ObjectPersistenceError,
@@ -45,10 +46,13 @@ import { isStorageOperationError } from "./ports/storageFailure";
 import type { RuleSetObjectPersistence } from "./ruleSetObjectPersistence";
 import { translateSerializationFailure } from "./serializationFailureTranslation";
 import {
-	requireStorageOperationSuccess,
+	storageOperationOutcome,
 	translateStorageFailure,
 } from "./storageFailureTranslation";
-import { translateStorageWriteError } from "./storageWriteErrorTranslation";
+import {
+	externalWriteOutcome,
+	translateStorageWriteError,
+} from "./storageWriteErrorTranslation";
 
 type PersistableDomainObject = GameState | RuleSet;
 
@@ -70,7 +74,9 @@ export class ObjectTransferPersistence implements ObjectTransferPort {
 		selection: unknown,
 		options: ObjectDecodingOptions,
 	): Promise<ObjectImportPreparation> {
-		const bytes = await this.readExternalBytes(selection);
+		const input = await this.readExternalBytes(selection);
+		if (input.status === "cancelled") return input;
+		const bytes = input.value;
 		try {
 			return this.decodeImportedObject(
 				this.decodeExternalJsonBytes(bytes, options.ansiFallbackLocale),
@@ -111,14 +117,15 @@ export class ObjectTransferPersistence implements ObjectTransferPort {
 	resolveObjectImport(
 		commandId: string,
 		resolution: "repair" | "cancel",
-	): Promise<ImportedObject | undefined> {
+	): Promise<ImportedObject | CancelledOperation> {
 		const pending = this.#pendingObjectImportRepairs.get(commandId);
 		if (!pending)
 			return Promise.reject(
 				new Error("Der Import-Reparaturauftrag ist nicht mehr aktiv."),
 			);
 		this.#pendingObjectImportRepairs.delete(commandId);
-		if (resolution === "cancel") return Promise.resolve(undefined);
+		if (resolution === "cancel")
+			return Promise.resolve({ status: "cancelled" });
 		const repaired = this.tryRepairImportedObject(
 			pending.bytes,
 			pending.ansiFallbackLocale,
@@ -141,7 +148,7 @@ export class ObjectTransferPersistence implements ObjectTransferPort {
 			? this.games.encodeObject(object, object.isTemplate ? "template" : "game")
 			: this.ruleSets.encodeObject(object);
 		try {
-			await requireStorageOperationSuccess(
+			return await externalWriteOutcome(
 				this.storage.writeExternal(bytes, {
 					suggestedFileName: `${object.id}.json`,
 					...options,
@@ -151,9 +158,7 @@ export class ObjectTransferPersistence implements ObjectTransferPort {
 							: {}
 						: { description: "Regelwerk" }),
 				}),
-				"export",
 			);
-			return { status: "exported" };
 		} catch (error) {
 			if (isObjectExportConflict(error))
 				return {
@@ -181,9 +186,11 @@ export class ObjectTransferPersistence implements ObjectTransferPort {
 		kind: PersistedObjectKind,
 		selection: unknown,
 		options: ObjectDecodingOptions,
-	): Promise<PreparedObjectStoreRestore> {
+	): Promise<PreparedObjectStoreRestore | CancelledOperation> {
 		requireRuleSetStore(kind, "save");
-		const bytes = await this.readExternalBytes(selection);
+		const input = await this.readExternalBytes(selection);
+		if (input.status === "cancelled") return input;
+		const bytes = input.value;
 		const commandId = this.domainServices.idGenerator.createId("import");
 		try {
 			const source = this.decodeExternalJsonBytes(
@@ -227,15 +234,18 @@ export class ObjectTransferPersistence implements ObjectTransferPort {
 		}
 	}
 
-	resolveObjectStoreRestore(
+	async resolveObjectStoreRestore(
 		kind: PersistedObjectKind,
 		commandId: string,
 		resolution: ObjectStoreImportResolution,
-	): Promise<void> {
+	): Promise<{ status: "restored" } | CancelledOperation> {
 		requireRuleSetStore(kind, "save");
-		return translateStorageWriteError(() =>
+		await translateStorageWriteError(() =>
 			this.ruleSets.resolveLibraryRestore(commandId, resolution),
 		);
+		return resolution === "cancel"
+			? { status: "cancelled" }
+			: { status: "restored" };
 	}
 
 	async exportObjectStore(
@@ -245,11 +255,10 @@ export class ObjectTransferPersistence implements ObjectTransferPort {
 	): Promise<ObjectExportResult> {
 		requireRuleSetStore(kind, "export");
 		try {
-			await translateStorageWriteError(
-				() => this.ruleSets.exportLibrary(decoding.ansiFallbackLocale, options),
-				"export",
+			return await this.ruleSets.exportLibrary(
+				decoding.ansiFallbackLocale,
+				options,
 			);
-			return { status: "exported" };
 		} catch (error) {
 			if (isObjectExportConflict(error))
 				return {
@@ -262,17 +271,18 @@ export class ObjectTransferPersistence implements ObjectTransferPort {
 		}
 	}
 
-	private async readExternalBytes(selection: unknown): Promise<Uint8Array> {
+	private async readExternalBytes(
+		selection: unknown,
+	): Promise<{ status: "success"; value: Uint8Array } | CancelledOperation> {
 		if (!hasDataFileCapability(this.storage, "readExternal"))
 			throw unsupportedDataFileCapability("readExternal");
 		try {
-			return await requireStorageOperationSuccess(
+			return await storageOperationOutcome(
 				this.storage.readExternal(selection),
 				"import",
 			);
 		} catch (error) {
-			if (isAbortError(error) || error instanceof ObjectPersistenceError)
-				throw error;
+			if (error instanceof ObjectPersistenceError) throw error;
 			if (isStorageOperationError(error))
 				throw translateStorageFailure(error.failure, "import");
 			throw error;
@@ -451,13 +461,4 @@ async function translateSerializationErrorAsync<T>(
 			throw translateSerializationFailure(error.failure);
 		throw error;
 	}
-}
-
-function isAbortError(error: unknown): boolean {
-	return (
-		typeof error === "object" &&
-		error !== null &&
-		"name" in error &&
-		error.name === "AbortError"
-	);
 }

@@ -79,6 +79,7 @@ describe("öffentliche Application-Verträge", () => {
 			"listObjects",
 			"findLatestStoredGame",
 			"clearBrowseCache",
+			"releaseGameLoadCache",
 			"createGameFromTemplate",
 			"loadTemplateDocument",
 			"loadGame",
@@ -101,9 +102,12 @@ describe("öffentliche Application-Verträge", () => {
 			"suggestLoadedGameTemplateName",
 			"saveLoadedGameAsTemplate",
 			"continuePendingCreatedDocument",
+			"continueGameSave",
+			"continueGameFileAction",
 		]);
 		expectExactObjectMethods(gameServices.session, [
 			"getLoadedGame",
+			"clearLoadedGame",
 			"setPreparedGame",
 			"isLoadedGameDirty",
 			"replaceLoadedGameWithEditedCopy",
@@ -144,6 +148,7 @@ describe("öffentliche Application-Verträge", () => {
 			"shareTemplate",
 			"saveRuleSet",
 			"saveTemplate",
+			"continueScenarioSave",
 			"renameScenario",
 			"deleteScenario",
 		]);
@@ -213,7 +218,14 @@ function createGoldenRuleSet(): RuleSet {
 				apply_status_effect: ["d_poisoned"],
 			}),
 		],
-		statuses: [{ id: "d_poisoned", name: "Poisoned", defaultDuration: 0 }],
+		statuses: [
+			{
+				id: "d_poisoned",
+				name: "Poisoned",
+				defaultDuration: 0,
+				targetCount: 1,
+			},
+		],
 	};
 }
 

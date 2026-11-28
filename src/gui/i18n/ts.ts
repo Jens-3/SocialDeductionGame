@@ -1,9 +1,19 @@
-// Machine-translated Tsonga localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tsongaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Vuyimbeleri byo olova hi nkarhi wa nhlikanhi na vusiku, na mimpfumawulo yo koma loko swiyenge swi cinca.",
+	"audio.music": "Vuyimbeleri bya le ndzhaku",
+	"audio.effects": "Swiendliwa swa mpfumawulo",
+	"audio.volume": "Vholumo",
+	"audio.musicVolume": "Vholumo ya vuyimbeleri",
+	"audio.effectsVolume": "Vholumo ya switandzhaku",
+	"audio.start": "Ku sungula mpfumawulo",
+	"audio.unavailable": "Audio a yi kumeki eka xitirhisiwa lexi.",
 	"common.back": "Ku tlhelela endzhaku",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Khansela",
 	"common.close": "Pfala",
 	"common.later": "Endzhaku",
@@ -33,6 +43,43 @@ export const tsongaGuiMessages = {
 	"common.retry": "Ringeta nakambe",
 	"common.yes": "Ina",
 	"common.no": "E-e",
+
+	"emoji.search": "Lava ti-emoji",
+	"emoji.search_label": "Ku lavisisa emoji",
+	"emoji.pick": "Hlawula emoji",
+	"emoji.no_results": "Ku hava ti-emojis leti fambelanaka leti kumiweke.",
+	"emoji.clear_search": "Sula ndhawu yo lavisisa",
+	"emoji.results": {
+		plural: {
+			one: "Mbuyelo wa vulavisisi byi ri {count}",
+			other: "Mbuyelo wa vulavisisi byi ri {count}",
+		},
+	},
+	"emoji.category_navigation": "Swiyenge swa emoji",
+	"emoji.reactions": "Ku angula ka emoji",
+	"emoji.expand_reactions": "Kombisa ti emojis hinkwato",
+	"emoji.loading": "Ku layicha xihlawuri xa emoji ...",
+	"emoji.loading_error": "Xihlawuri xa emoji a xi kotanga ku layicheriwa.",
+	"emoji.retry_loading": "Ringeta nakambe ku layicha",
+	"emoji.skinTone.neutral": "Muhlovo wa nhlonge: lowu nga riki na xihlawuhlawu",
+	"emoji.skinTone.light": "Muhlovo wa nhlonge: wo olova",
+	"emoji.skinTone.mediumLight": "Muhlovo wa nhlonge: ku vonakala ka le xikarhi",
+	"emoji.skinTone.medium": "Muhlovo wa nhlonge: wa le xikarhi",
+	"emoji.skinTone.mediumDark": "Muhlovo wa nhlonge: wa ntima wa le xikarhi",
+	"emoji.skinTone.dark": "Muhlovo wa nhlonge: wa ntima",
+
+	"emoji.category.smileys_people": "vanhu & miri",
+	"emoji.category.animals_nature": "swiharhi & ntumbuluko",
+	"emoji.category.food_drink": "swakudya & swakunwa",
+	"emoji.category.travel_places": "maendzo & tindhawu",
+	"emoji.category.activities": "migingiriko",
+	"emoji.category.objects": "swilo",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Swi Tirhisiwa Nkarhi Na Nkarhi",
+	"emoji.category.custom": "Ti-Emoji ta ntolovelo",
+	"emoji.category.suggested_recent": "Ku Tirhisiwa Sweswinyana",
+	"emoji.category.preview_mood": "Xana mood ya wena yi njhani?",
 
 	"home.eyebrow": "Mufambisi wa ntlangu",
 	"home.mainMenu": "Menyu leyikulu",
@@ -80,6 +127,9 @@ export const tsongaGuiMessages = {
 	"loadGame.existingFile": "Fayili leyi nga kona",
 	"loadGame.importedFile": "Fayili leyi nghenisiweke",
 	"loadGame.overwriteExisting": "Tsala ehenhla ka fayili leyi nga kona",
+	"loadGame.renameToAvailableName": "Tlhelela vito ri va vito leri kumekaka",
+	"loadGame.duplicateToAvailableName":
+		"Endla khopi leyi nga na vito leri nga tirhisiwangiki",
 	"loadGame.players": {
 		plural: {
 			one: "{count} mutlangi",
@@ -107,8 +157,19 @@ export const tsongaGuiMessages = {
 	"scenarios.create": "Ku tumbuluxa",
 	"scenarios.newRuleSet": "Seti ya milawu leyintshwa",
 	"scenarios.invalidRuleSet": "Seti ya milawu leyi nga tirhiki",
-	"scenarios.ruleSetMetadata":
-		"Vuhundzuluxeri bya {version} · {teams} wa swipano · {roles} wa swiphemu",
+	"scenarios.ruleSetVersion": "Vuhundzuluxeri bya {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} xipano",
+			other: "swipano swa {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} xiave",
+			other: "swiave swa {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} xitulu · {ruleSet}",
@@ -167,7 +228,7 @@ export const tsongaGuiMessages = {
 	"settings.textSize.standard": "Xiyimo xa le henhla",
 	"settings.textSize.large": "Lexikulu",
 	"settings.reduceMotion": "Ku hunguta ku famba-famba",
-	"settings.data": "Data",
+	"settings.data": "Datara",
 	"settings.createBackup": "Endla vuhlayiselo",
 	"settings.exportLibrary": "Layiburari yo rhumela ehandle",
 	"settings.shareBackup": "Ku avelana vuhlayiselo",
@@ -182,7 +243,7 @@ export const tsongaGuiMessages = {
 		"Xitiviso lexi i nkatsakanyo ntsena naswona a xi sivi tsalwa ra layisense leri heleleke. I tsalwa ra layisense leri heleleke ntsena leri nga ni vulawuri.",
 	"settings.viewLicense": "Languta layisense",
 	"settings.copyrightHolder": "Mukhomi wa mfanelo ya vutshila",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Mbuyelo",
 	"settings.softwareLicense": "Layisense ya software",
 	"settings.openSourceLicenses": "Tilayisense ta xihlovo lexi pfulekeke",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -452,7 +513,7 @@ export const tsongaGuiMessages = {
 	"game.nightNumber": "Vusiku bya {number}",
 	"game.dayNumber": "Siku ra {number}",
 	"game.backToGame": "Ku tlhelela eka ntlangu",
-	"game.log.title": "Log",
+	"game.log.title": "Ntsandze",
 	"game.log.empty": "Ku hava ku nghenisiwa ka log ku fikela sweswi.",
 	"game.log.timeAdvanced": "Nkarhi lowu yaka emahlweni: {oldTime} → {newTime}.",
 	"game.log.timeRewound":
@@ -672,7 +733,14 @@ export const tsongaGuiMessages = {
 	"scenarioEditor.editDetails": "Hlela vuxokoxoko",
 	"scenarioEditor.closeDetails": "Pfala xivono xa vuxokoxoko",
 	"scenarioEditor.displayName": "Vito ra nkombiso ({language}) .",
+	"scenarioEditor.order": "Xileriso",
 	"scenarioEditor.teamOrder": "Xileriso xa xipano",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Nkarhi wa ntolovelo hi vusiku (0 = lowu nga heriki) .",
 	"scenarioEditor.team": "Xipano",

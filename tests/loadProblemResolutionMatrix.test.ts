@@ -105,7 +105,7 @@ function gamePersistence() {
 	return {
 		resolveWriteRecovery: vi.fn(() => Promise.resolve(undefined)),
 		finishInternalStorageCommand: vi.fn(() => Promise.resolve()),
-		exportFailedWrite: vi.fn(() => Promise.resolve()),
+		exportFailedWrite: vi.fn(() => Promise.resolve({ status: "exported" })),
 		listObjects: vi.fn(() =>
 			Promise.resolve({
 				status: "loaded",
@@ -124,7 +124,7 @@ function libraryRecovery() {
 			Promise.resolve({ status: "recovered", kind: "ruleSet", id: "rule" }),
 		),
 		finishInternalStorageCommand: vi.fn(() => Promise.resolve()),
-		exportFailedWrite: vi.fn(() => Promise.resolve()),
+		exportFailedWrite: vi.fn(() => Promise.resolve({ status: "exported" })),
 		restoreInternalBackup: vi.fn(() =>
 			Promise.resolve({
 				status: "restored",
@@ -140,7 +140,9 @@ function libraryRecovery() {
 			}),
 		),
 		createAndStoreEmptyLibrary: vi.fn(() => Promise.resolve()),
-		exportInternalLibraryRaw: vi.fn(() => Promise.resolve()),
+		exportInternalLibraryRaw: vi.fn(() =>
+			Promise.resolve({ status: "exported" }),
+		),
 		useEmptyLibraryInMemory: vi.fn(() => Promise.resolve()),
 	} as unknown as LibraryRecoveryService;
 }
@@ -183,6 +185,26 @@ describe("LoadProblemResolutionService-Aktionsmatrix", () => {
 			expect(persistence.exportFailedWrite).toHaveBeenCalledTimes(
 				action === "export" ? 1 : 0,
 			);
+		},
+	);
+
+	it.each(["cancelled", "downloadRequested"] as const)(
+		"hält die Schreibwiederherstellung beim Exportergebnis %s offen",
+		async (status) => {
+			const persistence = gamePersistence();
+			vi.mocked(persistence.exportFailedWrite).mockResolvedValue({
+				status,
+			});
+			const service = new LoadProblemResolutionService(
+				new LoadProblemDecisionService(),
+				persistence,
+			);
+
+			await expect(service.resolve(writeProblem(), "export")).resolves.toEqual({
+				status,
+				applied: false,
+			});
+			expect(persistence.finishInternalStorageCommand).not.toHaveBeenCalled();
 		},
 	);
 

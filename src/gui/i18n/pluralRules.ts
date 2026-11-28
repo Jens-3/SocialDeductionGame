@@ -118,3 +118,14 @@ export function selectGuiPluralCategory(
 				: "other";
 	}
 }
+
+export function guiPluralCategories(
+	language: string,
+): readonly GuiPluralCategory[] {
+	const rule = explicitGuiPluralRuleByLanguageTag[
+		language as ExplicitGuiPluralLanguageTag
+	] as ExplicitGuiPluralRule | undefined;
+	return rule
+		? guiPluralCategoriesByExplicitRule[rule]
+		: new Intl.PluralRules(language).resolvedOptions().pluralCategories;
+}

@@ -1,5 +1,7 @@
 Social Deduction Game ist ein vollständig offline nutzbarer Assistent für die Spielleitung von Werwolf, Mafia und anderen Social-Deduction-Spielen.
 
+Auch komplexe Spiele sind möglich. Jedes Team kann mehrere Rollen umfassen, und je nach Rolle sind unterschiedliche Aktionen am Tag oder in der Nacht möglich.
+
 <b>Spiele vorbereiten</b>
 <ul>
 <li>Eigene Regelwerke, Teams, Rollen und Zustände verwalten</li>

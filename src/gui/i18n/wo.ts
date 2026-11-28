@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const wolofGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Music bu woyof guddi ak bëccëg, ak son yu gàtt su fase yi soppeekoo.",
+	"audio.music": "Woy wu ginaaw",
+	"audio.effects": "Son yu ñu def",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Volume woy",
+	"audio.effectsVolume": "Volume son yi",
+	"audio.start": "Door audio",
+	"audio.unavailable": "Odio amul ci aparey bii.",
 	"common.back": "Dellu",
+	"common.tutorial": "Jàngale jëfandikoo",
 	"common.cancel": "Neenal",
 	"common.close": "Tëj",
 	"common.later": "Ginaaw loolu",
@@ -32,6 +43,42 @@ export const wolofGuiMessages = {
 	"common.retry": "Jéemaat",
 	"common.yes": "Waaw",
 	"common.no": "Déet",
+
+	"emoji.search": "Seetal emojis yi",
+	"emoji.search_label": "Seet emojis",
+	"emoji.pick": "Tànnal benn emoji",
+	"emoji.no_results": "Amul benn emoji bu dëppoo.",
+	"emoji.clear_search": "Far barabu seetug",
+	"emoji.results": {
+		plural: {
+			other: "{count} resultaa ci seet gi",
+		},
+	},
+	"emoji.category_navigation": "Xeetu emoji yi",
+	"emoji.reactions": "Reaksiyoŋi emoji yi",
+	"emoji.expand_reactions": "Wone emoji yépp",
+	"emoji.loading": "Moo ngiy yebbi tànnekaayu emoji bi …",
+	"emoji.loading_error": "Mënu ñu sarse tànneefu emoji bi.",
+	"emoji.retry_loading": "Jéemaat sarse",
+	"emoji.skinTone.neutral": "Tonu der: neutral", // Not translated yet
+	"emoji.skinTone.light": "Tonu der: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Tonu der: lumière moyenne",
+	"emoji.skinTone.medium": "Tonu der: digg-dóomu",
+	"emoji.skinTone.mediumDark": "Tonu der: digg-dóomu bu lëndëm",
+	"emoji.skinTone.dark": "Tonu der: lëndëm",
+
+	"emoji.category.smileys_people": "nit ñi & yaram",
+	"emoji.category.animals_nature": "baayima yi ak nature bi",
+	"emoji.category.food_drink": "lekk ak naan",
+	"emoji.category.travel_places": "tukki ak barab",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "bandera",
+	"emoji.category.suggested": "di faral di jëfandikoo",
+	"emoji.category.custom": "Emoji yuñ personaaliseer",
+	"emoji.category.suggested_recent": "Jëfandikoo bu yàggul",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Jiitekat po bi",
 	"home.mainMenu": "Sas bu mag",
@@ -78,6 +125,9 @@ export const wolofGuiMessages = {
 	"loadGame.existingFile": "kàggu bi fi nekk",
 	"loadGame.importedFile": "kàggu buñ indi",
 	"loadGame.overwriteExisting": "Bindal kàggu bi fi nekk",
+	"loadGame.renameToAvailableName": "Soppi tur ci tur wu jàppandi",
+	"loadGame.duplicateToAvailableName":
+		"Defal ab kopi ak tur wuñu jëfandikoowul",
 	"loadGame.players": {
 		plural: {
 			other: "{count} po-kat yi",
@@ -103,8 +153,17 @@ export const wolofGuiMessages = {
 	"scenarios.create": "Defar",
 	"scenarios.newRuleSet": "Sàrt bu bees",
 	"scenarios.invalidRuleSet": "Setu sàrt bu baaxul",
-	"scenarios.ruleSetMetadata":
-		"Sumb {version} · {teams} kurél · {roles} wareef",
+	"scenarios.ruleSetVersion": "Sumb {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} kurél",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} wareef",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} toogukaay · {ruleSet}",
@@ -176,7 +235,7 @@ export const wolofGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "Ubbi lisence losisel bi",
 	"settings.copyrightHolder": "Boroom yelleefu moomeel",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Ceytu",
 	"settings.softwareLicense": "Liseñsu losisel",
 	"settings.openSourceLicenses": "Sañ-sañi xelalin bu ubbeeku",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -602,7 +661,14 @@ export const wolofGuiMessages = {
 	"scenarioEditor.editDetails": "Soppi ay leeral",
 	"scenarioEditor.closeDetails": "Xoolal leeraay bu jege",
 	"scenarioEditor.displayName": "Tur wiñ koy wane ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Komàndu kurél",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Duraasioŋ biñ jagleel ci guddi (0 = amul àpp)",
 	"scenarioEditor.team": "kurél",

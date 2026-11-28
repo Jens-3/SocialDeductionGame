@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const kyrgyzGuiMessages = {
+	"audio.title": "Аудио",
+	"audio.description":
+		"Күндүзү жана түндө жумшак музыка, фазалар алмашканда кыска үндөр менен.",
+	"audio.music": "Фондук музыка",
+	"audio.effects": "Үн эффекттери",
+	"audio.volume": "Дыбыш деңгээли",
+	"audio.musicVolume": "Музыка деңгээли",
+	"audio.effectsVolume": "Эффекттердин үн деңгээли",
+	"audio.start": "Аудиону баштоо",
+	"audio.unavailable": "Бул түзмөктө аудио жеткиликтүү эмес.",
 	"common.back": "Артка",
+	"common.tutorial": "Окуу куралы",
 	"common.cancel": "Жокко чыгаруу",
 	"common.close": "Жабуу",
 	"common.later": "Кийинчерээк",
@@ -32,6 +43,43 @@ export const kyrgyzGuiMessages = {
 	"common.retry": "Кайра аракет кылуу",
 	"common.yes": "Ооба",
 	"common.no": "Жок",
+
+	"emoji.search": "Имоджилерди издөө",
+	"emoji.search_label": "Эможи издөө",
+	"emoji.pick": "Эмодзи тандаңыз",
+	"emoji.no_results": "Даалдаш эмодзи табылган жок.",
+	"emoji.clear_search": "Издөө талаасын тазалоо",
+	"emoji.results": {
+		plural: {
+			one: "{count} издөө натыйжасы",
+			other: "{count} издөө натыйжалары",
+		},
+	},
+	"emoji.category_navigation": "Эмодзи категориялары",
+	"emoji.reactions": "Эмодзи реакциялары",
+	"emoji.expand_reactions": "Бардык эмодзилерди көрсөтүү",
+	"emoji.loading": "Эмодзи тандоочу жүктөлүүдө …",
+	"emoji.loading_error": "Эмодзи тандоочу жүктөлө алган жок.",
+	"emoji.retry_loading": "Кайра жүктөө",
+	"emoji.skinTone.neutral": "Теринин өңү: нейтралдуу",
+	"emoji.skinTone.light": "Теринин өңү: ачык",
+	"emoji.skinTone.mediumLight": "Теринин өңү: орточо ачык",
+	"emoji.skinTone.medium": "Теринин өңү: орточо",
+	"emoji.skinTone.mediumDark": "Теринин өңү: орточо кара",
+	"emoji.skinTone.dark": "Теринин түсү: караңгы",
+
+	"emoji.category.smileys_people": "адамдар жана дене",
+	"emoji.category.animals_nature": "жаныбарлар жана жаратылыш",
+	"emoji.category.food_drink": "тамак-аш жана суусундук",
+	"emoji.category.travel_places": "саякат жана жерлер",
+	"emoji.category.activities": "иш-чаралар",
+	"emoji.category.objects": "объектилер",
+	"emoji.category.symbols": "символдор",
+	"emoji.category.flags": "желектер",
+	"emoji.category.suggested": "Көп колдонулат",
+	"emoji.category.custom": "Ыңгайлаштырылган эмодзилер",
+	"emoji.category.suggested_recent": "Жакында колдонулган",
+	"emoji.category.preview_mood": "Маанайыңыз кандай?",
 
 	"home.eyebrow": "Оюн алып баруучу",
 	"home.mainMenu": "Башкы меню",
@@ -79,6 +127,8 @@ export const kyrgyzGuiMessages = {
 	"loadGame.existingFile": "Бар файл",
 	"loadGame.importedFile": "Импорттолгон файл",
 	"loadGame.overwriteExisting": "Бар файлдын үстүнөн жазуу",
+	"loadGame.renameToAvailableName": "Жеткиликтүү атка өзгөртүү",
+	"loadGame.duplicateToAvailableName": "Жеткиликтүү ат менен дубликат",
 	"loadGame.players": {
 		plural: {
 			one: "{count} оюнчу",
@@ -105,8 +155,19 @@ export const kyrgyzGuiMessages = {
 	"scenarios.create": "Түзүү",
 	"scenarios.newRuleSet": "Жаңы эрежелер топтому",
 	"scenarios.invalidRuleSet": "Жараксыз эрежелер топтому",
-	"scenarios.ruleSetMetadata":
-		"{version}-версия · {teams} команда · {roles} роль",
+	"scenarios.ruleSetVersion": "{version}-версия",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} команда",
+			other: "{count} команда",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} роль",
+			other: "{count} роль",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} орун · {ruleSet}",
@@ -222,7 +283,7 @@ export const kyrgyzGuiMessages = {
 	"error.details.type": "Ката түрү",
 	"error.details.message": "Ката билдирүүсү",
 	"error.details.cause": "Себеп",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "Стек изи",
 	"error.unexpected":
 		"Колдонмодо күтүлбөгөн ката чыкты. Бул ката тууралуу кабарлаңыз.",
 	"error.dataNotFound": "Сакталган маалыматтар табылган жок.",
@@ -639,7 +700,14 @@ export const kyrgyzGuiMessages = {
 	"scenarioEditor.editDetails": "Чоо-жайын түзөтүү",
 	"scenarioEditor.closeDetails": "Чоо-жай көрүнүшүн жабуу",
 	"scenarioEditor.displayName": "Көрсөтүлүүчү ат ({language})",
+	"scenarioEditor.order": "тартиби",
 	"scenarioEditor.teamOrder": "Командалардын тартиби",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Демейки узактык, түн менен (0 = чексиз)",
 	"scenarioEditor.team": "Команда",
 	"scenarioEditor.firstNightOrder": "Биринчи түндөгү тартип",

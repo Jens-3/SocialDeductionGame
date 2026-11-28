@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const sundaneseGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Musik lemes beurang jeung peuting, jeung sora pondok lamun fase robah.",
+	"audio.music": "Musik latar",
+	"audio.effects": "Epek sora",
+	"audio.volume": "Jilid",
+	"audio.musicVolume": "Volume musik",
+	"audio.effectsVolume": "Volume épék sora",
+	"audio.start": "Mimitian audio",
+	"audio.unavailable": "Audio teu sadia dina alat ieu.",
 	"common.back": "Balik deui",
+	"common.tutorial": "Tutorial aplikasi",
 	"common.cancel": "Ngabolaykeun",
 	"common.close": "Tutup",
 	"common.later": "engke",
@@ -33,6 +43,42 @@ export const sundaneseGuiMessages = {
 	"common.retry": "Coba deui",
 	"common.yes": "Sumuhun",
 	"common.no": "No",
+	"emoji.search": "Teangan emojis",
+	"emoji.search_label": "Pamilarian Emoji",
+	"emoji.pick": "Pilih emoji",
+	"emoji.no_results": "Teu aya emoji anu cocog.",
+	"emoji.clear_search": "Reset widang pilarian",
+	"emoji.results": {
+		plural: {
+			other: "{count} hasil pilarian",
+		},
+	},
+	"emoji.category_navigation": "Kategori Emoji",
+	"emoji.reactions": "Reaksi Emoji",
+	"emoji.expand_reactions": "Témbongkeun kabéh emojis",
+	"emoji.loading": "Ngamuat pamilih emoji …",
+	"emoji.loading_error": "Pamilih emoji teu bisa dimuat.",
+	"emoji.retry_loading": "Coba deui ngamuat",
+	"emoji.skinTone.neutral": "Nada kulit: nétral",
+	"emoji.skinTone.light": "Nada kulit: caang",
+	"emoji.skinTone.mediumLight": "Nada kulit: cahaya sedeng",
+	"emoji.skinTone.medium": "Nada kulit: sedeng",
+	"emoji.skinTone.mediumDark": "Nada kulit: poék sedeng",
+	"emoji.skinTone.dark": "Nada kulit: poék",
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "sasatoan & alam",
+	"emoji.category.food_drink": "dahareun & inuman",
+	"emoji.category.travel_places": "perjalanan & tempat",
+	"emoji.category.activities": "kagiatan",
+	"emoji.category.objects": "objék",
+	"emoji.category.symbols": "lambang",
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Remen Dipaké",
+	"emoji.category.custom": "Emojis Adat",
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "Kumaha mood anjeun?",
+
 	"home.eyebrow": "Moderator kaulinan",
 	"home.mainMenu": "ménu utama",
 	"home.continueGame": "Neruskeun kaulinan",
@@ -76,6 +122,8 @@ export const sundaneseGuiMessages = {
 	"loadGame.existingFile": "File anu aya",
 	"loadGame.importedFile": "Diimpor file",
 	"loadGame.overwriteExisting": "Nimpa file anu aya",
+	"loadGame.renameToAvailableName": "Ganti ngaran jadi ngaran nu sadia",
+	"loadGame.duplicateToAvailableName": "Duplikat dina ngaran anu sayogi",
 	"loadGame.players": {
 		plural: {
 			other: "{count} pamaén",
@@ -100,8 +148,17 @@ export const sundaneseGuiMessages = {
 	"scenarios.create": "Nyiptakeun",
 	"scenarios.newRuleSet": "Aturan anyar diatur",
 	"scenarios.invalidRuleSet": "Set aturan teu valid",
-	"scenarios.ruleSetMetadata":
-		"Vérsi {version} · {teams} tim · kalungguhan {roles}",
+	"scenarios.ruleSetVersion": "Vérsi {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} tim",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "kalungguhan {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} korsi · {ruleSet}",
@@ -608,7 +665,14 @@ export const sundaneseGuiMessages = {
 	"scenarioEditor.editDetails": "Édit rinci",
 	"scenarioEditor.closeDetails": "Tutup view jéntré",
 	"scenarioEditor.displayName": "Ngaran tampilan ({language})",
+	"scenarioEditor.order": "pesenan",
 	"scenarioEditor.teamOrder": "Urutan tim",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Durasi standar dina peuting (0 = taya wates)",
 	"scenarioEditor.team": "Tim",

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-
+import { InternalStorageCommandQueue } from "../src/persistence/internalStorageCommandQueue";
 import { RecoverableStorageWriteError } from "../src/persistence/ports/dataFileStorage";
-import { InternalStorageCommandQueue } from "../src/storage/internalStorageCommandQueue";
 
 describe("InternalStorageCommandQueue", () => {
 	it("arbeitet interne Befehle strikt in FIFO-Reihenfolge ab", async () => {

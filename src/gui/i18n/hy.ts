@@ -1,9 +1,19 @@
-// Machine-translated Armenian localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const armenianGuiMessages = {
+	"audio.title": "Աուդիո",
+	"audio.description":
+		"Նուրբ երաժշտություն ցերեկային և գիշերվա ընթացքում, կարճ հնչյուններով, երբ փուլերը փոխվում են:",
+	"audio.music": "Ֆոնային երաժշտություն",
+	"audio.effects": "Ձայնային էֆեկտներ",
+	"audio.volume": "Ծավալը",
+	"audio.musicVolume": "Երաժշտության ծավալը",
+	"audio.effectsVolume": "Ձայնային էֆեկտների ծավալը",
+	"audio.start": "Սկսել աուդիո",
+	"audio.unavailable": "Ձայնը հասանելի չէ այս սարքում:",
 	"common.back": "Ետ",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Չեղարկել",
 	"common.close": "Փակել",
 	"common.later": "Ավելի ուշ",
@@ -33,6 +43,43 @@ export const armenianGuiMessages = {
 	"common.retry": "Նորից փորձեք",
 	"common.yes": "Այո՛",
 	"common.no": "Ոչ",
+
+	"emoji.search": "Որոնել զմայլիկներ",
+	"emoji.search_label": "Զմայլիկների որոնում",
+	"emoji.pick": "Ընտրեք էմոջի",
+	"emoji.no_results": "Համապատասխան զմայլիկներ չեն գտնվել։",
+	"emoji.clear_search": "Մաքրել որոնման դաշտը",
+	"emoji.results": {
+		plural: {
+			one: "{count} որոնման արդյունք",
+			other: "{count} որոնման արդյունքներ",
+		},
+	},
+	"emoji.category_navigation": "Էմոջիների կատեգորիաներ",
+	"emoji.reactions": "Էմոջիների ռեակցիաներ",
+	"emoji.expand_reactions": "Ցուցադրել բոլոր զմայլիկները",
+	"emoji.loading": "Զմայլիկների ընտրիչի բեռնում…",
+	"emoji.loading_error": "Զմայլիկների ընտրիչը չհաջողվեց բեռնել:",
+	"emoji.retry_loading": "Նորից բեռնել",
+	"emoji.skinTone.neutral": "Մաշկի երանգ՝ չեզոք",
+	"emoji.skinTone.light": "Մաշկի երանգ՝ բաց",
+	"emoji.skinTone.mediumLight": "Մաշկի երանգ՝ միջին բաց",
+	"emoji.skinTone.medium": "Մաշկի երանգ՝ միջին",
+	"emoji.skinTone.mediumDark": "Մաշկի երանգ՝ միջին մուգ",
+	"emoji.skinTone.dark": "Մաշկի երանգ՝ մուգ",
+
+	"emoji.category.smileys_people": "մարդիկ և մարմինը",
+	"emoji.category.animals_nature": "կենդանիներ և բնություն",
+	"emoji.category.food_drink": "սնունդ և խմիչք",
+	"emoji.category.travel_places": "ճանապարհորդություն և վայրեր",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "առարկաներ",
+	"emoji.category.symbols": "խորհրդանիշներ",
+	"emoji.category.flags": "դրոշներ",
+	"emoji.category.suggested": "Հաճախ օգտագործվող",
+	"emoji.category.custom": "Պատվերով Emojis",
+	"emoji.category.suggested_recent": "Վերջերս օգտագործված",
+	"emoji.category.preview_mood": "Ինչպիսի՞ն է ձեր տրամադրությունը:",
 
 	"home.eyebrow": "Խաղի վարող",
 	"home.mainMenu": "Հիմնական մենյու",
@@ -80,6 +127,8 @@ export const armenianGuiMessages = {
 	"loadGame.existingFile": "Առկա ֆայլ",
 	"loadGame.importedFile": "Ներմուծված ֆայլ",
 	"loadGame.overwriteExisting": "Վերագրանցել առկա ֆայլը",
+	"loadGame.renameToAvailableName": "Վերանվանել հասանելի անունի",
+	"loadGame.duplicateToAvailableName": "Կրկնօրինակել հասանելի անվան տակ",
 	"loadGame.players": {
 		plural: {
 			one: "{count} նվագարկիչ",
@@ -106,8 +155,19 @@ export const armenianGuiMessages = {
 	"scenarios.create": "Ստեղծել",
 	"scenarios.newRuleSet": "Նոր կանոնների հավաքածու",
 	"scenarios.invalidRuleSet": "Անվավեր կանոնների հավաքածու",
-	"scenarios.ruleSetMetadata":
-		"Տարբերակ {version} · {teams} թիմեր · {roles} դերեր",
+	"scenarios.ruleSetVersion": "Տարբերակ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} թիմ",
+			other: "{count} թիմեր",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} դեր",
+			other: "{count} դերեր",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} նստատեղ · {ruleSet}",
@@ -180,7 +240,7 @@ export const armenianGuiMessages = {
 		"Այս ծանուցումը միայն ամփոփագիր է և չի փոխարինում լիցենզիայի ամբողջական տեքստին: Միայն լիցենզիայի ամբողջական տեքստն է հեղինակավոր:",
 	"settings.viewLicense": "Դիտել լիցենզիան",
 	"settings.copyrightHolder": "Հեղինակային իրավունքի սեփականատեր",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Հետադարձ կապ",
 	"settings.softwareLicense": "Ծրագրային ապահովման լիցենզիա",
 	"settings.openSourceLicenses": "Բաց կոդով լիցենզիաներ",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -638,7 +698,14 @@ export const armenianGuiMessages = {
 	"scenarioEditor.editDetails": "Խմբագրել մանրամասները",
 	"scenarioEditor.closeDetails": "Փակել մանրամասն տեսքը",
 	"scenarioEditor.displayName": "Ցուցադրման անուն ({language})",
+	"scenarioEditor.order": "կարգը",
 	"scenarioEditor.teamOrder": "Թիմային պատվեր",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Կանխադրված տեւողությունը գիշերներում (0 = անսահման)",
 	"scenarioEditor.team": "Թիմ",

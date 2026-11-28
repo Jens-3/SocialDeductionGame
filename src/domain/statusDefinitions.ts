@@ -1,3 +1,4 @@
+import { validateAbilityTargetCount } from "./abilityTargetCount";
 // src/domain/statusDefinitions.ts
 
 import { sanitizeText } from "../shared/textSanitizer";
@@ -41,6 +42,7 @@ export type CreateStatusDefinitionParams = {
 	name: string;
 	names?: LocalizedNames;
 	defaultDuration?: number;
+	targetCount?: number;
 };
 
 export type EditStatusDefinitionParams = {
@@ -48,6 +50,7 @@ export type EditStatusDefinitionParams = {
 	name?: string;
 	names?: LocalizedNames | null;
 	defaultDuration?: number;
+	targetCount?: number;
 };
 
 const MAX_STATUS_NAME_LENGTH = 64;
@@ -97,6 +100,7 @@ function createStatusDefinitionResult(
 		name,
 		names: params.names ? { ...params.names } : undefined,
 		defaultDuration,
+		targetCount: validateAbilityTargetCount(params.targetCount),
 	};
 
 	const nextGame: GameState = {
@@ -159,6 +163,9 @@ export function editStatusDefinition(
 
 	const updatedStatusDefinition: GameStatusDefinition = {
 		...existingWithDefaults,
+		targetCount: validateAbilityTargetCount(
+			params.targetCount ?? existingWithDefaults.targetCount,
+		),
 		id,
 		name,
 		names:
@@ -311,6 +318,7 @@ function normalizeExistingStatusDefinition(
 		names: definition.names ? { ...definition.names } : undefined,
 		unicodeEscaped: definition.unicodeEscaped,
 		unicodeSymbol: definition.unicodeSymbol,
+		targetCount: validateAbilityTargetCount(definition.targetCount),
 		defaultDuration:
 			typeof definition.defaultDuration === "number" &&
 			Number.isInteger(definition.defaultDuration) &&

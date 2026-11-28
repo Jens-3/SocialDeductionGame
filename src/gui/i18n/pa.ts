@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const punjabiGuiMessages = {
+	"audio.title": "ਆਡੀਓ",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "ਬੈਕਗ੍ਰਾਊਂਡ ਸੰਗੀਤ",
+	"audio.effects": "ਧੁਨੀ ਪ੍ਰਭਾਵ",
+	"audio.volume": "ਵਾਲੀਅਮ",
+	"audio.musicVolume": "ਸੰਗੀਤ ਦੀ ਮਾਤਰਾ",
+	"audio.effectsVolume": "ਧੁਨੀ ਪ੍ਰਭਾਵ ਵਾਲੀਅਮ",
+	"audio.start": "ਆਡੀਓ ਸ਼ੁਰੂ ਕਰੋ",
+	"audio.unavailable": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਆਡੀਓ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
 	"common.back": "ਵਾਪਸ",
+	"common.tutorial": "ਟਿਊਟੋਰਿਅਲ",
 	"common.cancel": "ਰੱਦ ਕਰੋ",
 	"common.close": "ਬੰਦ ਕਰੋ",
 	"common.later": "ਬਾਅਦ ਵਿੱਚ",
@@ -33,6 +43,43 @@ export const punjabiGuiMessages = {
 	"common.retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
 	"common.yes": "ਹਾਂ",
 	"common.no": "ਨੰ",
+	"emoji.search": "ਇਮੋਜੀ ਖੋਜੋ",
+	"emoji.search_label": "ਇਮੋਜੀ ਖੋਜ",
+	"emoji.pick": "ਇੱਕ ਇਮੋਜੀ ਚੁਣੋ",
+	"emoji.no_results": "ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਇਮੋਜੀ ਨਹੀਂ ਮਿਲਿਆ।",
+	"emoji.clear_search": "ਖੋਜ ਖੇਤਰ ਸਾਫ਼ ਕਰੋ",
+	"emoji.results": {
+		plural: {
+			one: "{count} ਖੋਜ ਨਤੀਜਾ",
+			other: "{count} ਖੋਜ ਨਤੀਜੇ",
+		},
+	},
+	"emoji.category_navigation": "ਇਮੋਜੀ ਸ਼੍ਰੇਣੀਆਂ",
+	"emoji.reactions": "ਇਮੋਜੀ ਪ੍ਰਤੀਕਰਮ",
+	"emoji.expand_reactions": "ਸਾਰੇ ਇਮੋਜੀ ਦਿਖਾਓ",
+	"emoji.loading": "ਇਮੋਜੀ ਚੋਣਕਾਰ ਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ ...",
+	"emoji.loading_error": "ਇਮੋਜੀ ਚੋਣਕਾਰ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।",
+	"emoji.retry_loading": "ਲੋਡ ਕਰਨ ਦੀ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+	"emoji.skinTone.neutral": "ਚਮੜੀ ਦਾ ਰੰਗ: ਨਿਰਪੱਖ",
+	"emoji.skinTone.light": "ਚਮੜੀ ਦਾ ਰੰਗ: ਰੋਸ਼ਨੀ",
+	"emoji.skinTone.mediumLight": "ਚਮੜੀ ਦਾ ਰੰਗ: ਮੱਧਮ ਰੋਸ਼ਨੀ",
+	"emoji.skinTone.medium": "ਚਮੜੀ ਦਾ ਰੰਗ: ਦਰਮਿਆਨਾ",
+	"emoji.skinTone.mediumDark": "ਚਮੜੀ ਦਾ ਰੰਗ: ਦਰਮਿਆਨਾ ਗੂੜ੍ਹਾ",
+	"emoji.skinTone.dark": "ਚਮੜੀ ਦਾ ਰੰਗ: ਗੂੜਾ",
+
+	"emoji.category.smileys_people": "ਲੋਕ ਅਤੇ ਸਰੀਰ",
+	"emoji.category.animals_nature": "ਜਾਨਵਰ ਅਤੇ ਕੁਦਰਤ",
+	"emoji.category.food_drink": "ਭੋਜਨ ਅਤੇ ਪੀਣ",
+	"emoji.category.travel_places": "ਯਾਤਰਾ ਅਤੇ ਸਥਾਨ",
+	"emoji.category.activities": "ਗਤੀਵਿਧੀਆਂ",
+	"emoji.category.objects": "ਵਸਤੂਆਂ",
+	"emoji.category.symbols": "ਚਿੰਨ੍ਹ",
+	"emoji.category.flags": "ਝੰਡੇ",
+	"emoji.category.suggested": "ਅਕਸਰ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ",
+	"emoji.category.custom": "ਕਸਟਮ ਇਮੋਜੀ",
+	"emoji.category.suggested_recent": "ਹਾਲ ਹੀ ਵਿੱਚ ਵਰਤਿਆ ਗਿਆ",
+	"emoji.category.preview_mood": "ਤੁਹਾਡਾ ਮੂਡ ਕੀ ਹੈ?",
+
 	"home.eyebrow": "ਖੇਡ ਸੰਚਾਲਕ",
 	"home.mainMenu": "ਮੁੱਖ ਮੀਨੂ",
 	"home.continueGame": "ਖੇਡ ਜਾਰੀ ਰੱਖੋ",
@@ -77,6 +124,8 @@ export const punjabiGuiMessages = {
 	"loadGame.existingFile": "ਮੌਜੂਦਾ ਫ਼ਾਈਲ",
 	"loadGame.importedFile": "ਆਯਾਤ ਕੀਤੀ ਫਾਈਲ",
 	"loadGame.overwriteExisting": "ਮੌਜੂਦਾ ਫਾਈਲ ਨੂੰ ਓਵਰਰਾਈਟ ਕਰੋ",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "ਇੱਕ ਉਪਲਬਧ ਨਾਮ ਦੇ ਅਧੀਨ ਡੁਪਲੀਕੇਟ",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ਪਲੇਅਰ",
@@ -102,8 +151,19 @@ export const punjabiGuiMessages = {
 	"scenarios.create": "ਬਣਾਓ",
 	"scenarios.newRuleSet": "ਨਵਾਂ ਨਿਯਮ ਸੈੱਟ",
 	"scenarios.invalidRuleSet": "ਅਵੈਧ ਨਿਯਮ ਸੈੱਟ",
-	"scenarios.ruleSetMetadata":
-		"ਸੰਸਕਰਣ {version} · {teams} ਟੀਮਾਂ · {roles} ਭੂਮਿਕਾਵਾਂ",
+	"scenarios.ruleSetVersion": "ਸੰਸਕਰਣ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ਟੀਮ",
+			other: "{count} ਟੀਮਾਂ",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ਭੂਮਿਕਾ",
+			other: "{count} ਭੂਮਿਕਾਵਾਂ",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ਸੀਟ · {ruleSet}",
@@ -600,7 +660,14 @@ export const punjabiGuiMessages = {
 	"scenarioEditor.editDetails": "ਵੇਰਵਿਆਂ ਦਾ ਸੰਪਾਦਨ ਕਰੋ",
 	"scenarioEditor.closeDetails": "ਵੇਰਵੇ ਦ੍ਰਿਸ਼ ਨੂੰ ਬੰਦ ਕਰੋ",
 	"scenarioEditor.displayName": "ਡਿਸਪਲੇ ਨਾਮ ({language})",
+	"scenarioEditor.order": "ਆਰਡਰ",
 	"scenarioEditor.teamOrder": "ਟੀਮ ਆਰਡਰ",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ਰਾਤਾਂ ਵਿੱਚ ਡਿਫੌਲਟ ਮਿਆਦ (0 = ਅਨੰਤ)",
 	"scenarioEditor.team": "ਟੀਮ",
 	"scenarioEditor.firstNightOrder": "ਪਹਿਲੀ ਰਾਤ ਨੂੰ ਆਰਡਰ ਕਰੋ",

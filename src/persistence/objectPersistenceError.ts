@@ -11,6 +11,7 @@ export type ObjectStorageOperation =
 	| "load"
 	| "save"
 	| "delete"
+	| "resolve"
 	| "import"
 	| "export";
 
@@ -34,6 +35,8 @@ export type ObjectPersistenceProblemReason =
 export type ObjectStorageErrorReason =
 	| ObjectStorageProblemReason
 	| "targetExists"
+	| "decisionRequired"
+	| "decisionExpired"
 	| "storageFailure"
 	| StorageFailureReason;
 

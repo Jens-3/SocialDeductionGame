@@ -4,6 +4,7 @@ import type {
 	DataFileWriteOptions,
 	ExternalDataFileReadPort,
 	ExternalDataFileWritePort,
+	ExternalDataFileWriteResult,
 	InternalDataFileReadPort,
 	InternalDataFileWritePort,
 	InternalStorageCommandPort,
@@ -241,7 +242,7 @@ export class BrowserDataFileStorage
 	async renameInternal(
 		oldFile: DataFileReference,
 		newFile: DataFileReference,
-	): Promise<void> {
+	): Promise<void | StorageOperationResult<void>> {
 		const query = fileQuery(oldFile);
 		query.set("newFileName", newFile.fileName);
 		query.set("newCategory", newFile.category);
@@ -251,6 +252,26 @@ export class BrowserDataFileStorage
 			"rename",
 			{ file: oldFile, targetFile: newFile },
 		);
+		if (response.status === 409) {
+			const result: unknown = await response
+				.clone()
+				.json()
+				.catch(() => undefined);
+			if (
+				typeof result === "object" &&
+				result !== null &&
+				"status" in result &&
+				result.status === "conflict" &&
+				"reason" in result &&
+				result.reason === "targetExists"
+			)
+				return {
+					status: "conflict",
+					reason: "targetExists",
+					file: oldFile,
+					targetFile: newFile,
+				};
+		}
 		if (!response.ok)
 			throw await responseError(response, "rename", {
 				file: oldFile,
@@ -369,8 +390,12 @@ export class BrowserDataFileStorage
 
 	async writeExternal(
 		bytes: Uint8Array,
-		options: { suggestedFileName: string; description?: string },
-	): Promise<void | StorageOperationResult<void>> {
+		options: {
+			suggestedFileName: string;
+			description?: string;
+			delivery?: "save" | "share";
+		},
+	): Promise<ExternalDataFileWriteResult> {
 		const picker = (
 			window as Window & {
 				showSaveFilePicker?: (pickerOptions: {
@@ -387,7 +412,39 @@ export class BrowserDataFileStorage
 				}>;
 			}
 		).showSaveFilePicker;
-		if (!picker) throw storageFailure("export", "unsupported");
+		if (!picker || options.delivery === "share") {
+			try {
+				const file = new File(
+					[bytes.slice().buffer],
+					options.suggestedFileName,
+					{ type: "application/json" },
+				);
+				if (
+					options.delivery === "share" &&
+					navigator.canShare?.({ files: [file] })
+				) {
+					await navigator.share({ files: [file], title: options.description });
+					return;
+				}
+				const url = URL.createObjectURL(file);
+				const link = document.createElement("a");
+				link.href = url;
+				link.download = options.suggestedFileName;
+				document.body.append(link);
+				link.click();
+				link.remove();
+				// Safari needs the URL to remain valid while starting the download.
+				setTimeout(() => URL.revokeObjectURL(url), 60_000);
+				return { status: "downloadRequested" };
+			} catch (error) {
+				if (isAbortError(error)) return { status: "cancelled" };
+				throw storageFailure(
+					"export",
+					classifyStorageFailureReason(error, "storageUnavailable"),
+					{ diagnostic: externalErrorDiagnostic(error) },
+				);
+			}
+		}
 		try {
 			const handle = await picker.call(window, {
 				suggestedName: options.suggestedFileName,

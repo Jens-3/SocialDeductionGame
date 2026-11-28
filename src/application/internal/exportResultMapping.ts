@@ -9,7 +9,7 @@ export function toApplicationExportResult(
 	result: ObjectExportResult,
 	subject: ApplicationErrorSubject,
 ): ApplicationExportResult {
-	if (result.status === "exported") return result;
+	if (result.status !== "conflict") return result;
 	return {
 		status: "expectedFailure",
 		continuation: "restart",

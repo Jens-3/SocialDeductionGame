@@ -1,9 +1,19 @@
-// Machine-translated Filipino localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const filipinoGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Magiliw na musika sa araw at gabi, na may maiikling tunog kapag nagbabago ang mga yugto.",
+	"audio.music": "Background na musika",
+	"audio.effects": "Mga sound effect",
+	"audio.volume": "Dami ng tunog",
+	"audio.musicVolume": "Dami ng musika",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Simulan ang audio",
+	"audio.unavailable": "Hindi available ang audio sa device na ito.",
 	"common.back": "Bumalik",
+	"common.tutorial": "Tutorial sa aplikasyon",
 	"common.cancel": "Kanselahin",
 	"common.close": "Isara",
 	"common.later": "Mamaya",
@@ -33,6 +43,43 @@ export const filipinoGuiMessages = {
 	"common.retry": "Subukang muli",
 	"common.yes": "Oo",
 	"common.no": "Hindi",
+
+	"emoji.search": "Maghanap ng mga emojis",
+	"emoji.search_label": "Paghahanap sa emoji",
+	"emoji.pick": "Pumili ng emoji",
+	"emoji.no_results": "Walang nakitang katugmang emoji.",
+	"emoji.clear_search": "I-clear ang field ng paghahanap",
+	"emoji.results": {
+		plural: {
+			one: "{count} resulta ng paghahanap",
+			other: "{count} mga resulta ng paghahanap",
+		},
+	},
+	"emoji.category_navigation": "Mga kategorya ng emoji",
+	"emoji.reactions": "Mga reaksyon sa emoji",
+	"emoji.expand_reactions": "Ipakita ang lahat ng emoji",
+	"emoji.loading": "Naglo-load ng emoji picker …",
+	"emoji.loading_error": "Hindi ma-load ang emoji picker.",
+	"emoji.retry_loading": "Subukang muli ang pag-load",
+	"emoji.skinTone.neutral": "Tone ng balat: neutral",
+	"emoji.skinTone.light": "Tone ng balat: light",
+	"emoji.skinTone.mediumLight": "Tone ng balat: katamtamang liwanag",
+	"emoji.skinTone.medium": "Tone ng balat: katamtaman",
+	"emoji.skinTone.mediumDark": "Tone ng balat: katamtamang madilim",
+	"emoji.skinTone.dark": "Tone ng balat: madilim",
+
+	"emoji.category.smileys_people": "tao at katawan",
+	"emoji.category.animals_nature": "hayop at kalikasan",
+	"emoji.category.food_drink": "pagkain at inumin",
+	"emoji.category.travel_places": "paglalakbay at lugar",
+	"emoji.category.activities": "mga aktibidad",
+	"emoji.category.objects": "mga bagay",
+	"emoji.category.symbols": "mga simbolo",
+	"emoji.category.flags": "mga watawat",
+	"emoji.category.suggested": "Madalas Ginagamit",
+	"emoji.category.custom": "Mga Custom na Emoji",
+	"emoji.category.suggested_recent": "Kamakailang Ginamit",
+	"emoji.category.preview_mood": "Ano ang iyong kalooban?",
 
 	"home.eyebrow": "Moderator ng laro",
 	"home.mainMenu": "Pangunahing menu",
@@ -80,6 +127,10 @@ export const filipinoGuiMessages = {
 	"loadGame.existingFile": "Kasalukuyang file",
 	"loadGame.importedFile": "Na-import na file",
 	"loadGame.overwriteExisting": "I-overwrite ang kasalukuyang file",
+	"loadGame.renameToAvailableName":
+		"Palitan ang pangalan sa isang available na pangalan",
+	"loadGame.duplicateToAvailableName":
+		"I-duplicate sa ilalim ng available na pangalan",
 	"loadGame.players": {
 		plural: {
 			one: "{count} manlalaro",
@@ -106,8 +157,19 @@ export const filipinoGuiMessages = {
 	"scenarios.create": "Lumikha",
 	"scenarios.newRuleSet": "Bagong itinakda ang panuntunan",
 	"scenarios.invalidRuleSet": "Di-wastong set ng panuntunan",
-	"scenarios.ruleSetMetadata":
-		"Bersyon {version} · {teams} mga koponan · {roles} mga tungkulin",
+	"scenarios.ruleSetVersion": "Bersyon {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} koponan",
+			other: "{count} na koponan",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} gampanin",
+			other: "{count} na gampanin",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} upuan · {ruleSet}",
@@ -536,7 +598,7 @@ export const filipinoGuiMessages = {
 	"recovery.decideLater": "Magpasya mamaya",
 	"recovery.invalidObjectTitle": "Natukoy ang di-wastong naka-save na bagay",
 	"recovery.affectedObject": 'Apektadong bagay ({kind}): "{reference}"',
-	"recovery.file": "File",
+	"recovery.file": "file",
 	"recovery.suggestedFileName": "Iminungkahing pangalan ng file",
 	"recovery.repairObject": "Ayusin ang bagay",
 	"recovery.repairFileName": "Ayusin ang pangalan ng file",
@@ -651,7 +713,14 @@ export const filipinoGuiMessages = {
 	"scenarioEditor.editDetails": "I-edit ang mga detalye",
 	"scenarioEditor.closeDetails": "Isara ang view ng detalye",
 	"scenarioEditor.displayName": "Display name ({language})",
+	"scenarioEditor.order": "Umorder",
 	"scenarioEditor.teamOrder": "Order ng team",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Default na tagal sa mga gabi (0 = infinite)",
 	"scenarioEditor.team": "Koponan",

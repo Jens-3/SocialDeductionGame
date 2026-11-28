@@ -1,7 +1,18 @@
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 export const sintiRomaniGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Palal",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Cancel",
 	"common.close": "Phande",
 	"common.later": "Maj palal",
@@ -16,8 +27,8 @@ export const sintiRomaniGuiMessages = {
 	"common.unknown": "na pindžardo",
 	"common.detailsParenthetical": "(Detalura)",
 	"common.schemaVersion": "Schema verzia",
-	"common.actionsFor": "Akcie vaś",
-	"common.moreActionsFor": "Maj but akcie vaś {name}",
+	"common.actionsFor": "Akcie vaÅ›",
+	"common.moreActionsFor": "Maj but akcie vaÅ› {name}",
 	"common.cancelImport": "Te phandel pes o importo",
 	"common.tryRepair": "Zumav te laćhares",
 	"common.keepBoth": "Te arakhes duj",
@@ -31,6 +42,43 @@ export const sintiRomaniGuiMessages = {
 	"common.retry": "Zumav pale",
 	"common.yes": "Da",
 	"common.no": "Na",
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} search result", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Show all emojis", // Not translated yet
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "food & drink", // Not translated yet
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
+
 	"home.eyebrow": "Moderatori e khelipesko",
 	"home.mainMenu": "Menu maj baro",
 	"home.continueGame": "Te źas maj dur",
@@ -57,7 +105,7 @@ export const sintiRomaniGuiMessages = {
 	"newGame.useTemplate": "Utilizisar o šablono ({count})",
 	"newGame.templateDetail": "Utilizin jekh gatisardo khelipesko setup",
 	"newGame.ruleSet": "Set e regulenqo",
-	"newGame.template": "Šablon",
+	"newGame.template": "Å ablon",
 	"newGame.noEntries": "Naj intrigi disponibile",
 	"newGame.noRuleSets": "Naj nisave regule.",
 	"newGame.noTemplates": "Naj šablone save si len.",
@@ -75,6 +123,8 @@ export const sintiRomaniGuiMessages = {
 	"loadGame.existingFile": "Ekzistuime lil",
 	"loadGame.importedFile": "Importisardo lil",
 	"loadGame.overwriteExisting": "Xramosaren opre o egzistuime lil",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} khelutno",
@@ -92,16 +142,27 @@ export const sintiRomaniGuiMessages = {
 	"scenarios.filter": "Filter scenariura",
 	"scenarios.filter.all": "Sa",
 	"scenarios.filter.ruleSets": "Rule sets",
-	"scenarios.filter.templates": "Šablonura",
+	"scenarios.filter.templates": "Å ablonura",
 	"scenarios.ruleSet": "Set e regulenqo",
-	"scenarios.template": "Šablon",
+	"scenarios.template": "Å ablon",
 	"scenarios.reading": "Xramosaripnasqe scenariură …",
 	"scenarios.empty": "Naj scenariura disponibilo.",
 	"scenarios.create": "Keren",
 	"scenarios.newRuleSet": "Nevo set e regulenqo",
 	"scenarios.invalidRuleSet": "Na-validno set e regulenqo",
-	"scenarios.ruleSetMetadata":
-		"Verzia {version} · {teams} ekipe · {roles} rolje",
+	"scenarios.ruleSetVersion": "Verzia {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ekipe", // Machine translation not verified; existing wording retained.
+			other: "{count} ekipe", // Machine translation not verified; existing wording retained.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rolje", // Machine translation not verified; existing wording retained.
+			other: "{count} rolje", // Machine translation not verified; existing wording retained.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} than · {ruleSet}",
@@ -316,7 +377,7 @@ export const sintiRomaniGuiMessages = {
 	"repairReport.change.roleUnknownFieldsRemoved":
 		"Rola {index} an-o {ruleSetLabel}: ćhivde bipinʒarde thana ({fields}).",
 	"repairReport.change.statusUnknownFieldsRemoved":
-		"Status {index} and-o {ruleSetLabel}: xasarde bipinʒarde thana ({fields}).",
+		"Status {index} and-o {ruleSetLabel}: xasarde bipinÊ’arde thana ({fields}).",
 	"repairReport.change.ruleSetIdCollisionResolved":
 		"Seto e regulenqo {storedId}: paruvdăs o ID e koliziaqo k-o “{newId}”.",
 	"repairReport.change.ruleSetsContainerReplaced":
@@ -372,7 +433,7 @@ export const sintiRomaniGuiMessages = {
 	"game.nightList": "Rat lista",
 	"game.seat": "Seat {seat}",
 	"game.details": "Detalura",
-	"game.actionsForSeat": "Akcie vaś o than {seat}",
+	"game.actionsForSeat": "Akcie vaÅ› o than {seat}",
 	"game.deleteSelectedSeat": "Xasaren o alosardo than {seat}",
 	"game.addPlayerAfterSelectedSeat":
 		"Thov khelutno palal o alosardo than {seat}",
@@ -424,7 +485,7 @@ export const sintiRomaniGuiMessages = {
 	"game.saveRecoveryQuestion":
 		"So kames te keres e bi laćhe garavipnasqe operaciaça?",
 	"game.storageCommandInactive":
-		"O komando vaś o garavipen na si maj but aktivo.",
+		"O komando vaÅ› o garavipen na si maj but aktivo.",
 	"game.decideLater": "Decidisar maj palal",
 	"game.setup": "Setup",
 	"game.nightNumber": "Rat {number}",
@@ -469,7 +530,7 @@ export const sintiRomaniGuiMessages = {
 	"game.overview.shownRole": "Sikavdo: {role}",
 	"game.overview.nightRole": "Rat: {role}",
 	"game.night.noActiveRoles": "Naj rat-aktivne rolje vash akava rat.",
-	"game.night.actionFor": "Akcia vaś {player}",
+	"game.night.actionFor": "Akcia vaÅ› {player}",
 	"game.night.action": "Akcia",
 	"game.night.on": "pe",
 	"game.night.targetPlayer": "Target player",
@@ -480,7 +541,7 @@ export const sintiRomaniGuiMessages = {
 	"game.action.kill": "mudarel",
 	"game.action.resurrect": "resurrect",
 	"game.action.applyStatus": "aplikaciaqo statuso",
-	"game.action.unknown": "bipinʒardi akcia (andruno kodo: {action})",
+	"game.action.unknown": "bipinÊ’ardi akcia (andruno kodo: {action})",
 	"game.life.dead": "Mulo",
 	"game.warning.playerNotFound": "O khelutno “{playerId}” na egzistil.",
 	"game.warning.statusNotFound": "O statuso “{statusId}” na egzistil.",
@@ -511,7 +572,7 @@ export const sintiRomaniGuiMessages = {
 	"recovery.incompleteSave": "Na-pherdi operacia e garavipnaski",
 	"recovery.openCount": "({count} putardo)",
 	"recovery.orphanedFile":
-		"Arakhlo sas jekh {recoveryFile}, numaj o korespondentno lil vaś o {kind} xasajlo.",
+		"Arakhlo sas jekh {recoveryFile}, numaj o korespondentno lil vaÅ› o {kind} xasajlo.",
 	"recovery.twoFiles":
 		"Jekh purano thaj jekh potencijalno nevo lil sas arakhlo vash o {kind} “{id}”.",
 	"recovery.keepOld": "Te arakhel pes o purano lil",
@@ -584,7 +645,7 @@ export const sintiRomaniGuiMessages = {
 	"roleDistribution.uniqueRoleMultiple":
 		"Unikàlo ròlo alosardo maj but sar jekhvar",
 	"roleDistribution.decrease": "Te tiknjarel pes {name}",
-	"roleDistribution.count": "Gindo vaś {name}",
+	"roleDistribution.count": "Gindo vaÅ› {name}",
 	"roleDistribution.increase": "vazdel pes {name}",
 	"roleDistribution.freePlayers": "Na-asignime khelutne",
 	"roleDistribution.distribute": "Distribuisar e rolje",
@@ -631,16 +692,23 @@ export const sintiRomaniGuiMessages = {
 	"scenarioEditor.editDetails": "Keren e detalura",
 	"scenarioEditor.closeDetails": "Dikhipen e detalurenqo paśe",
 	"scenarioEditor.displayName": "Anav sikavdo ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Team order",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Defaulto duràcia anθ-e raća (0 = bi-agor)",
 	"scenarioEditor.team": "Team",
 	"scenarioEditor.firstNightOrder": "Keren òrdino anθ-i angluni raći",
 	"scenarioEditor.otherNightOrder": "Ordino katar e dujto raći",
 	"scenarioEditor.unique": "Unikalno?",
 	"scenarioEditor.activeAbilities": "Aktivne śajutnimata",
-	"scenarioEditor.canKill": "Šaj te mudarel",
-	"scenarioEditor.canResurrect": "Šaj te vazdel opre",
-	"scenarioEditor.canApplyStatuses": "Šaj te aplikisarel pes o statuso",
+	"scenarioEditor.canKill": "Å aj te mudarel",
+	"scenarioEditor.canResurrect": "Å aj te vazdel opre",
+	"scenarioEditor.canApplyStatuses": "Å aj te aplikisarel pes o statuso",
 	"scenarioEditor.noStatuses": "Akana na sas definime statusura.",
 	"scenarioEditor.unicodeSymbol": "Unicode simbolo",
 	"scenarioEditor.unicodePreview": "Unicode preview",

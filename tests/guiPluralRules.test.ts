@@ -7,6 +7,31 @@ import {
 import { guiMessagesByLanguageTag } from "../src/gui/i18n/registry";
 import { formatGuiMessage } from "../src/gui/i18n/translate";
 
+describe("Integer template overrides", () => {
+	const message = {
+		integerRanges: [{ min: 7, max: 10, template: "range {count}" }],
+		plural: { one: "one {count}", other: "other {count}" },
+	};
+	it.each([
+		[6, "other 6"],
+		[7, "range 7"],
+		[10, "range 10"],
+		[11, "other 11"],
+		[7.5, "other 7.5"],
+		[-7, "other -7"],
+		[1, "one 1"],
+	])("selects the intended template at %s", (count, expected) => {
+		expect(formatGuiMessage(message, "en", { count })).toBe(expected);
+	});
+	it("falls back without a finite numeric count", () => {
+		expect(formatGuiMessage(message, "en")).toBe("other {count}");
+		expect(formatGuiMessage(message, "en", { count: "7" })).toBe("other 7");
+		expect(formatGuiMessage(message, "en", { count: Number.NaN })).toBe(
+			"other NaN",
+		);
+	});
+});
+
 const expectedCategoriesByLanguageTag = {
 	ay: ["other"],
 	cop: ["one", "other"],

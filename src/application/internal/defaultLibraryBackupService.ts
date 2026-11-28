@@ -1,6 +1,7 @@
 import { language } from "../../config";
 import type { ObjectStoreImportResolution } from "../../persistence/objectPersistenceTypes";
 import type { ObjectTransferPort } from "../../persistence/ports/objectTransferPort";
+import type { CancelledOperation } from "../../shared/cancelledOperation";
 import { expectedApplicationError } from "../applicationError";
 import type { ApplicationExportResult, ExportDecision } from "../exportTypes";
 import type {
@@ -53,8 +54,9 @@ export class DefaultLibraryBackupService implements LibraryBackupService {
 
 	async restoreLibraryBackup(
 		selection: unknown,
-	): Promise<LibraryRestoreSuccess> {
+	): Promise<LibraryRestoreSuccess | CancelledOperation> {
 		const preview = await this.prepareLibraryBackupRestore(selection);
+		if ("status" in preview) return preview;
 		if (
 			!preview.availableDecisions.some(
 				(decision: string) => decision === "replace",
@@ -67,14 +69,12 @@ export class DefaultLibraryBackupService implements LibraryBackupService {
 			preview.commandId,
 			"replace",
 		);
-		if (!result)
-			throw expectedApplicationError("resolve", "library", "decisionExpired");
 		return result;
 	}
 
 	async prepareLibraryBackupRestore(
 		selection: unknown,
-	): Promise<LibraryRestorePreview> {
+	): Promise<LibraryRestorePreview | CancelledOperation> {
 		const preview = await executeApplicationOperation(
 			() =>
 				this.transfer.prepareObjectStoreRestore("ruleSet", selection, {
@@ -82,18 +82,19 @@ export class DefaultLibraryBackupService implements LibraryBackupService {
 				}),
 			"import",
 		);
-		this.#pendingRestores.set(preview.commandId, preview);
+		if (!("status" in preview))
+			this.#pendingRestores.set(preview.commandId, preview);
 		return preview;
 	}
 
 	async resolveLibraryBackupRestore(
 		commandId: string,
 		resolution: ObjectStoreImportResolution,
-	): Promise<LibraryRestoreSuccess | undefined> {
+	): Promise<LibraryRestoreSuccess | CancelledOperation> {
 		const preview = this.#pendingRestores.get(commandId);
 		if (!preview)
 			throw expectedApplicationError("resolve", "library", "decisionExpired");
-		await executeApplicationOperation(
+		const outcome = await executeApplicationOperation(
 			() =>
 				this.transfer.resolveObjectStoreRestore(
 					"ruleSet",
@@ -103,7 +104,7 @@ export class DefaultLibraryBackupService implements LibraryBackupService {
 			"recover",
 		);
 		this.#pendingRestores.delete(commandId);
-		if (resolution === "cancel") return undefined;
+		if (outcome.status === "cancelled") return outcome;
 		return {
 			status: "restored",
 			kind: "library",

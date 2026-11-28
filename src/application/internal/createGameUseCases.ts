@@ -1,5 +1,6 @@
 import type { DomainServices } from "../../domain/domainServices";
 import type { ObjectPersistenceCapabilities } from "../../persistence/ports/objectPersistenceCapabilities";
+import type { ImportDecisionAction } from "../applicationDecision";
 import { GamePreparationService } from "../gamePreparationService";
 import type {
 	GamePersistenceService,
@@ -26,6 +27,7 @@ import { WriteRecoveryCoordinator } from "./writeRecoveryCoordinator";
 
 const sessionMethods = [
 	"getLoadedGame",
+	"clearLoadedGame",
 	"setPreparedGame",
 	"isLoadedGameDirty",
 	"replaceLoadedGameWithEditedCopy",
@@ -55,6 +57,7 @@ const catalogMethods = [
 ] as const satisfies readonly (keyof GamePersistenceService)[];
 
 const loadMethods = [
+	"releaseGameLoadCache",
 	"createGameFromTemplate",
 	"loadTemplateDocument",
 	"loadGame",
@@ -81,6 +84,8 @@ const templateMethods = [
 ] as const satisfies readonly (keyof GamePersistenceService)[];
 
 const pendingSaveMethods = [
+	"continueGameSave",
+	"continueGameFileAction",
 	"continuePendingCreatedDocument",
 ] as const satisfies readonly (keyof GamePersistenceService)[];
 
@@ -119,6 +124,7 @@ export function createGameUseCases(
 	);
 	const pendingSaveWorkflow = new PendingGameSaveWorkflow(
 		objectPersistence.recovery,
+		objectWriter,
 		loadedGameSession,
 		gameCatalog,
 		persistenceOperations,
@@ -134,14 +140,13 @@ export function createGameUseCases(
 		objectPersistence,
 		loadedGameSession,
 		gameCatalog,
-		objectWriter,
+		pendingSaveWorkflow,
 		persistenceOperations,
 	);
 	const templateService = new DefaultGameTemplateService(
 		domainServices,
 		loadedGameSession,
 		gameCatalog,
-		objectWriter,
 		pendingSaveWorkflow,
 		persistenceOperations,
 	);
@@ -149,8 +154,6 @@ export function createGameUseCases(
 		objectPersistence.recovery,
 	);
 	const recoveryService = new DefaultGameRecoveryService(
-		objectPersistence.recovery,
-		loadedGameSession,
 		gameCatalog,
 		writeRecoveryCoordinator,
 		pendingSaveWorkflow,
@@ -174,7 +177,7 @@ export function createGameUseCases(
 			),
 		resolveSavedGameImport: (
 			commandId: string,
-			resolution: "overwrite" | "keepBoth" | "repair" | "cancel",
+			resolution: ImportDecisionAction,
 		) =>
 			persistenceOperations.continue(
 				commandId,

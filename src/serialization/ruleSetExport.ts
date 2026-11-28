@@ -51,7 +51,9 @@ function createRuleSetDocumentContent(
 				unicodeSymbol: role.unicodeSymbol,
 				unicodeEscaped: role.unicodeEscaped,
 				kills_someone: role.kills_someone,
+				killTargetCount: role.killTargetCount,
 				resurrect_someone: role.resurrect_someone,
+				resurrectTargetCount: role.resurrectTargetCount,
 				apply_status_effect: role.apply_status_effect
 					? [...role.apply_status_effect]
 					: undefined,
@@ -65,6 +67,7 @@ function createRuleSetDocumentContent(
 				unicodeSymbol: status.unicodeSymbol,
 				unicodeEscaped: status.unicodeEscaped,
 				defaultDuration: status.defaultDuration,
+				targetCount: status.targetCount,
 			};
 		}),
 	};

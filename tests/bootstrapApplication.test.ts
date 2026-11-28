@@ -9,10 +9,31 @@ import {
 
 afterEach(() => {
 	document.documentElement.removeAttribute("lang");
+	document.documentElement.removeAttribute("dir");
 	vi.restoreAllMocks();
 });
 
 describe("bootstrapApplication", () => {
+	it("sets RTL before rendering an Arabic startup screen", async () => {
+		const services: BootstrapApplicationServices = {
+			platformErrors: [],
+			repairInternalDataFileNames: () => Promise.resolve(),
+			settingsService: {
+				load: () => Promise.resolve({ ...defaultAppSettings, language: "ar" }),
+				getEffectiveLocale: () => ({ languageCode: "ar", languageTag: "ar" }),
+			},
+			motionPreferenceService: { setAppReduceMotion: () => {} },
+			render: () => {
+				expect(document.documentElement.lang).toBe("ar");
+				expect(document.documentElement.dir).toBe("rtl");
+			},
+		};
+		await bootstrapApplication({
+			rootElement: document.createElement("div"),
+			services,
+		});
+	});
+
 	it("meldet einen lokalisierten Startfehler, wenn das Root-Element fehlt", async () => {
 		const loadGuiLanguage = vi.fn(() => Promise.resolve());
 

@@ -1,9 +1,18 @@
-// Machine-translated Tigrinya localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tigrinyaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description": "ኣብ መዓልትን ለይትን ልኡም ሙዚቃ፣ ምዕራፋት ክቕየሩ ከለዉ ሓጸርቲ ድምጽታት ዘለዎ።",
+	"audio.music": "ድሕረ ባይታ ሙዚቃ",
+	"audio.effects": "ናይ ድምጺ ጽልዋ",
+	"audio.volume": "ጥራዝ",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "ድምጺ ምጅማር",
+	"audio.unavailable": "ድምጺ ኣብዚ መሳርሒ የለን።",
 	"common.back": "ንድሕሪት ተመሊስና።",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "ስርዝ ድልዝ",
 	"common.close": "ዕጸዎ።",
 	"common.later": "ድሒሩ",
@@ -33,6 +42,43 @@ export const tigrinyaGuiMessages = {
 	"common.retry": "እንደገና ፈትን።",
 	"common.yes": "እወ",
 	"common.no": "ቁ",
+
+	"emoji.search": "ኢሞጂታት ምድላይ",
+	"emoji.search_label": "ኢሞጂ ምድላይ",
+	"emoji.pick": "ኢሞጂ ምረጽ",
+	"emoji.no_results": "ዝሰማማዕ ኢሞጂ ኣይተረኽበን።",
+	"emoji.clear_search": "ናይ ምድላይ ዓውዲ ኣጽርዮ",
+	"emoji.results": {
+		plural: {
+			one: "{count} ውጽኢት ምድላይ",
+			other: "{count} ውጽኢት ምድላይ",
+		},
+	},
+	"emoji.category_navigation": "ምድባት ኢሞጂ",
+	"emoji.reactions": "ናይ ኢሞጂ ግብረመልሲ",
+	"emoji.expand_reactions": "ኩሉ ኢሞጂታት ኣርእዩ",
+	"emoji.loading": "ኢሞጂ መምረጺ ይጽዕን ኣሎ ...",
+	"emoji.loading_error": "እቲ ናይ ኢሞጂ መምረጺ ክጽዓን ኣይከኣለን።",
+	"emoji.retry_loading": "ምጽዓን ዳግማይ ፈትኖ",
+	"emoji.skinTone.neutral": "ቃና ቆርበት: ገለልተኛ",
+	"emoji.skinTone.light": "ቃና ቆርበት: ቀሊል",
+	"emoji.skinTone.mediumLight": "ቃና ቆርበት: ማእከላይ ብርሃን",
+	"emoji.skinTone.medium": "ቃና ቆርበት: ማእከላይ",
+	"emoji.skinTone.mediumDark": "ቃና ቆርበት: ማእከላይ ጸሊም",
+	"emoji.skinTone.dark": "ቃና ቆርበት: ጸሊም",
+
+	"emoji.category.smileys_people": "ሰባት & ኣካል",
+	"emoji.category.animals_nature": "እንስሳታት & ተፈጥሮ",
+	"emoji.category.food_drink": "መግቢ & መስተ",
+	"emoji.category.travel_places": "ጉዕዞ & ቦታታት",
+	"emoji.category.activities": "ስራሕቲ",
+	"emoji.category.objects": "ኣቕሑ",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "ባንዴራታት",
+	"emoji.category.suggested": "ብተደጋጋሚ ዝጥቀመሉ",
+	"emoji.category.custom": "ብሕታዊ ኢሞጂታት",
+	"emoji.category.suggested_recent": "ኣብ ቀረባ እዋን ኣብ ጥቕሚ ዝወዓለ",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "ኣካያዲ ጸወታ",
 	"home.mainMenu": "ቀንዲ ዝርዝር መግቢ",
@@ -80,6 +126,8 @@ export const tigrinyaGuiMessages = {
 	"loadGame.existingFile": "ዝጸንሐ ፋይል",
 	"loadGame.importedFile": "ካብ ወጻኢ ዝኣተወ ፋይል",
 	"loadGame.overwriteExisting": "ዝጸንሐ ፋይል ምጽሓፍ",
+	"loadGame.renameToAvailableName": "ናብ ዝርከብ ስም ምቕያር",
+	"loadGame.duplicateToAvailableName": "ዘይተጠቐመሉ ስም ዘለዎ ቅዳሕ ምግባር",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ተጻዋታይ",
@@ -106,7 +154,19 @@ export const tigrinyaGuiMessages = {
 	"scenarios.create": "ምፍጣር",
 	"scenarios.newRuleSet": "ሓድሽ ሕጊ ስብስብ",
 	"scenarios.invalidRuleSet": "ዘይሕጋዊ ስብስብ ሕጊ",
-	"scenarios.ruleSetMetadata": "ስሪት {version} · {teams} ጋንታታት · {roles} ተራታት",
+	"scenarios.ruleSetVersion": "ስሪት {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ጋንታ",
+			other: "{count} ጋንታታት",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ተራ",
+			other: "{count} ተራታት",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} መንበር · {ruleSet}",
@@ -595,7 +655,14 @@ export const tigrinyaGuiMessages = {
 	"scenarioEditor.editDetails": "ዝርዝር ኣርትዖት።",
 	"scenarioEditor.closeDetails": "ዝርዝር ርእይቶ ምዕጻው",
 	"scenarioEditor.displayName": "ስም ምርኢት ({language})",
+	"scenarioEditor.order": "ስርዓት",
 	"scenarioEditor.teamOrder": "Team order",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ነባሪ ንውሓት ግዜ ብለይቲ (0 = ደረት ኣልቦ)",
 	"scenarioEditor.team": "ጋንታ",
 	"scenarioEditor.firstNightOrder": "ኣብ ቀዳመይቲ ለይቲ ትእዛዝ",
@@ -606,7 +673,7 @@ export const tigrinyaGuiMessages = {
 	"scenarioEditor.canResurrect": "ክትንስእ ይኽእል እዩ።",
 	"scenarioEditor.canApplyStatuses": "ኩነታት ከተግብር ይኽእል።",
 	"scenarioEditor.noStatuses": "ክሳብ ሕጂ ዝኾነ ኩነታት ኣይተገልጸን።",
-	"scenarioEditor.unicodeSymbol": "Unicode symbol",
+	"scenarioEditor.unicodeSymbol": "ምልክት ዩኒኮድ",
 	"scenarioEditor.unicodePreview": "ቅድመ ምርኢት ዩኒኮድ",
 	"scenarioEditor.useColor": "ሕብሪ ምጥቃም",
 	"scenarioEditor.editColor": "Edit color",

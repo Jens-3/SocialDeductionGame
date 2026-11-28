@@ -1,9 +1,19 @@
-// Machine-translated Kongo localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const kongoGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Miziki ya nsuka",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Yantika ndinga",
+	"audio.unavailable": "Audio kele ve na kisadilu yai.",
 	"common.back": "Kuvutuka",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Katula",
 	"common.close": "Kanga",
 	"common.later": "Na nima",
@@ -33,6 +43,43 @@ export const kongoGuiMessages = {
 	"common.retry": "Meka diaka",
 	"common.yes": "Inga",
 	"common.no": "Ve",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} mvutu ya kusosa",
+			other: "{count} search results", // #Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Ba mvutu ya emoji",
+	"emoji.expand_reactions": "Monisa ba emoji yonso",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Mukubu ya mpusu ya nitu: nsemo ya kati-kati",
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "bantu & nitu",
+	"emoji.category.animals_nature": "bibulu & lugangu",
+	"emoji.category.food_drink": "madia & malafu",
+	"emoji.category.travel_places": "nzietolo & bisika",
+	"emoji.category.activities": "bisalu",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "ba drapo",
+	"emoji.category.suggested": "Bo ke sadilaka yo mbala mingi",
+	"emoji.category.custom": "Emojis ya nge mosi",
+	"emoji.category.suggested_recent": "Bo me sadila yo ntama mingi ve",
+	"emoji.category.preview_mood": "Inki kele humeur na nge?",
 
 	"home.eyebrow": "Ntwadisi ya nsaka",
 	"home.mainMenu": "Menu ya nene",
@@ -80,6 +127,8 @@ export const kongoGuiMessages = {
 	"loadGame.existingFile": "Mukanda ya kele",
 	"loadGame.importedFile": "Mukanda ya bo me kotisa",
 	"loadGame.overwriteExisting": "Sonika na zulu ya mukanda yina kele",
+	"loadGame.renameToAvailableName": "Soba zina na zina ya bo me sadila ve",
+	"loadGame.duplicateToAvailableName": "Sala kopi na zina ya bo me sadila ve",
 	"loadGame.players": {
 		plural: {
 			one: "Nsaka {count}",
@@ -106,8 +155,19 @@ export const kongoGuiMessages = {
 	"scenarios.create": "Sala",
 	"scenarios.newRuleSet": "Nsiku ya mpa",
 	"scenarios.invalidRuleSet": "Nsiku ya kukonda mfunu",
-	"scenarios.ruleSetMetadata":
-		"Mutindu {version} · Bimvuka {teams} · Mikumba {roles}",
+	"scenarios.ruleSetVersion": "Mutindu {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ekipi",
+			other: "Bimvuka {count}", // Machine translation not verified; existing wording retained.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "Mikumba {count}", // Machine translation not verified; existing wording retained.
+			other: "{count} mikumba",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "Kiti {count} · {ruleSet}",
@@ -180,7 +240,7 @@ export const kongoGuiMessages = {
 		"Yai kele kaka nsangu ya nkufi, kansi ve na kisika ya masonama ya mvimba ya nswa. Masonama ya mvimba ya nswa ke twadisaka.",
 	"settings.viewLicense": "Kangula nswa ya logiciel",
 	"settings.copyrightHolder": "Muntu ya kele ti nswa ya bansoniki",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Komantere",
 	"settings.softwareLicense": "Nswa ya logiciel",
 	"settings.openSourceLicenses": "Nswa ya kukangula",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -563,7 +623,7 @@ export const kongoGuiMessages = {
 	"recovery.library.invalidRuleSet":
 		"The library contains an invalid rule set.",
 	"recovery.library.invalidDocument": "The JSON is not a valid library.",
-	"recovery.library.title": "Library cannot be read",
+	"recovery.library.title": "Biblioteke lenda tangama ve",
 	"recovery.library.restoreBackup": "Vutula nsangu ya ntama",
 	"recovery.library.repair": "Kuyidika biblioteke",
 	"recovery.library.createEmpty": "Create new empty library",
@@ -646,7 +706,14 @@ export const kongoGuiMessages = {
 	"scenarioEditor.editDetails": "Soba mambu ya fioti-fioti",
 	"scenarioEditor.closeDetails": "Kumona mambu ya fioti-fioti",
 	"scenarioEditor.displayName": "Zina ya kumonisa ({language})",
+	"scenarioEditor.order": "Mbuta",
 	"scenarioEditor.teamOrder": "Nsiku ya kimvuka",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Ntangu ya luyantiku na bampimpa (0 = kukonda nsuka)",
 	"scenarioEditor.team": "Kimvuka",

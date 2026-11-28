@@ -1,5 +1,7 @@
 Social Deduction Game is a fully offline assistant for moderating Werewolf, Mafia, and other social deduction games.
 
+The app also supports complex games. Each team can have multiple roles, and the actions available during the day or at night vary by role.
+
 <b>Prepare games</b>
 <ul>
 <li>Manage custom rule sets, teams, roles, and statuses</li>

@@ -28,6 +28,8 @@ const defaultLanguageTag = "en" satisfies SupportedGuiLanguageTag;
 const supportedTagByLowerCase = new Map(
 	supportedGuiLanguageTags.map((tag) => [tag.toLowerCase(), tag]),
 );
+// Intl canonicalizes Twi (tw) to Akan (ak); retain the registered Twi messages.
+supportedTagByLowerCase.set("ak", "tw");
 
 export function createGuiTranslator(language: string): GuiTranslator {
 	const locale = resolveGuiLocale(language);
@@ -56,6 +58,27 @@ export function normalizeGuiLanguage(
 	language: string,
 ): SupportedGuiLanguageTag {
 	return resolveGuiLocale(language).translationTag;
+}
+
+/** Use the explicit script when provided (for example ar-Latn or ff-Adlm). */
+export function getGuiDirection(language: string): "ltr" | "rtl" {
+	const script = new Intl.Locale(
+		resolveGuiLocale(language).languageTag,
+	).maximize().script;
+	return script &&
+		[
+			"Arab",
+			"Hebr",
+			"Thaa",
+			"Syrc",
+			"Nkoo",
+			"Adlm",
+			"Rohg",
+			"Samr",
+			"Mand",
+		].includes(script)
+		? "rtl"
+		: "ltr";
 }
 
 export function resolveGuiLocale(
@@ -128,6 +151,12 @@ function selectPluralTemplate(
 	const count = parameters?.count;
 	if (typeof count !== "number" || !Number.isFinite(count)) {
 		return message.plural.other;
+	}
+	if (Number.isInteger(count)) {
+		const range = message.integerRanges?.find(
+			({ min, max }) => count >= min && count <= max,
+		);
+		if (range) return range.template;
 	}
 	const category = selectGuiPluralCategory(language, count);
 	return message.plural[category] ?? message.plural.other;

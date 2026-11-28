@@ -11,6 +11,7 @@ export type RoleDistributionItem = {
 	unicodeSymbol?: string;
 	group?: string;
 	isUnique?: boolean;
+	hasRoles?: boolean;
 };
 
 const DEFAULT_ROLE_SYMBOL = "◆";
@@ -48,10 +49,12 @@ export function createRoleDistributionModel(
 			left.id.localeCompare(right.id),
 	);
 	const currentRoleCounts = createCurrentRoleCounts(game);
+	const teamsWithRoles = new Set(roles.map((role) => role.teamId));
 	return {
 		teams: teams.map((team) => ({
 			id: team.id,
 			name: getDisplayName(team, language),
+			hasRoles: teamsWithRoles.has(team.id),
 		})),
 		roles: roles.map((role) => {
 			const team = teamsById.get(role.teamId);

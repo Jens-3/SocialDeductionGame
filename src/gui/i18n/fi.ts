@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const finnishGuiMessages = {
+	"audio.title": "Ääni",
+	"audio.description":
+		"Helpeää musiikkia päivällä ja yöllä, lyhyitä ääniä vaiheiden vaihtuessa.",
+	"audio.music": "Taustamusiikki",
+	"audio.effects": "Ääniefektit",
+	"audio.volume": "Nide",
+	"audio.musicVolume": "Musiikin äänenvoimakkuus",
+	"audio.effectsVolume": "Tehosteiden äänenvoimakkuus",
+	"audio.start": "Aloita ääni",
+	"audio.unavailable": "Ääni ei ole saatavilla tällä laitteella.",
 	"common.back": "Takaisin",
+	"common.tutorial": "Opetusohjelma",
 	"common.cancel": "Peruuta",
 	"common.close": "Sulje",
 	"common.later": "Myöhemmin",
@@ -32,6 +43,43 @@ export const finnishGuiMessages = {
 	"common.retry": "Yritä uudelleen",
 	"common.yes": "Kyllä",
 	"common.no": "Ei",
+
+	"emoji.search": "Hae hymiöitä",
+	"emoji.search_label": "Hemojihaku",
+	"emoji.pick": "Valitse emoji",
+	"emoji.no_results": "Vastaavia hymiöitä ei löytynyt.",
+	"emoji.clear_search": "Tyhjennä hakukenttä",
+	"emoji.results": {
+		plural: {
+			one: "{count} hakutulos",
+			other: "{count} hakutulosta",
+		},
+	},
+	"emoji.category_navigation": "Emoji-luokat",
+	"emoji.reactions": "Hemojireaktiot",
+	"emoji.expand_reactions": "Näytä kaikki emojit",
+	"emoji.loading": "Ladataan emoji-valitsinta…",
+	"emoji.loading_error": "Hemojin valitsinta ei voitu ladata.",
+	"emoji.retry_loading": "Yritä ladata uudelleen",
+	"emoji.skinTone.neutral": "Ihon sävy: neutraali",
+	"emoji.skinTone.light": "Ihon sävy: vaalea",
+	"emoji.skinTone.mediumLight": "Ihon sävy: keskivaalea",
+	"emoji.skinTone.medium": "Ihon sävy: keskitaso",
+	"emoji.skinTone.mediumDark": "Ihon sävy: keskitumma",
+	"emoji.skinTone.dark": "Ihon sävy: tumma",
+
+	"emoji.category.smileys_people": "ihmiset & keho",
+	"emoji.category.animals_nature": "eläimet & luonto",
+	"emoji.category.food_drink": "ruoka & juoma",
+	"emoji.category.travel_places": "matkailu & paikat",
+	"emoji.category.activities": "aktiviteetit",
+	"emoji.category.objects": "objektit",
+	"emoji.category.symbols": "symbolit",
+	"emoji.category.flags": "liput",
+	"emoji.category.suggested": "Usein käytetyt",
+	"emoji.category.custom": "Omat emojit",
+	"emoji.category.suggested_recent": "Viimeksi käytetyt",
+	"emoji.category.preview_mood": "Mikä on fiiliksesi?",
 
 	"home.eyebrow": "Pelinjohtaja",
 	"home.mainMenu": "Päävalikko",
@@ -79,6 +127,9 @@ export const finnishGuiMessages = {
 	"loadGame.existingFile": "Olemassa oleva tiedosto",
 	"loadGame.importedFile": "Tuotu tiedosto",
 	"loadGame.overwriteExisting": "Korvaa olemassa oleva tiedosto",
+	"loadGame.renameToAvailableName":
+		"Nimeä uudelleen käytettävissä olevaksi nimeksi",
+	"loadGame.duplicateToAvailableName": "Kopio saatavilla olevalla nimellä",
 	"loadGame.players": {
 		plural: {
 			one: "{count} pelaaja",
@@ -105,8 +156,19 @@ export const finnishGuiMessages = {
 	"scenarios.create": "Luo",
 	"scenarios.newRuleSet": "Uusi sääntökokoelma",
 	"scenarios.invalidRuleSet": "Virheellinen sääntökokoelma",
-	"scenarios.ruleSetMetadata":
-		"Versio {version} · {teams} joukkuetta · {roles} roolia",
+	"scenarios.ruleSetVersion": "Versio {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} joukkue",
+			other: "{count} joukkuetta",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rooli",
+			other: "{count} roolit",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} paikka · {ruleSet}",
@@ -642,7 +704,14 @@ export const finnishGuiMessages = {
 	"scenarioEditor.editDetails": "Muokkaa tietoja",
 	"scenarioEditor.closeDetails": "Sulje tietonäkymä",
 	"scenarioEditor.displayName": "Näyttönimi ({language})",
+	"scenarioEditor.order": "järjestys",
 	"scenarioEditor.teamOrder": "Joukkueiden järjestys",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Oletuskesto öinä (0 = rajaton)",
 	"scenarioEditor.team": "Joukkue",
 	"scenarioEditor.firstNightOrder": "Järjestys ensimmäisenä yönä",

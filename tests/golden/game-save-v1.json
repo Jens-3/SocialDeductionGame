@@ -31,21 +31,27 @@
         "name": "Seer",
         "teamId": "t_good",
         "expectsVisual": false,
-        "isUnique": true
+        "isUnique": true,
+        "killTargetCount": 1,
+        "resurrectTargetCount": 1
       },
       {
         "id": "r_villager",
         "name": "Villager",
         "teamId": "t_good",
         "expectsVisual": false,
-        "isUnique": false
+        "isUnique": false,
+        "killTargetCount": 1,
+        "resurrectTargetCount": 1
       },
       {
         "id": "r_wolf",
         "name": "Wolf",
         "teamId": "t_evil",
         "expectsVisual": false,
-        "isUnique": true
+        "isUnique": true,
+        "killTargetCount": 1,
+        "resurrectTargetCount": 1
       }
     ]
   },

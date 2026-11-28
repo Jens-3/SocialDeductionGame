@@ -1,0 +1,22 @@
+{
+	"BSD-2-Clause": {
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/BSD-2-Clause.txt",
+		"sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df"
+	},
+	"BSD-3-Clause": {
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/BSD-3-Clause.txt",
+		"sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d"
+	},
+	"BSD-4-Clause": {
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/BSD-4-Clause.txt",
+		"sha256": "c80d927f03db7212ba43a869a383e249c19b40859ff0d9e2e2f968e4fdcf005f"
+	},
+	"0BSD": {
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/0BSD.txt",
+		"sha256": "e3f18c71e10d673590eb9856c1d79dd3b4b0d65404efb5e8584dbede7edd608b"
+	},
+	"BSD-1-Clause": {
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/BSD-1-Clause.txt",
+		"sha256": "244e17b6f02493de568a8ddfd7f4349996a6c332c0585d304ceaf5394becea52"
+	}
+}

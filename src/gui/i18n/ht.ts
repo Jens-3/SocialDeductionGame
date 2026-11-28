@@ -1,9 +1,19 @@
-// Machine-translated Haitian Creole localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const haitianCreoleGuiMessages = {
+	"audio.title": "Odyo",
+	"audio.description":
+		"Mizik dou pandan lajounen kou lannwit, ak son kout lè faz yo chanje.",
+	"audio.music": "Mizik background",
+	"audio.effects": "Efè son",
+	"audio.volume": "Volim",
+	"audio.musicVolume": "Volim mizik",
+	"audio.effectsVolume": "Efè son volim",
+	"audio.start": "Kòmanse odyo",
+	"audio.unavailable": "Odyo pa disponib sou aparèy sa a.",
 	"common.back": "Retounen",
+	"common.tutorial": "Didacticiel aplikasyon",
 	"common.cancel": "Anile",
 	"common.close": "Fèmen",
 	"common.later": "Pita",
@@ -33,6 +43,43 @@ export const haitianCreoleGuiMessages = {
 	"common.retry": "Eseye ankò",
 	"common.yes": "Wi",
 	"common.no": "Non",
+
+	"emoji.search": "Rechèch emojis",
+	"emoji.search_label": "Rechèch emoji",
+	"emoji.pick": "Chwazi yon emoji",
+	"emoji.no_results": "Pa jwenn okenn emoji ki koresponn.",
+	"emoji.clear_search": "Klere jaden rechèch la",
+	"emoji.results": {
+		plural: {
+			one: "{count} rezilta rechèch",
+			other: "{count} rezilta rechèch",
+		},
+	},
+	"emoji.category_navigation": "Kategori emoji",
+	"emoji.reactions": "Reaksyon emoji",
+	"emoji.expand_reactions": "Montre tout emojis",
+	"emoji.loading": "Ap chaje selektè emoji a...",
+	"emoji.loading_error": "Selektè emoji a pa t ka chaje.",
+	"emoji.retry_loading": "Tente chaje ankò",
+	"emoji.skinTone.neutral": "Ton po: net",
+	"emoji.skinTone.light": "Ton po: limyè",
+	"emoji.skinTone.mediumLight": "Ton po: limyè mwayen",
+	"emoji.skinTone.medium": "Ton po: mwayen",
+	"emoji.skinTone.mediumDark": "Ton po: mwayen nwa",
+	"emoji.skinTone.dark": "Ton po: nwa",
+
+	"emoji.category.smileys_people": "moun ak kò",
+	"emoji.category.animals_nature": "bèt & lanati",
+	"emoji.category.food_drink": "food & drink", // Not translated yet
+	"emoji.category.travel_places": "vwayaj & kote",
+	"emoji.category.activities": "aktivite yo",
+	"emoji.category.objects": "objè yo",
+	"emoji.category.symbols": "senbòl",
+	"emoji.category.flags": "drapo",
+	"emoji.category.suggested": "Itilize souvan",
+	"emoji.category.custom": "Emojis Custom",
+	"emoji.category.suggested_recent": "Dènyèman itilize",
+	"emoji.category.preview_mood": "Ki atitid ou?",
 
 	"home.eyebrow": "Moderatè jwèt",
 	"home.mainMenu": "Meni prensipal la",
@@ -80,6 +127,8 @@ export const haitianCreoleGuiMessages = {
 	"loadGame.existingFile": "Fichye ki egziste",
 	"loadGame.importedFile": "Fichye enpòte",
 	"loadGame.overwriteExisting": "Ecrase dosye ki egziste deja",
+	"loadGame.renameToAvailableName": "Renonmen ak yon non ki pa itilize",
+	"loadGame.duplicateToAvailableName": "Dwiplike anba yon non ki disponib",
 	"loadGame.players": {
 		plural: {
 			one: "{count} jwè",
@@ -106,7 +155,19 @@ export const haitianCreoleGuiMessages = {
 	"scenarios.create": "Kreye",
 	"scenarios.newRuleSet": "Nouvo seri règ",
 	"scenarios.invalidRuleSet": "Règ ki pa valab",
-	"scenarios.ruleSetMetadata": "Version {version} · {teams} ekip · {roles} wòl",
+	"scenarios.ruleSetVersion": "vèsyon {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ekip",
+			other: "{count} ekip yo",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} wòl",
+			other: "{count} wòl",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} chèz · {ruleSet}",
@@ -611,7 +672,14 @@ export const haitianCreoleGuiMessages = {
 	"scenarioEditor.editDetails": "Edit detay",
 	"scenarioEditor.closeDetails": "Fèmen gade detay",
 	"scenarioEditor.displayName": "Non ekspozisyon ({language})",
+	"scenarioEditor.order": "Lòd",
 	"scenarioEditor.teamOrder": "Lòd ekip",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Default dire nan nwit (0 = enfini)",
 	"scenarioEditor.team": "Ekip",
 	"scenarioEditor.firstNightOrder": "Kòmand nan premye swa",

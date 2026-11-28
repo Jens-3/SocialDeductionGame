@@ -1,24 +1,18 @@
 import { language } from "../../config";
-import type { GameState } from "../../domain/gameFactory";
-import { getDisplayName } from "../../domain/localizedNames";
 import { renameGame } from "../../domain/scenarioRenaming";
 import { createUniqueNameAndId } from "../../domain/stringSanitizer";
-import type {
-	GameObjectSaveOptions,
-	SavedStoredGameObject,
-} from "../../persistence/objectPersistenceTypes";
 import type { ObjectPersistenceCapabilities } from "../../persistence/ports/objectPersistenceCapabilities";
 import { expectedApplicationError } from "../applicationError";
 import type { ApplicationExportResult, ExportDecision } from "../exportTypes";
 import type { RenameObjectSuccess } from "../objectSuccess";
 import { executeApplicationOperation } from "./applicationErrorMapping";
-import type { ApplicationObjectWriter } from "./applicationObjectWriter";
 import {
 	exportOptionsFromDecision,
 	toApplicationExportResult,
 } from "./exportResultMapping";
 import type { GameCatalog } from "./gameCatalog";
 import type { LoadedGameSession } from "./loadedGameSession";
+import type { PendingGameSaveWorkflow } from "./pendingGameSaveWorkflow";
 import type { PersistenceOperationRegistry } from "./persistenceOperationRegistry";
 
 /** Verwaltet Kopieren, Umbenennen, Export und Löschen gespeicherter Games. */
@@ -26,20 +20,20 @@ export class DefaultGameManagementService {
 	readonly #persistence: ObjectPersistenceCapabilities;
 	readonly #session: LoadedGameSession;
 	readonly #catalog: GameCatalog;
-	readonly #writer: ApplicationObjectWriter;
 	readonly #operations: PersistenceOperationRegistry;
+	readonly #pendingSave: PendingGameSaveWorkflow;
 
 	constructor(
 		persistence: ObjectPersistenceCapabilities,
 		session: LoadedGameSession,
 		catalog: GameCatalog,
-		writer: ApplicationObjectWriter,
+		pendingSave: PendingGameSaveWorkflow,
 		operations: PersistenceOperationRegistry,
 	) {
 		this.#persistence = persistence;
 		this.#session = session;
 		this.#catalog = catalog;
-		this.#writer = writer;
+		this.#pendingSave = pendingSave;
 		this.#operations = operations;
 	}
 
@@ -87,24 +81,25 @@ export class DefaultGameManagementService {
 		const isCurrentLoadedGame = this.#session.isCurrent(storageKey);
 		if (isCurrentLoadedGame && this.#session.isLoadedGameDirty())
 			throw expectedApplicationError("rename", "game", "protectedObject");
+		const snapshot = isCurrentLoadedGame
+			? this.#session.captureSaveSnapshot()
+			: undefined;
 		const renamedDocument = renameGame(loaded.document, newName);
-		const saved = await this.writeGameDocument(renamedDocument, {
-			previousStorageKey: loaded.storageKey,
-			conflictPolicy:
-				renamedDocument.id === loaded.id && loaded.storageVariant === undefined
-					? "replace"
-					: "reject",
-		});
+		const saved = await this.#pendingSave.saveRenamedGame(
+			renamedDocument,
+			{
+				previousStorageKey: loaded.storageKey,
+				conflictPolicy:
+					renamedDocument.id === loaded.id &&
+					loaded.storageVariant === undefined
+						? "replace"
+						: "reject",
+			},
+			snapshot,
+		);
 		const { document, storageKey: renamedStorageKey } = saved;
 		const { id, name } = document;
-		if (isCurrentLoadedGame)
-			this.#session.openLoadedGame({
-				storageKey: renamedStorageKey,
-				id,
-				name,
-				displayName: getDisplayName(document, language),
-				document,
-			});
+		if (snapshot) this.#session.commitSavedGame(saved, snapshot);
 		return { id, storageKey: renamedStorageKey, name };
 	}
 
@@ -130,18 +125,8 @@ export class DefaultGameManagementService {
 			"load",
 		);
 		const renamedDocument = renameGame(loaded.document, newName);
-		const { id } = renamedDocument;
-		const usedIds = await this.#catalog.getStoredDocumentIds();
-		if (usedIds.has(id))
-			throw expectedApplicationError(
-				"save",
-				"game",
-				"targetExists",
-				`id=${id}`,
-			);
-		const saved = await this.writeGameDocument(renamedDocument, {
-			previousStorageKey: null,
-			conflictPolicy: "reject",
+		const saved = await this.#pendingSave.saveNewDocument(renamedDocument, {
+			duplicateSourceKey: loaded.storageKey,
 		});
 		return {
 			id: saved.document.id,
@@ -241,12 +226,5 @@ export class DefaultGameManagementService {
 			"delete",
 		);
 		this.#catalog.clearBrowseCache();
-	}
-
-	private async writeGameDocument(
-		document: GameState,
-		options: GameObjectSaveOptions,
-	): Promise<SavedStoredGameObject> {
-		return this.#writer.saveObject(document, options);
 	}
 }

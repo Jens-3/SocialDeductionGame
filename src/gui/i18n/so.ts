@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const somaliGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Muusik dabacsan maalintii iyo habeenkii, oo leh dhawaaqyo gaagaaban marka wejiyadu isbedelaan.",
+	"audio.music": "Muusika gadaasha",
+	"audio.effects": "Saamaynta dhawaaqa",
+	"audio.volume": "Mugga codka",
+	"audio.musicVolume": "Mugga muusiga",
+	"audio.effectsVolume": "Mugga saamaynta dhawaaqa",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Codku lagama heli karo qalabkan.",
 	"common.back": "Dib u celi",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Jooji",
 	"common.close": "Xidh",
 	"common.later": "Dambe",
@@ -32,6 +43,43 @@ export const somaliGuiMessages = {
 	"common.retry": "Isku day mar kale",
 	"common.yes": "Haa",
 	"common.no": "Maya",
+
+	"emoji.search": "Raadi emojis",
+	"emoji.search_label": "Raadinta Emojis",
+	"emoji.pick": "Dooro emoji",
+	"emoji.no_results": "Lama helin emojis u dhigma.",
+	"emoji.clear_search": "Nadiifi goobta raadinta",
+	"emoji.results": {
+		plural: {
+			one: "{count} natiijo raadin",
+			other: "{count} natiijooyinka raadinta",
+		},
+	},
+	"emoji.category_navigation": "Qaybaha emoji",
+	"emoji.reactions": "Falcelinta Emoji",
+	"emoji.expand_reactions": "Tus dhammaan emojis",
+	"emoji.loading": "Soodejinaya xulashada emoji…",
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Dib isugu day rarista",
+	"emoji.skinTone.neutral": "Midabka maqaarka: dhexdhexaad ah",
+	"emoji.skinTone.light": "Midka maqaarka: iftiin",
+	"emoji.skinTone.mediumLight": "Midka maqaarka: iftiin dhexdhexaad ah",
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "dadka & jirka",
+	"emoji.category.animals_nature": "xoolaha & dabeecadda",
+	"emoji.category.food_drink": "cuntada & cabitaanka",
+	"emoji.category.travel_places": "safarka & meelaha",
+	"emoji.category.activities": "hawlaha",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "calanka",
+	"emoji.category.suggested": "Inta badan la isticmaalo",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Dhawaan La Isticmaalay",
+	"emoji.category.preview_mood": "Waa maxay niyaddaadu?",
 
 	"home.eyebrow": "Hagaha ciyaarta",
 	"home.mainMenu": "Liiska ugu weyn",
@@ -79,6 +127,8 @@ export const somaliGuiMessages = {
 	"loadGame.existingFile": "Faylka jira",
 	"loadGame.importedFile": "Faylka la soo geliyay",
 	"loadGame.overwriteExisting": "Dib u qor faylka jira",
+	"loadGame.renameToAvailableName": "Dib ugu magacaw magac aan la isticmaalin",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ciyaaryahan",
@@ -105,8 +155,19 @@ export const somaliGuiMessages = {
 	"scenarios.create": "Abuur",
 	"scenarios.newRuleSet": "Xeer-ururin cusub",
 	"scenarios.invalidRuleSet": "Xeer-ururin aan sax ahayn",
-	"scenarios.ruleSetMetadata":
-		"Nooca {version} · {teams} kooxaha · {roles} doorarka",
+	"scenarios.ruleSetVersion": "Nooca {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} koox",
+			other: "{count} kooxood",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} door",
+			other: "{count} door",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} kursi · {ruleSet}",
@@ -645,7 +706,14 @@ export const somaliGuiMessages = {
 	"scenarioEditor.editDetails": "Wax ka beddel faahfaahinta",
 	"scenarioEditor.closeDetails": "Xidh faahfaahinta aragtida",
 	"scenarioEditor.displayName": "Magaca bandhigga ({language})",
+	"scenarioEditor.order": "Dalbo",
 	"scenarioEditor.teamOrder": "Dalabka kooxda",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Muddada caadiga ah ee habeennada (0 = aan dhammaad lahayn)",
 	"scenarioEditor.team": "Kooxda",

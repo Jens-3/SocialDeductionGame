@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const upperSorbianGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Wróćo",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "wotprajić",
 	"common.close": "Zawrjeć",
 	"common.later": "Pozdźišo",
@@ -32,6 +43,45 @@ export const upperSorbianGuiMessages = {
 	"common.retry": "Spytaj hišće raz",
 	"common.yes": "Haj",
 	"common.no": "Nein",
+	"emoji.search": "Emojis pytać",
+	"emoji.search_label": "emoji-pyta",
+	"emoji.pick": "Emoji wuzwolić",
+	"emoji.no_results": "Žane so hodźace emojije namakali.",
+	"emoji.clear_search": "pytanske polo wuprózdnić",
+	"emoji.results": {
+		plural: {
+			one: "{count} pytanski wuslědk",
+			two: "{count} pytanskej wuslědkaj",
+			few: "{count} pytanskich wuslědkow",
+			other: "{count} wuslědki pytanja",
+		},
+	},
+	"emoji.category_navigation": "Emoji-kategorije",
+	"emoji.reactions": "Emoji-reakcije",
+	"emoji.expand_reactions": "Wšitke emojije wozjewić",
+	"emoji.loading": "Emoji-wuběrk so prosy …",
+	"emoji.loading_error": "Emoji-wubranka njemóžeše so nabić.",
+	"emoji.retry_loading": "Wobchod wospjetować",
+	"emoji.skinTone.neutral": "Barba kože: neutralna",
+	"emoji.skinTone.light": "Barba kože: swětła",
+	"emoji.skinTone.mediumLight": "Barba kože: srjedźna swětła",
+	"emoji.skinTone.medium": "Barba kože: srjedźa",
+	"emoji.skinTone.mediumDark": "Barba kože: srjedźnoćmowa",
+	"emoji.skinTone.dark": "Barba kože: ćmowa",
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "food & drink", // Not translated yet
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
+
 	"home.eyebrow": "Spielleitung",
 	"home.mainMenu": "Hauptmenü",
 	"home.continueGame": "Spiel fortsetzen",
@@ -78,6 +128,8 @@ export const upperSorbianGuiMessages = {
 	"loadGame.existingFile": "Předchadźaca dataja",
 	"loadGame.importedFile": "importowana dataja",
 	"loadGame.overwriteExisting": "přepisać wobstejacu dataju",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} hrajer",
@@ -105,8 +157,23 @@ export const upperSorbianGuiMessages = {
 	"scenarios.create": "Wutworić",
 	"scenarios.newRuleSet": "Nowa sadźba prawidłow",
 	"scenarios.invalidRuleSet": "Sadźba njepłaćidłowych prawidłow",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} teamow · {roles} róle",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} team",
+			two: "{count} teamaj",
+			few: "{count} teamy",
+			other: "{count} teamow",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} róla",
+			two: "{count} róli",
+			few: "{count} róle",
+			other: "{count} rólow",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} slot · {ruleSet}",
@@ -150,10 +217,10 @@ export const upperSorbianGuiMessages = {
 	"settings.theme.dark": "Ćma",
 	"settings.duringGame": "Při hraću",
 	"settings.hideExpiredStatuses": "schować wotběžane stawy",
-	"settings.seatCircleNorthFirst": "Orient first seat at the top.", // This value isn't accurate translated, yet.
-	"settings.seatCircleNorthLast": "Orient last seat at the top.", // This value isn't accurate translated, yet.
-	"settings.seatCircleClockwise": "Clockwise", // This value isn't accurate translated, yet.
-	"settings.seatCircleCounterClockwise": "Counterclockwise", // This value isn't accurate translated, yet.
+	"settings.seatCircleNorthFirst": "1. městno k sedźenju zarjadować.",
+	"settings.seatCircleNorthLast": "Poslednje městno k sedźenju zarjadować.",
+	"settings.seatCircleClockwise": "W zmysle časnika",
+	"settings.seatCircleCounterClockwise": "Přećiwo zmysłej časnika",
 	"settings.keepScreenAwake": "Wostań wobrazowku zaswěćenu",
 	"settings.hapticFeedback": "haptiski feedback",
 	"settings.autoRotate": "Auto-rotate",
@@ -650,7 +717,14 @@ export const upperSorbianGuiMessages = {
 	"scenarioEditor.editDetails": "Detaile wobdźěłać",
 	"scenarioEditor.closeDetails": "Bliski detailowy nahlad",
 	"scenarioEditor.displayName": "DisplayName ({language})",
+	"scenarioEditor.order": "Slěd",
 	"scenarioEditor.teamOrder": "Mustwowy porjad",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Standardny čas w nocach (0 = njekónčny)",
 	"scenarioEditor.team": "Team",
 	"scenarioEditor.firstNightOrder": "Skazanje 1. nocy",

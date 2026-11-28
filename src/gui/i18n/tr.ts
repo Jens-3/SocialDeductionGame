@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const turkishGuiMessages = {
+	"audio.title": "Ses",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Arka plan müziği",
+	"audio.effects": "Ses efektleri",
+	"audio.volume": "Hacim",
+	"audio.musicVolume": "Müzik ses düzeyi",
+	"audio.effectsVolume": "Ses efektleri ses düzeyi",
+	"audio.start": "Sesi başlat",
+	"audio.unavailable": "Bu cihazda ses kullanılamıyor.",
 	"common.back": "Geri",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "İptal",
 	"common.close": "Kapat",
 	"common.later": "Daha sonra",
@@ -32,6 +43,43 @@ export const turkishGuiMessages = {
 	"common.retry": "Tekrar dene",
 	"common.yes": "Evet",
 	"common.no": "Hayır",
+
+	"emoji.search": "Emoji ara",
+	"emoji.search_label": "Emoji araması",
+	"emoji.pick": "Bir emoji seçin",
+	"emoji.no_results": "Eşleşen emoji bulunamadı.",
+	"emoji.clear_search": "Arama alanını temizle",
+	"emoji.results": {
+		plural: {
+			one: "{count} arama sonucu",
+			other: "{count} arama sonucu",
+		},
+	},
+	"emoji.category_navigation": "Emoji kategorileri",
+	"emoji.reactions": "Emoji tepkileri",
+	"emoji.expand_reactions": "Tüm emojileri göster",
+	"emoji.loading": "Emoji seçici yükleniyor…",
+	"emoji.loading_error": "Emoji seçici yüklenemedi.",
+	"emoji.retry_loading": "Yüklemeyi yeniden dene",
+	"emoji.skinTone.neutral": "Cilt tonu: nötr",
+	"emoji.skinTone.light": "Cilt tonu: açık",
+	"emoji.skinTone.mediumLight": "Cilt tonu: orta açık",
+	"emoji.skinTone.medium": "Cilt tonu: orta",
+	"emoji.skinTone.mediumDark": "Cilt tonu: orta koyu",
+	"emoji.skinTone.dark": "Cilt tonu: koyu",
+
+	"emoji.category.smileys_people": "insanlar ve vücut",
+	"emoji.category.animals_nature": "hayvanlar ve doğa",
+	"emoji.category.food_drink": "yiyecek ve içecek",
+	"emoji.category.travel_places": "seyahat ve yerler",
+	"emoji.category.activities": "aktiviteler",
+	"emoji.category.objects": "nesneler",
+	"emoji.category.symbols": "semboller",
+	"emoji.category.flags": "bayraklar",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "Ruh halin nasıl?",
 
 	"home.eyebrow": "Oyun moderatörü",
 	"home.mainMenu": "Ana menü",
@@ -79,6 +127,8 @@ export const turkishGuiMessages = {
 	"loadGame.existingFile": "Mevcut dosya",
 	"loadGame.importedFile": "İçe aktarılan dosya",
 	"loadGame.overwriteExisting": "Mevcut dosyanın üzerine yaz",
+	"loadGame.renameToAvailableName": "Kullanılmayan bir adla yeniden adlandırın",
+	"loadGame.duplicateToAvailableName": "Kullanılmayan bir adla çoğaltın",
 	"loadGame.players": {
 		plural: {
 			one: "{count} oyuncu",
@@ -105,7 +155,19 @@ export const turkishGuiMessages = {
 	"scenarios.create": "Oluştur",
 	"scenarios.newRuleSet": "Yeni kural seti",
 	"scenarios.invalidRuleSet": "Geçersiz kural seti",
-	"scenarios.ruleSetMetadata": "Sürüm {version} · {teams} takım · {roles} rol",
+	"scenarios.ruleSetVersion": "Sürüm {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} takım",
+			other: "{count} takım",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			other: "{count} roller",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} koltuk · {ruleSet}",
@@ -625,7 +687,14 @@ export const turkishGuiMessages = {
 	"scenarioEditor.editDetails": "Ayrıntıları düzenle",
 	"scenarioEditor.closeDetails": "Ayrıntı görünümünü kapat",
 	"scenarioEditor.displayName": "Görünen ad ({language})",
+	"scenarioEditor.order": "Emir",
 	"scenarioEditor.teamOrder": "Takım sırası",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Gece cinsinden varsayılan süre (0 = sonsuz)",
 	"scenarioEditor.team": "Takım",

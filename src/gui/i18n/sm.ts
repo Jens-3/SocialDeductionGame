@@ -1,9 +1,19 @@
-// Machine-translated Samoan localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const samoanGuiMessages = {
+	"audio.title": "Leo",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "musika tua",
+	"audio.effects": "Aafiaga leo",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Amata leo",
+	"audio.unavailable": "E le o maua le leo i lenei masini.",
 	"common.back": "Tua",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Fa'aleaogaina",
 	"common.close": "Tapuni",
 	"common.later": "Mulimuli ane",
@@ -33,6 +43,44 @@ export const samoanGuiMessages = {
 	"common.retry": "Toe taumafai",
 	"common.yes": "Ioe",
 	"common.no": "Leai",
+
+	"emoji.search": "Su'e emojis",
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Filifili se emoji",
+	"emoji.no_results": "Leai ni emojis tutusa na maua.",
+	"emoji.clear_search": "Fa'amama le fanua su'esu'e",
+	"emoji.results": {
+		plural: {
+			one: "{count} i'uga su'esu'e",
+			two: "{count} search results", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Vaega Emoji",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Fa'aali uma emojis",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "E le mafai ona utaina le mea e piki ai emoji.",
+	"emoji.retry_loading": "Toe toe utaina",
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Lanu pa'u: malamalama",
+	"emoji.skinTone.mediumLight": "Lili pa'u: feololo le malamalama",
+	"emoji.skinTone.medium": "Lili pa'u: feololo",
+	"emoji.skinTone.mediumDark": "Lili pa'u: feololo pogisa",
+	"emoji.skinTone.dark": "Lili pa'u: pogisa",
+
+	"emoji.category.smileys_people": "tagata & tino",
+	"emoji.category.animals_nature": "manu & natura",
+	"emoji.category.food_drink": "mea'ai ma vaiinu",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "gaoioiga",
+	"emoji.category.objects": "mea faitino",
+	"emoji.category.symbols": "faailoga",
+	"emoji.category.flags": "fu'a",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Fa'aaoga talu ai nei",
+	"emoji.category.preview_mood": "O le a sou lagona?",
 
 	"home.eyebrow": "Fa'atonu ta'aloga",
 	"home.mainMenu": "Menu autu",
@@ -82,6 +130,9 @@ export const samoanGuiMessages = {
 	"loadGame.existingFile": "faila o iai",
 	"loadGame.importedFile": "faila mai fafo",
 	"loadGame.overwriteExisting": "Sui faila faila o iai",
+	"loadGame.renameToAvailableName": "Sui igoa i se igoa e le'i fa'aaogaina",
+	"loadGame.duplicateToAvailableName":
+		"Faia se kopi ma se igoa e le'i fa'aaogaina",
 	"loadGame.players": {
 		plural: {
 			one: "{count} tagata taalo",
@@ -109,8 +160,21 @@ export const samoanGuiMessages = {
 	"scenarios.create": "Fausia",
 	"scenarios.newRuleSet": "Seti tulafono fou",
 	"scenarios.invalidRuleSet": "Fa'atonu tulafono le aoga",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} au · {roles} matafaioi",
+	"scenarios.ruleSetVersion": "Fa'aliliuga {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ʻau", // Proposed count wording; full counting paradigm remains unverified.
+			two: "{count} ʻau", // Proposed count wording; full counting paradigm remains unverified.
+			other: "{count} ʻau", // Proposed count wording; full counting paradigm remains unverified.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} matafaioi", // Proposed count wording; full counting paradigm remains unverified.
+			two: "{count} matafaioi", // Proposed count wording; full counting paradigm remains unverified.
+			other: "{count} matafaioi", // Proposed count wording; full counting paradigm remains unverified.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} nofoa · {ruleSet}",
@@ -185,7 +249,7 @@ export const samoanGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "Tatala le laisene software",
 	"settings.copyrightHolder": "Le e ona le puletaofia",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Manatu faaalia",
 	"settings.softwareLicense": "Laisene polokalame",
 	"settings.openSourceLicenses": "Laisene avanoa tatala",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -663,7 +727,14 @@ export const samoanGuiMessages = {
 	"scenarioEditor.editDetails": "Fa'atonu fa'amatalaga",
 	"scenarioEditor.closeDetails": "Va'ai fa'amatalaga auiliili",
 	"scenarioEditor.displayName": "Fa'aali igoa ({language})",
+	"scenarioEditor.order": "Poloaiga",
 	"scenarioEditor.teamOrder": "Poloaiga a le au",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Taimi masani i po (0 = le i'u)",
 	"scenarioEditor.team": "Au",
 	"scenarioEditor.firstNightOrder": "Poloaiga i le po muamua",

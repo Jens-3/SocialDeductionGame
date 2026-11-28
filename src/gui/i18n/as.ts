@@ -1,9 +1,18 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const assameseGuiMessages = {
+	"audio.title": "অডিঅ'",
+	"audio.description": "দিন আৰু ৰাতি কোমল সংগীত, পৰ্যায় সলনি হ'লে চুটি শব্দৰ সৈতে।",
+	"audio.music": "পটভূমি সংগীত",
+	"audio.effects": "ধ্বনিৰ প্ৰভাৱ",
+	"audio.volume": "ভলিউম",
+	"audio.musicVolume": "সংগীতৰ আয়তন",
+	"audio.effectsVolume": "ধ্বনি প্ৰভাৱৰ আয়তন",
+	"audio.start": "অডিঅ' আৰম্ভ কৰক",
+	"audio.unavailable": "এই ডিভাইচত অডিঅ' উপলব্ধ নহয়।",
 	"common.back": "পিছলৈ ঘূৰি আহিল",
+	"common.tutorial": "টিউটৰিয়েল",
 	"common.cancel": "বাতিল কৰক",
 	"common.close": "বন্ধ কৰক",
 	"common.later": "পিছত",
@@ -33,6 +42,43 @@ export const assameseGuiMessages = {
 	"common.retry": "আকৌ এবাৰ চেষ্টা কৰক",
 	"common.yes": "হয়",
 	"common.no": "নহয়",
+	"emoji.search": "ইমোজি সন্ধান কৰক",
+	"emoji.search_label": "ইমোজি সন্ধান",
+	"emoji.pick": "এটা ইমোজি নিৰ্বাচন কৰক",
+	"emoji.no_results": "কোনো মিল থকা ইমোজি পোৱা নগ'ল।",
+	"emoji.clear_search": "অন্বেষণৰ ক্ষেত্ৰ পৰিষ্কাৰ কৰক",
+	"emoji.results": {
+		plural: {
+			one: "{count}টা অনুসন্ধানৰ ফলাফল",
+			other: "{count} সন্ধানৰ ফলাফল",
+		},
+	},
+	"emoji.category_navigation": "ইমোজি শ্ৰেণীসমূহ",
+	"emoji.reactions": "ইমোজিৰ প্ৰতিক্ৰিয়া",
+	"emoji.expand_reactions": "সকলো ইমোজি দেখুৱাওক",
+	"emoji.loading": "ইমোজি পিকাৰ লোড কৰা হৈছে ...",
+	"emoji.loading_error": "ইমোজি পিকাৰ লোড কৰিব পৰা নগ'ল।",
+	"emoji.retry_loading": "পুনৰ লোড কৰক",
+	"emoji.skinTone.neutral": "ছালৰ ৰং: নিৰপেক্ষ",
+	"emoji.skinTone.light": "ছালৰ ৰং: পোহৰ",
+	"emoji.skinTone.mediumLight": "ছালৰ ৰং: মধ্যমীয়া পোহৰ",
+	"emoji.skinTone.medium": "ছালৰ ৰং: মধ্যমীয়া",
+	"emoji.skinTone.mediumDark": "ছালৰ ৰং: মধ্যমীয়া গাঢ়",
+	"emoji.skinTone.dark": "ছালৰ ৰং: গাঢ়",
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "জীৱ-জন্তু আৰু প্ৰকৃতি",
+	"emoji.category.food_drink": "খাদ্য আৰু পানীয়",
+	"emoji.category.travel_places": "ভ্ৰমণ আৰু স্থান",
+	"emoji.category.activities": "কাৰ্যকলাপ",
+	"emoji.category.objects": "বস্তু",
+	"emoji.category.symbols": "চিহ্ন",
+	"emoji.category.flags": "পতাকাসমূহ",
+	"emoji.category.suggested": "সঘনাই ব্যৱহাৰ কৰা হয়",
+	"emoji.category.custom": "কাষ্টম ইমোজি",
+	"emoji.category.suggested_recent": "শেহতীয়াকৈ ব্যৱহাৰ কৰা হৈছে",
+	"emoji.category.preview_mood": "আপোনাৰ মেজাজ কি?",
+
 	"home.eyebrow": "গেম মডাৰেটৰ",
 	"home.mainMenu": "মূল মেনু",
 	"home.continueGame": "খেল অব্যাহত ৰাখক",
@@ -77,6 +123,8 @@ export const assameseGuiMessages = {
 	"loadGame.existingFile": "বৰ্তমানৰ ফাইল",
 	"loadGame.importedFile": "আমদানি কৰা ফাইল",
 	"loadGame.overwriteExisting": "বৰ্তমানৰ ফাইলটো অভাৰৰাইট কৰক",
+	"loadGame.renameToAvailableName": "এটা উপলব্ধ নামলৈ পুনৰনামকৰণ কৰক",
+	"loadGame.duplicateToAvailableName": "এটা উপলব্ধ নামৰ অধীনত নকল",
 	"loadGame.players": {
 		plural: {
 			one: "{count} প্লেয়াৰ",
@@ -102,8 +150,19 @@ export const assameseGuiMessages = {
 	"scenarios.create": "সৃষ্টি কৰক",
 	"scenarios.newRuleSet": "নতুন নিয়ম নিৰ্ধাৰণ কৰা হৈছে",
 	"scenarios.invalidRuleSet": "অবৈধ নিয়মৰ গোট",
-	"scenarios.ruleSetMetadata":
-		"সংস্কৰণ {version} · {teams} দলসমূহ · {roles} ভূমিকাসমূহ",
+	"scenarios.ruleSetVersion": "সংস্কৰণ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} দল",
+			other: "{count} দল",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ভূমিকাসমূহ", // Machine translation not verified; existing wording retained.
+			other: "{count} ভূমিকাসমূহ", // Machine translation not verified; existing wording retained.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} আসন · {ruleSet}",
@@ -444,13 +503,13 @@ export const assameseGuiMessages = {
 	"game.night.noActiveRoles": "এই নিশাৰ বাবে কোনো নাইট-এক্টিভ ভূমিকা নাই।",
 	"game.night.actionFor": "{player} ৰ বাবে কাৰ্য্য",
 	"game.night.action": "ক্ৰিয়া",
-	"game.night.on": "on",
+	"game.night.on": "ওপৰত",
 	"game.night.targetPlayer": "লক্ষ্য খেলুৱৈ",
 	"game.night.noEffect": "এই কাৰ্য্যৰ কোনো প্ৰভাৱ পৰা নাছিল।",
 	"game.night.execute": "এক্সিকিউট কৰক",
 	"game.night.kill": "হত্যা কৰে",
 	"game.night.resurrect": "পুনৰুত্থান কৰে",
-	"game.action.kill": "kill",
+	"game.action.kill": "হত্যা",
 	"game.action.resurrect": "পুনৰুত্থান কৰা",
 	"game.action.applyStatus": "স্থিতি প্ৰয়োগ কৰক",
 	"game.action.unknown": "অজ্ঞাত কাৰ্য্য (আভ্যন্তৰীণ ক'ড: {action})",
@@ -593,7 +652,14 @@ export const assameseGuiMessages = {
 	"scenarioEditor.editDetails": "বিৱৰণ সম্পাদনা কৰক",
 	"scenarioEditor.closeDetails": "বিৱৰণ দৃশ্য বন্ধ কৰক",
 	"scenarioEditor.displayName": "প্ৰদৰ্শনৰ নাম ({language})",
+	"scenarioEditor.order": "ক্ৰম",
 	"scenarioEditor.teamOrder": "টিম অৰ্ডাৰ",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "অবিকল্পিত সময়সীমা ৰাতিত (0 = অসীম)",
 	"scenarioEditor.team": "দল",
 	"scenarioEditor.firstNightOrder": "প্ৰথম নিশা অৰ্ডাৰ কৰক",

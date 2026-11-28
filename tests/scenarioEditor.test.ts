@@ -128,6 +128,8 @@ describe("ScenarioEditorSession", () => {
 				isUnique: false,
 				unicodeEscaped: "\\u{1F539}",
 				killsSomeone: true,
+				killTargetCount: 2,
+				resurrectTargetCount: 3,
 				resurrectSomeone: true,
 				applyStatusEffect: [statusId],
 			}),
@@ -140,6 +142,8 @@ describe("ScenarioEditorSession", () => {
 		expect(role?.isUnique).toBe(false);
 		expect(role?.unicodeEscaped).toBe("\\u{1F539}");
 		expect(role?.unicodeSymbol).toBe("🔹");
+		expect(role?.killTargetCount).toBe(2);
+		expect(role?.resurrectTargetCount).toBe(3);
 		expect(role?.kills_someone).toBe(true);
 		expect(role?.resurrect_someone).toBe(true);
 		expect(role?.apply_status_effect).toEqual([statusId]);
@@ -150,16 +154,22 @@ describe("ScenarioEditorSession", () => {
 		});
 	});
 
-	it("bearbeitet die Standarddauer eines Zustands einschließlich unendlich", () => {
+	it("bearbeitet Standarddauer und Zielanzahl eines Zustands einschließlich 0", () => {
 		const editor = ScenarioEditorSession.fromRuleSet(createTestRuleSet());
 		let statusId = editor.create("statuses", "Neuer Zustand");
 
 		statusId = editor.update("statuses", statusId, {
 			name: "Dauerzustand",
 			defaultDuration: 0,
+			targetCount: 0,
 		});
 
 		expect(editor.getItem("statuses", statusId)?.defaultDuration).toBe(0);
+		expect(editor.getItem("statuses", statusId)?.targetCount).toBe(0);
+		const reopened = ScenarioEditorSession.fromRuleSet(
+			editor.toDocument() as ReturnType<typeof createTestRuleSet>,
+		);
+		expect(reopened.getItem("statuses", statusId)?.targetCount).toBe(0);
 		expect(
 			(
 				editor.toDocument() as ReturnType<typeof createTestRuleSet>

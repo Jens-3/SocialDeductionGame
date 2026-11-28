@@ -2,11 +2,258 @@ import { describe, expect, it } from "vitest";
 import { supportedGuiLanguageTags } from "../src/gui/i18n/registry";
 import {
 	createGuiTranslator,
+	loadGuiLanguage,
 	normalizeGuiLanguage,
 	resolveGuiLocale,
 } from "../src/gui/i18n/translate";
 
 describe("GUI-Übersetzungen", () => {
+	it("behält کردار für eine und mehrere Urdu-Charakterrollen bei", async () => {
+		await loadGuiLanguage("ur");
+		const t = createGuiTranslator("ur");
+		const numbers = new Intl.NumberFormat("ur");
+		const counts = [0, 0.5, 1, 1.5, 2, 3, 11, 21, 101, 1000000];
+		for (const teams of counts) {
+			for (const roles of counts) {
+				expect(t("scenarios.ruleSetTeams", { count: teams })).toBe(
+					`${numbers.format(teams)} ${teams === 1 ? "ٹیم" : "ٹیمیں"}`,
+				);
+				expect(t("scenarios.ruleSetRoles", { count: roles })).toBe(
+					`${numbers.format(roles)} کردار`,
+				);
+			}
+		}
+	});
+
+	it.each([
+		["ta", "அணி", "அணிகள்", "பாத்திரம்", "பாத்திரங்கள்"],
+		["te", "జట్టు", "జట్లు", "పాత్ర", "పాత్రలు"],
+	])(
+		"unterscheidet eine Charakterrolle von mehreren Rollen für %s",
+		async (language, teamOne, teamOther, roleOne, roleOther) => {
+			await loadGuiLanguage(language);
+			const t = createGuiTranslator(language);
+			const numbers = new Intl.NumberFormat(language);
+			const counts = [0, 0.5, 1, 1.5, 2, 3, 11, 21, 101, 1000000];
+			for (const teams of counts) {
+				for (const roles of counts) {
+					expect(t("scenarios.ruleSetTeams", { count: teams })).toBe(
+						`${numbers.format(teams)} ${teams === 1 ? teamOne : teamOther}`,
+					);
+					expect(t("scenarios.ruleSetRoles", { count: roles })).toBe(
+						`${numbers.format(roles)} ${roles === 1 ? roleOne : roleOther}`,
+					);
+				}
+			}
+		},
+	);
+
+	it("behält bengalische Zählzusätze und unveränderte Substantive bei", async () => {
+		await loadGuiLanguage("bn");
+		const t = createGuiTranslator("bn");
+		const numbers = new Intl.NumberFormat("bn");
+		const counts = [0, 0.5, 1, 1.5, 2, 3, 11, 21, 101, 1000000];
+		for (const teams of counts) {
+			for (const roles of counts) {
+				expect(t("scenarios.ruleSetTeams", { count: teams })).toBe(
+					`${numbers.format(teams)}টি দল`,
+				);
+				expect(t("scenarios.ruleSetRoles", { count: roles })).toBe(
+					`${numbers.format(roles)}টি ভূমিকা`,
+				);
+			}
+		}
+	});
+
+	it.each([
+		[
+			"he",
+			[
+				[0, "קבוצות", "תפקידים"],
+				[0.5, "קבוצה", "תפקיד"],
+				[1, "קבוצה", "תפקיד"],
+				[1.5, "קבוצות", "תפקידים"],
+				[2, "קבוצות", "תפקידים"],
+				[3, "קבוצות", "תפקידים"],
+				[21, "קבוצות", "תפקידים"],
+				[1000000, "קבוצות", "תפקידים"],
+			],
+		],
+		[
+			"hi",
+			[
+				[0, "टीम", "भूमिका"],
+				[0.5, "टीम", "भूमिका"],
+				[1, "टीम", "भूमिका"],
+				[1.5, "टीमें", "भूमिकाएँ"],
+				[2, "टीमें", "भूमिकाएँ"],
+				[3, "टीमें", "भूमिकाएँ"],
+				[21, "टीमें", "भूमिकाएँ"],
+				[1000000, "टीमें", "भूमिकाएँ"],
+			],
+		],
+	] as const)(
+		"verwendet die quellengeprüften Mengenangaben und Nullregel für %s",
+		async (language, examples) => {
+			await loadGuiLanguage(language);
+			const t = createGuiTranslator(language);
+			const numbers = new Intl.NumberFormat(language);
+			for (const [teams, teamLabel] of examples) {
+				for (const [roles, , roleLabel] of examples) {
+					expect(t("scenarios.ruleSetTeams", { count: teams })).toBe(
+						`${numbers.format(teams)} ${teamLabel}`,
+					);
+					expect(t("scenarios.ruleSetRoles", { count: roles })).toBe(
+						`${numbers.format(roles)} ${roleLabel}`,
+					);
+				}
+			}
+		},
+	);
+
+	it.each([
+		["el", "ομάδα", "ομάδες", "ρόλος", "ρόλοι", "ομάδες", "ρόλοι"],
+		["ca", "equip", "equips", "rol", "rols", "d’equips", "de rols"],
+		["sv", "lag", "lag", "roll", "roller", "lag", "roller"],
+	])(
+		"verwendet die quellengeprüften Mengenangaben für %s",
+		async (language, teamOne, teamOther, roleOne, roleOther, teamMillion, roleMillion) => {
+			await loadGuiLanguage(language);
+			const t = createGuiTranslator(language);
+			const counts = [0, 1, 2, 11, 21, 101, 1.5, 1000000, 1000001];
+			for (const teams of counts) {
+				for (const roles of counts) {
+					const teamLabel =
+						teams === 1 ? teamOne : teams === 1000000 ? teamMillion : teamOther;
+					const roleLabel =
+						roles === 1 ? roleOne : roles === 1000000 ? roleMillion : roleOther;
+					const numbers = new Intl.NumberFormat(language);
+					expect(t("scenarios.ruleSetTeams", { count: teams })).toBe(
+						`${numbers.format(teams)} ${teamLabel}`,
+					);
+					expect(t("scenarios.ruleSetRoles", { count: roles })).toBe(
+						`${numbers.format(roles)} ${roleLabel}`,
+					);
+				}
+			}
+		},
+	);
+
+	it.each(["pt", "pt-BR"])(
+		"verwendet papel und papéis für Charakterrollen in %s",
+		async (language) => {
+			await loadGuiLanguage(language);
+			const t = createGuiTranslator(language);
+			for (const [count, label] of [
+				[0, "papel"],
+				[1, "papel"],
+				[2, "papéis"],
+				[21, "papéis"],
+				[1000000, "de papéis"],
+			] as const) {
+				const formattedCount = new Intl.NumberFormat(language).format(count);
+				expect(t("scenarios.ruleSetRoles", { count })).toBe(
+					`${formattedCount} ${label}`,
+				);
+			}
+			expect(t("scenarios.ruleSetTeams", { count: 1000000 })).toBe(
+				"1.000.000 de equipes",
+			);
+		},
+	);
+
+	it.each([
+		["ru", "команды"],
+		["uk", "команди"],
+	])(
+		"verwendet die Zählformen mit Teenager-Ausnahme und Dezimalzahlen für %s",
+		async (language, teamFew) => {
+			await loadGuiLanguage(language);
+			const t = createGuiTranslator(language);
+			for (const [count, team, role] of [
+				[0, "команд", "ролей"],
+				[1, "команда", "роль"],
+				[2, teamFew, "ролі"],
+				[4, teamFew, "ролі"],
+				[5, "команд", "ролей"],
+				[11, "команд", "ролей"],
+				[12, "команд", "ролей"],
+				[14, "команд", "ролей"],
+				[21, "команда", "роль"],
+				[22, teamFew, "ролі"],
+				[25, "команд", "ролей"],
+				[101, "команда", "роль"],
+				[111, "команд", "ролей"],
+				[1.5, teamFew, "ролі"],
+			] as const) {
+				const formattedCount = new Intl.NumberFormat(language).format(count);
+				expect(t("scenarios.ruleSetTeams", { count })).toBe(
+					`${formattedCount} ${team}`,
+				);
+				const roleLabel = language === "ru" ? role.replaceAll("і", "и") : role;
+				expect(t("scenarios.ruleSetRoles", { count })).toBe(
+					`${formattedCount} ${roleLabel}`,
+				);
+			}
+		},
+	);
+
+	it.each([
+		["fr", "équipe", "équipes", "rôle", "rôles"],
+		["it", "squadra", "squadre", "ruolo", "ruoli"],
+	])(
+		"verwendet die geprüften Team- und Rollenformen für %s unabhängig",
+		(language, teamOne, teamOther, roleOne, roleOther) => {
+			const t = createGuiTranslator(language);
+			for (const teams of [0, 1, 2]) {
+				for (const roles of [0, 1, 2]) {
+					const teamIsOne = teams === 1 || (language === "fr" && teams === 0);
+					const roleIsOne = roles === 1 || (language === "fr" && roles === 0);
+					expect(t("scenarios.ruleSetTeams", { count: teams })).toBe(
+						`${teams} ${teamIsOne ? teamOne : teamOther}`,
+					);
+					expect(t("scenarios.ruleSetRoles", { count: roles })).toBe(
+						`${roles} ${roleIsOne ? roleOne : roleOther}`,
+					);
+				}
+			}
+		},
+	);
+
+	it.each(["de", "de-AT", "de-CH", "en", "en-GB", "en-US", "en-IN"])(
+		"pluralisiert Team- und Rollenanzahl unabhängig für %s",
+		async (language) => {
+			await loadGuiLanguage(language);
+			const t = createGuiTranslator(language);
+			const german = language.startsWith("de");
+			for (const teams of [0, 1, 2]) {
+				for (const roles of [0, 1, 2]) {
+					const teamWord = german
+						? teams === 1
+							? "Team"
+							: "Teams"
+						: teams === 1
+							? "team"
+							: "teams";
+					const roleWord = german
+						? roles === 1
+							? "Rolle"
+							: "Rollen"
+						: roles === 1
+							? "role"
+							: "roles";
+					expect(
+						[
+							t("scenarios.ruleSetVersion", { version: 1 }),
+							t("scenarios.ruleSetTeams", { count: teams }),
+							t("scenarios.ruleSetRoles", { count: roles }),
+						].join(" · "),
+					).toBe(`Version 1 · ${teams} ${teamWord} · ${roles} ${roleWord}`);
+				}
+			}
+		},
+	);
+
 	it("registriert weder Übersetzungsgerüste noch ungeprüfte Entwürfe", () => {
 		for (const languageTag of [
 			"ems",

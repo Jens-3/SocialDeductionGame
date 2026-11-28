@@ -33,6 +33,7 @@ const importMethods = [
 const managementMethods = [
 	"saveRuleSet",
 	"saveTemplate",
+	"continueScenarioSave",
 	"exportTemplate",
 	"shareTemplate",
 	"renameScenario",
@@ -78,6 +79,7 @@ export function createLibraryUseCases(
 		objectPersistence.write,
 		objectPersistence.transfer,
 		objectWriter,
+		objectPersistence.recovery,
 	);
 	const backup = new DefaultLibraryBackupService(objectPersistence.transfer);
 	const writeRecoveryCoordinator = new WriteRecoveryCoordinator(
@@ -119,15 +121,19 @@ export function createLibraryUseCases(
 			),
 	};
 	const protectedManagement: ScenarioManagementService = {
-		saveRuleSet: (ruleSet) =>
+		saveRuleSet: (ruleSet, options) =>
 			persistenceOperations.run(
-				`save:ruleSet:${persistenceOperations.argumentKey(ruleSet)}`,
-				() => management.saveRuleSet(ruleSet),
+				`save:ruleSet:${persistenceOperations.argumentKey(ruleSet)}:${options?.callerHandlesRecovery === true}`,
+				() => management.saveRuleSet(ruleSet, options),
 			),
 		saveTemplate: (document) =>
 			persistenceOperations.run(
 				`save:template:${persistenceOperations.argumentKey(document)}`,
 				() => management.saveTemplate(document),
+			),
+		continueScenarioSave: (commandId, decision) =>
+			persistenceOperations.continue(commandId, () =>
+				management.continueScenarioSave(commandId, decision),
 			),
 		exportTemplate: (document, decision) =>
 			persistenceOperations.run(
@@ -167,7 +173,10 @@ export function createLibraryUseCases(
 			persistenceOperations.run(
 				`prepare-restore:library:${persistenceOperations.argumentKey(selection)}`,
 				() => backup.prepareLibraryBackupRestore(selection),
-				{ decisionCommandId: (result) => result.commandId },
+				{
+					decisionCommandId: (result) =>
+						"commandId" in result ? result.commandId : undefined,
+				},
 			),
 		resolveLibraryBackupRestore: (commandId, resolution) =>
 			persistenceOperations.continue(commandId, () =>
@@ -199,9 +208,12 @@ export function createLibraryUseCases(
 			persistenceOperations.run("export:library:raw", () =>
 				recovery.exportInternalLibraryRaw(),
 			),
-		listWriteRecoveries: () =>
-			persistenceOperations.run("list:library:write-recoveries", () =>
-				recovery.listWriteRecoveries(),
+		listWriteRecoveries: (options) =>
+			persistenceOperations.run(
+				options?.pendingOnly
+					? "list:library:pending-write"
+					: "list:library:write-recoveries",
+				() => recovery.listWriteRecoveries(options),
 			),
 		resolveWriteRecovery: (commandId, resolution) =>
 			persistenceOperations.continue(commandId, () =>

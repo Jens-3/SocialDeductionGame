@@ -1,3 +1,4 @@
+import type { CancelledOperation } from "../shared/cancelledOperation";
 import type {
 	ApplicationErrorOperation,
 	ApplicationErrorReason,
@@ -17,6 +18,22 @@ export type ApplicationDecisionRequired<
 	reason: ApplicationErrorReason;
 	availableActions: readonly Action[];
 } & Context;
+
+export type ImportDecisionAction =
+	| "overwrite"
+	| "keepBoth"
+	| "repair"
+	| "cancel"
+	| "retry";
+
+export type ImportWriteRecoveryDecision = ApplicationDecisionRequired<
+	"importWriteRecovery",
+	"retry" | "cancel",
+	{
+		reason: "diskFull" | "writeFailure" | "targetExists";
+		availableActions: readonly ["retry", "cancel"];
+	}
+>;
 
 export type ApplicationProblemReference =
 	| {
@@ -51,3 +68,8 @@ export type ApplicationExpectedFailure<Action extends string> = {
 	status: "expectedFailure";
 	problem: ApplicationExpectedProblem<Action>;
 };
+
+export type SaveContinuationResult =
+	| CancelledOperation
+	| { status: "saved" }
+	| { status: "deferred" };

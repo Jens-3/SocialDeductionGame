@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const pashtoGuiMessages = {
+	"audio.title": "آډیو",
+	"audio.description":
+		"د ورځې او شپې نرمه موسیقي، د لنډو غږونو سره کله چې پړاوونه بدل شي",
+	"audio.music": "شاليد موسيقي",
+	"audio.effects": "غږیز اغیزې",
+	"audio.volume": "حجم",
+	"audio.musicVolume": "د موسيقۍ حجم",
+	"audio.effectsVolume": "د غږ اغیزو حجم",
+	"audio.start": "آډیو پیل کړئ",
+	"audio.unavailable": "آډیو په دې وسیله شتون نلري.",
 	"common.back": "شاته",
+	"common.tutorial": "د غوښتنلیک ښوونه",
 	"common.cancel": "لغوه کول",
 	"common.close": "تړل",
 	"common.later": "وروسته",
@@ -32,6 +43,43 @@ export const pashtoGuiMessages = {
 	"common.retry": "بيا هڅه",
 	"common.yes": "هو",
 	"common.no": "نه",
+
+	"emoji.search": "ایموجیز وپلټئ",
+	"emoji.search_label": "د ایموجي لټون",
+	"emoji.pick": "یو ایموجي غوره کړئ",
+	"emoji.no_results": "هیڅ سمون لرونکي emojis ونه موندل شول.",
+	"emoji.clear_search": "د لټون ساحه پاکه کړئ",
+	"emoji.results": {
+		plural: {
+			one: "{count} د لټون پایله",
+			other: "{count} د لټون پایلې",
+		},
+	},
+	"emoji.category_navigation": "ایموجي کټګورۍ",
+	"emoji.reactions": "ایموجي غبرګونونه",
+	"emoji.expand_reactions": "ټول emojis وښایاست",
+	"emoji.loading": "د ایموجي غوره کونکي بار کول ...",
+	"emoji.loading_error": "د ایموجي غوره کوونکی نشي پورته کیدی.",
+	"emoji.retry_loading": "د بارولو بیا هڅه وکړئ",
+	"emoji.skinTone.neutral": "د پوستکي رنګ: بې طرفه",
+	"emoji.skinTone.light": "د پوستکي رنګ: روښانه",
+	"emoji.skinTone.mediumLight": "د پوستکي رنګ: منځنی روښانه",
+	"emoji.skinTone.medium": "د پوستکي رنګ: منځنی",
+	"emoji.skinTone.mediumDark": "د پوستکي ټون: منځنی تیاره",
+	"emoji.skinTone.dark": "د پوستکي رنګ: تور",
+
+	"emoji.category.smileys_people": "خلک او بدن",
+	"emoji.category.animals_nature": "حیوانات او طبیعت",
+	"emoji.category.food_drink": "خواړه او څښاک",
+	"emoji.category.travel_places": "سفر او ځایونه",
+	"emoji.category.activities": "فعالیتونه",
+	"emoji.category.objects": "توکي",
+	"emoji.category.symbols": "سمبولونه",
+	"emoji.category.flags": "بیرغونه",
+	"emoji.category.suggested": "په مکرر ډول کارول کیږي",
+	"emoji.category.custom": "دودیز ایموجیز",
+	"emoji.category.suggested_recent": "په دې وروستیو کې کارول شوي",
+	"emoji.category.preview_mood": "ستاسو مزاج څه دی؟",
 
 	"home.eyebrow": "د لوبې چلوونکی",
 	"home.mainMenu": "اصلي غورنۍ",
@@ -79,6 +127,9 @@ export const pashtoGuiMessages = {
 	"loadGame.existingFile": "شته دوتنه",
 	"loadGame.importedFile": "وارد شوې دوتنه",
 	"loadGame.overwriteExisting": "د شته دوتنې پر سر ليکل",
+	"loadGame.renameToAvailableName": "په غیر استعمال شوي نوم بدل کړئ",
+	"loadGame.duplicateToAvailableName":
+		"د غیر استعمال شوي نوم سره یوه کاپي جوړه کړئ",
 	"loadGame.players": {
 		plural: {
 			one: "{count} لوبغاړی",
@@ -105,7 +156,19 @@ export const pashtoGuiMessages = {
 	"scenarios.create": "جوړول",
 	"scenarios.newRuleSet": "د اصولو نوې ټولګه",
 	"scenarios.invalidRuleSet": "ناسمه د اصولو ټولګه",
-	"scenarios.ruleSetMetadata": "نسخه {version} · {teams} ډلې · {roles} رولونه",
+	"scenarios.ruleSetVersion": "نسخه {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ټیم",
+			other: "{count} ټیمونه",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} رول",
+			other: "{count} رولونه",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} څوکۍ · {ruleSet}",
@@ -220,7 +283,7 @@ export const pashtoGuiMessages = {
 	"error.details.type": "د تېروتنې ډول",
 	"error.details.message": "د تېروتنې پيغام",
 	"error.details.cause": "لامل",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "د سټیک ټریس",
 	"error.unexpected":
 		"په اپلېکېشن کې ناڅاپي تېروتنه وشوه. مهرباني وکړئ دا تېروتنه راپور کړئ.",
 	"error.dataNotFound": "خوندي شوي معلومات ونه موندل شول.",
@@ -622,7 +685,14 @@ export const pashtoGuiMessages = {
 	"scenarioEditor.editDetails": "جزئيات سمول",
 	"scenarioEditor.closeDetails": "د جزئياتو ليد تړل",
 	"scenarioEditor.displayName": "د ښودلو نوم ({language})",
+	"scenarioEditor.order": "امر",
 	"scenarioEditor.teamOrder": "د ډلو ترتيب",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "اصلي موده په شپو کې (0 = بې پای)",
 	"scenarioEditor.team": "ډله",
 	"scenarioEditor.firstNightOrder": "د لومړۍ شپې ترتيب",

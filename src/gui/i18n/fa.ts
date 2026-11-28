@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const persianGuiMessages = {
+	"audio.title": "صوت",
+	"audio.description":
+		"موسیقی ملایم در طول روز و شب، با صداهای کوتاه در هنگام تغییر فازها.",
+	"audio.music": "موسیقی پس‌زمینه",
+	"audio.effects": "جلوه های صوتی",
+	"audio.volume": "جلد",
+	"audio.musicVolume": "حجم موسیقی",
+	"audio.effectsVolume": "حجم جلوه‌های صوتی",
+	"audio.start": "شروع صدا",
+	"audio.unavailable": "صوت در این دستگاه در دسترس نیست.",
 	"common.back": "بازگشت",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "لغو",
 	"common.close": "بستن",
 	"common.later": "بعداً",
@@ -32,6 +43,43 @@ export const persianGuiMessages = {
 	"common.retry": "تلاش دوباره",
 	"common.yes": "بله",
 	"common.no": "خیر",
+
+	"emoji.search": "جستجوی شکلک‌ها",
+	"emoji.search_label": "جستجوی شکلک",
+	"emoji.pick": "ایموجی را انتخاب کنید",
+	"emoji.no_results": "هیچ شکلک منطبقی پیدا نشد.",
+	"emoji.clear_search": "پاک کردن فیلد جستجو",
+	"emoji.results": {
+		plural: {
+			one: "{count} نتیجه جستجو",
+			other: "{count} نتایج جستجو",
+		},
+	},
+	"emoji.category_navigation": "دسته‌بندی‌های ایموجی",
+	"emoji.reactions": "واکنش های شکلک",
+	"emoji.expand_reactions": "نمایش همه شکلک‌ها",
+	"emoji.loading": "در حال بارگیری انتخابگر شکلک…",
+	"emoji.loading_error": "انتخاب کننده شکلک بارگیری نشد.",
+	"emoji.retry_loading": "بارگذاری مجدد",
+	"emoji.skinTone.neutral": "رنگ پوست: خنثی",
+	"emoji.skinTone.light": "رنگ پوست: روشن",
+	"emoji.skinTone.mediumLight": "رنگ پوست: متوسط روشن",
+	"emoji.skinTone.medium": "رنگ پوست: متوسط",
+	"emoji.skinTone.mediumDark": "رنگ پوست: متوسط تیره",
+	"emoji.skinTone.dark": "رنگ پوست: تیره",
+
+	"emoji.category.smileys_people": "مردم و بدن",
+	"emoji.category.animals_nature": "حیوانات و طبیعت",
+	"emoji.category.food_drink": "غذا و نوشیدنی",
+	"emoji.category.travel_places": "سفر و مکان ها",
+	"emoji.category.activities": "فعالیت ها",
+	"emoji.category.objects": "اشیاء",
+	"emoji.category.symbols": "نمادها",
+	"emoji.category.flags": "پرچم ها",
+	"emoji.category.suggested": "اغلب استفاده می شود",
+	"emoji.category.custom": "ایموجی های سفارشی",
+	"emoji.category.suggested_recent": "اخیرا استفاده شده است",
+	"emoji.category.preview_mood": "حال و هوای شما چیست؟",
 
 	"home.eyebrow": "مدیر بازی",
 	"home.mainMenu": "منوی اصلی",
@@ -79,6 +127,8 @@ export const persianGuiMessages = {
 	"loadGame.existingFile": "فایل موجود",
 	"loadGame.importedFile": "فایل درون‌ریزی‌شده",
 	"loadGame.overwriteExisting": "بازنویسی فایل موجود",
+	"loadGame.renameToAvailableName": "تغییر نام به یک نام استفاده نشده",
+	"loadGame.duplicateToAvailableName": "یک کپی با نام استفاده نشده بسازید",
 	"loadGame.players": {
 		plural: {
 			one: "{count} بازیکن",
@@ -105,7 +155,19 @@ export const persianGuiMessages = {
 	"scenarios.create": "ایجاد",
 	"scenarios.newRuleSet": "مجموعه قوانین جدید",
 	"scenarios.invalidRuleSet": "مجموعه قوانین نامعتبر",
-	"scenarios.ruleSetMetadata": "نسخه {version} · {teams} تیم · {roles} نقش",
+	"scenarios.ruleSetVersion": "نسخه {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} تیم",
+			other: "{count} تیم",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} نقش",
+			other: "{count} نقش",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} صندلی · {ruleSet}",
@@ -222,7 +284,7 @@ export const persianGuiMessages = {
 	"error.details.type": "نوع خطا",
 	"error.details.message": "پیام خطا",
 	"error.details.cause": "علت",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "ردیابی پشته",
 	"error.unexpected":
 		"خطای غیرمنتظره‌ای در برنامه رخ داد. لطفاً این خطا را گزارش کنید.",
 	"error.dataNotFound": "داده ذخیره‌شده پیدا نشد.",
@@ -621,7 +683,14 @@ export const persianGuiMessages = {
 	"scenarioEditor.editDetails": "ویرایش جزئیات",
 	"scenarioEditor.closeDetails": "بستن نمای جزئیات",
 	"scenarioEditor.displayName": "نام نمایشی ({language})",
+	"scenarioEditor.order": "ترتیب",
 	"scenarioEditor.teamOrder": "ترتیب تیم‌ها",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "مدت پیش‌فرض بر حسب شب (0 = نامحدود)",
 	"scenarioEditor.team": "تیم",
 	"scenarioEditor.firstNightOrder": "ترتیب در شب اول",

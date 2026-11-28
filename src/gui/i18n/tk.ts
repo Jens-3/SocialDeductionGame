@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const turkmenGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Fon aýdym-sazy",
+	"audio.effects": "Ses effektleri",
+	"audio.volume": "Sesiň göwrümi",
+	"audio.musicVolume": "Sazyň göwrümi",
+	"audio.effectsVolume": "Ses effektleriniň göwrümi",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Yza",
+	"common.tutorial": "Gollanma",
 	"common.cancel": "Ýatyrmak",
 	"common.close": "Ýapmak",
 	"common.later": "Soňrak",
@@ -32,6 +43,43 @@ export const turkmenGuiMessages = {
 	"common.retry": "Gaýtadan synanyşmak",
 	"common.yes": "Hawa",
 	"common.no": "Ýok",
+
+	"emoji.search": "Emojileri gözläň",
+	"emoji.search_label": "Emoji gözlegi",
+	"emoji.pick": "Emoji saýlaň",
+	"emoji.no_results": "Gabat gelýän emojiler tapylmady.",
+	"emoji.clear_search": "Gözleg meýdanyny arassalamak",
+	"emoji.results": {
+		plural: {
+			one: "{count} gözleg netijesi",
+			other: "{count} gözleg netijesi",
+		},
+	},
+	"emoji.category_navigation": "Emoji kategoriýalary",
+	"emoji.reactions": "Emoji reaksiýalary",
+	"emoji.expand_reactions": "emohli emojiýalary görkeziň",
+	"emoji.loading": "Emoji saýlaýjy ýüklenýär ...",
+	"emoji.loading_error": "Emoji saýlaýjy ýüklenip bilmedi.",
+	"emoji.retry_loading": "Ýüklemäni gaýtadan synanyşmak",
+	"emoji.skinTone.neutral": "Deriniň äheňi: bitarap",
+	"emoji.skinTone.light": "Deriniň äheňi: ýagtylyk",
+	"emoji.skinTone.mediumLight": "Deriniň äheňi: orta ýagtylyk",
+	"emoji.skinTone.medium": "Deriniň äheňi: orta",
+	"emoji.skinTone.mediumDark": "Deriniň äheňi: orta garaňky",
+	"emoji.skinTone.dark": "Deriniň äheňi: garaňky",
+
+	"emoji.category.smileys_people": "adamlar we beden",
+	"emoji.category.animals_nature": "haýwanlar we tebigat",
+	"emoji.category.food_drink": "iýmit we içgi",
+	"emoji.category.travel_places": "syýahat we ýerler",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "obýektler",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "baýdaklar",
+	"emoji.category.suggested": "Freygy-ýygydan ulanylýar",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recentlyakynda ulanylýar",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Oýun dolandyryjysy",
 	"home.mainMenu": "Esasy menýu",
@@ -79,6 +127,8 @@ export const turkmenGuiMessages = {
 	"loadGame.existingFile": "Bar bolan faýl",
 	"loadGame.importedFile": "Import edilen faýl",
 	"loadGame.overwriteExisting": "Bar bolan faýlyň üstünden ýazmak",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Ulanylmaýan at bilen göçürme ediň",
 	"loadGame.players": {
 		plural: {
 			one: "{count} oýunçy",
@@ -105,8 +155,19 @@ export const turkmenGuiMessages = {
 	"scenarios.create": "Döretmek",
 	"scenarios.newRuleSet": "Täze düzgünler toplumy",
 	"scenarios.invalidRuleSet": "Nädogry düzgünler toplumy",
-	"scenarios.ruleSetMetadata":
-		"{version} wersiýa · {teams} topar · {roles} rol",
+	"scenarios.ruleSetVersion": "{version} wersiýa",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} topar",
+			other: "{count} topar",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			other: "{count} rol",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} orun · {ruleSet}",
@@ -640,7 +701,14 @@ export const turkmenGuiMessages = {
 	"scenarioEditor.editDetails": "Jikme-jiklikleri redaktirlemek",
 	"scenarioEditor.closeDetails": "Jikme-jiklik görnüşini ýapmak",
 	"scenarioEditor.displayName": "Görkezilýän at ({language})",
+	"scenarioEditor.order": "Sargyt",
 	"scenarioEditor.teamOrder": "Toparlaryň tertibi",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Adaty dowamlylyk, gijeler bilen (0 = çäksiz)",
 	"scenarioEditor.team": "Topar",

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const frenchGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Musique douce de jour comme de nuit, avec des sons courts lorsque les phases changent.",
+	"audio.music": "Musique de fond",
+	"audio.effects": "Effets sonores",
+	"audio.volume": "Volume sonore",
+	"audio.musicVolume": "Volume de la musique",
+	"audio.effectsVolume": "Volume des effets",
+	"audio.start": "Démarrer l'audio",
+	"audio.unavailable": "L'audio n'est pas disponible sur cet appareil.",
 	"common.back": "Retour",
+	"common.tutorial": "Tutoriel",
 	"common.cancel": "Annuler",
 	"common.close": "Fermer",
 	"common.later": "Plus tard",
@@ -32,6 +43,44 @@ export const frenchGuiMessages = {
 	"common.retry": "Réessayer",
 	"common.yes": "Oui",
 	"common.no": "Non",
+
+	"emoji.search": "Rechercher des émojis",
+	"emoji.search_label": "Recherche d'émoticônes",
+	"emoji.pick": "Sélectionnez un emoji",
+	"emoji.no_results": "Aucun emoji correspondant trouvé.",
+	"emoji.clear_search": "Effacer le champ de recherche",
+	"emoji.results": {
+		plural: {
+			one: "{count} résultat de recherche",
+			many: "{count} résultats de recherche",
+			other: "{count} résultats de recherche",
+		},
+	},
+	"emoji.category_navigation": "Catégories d'émoticônes",
+	"emoji.reactions": "Réactions Emoji",
+	"emoji.expand_reactions": "Afficher tous les émojis",
+	"emoji.loading": "Chargement du sélecteur d'emoji…",
+	"emoji.loading_error": "Le sélecteur d'emoji n'a pas pu être chargé.",
+	"emoji.retry_loading": "Réessayer le chargement",
+	"emoji.skinTone.neutral": "Ton de peau : neutre",
+	"emoji.skinTone.light": "Ton de peau : clair",
+	"emoji.skinTone.mediumLight": "Ton de peau : moyen clair",
+	"emoji.skinTone.medium": "Ton de peau : moyen",
+	"emoji.skinTone.mediumDark": "Ton de peau : moyen foncé",
+	"emoji.skinTone.dark": "Ton de peau : foncé",
+
+	"emoji.category.smileys_people": "personnes et corps",
+	"emoji.category.animals_nature": "animaux et nature",
+	"emoji.category.food_drink": "nourriture et boissons",
+	"emoji.category.travel_places": "voyages et lieux",
+	"emoji.category.activities": "activités",
+	"emoji.category.objects": "objets",
+	"emoji.category.symbols": "symboles",
+	"emoji.category.flags": "drapeaux",
+	"emoji.category.suggested": "Fréquemment utilisés",
+	"emoji.category.custom": "Émojis personnalisés",
+	"emoji.category.suggested_recent": "Récemment utilisés",
+	"emoji.category.preview_mood": "Quelle est votre humeur ?",
 
 	"home.eyebrow": "Maître du jeu",
 	"home.mainMenu": "Menu principal",
@@ -80,6 +129,8 @@ export const frenchGuiMessages = {
 	"loadGame.existingFile": "Fichier existant",
 	"loadGame.importedFile": "Fichier importé",
 	"loadGame.overwriteExisting": "Écraser le fichier existant",
+	"loadGame.renameToAvailableName": "Renommer en un nom disponible",
+	"loadGame.duplicateToAvailableName": "Dupliquer sous un nom disponible",
 	"loadGame.players": {
 		plural: {
 			one: "{count} joueur",
@@ -107,8 +158,21 @@ export const frenchGuiMessages = {
 	"scenarios.create": "Créer",
 	"scenarios.newRuleSet": "Nouvel ensemble de règles",
 	"scenarios.invalidRuleSet": "Ensemble de règles non valide",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} équipes · {roles} rôles",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} équipe",
+			many: "{count} équipes",
+			other: "{count} équipes",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rôle",
+			many: "{count} rôles",
+			other: "{count} rôles",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} place · {ruleSet}",
@@ -225,7 +289,7 @@ export const frenchGuiMessages = {
 	"error.details.operation": "Opération",
 	"error.details.subject": "Objet",
 	"error.details.reason": "Raison",
-	"error.details.diagnostic": "Diagnostic",
+	"error.details.diagnostic": "Diagnostique",
 	"error.details.type": "Type d’erreur",
 	"error.details.message": "Message d’erreur",
 	"error.details.cause": "Cause",
@@ -672,7 +736,14 @@ export const frenchGuiMessages = {
 	"scenarioEditor.editDetails": "Modifier les détails",
 	"scenarioEditor.closeDetails": "Fermer la vue détaillée",
 	"scenarioEditor.displayName": "Nom d’affichage ({language})",
+	"scenarioEditor.order": "ordre",
 	"scenarioEditor.teamOrder": "Ordre des équipes",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Durée par défaut en nuits (0 = illimitée)",
 	"scenarioEditor.team": "Équipe",
 	"scenarioEditor.firstNightOrder": "Ordre lors de la première nuit",

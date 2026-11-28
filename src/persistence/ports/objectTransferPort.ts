@@ -1,5 +1,6 @@
 import type { GameState } from "../../domain/gameFactory";
 import type { RuleSet } from "../../domain/ruleSet";
+import type { CancelledOperation } from "../../shared/cancelledOperation";
 import type {
 	ImportedObject,
 	ImportTargetMetadata,
@@ -22,7 +23,7 @@ export interface ObjectTransferPort {
 	resolveObjectImport(
 		commandId: string,
 		resolution: "repair" | "cancel",
-	): Promise<ImportedObject | undefined>;
+	): Promise<ImportedObject | CancelledOperation>;
 	exportObject(
 		object: GameState | RuleSet,
 		options?: ObjectExportOptions,
@@ -36,12 +37,12 @@ export interface ObjectTransferPort {
 		kind: PersistedObjectKind,
 		selection: unknown,
 		options: ObjectDecodingOptions,
-	): Promise<PreparedObjectStoreRestore>;
+	): Promise<PreparedObjectStoreRestore | CancelledOperation>;
 	resolveObjectStoreRestore(
 		kind: PersistedObjectKind,
 		commandId: string,
 		resolution: ObjectStoreImportResolution,
-	): Promise<void>;
+	): Promise<{ status: "restored" } | CancelledOperation>;
 	exportObjectStore(
 		kind: PersistedObjectKind,
 		decoding: ObjectDecodingOptions,

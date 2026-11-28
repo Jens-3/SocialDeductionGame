@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const khmerGuiMessages = {
+	"audio.title": "អូឌីយ៉ូ",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "តន្ត្រីផ្ទៃខាងក្រោយ",
+	"audio.effects": "ឥទ្ធិពលសំឡេង",
+	"audio.volume": "កម្រិតសំឡេង",
+	"audio.musicVolume": "កម្រិតសំឡេងតន្ត្រី",
+	"audio.effectsVolume": "កម្រិតសំឡេងបែបផែនសំឡេង",
+	"audio.start": "ចាប់ផ្តើមអូឌីយ៉ូ",
+	"audio.unavailable": "អូឌីយ៉ូមិនមាននៅលើឧបករណ៍នេះទេ។",
 	"common.back": "ត្រឡប់",
+	"common.tutorial": "ការបង្រៀនកម្មវិធី",
 	"common.cancel": "បោះបង់",
 	"common.close": "បិទ",
 	"common.later": "ពេលក្រោយ",
@@ -32,6 +43,42 @@ export const khmerGuiMessages = {
 	"common.retry": "សាកល្បងម្ដងទៀត",
 	"common.yes": "បាទ/ចាស",
 	"common.no": "ទេ",
+
+	"emoji.search": "ស្វែងរក emojis",
+	"emoji.search_label": "ការស្វែងរក Emoji",
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "រកមិនឃើញ emojis ដែលត្រូវគ្នា។",
+	"emoji.clear_search": "ជម្រះវាលស្វែងរក",
+	"emoji.results": {
+		plural: {
+			other: "លទ្ធផលស្វែងរក {count}",
+		},
+	},
+	"emoji.category_navigation": "ប្រភេទ Emoji",
+	"emoji.reactions": "ប្រតិកម្ម Emoji",
+	"emoji.expand_reactions": "បង្ហាញ emojis ទាំងអស់",
+	"emoji.loading": "កំពុងផ្ទុកកម្មវិធីជ្រើសរើសសញ្ញាអារម្មណ៍…",
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "ព្យាយាមផ្ទុកឡើងវិញ",
+	"emoji.skinTone.neutral": "ពណ៌ស្បែក៖ អព្យាក្រឹត",
+	"emoji.skinTone.light": "ពណ៌ស្បែក៖ ពន្លឺ",
+	"emoji.skinTone.mediumLight": "សម្លេងស្បែក៖ ពន្លឺមធ្យម",
+	"emoji.skinTone.medium": "ពណ៌ស្បែក៖ មធ្យម",
+	"emoji.skinTone.mediumDark": "ពណ៌ស្បែក៖ ងងឹតមធ្យម",
+	"emoji.skinTone.dark": "ពណ៌ស្បែក៖ ងងឹត",
+
+	"emoji.category.smileys_people": "មនុស្ស និងរាងកាយ",
+	"emoji.category.animals_nature": "សត្វ និងធម្មជាតិ",
+	"emoji.category.food_drink": "អាហារ និងភេសជ្ជៈ",
+	"emoji.category.travel_places": "ការធ្វើដំណើរ និងទីកន្លែង",
+	"emoji.category.activities": "សកម្មភាព",
+	"emoji.category.objects": "វត្ថុ",
+	"emoji.category.symbols": "និមិត្តសញ្ញា",
+	"emoji.category.flags": "ទង់ជាតិ",
+	"emoji.category.suggested": "ប្រើញឹកញាប់",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "បានប្រើថ្មីៗនេះ",
+	"emoji.category.preview_mood": "តើអ្នកមានអារម្មណ៍យ៉ាងណា?",
 
 	"home.eyebrow": "អ្នកសម្របសម្រួលហ្គេម",
 	"home.mainMenu": "ម៉ឺនុយមេ",
@@ -78,6 +125,8 @@ export const khmerGuiMessages = {
 	"loadGame.existingFile": "ឯកសារដែលមានស្រាប់",
 	"loadGame.importedFile": "ឯកសារដែលបាននាំចូល",
 	"loadGame.overwriteExisting": "សរសេរជំនួសឯកសារដែលមានស្រាប់",
+	"loadGame.renameToAvailableName": "ប្តូរឈ្មោះទៅជាឈ្មោះដែលមិនប្រើ",
+	"loadGame.duplicateToAvailableName": "ធ្វើច្បាប់ចម្លងដោយប្រើឈ្មោះដែលមិនប្រើ",
 	"loadGame.players": {
 		plural: {
 			other: "អ្នកលេង {count} នាក់",
@@ -103,7 +152,17 @@ export const khmerGuiMessages = {
 	"scenarios.create": "បង្កើត",
 	"scenarios.newRuleSet": "សំណុំច្បាប់ថ្មី",
 	"scenarios.invalidRuleSet": "សំណុំច្បាប់មិនត្រឹមត្រូវ",
-	"scenarios.ruleSetMetadata": "កំណែ {version} · ក្រុម {teams} · តួនាទី {roles}",
+	"scenarios.ruleSetVersion": "កំណែ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "ក្រុម {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "តួនាទី {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "កៅអី {count} · {ruleSet}",
@@ -585,7 +644,14 @@ export const khmerGuiMessages = {
 	"scenarioEditor.editDetails": "កែសម្រួលព័ត៌មានលម្អិត",
 	"scenarioEditor.closeDetails": "បិទទិដ្ឋភាពព័ត៌មានលម្អិត",
 	"scenarioEditor.displayName": "ឈ្មោះបង្ហាញ ({language})",
+	"scenarioEditor.order": "លំដាប់",
 	"scenarioEditor.teamOrder": "លំដាប់ក្រុម",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "រយៈពេលលំនាំដើមជាយប់ (0 = គ្មានកំណត់)",
 	"scenarioEditor.team": "ក្រុម",
 	"scenarioEditor.firstNightOrder": "លំដាប់នៅយប់ដំបូង",

@@ -62,7 +62,9 @@ export type RuleSetRoleDraft = {
 	unicodeEscaped?: string;
 	unicodeSymbol?: string;
 	kills_someone?: boolean;
+	killTargetCount?: number;
 	resurrect_someone?: boolean;
+	resurrectTargetCount?: number;
 	apply_status_effect?: string[];
 };
 
@@ -73,4 +75,5 @@ export type RuleSetStatusDraft = {
 	unicodeEscaped?: string;
 	unicodeSymbol?: string;
 	defaultDuration?: number;
+	targetCount?: number;
 };

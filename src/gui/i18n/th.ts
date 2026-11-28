@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const thaiGuiMessages = {
+	"audio.title": "เสียง",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "เอฟเฟกต์เสียง",
+	"audio.volume": "ระดับเสียง",
+	"audio.musicVolume": "ระดับเสียงเพลง",
+	"audio.effectsVolume": "ระดับเสียงเอฟเฟกต์",
+	"audio.start": "เริ่มเสียง",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "ย้อนกลับ",
+	"common.tutorial": "บทช่วยสอน",
 	"common.cancel": "ยกเลิก",
 	"common.close": "ปิด",
 	"common.later": "ภายหลัง",
@@ -32,6 +43,42 @@ export const thaiGuiMessages = {
 	"common.retry": "ลองอีกครั้ง",
 	"common.yes": "ใช่",
 	"common.no": "ไม่",
+
+	"emoji.search": "ค้นหาอิโมจิ",
+	"emoji.search_label": "ค้นหาอีโมจิ",
+	"emoji.pick": "เลือกอีโมจิ",
+	"emoji.no_results": "ไม่พบอิโมจิที่ตรงกัน",
+	"emoji.clear_search": "ล้างช่องค้นหา",
+	"emoji.results": {
+		plural: {
+			other: "ผลการค้นหา {count} รายการ",
+		},
+	},
+	"emoji.category_navigation": "หมวดหมู่อีโมจิ",
+	"emoji.reactions": "ปฏิกิริยาอีโมจิ",
+	"emoji.expand_reactions": "แสดงอิโมจิทั้งหมด",
+	"emoji.loading": "กำลังโหลดตัวเลือกอีโมจิ …",
+	"emoji.loading_error": "ไม่สามารถโหลดตัวเลือกอีโมจิได้",
+	"emoji.retry_loading": "ลองโหลดอีกครั้ง",
+	"emoji.skinTone.neutral": "สีผิว: เป็นกลาง",
+	"emoji.skinTone.light": "สีผิว: สว่าง",
+	"emoji.skinTone.mediumLight": "สีผิว: สว่างปานกลาง",
+	"emoji.skinTone.medium": "สีผิว: ปานกลาง",
+	"emoji.skinTone.mediumDark": "สีผิว: เข้มปานกลาง",
+	"emoji.skinTone.dark": "สีผิว: เข้ม",
+
+	"emoji.category.smileys_people": "คนและร่างกาย",
+	"emoji.category.animals_nature": "สัตว์และธรรมชาติ",
+	"emoji.category.food_drink": "อาหารและเครื่องดื่ม",
+	"emoji.category.travel_places": "การเดินทางและสถานที่",
+	"emoji.category.activities": "กิจกรรม",
+	"emoji.category.objects": "วัตถุ",
+	"emoji.category.symbols": "สัญลักษณ์",
+	"emoji.category.flags": "ธง",
+	"emoji.category.suggested": "ใช้บ่อย",
+	"emoji.category.custom": "อีโมจิที่กำหนดเอง",
+	"emoji.category.suggested_recent": "ใช้ล่าสุด",
+	"emoji.category.preview_mood": "อารมณ์ของคุณเป็นอย่างไร?",
 
 	"home.eyebrow": "ผู้ดำเนินเกม",
 	"home.mainMenu": "เมนูหลัก",
@@ -78,6 +125,8 @@ export const thaiGuiMessages = {
 	"loadGame.existingFile": "ไฟล์ที่มีอยู่",
 	"loadGame.importedFile": "ไฟล์ที่นำเข้า",
 	"loadGame.overwriteExisting": "เขียนทับไฟล์ที่มีอยู่",
+	"loadGame.renameToAvailableName": "เปลี่ยนชื่อเป็นชื่อที่ไม่ได้ใช้",
+	"loadGame.duplicateToAvailableName": "ทำสำเนาด้วยชื่อที่ไม่ได้ใช้",
 	"loadGame.players": {
 		plural: {
 			other: "{count} ผู้เล่น",
@@ -103,7 +152,17 @@ export const thaiGuiMessages = {
 	"scenarios.create": "สร้าง",
 	"scenarios.newRuleSet": "ชุดกฎใหม่",
 	"scenarios.invalidRuleSet": "ชุดกฎไม่ถูกต้อง",
-	"scenarios.ruleSetMetadata": "เวอร์ชัน {version} · {teams} ทีม · {roles} บทบาท",
+	"scenarios.ruleSetVersion": "เวอร์ชัน {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} ทีม",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} บทบาท",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} ที่นั่ง · {ruleSet}",
@@ -583,7 +642,14 @@ export const thaiGuiMessages = {
 	"scenarioEditor.editDetails": "แก้ไขรายละเอียด",
 	"scenarioEditor.closeDetails": "ปิดมุมมองรายละเอียด",
 	"scenarioEditor.displayName": "ชื่อที่แสดง ({language})",
+	"scenarioEditor.order": "คำสั่ง",
 	"scenarioEditor.teamOrder": "ลำดับทีม",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ระยะเวลาเริ่มต้นเป็นจำนวนคืน (0 = ไม่จำกัด)",
 	"scenarioEditor.team": "ทีม",
 	"scenarioEditor.firstNightOrder": "ลำดับคืนแรก",

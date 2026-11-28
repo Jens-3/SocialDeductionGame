@@ -57,8 +57,12 @@ export class GameCatalog {
 		this.#loadingBrowseScopes.clear();
 	}
 
-	async getStoredDocumentIds(): Promise<Set<string>> {
-		await this.ensureBrowseScope();
+	async getStoredDocumentIds(
+		category?: PersistedGameObjectKind,
+	): Promise<Set<string>> {
+		await this.ensureBrowseScope(category);
+		if (category)
+			return new Set(this.#browseDocumentIds.get(this.browseScope(category)));
 		return new Set(
 			[...this.#browseDocumentIds.entries()]
 				.filter(([scope]) => scope.startsWith(`${language}:`))

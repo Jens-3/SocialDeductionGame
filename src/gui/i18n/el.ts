@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const greekGuiMessages = {
+	"audio.title": "Ήχος",
+	"audio.description":
+		"Απαλή μουσική κατά τη διάρκεια της ημέρας και της νύχτας, με σύντομους ήχους όταν αλλάζουν οι φάσεις.",
+	"audio.music": "Μουσική υπόκρουση",
+	"audio.effects": "Ηχητικά εφέ",
+	"audio.volume": "Τόμος",
+	"audio.musicVolume": "Ένταση μουσικής",
+	"audio.effectsVolume": "Ένταση ηχητικών εφέ",
+	"audio.start": "Έναρξη ήχου",
+	"audio.unavailable": "Ο ήχος δεν είναι διαθέσιμος σε αυτήν τη συσκευή.",
 	"common.back": "Πίσω",
+	"common.tutorial": "Οδηγός εφαρμογής",
 	"common.cancel": "Ακύρωση",
 	"common.close": "Κλείσιμο",
 	"common.later": "Αργότερα",
@@ -23,7 +34,7 @@ export const greekGuiMessages = {
 	"common.tryRepair": "Προσπάθεια επιδιόρθωσης",
 	"common.keepBoth": "Διατήρηση και των δύο",
 	"common.restored": "Επαναφέρθηκε {index}",
-	"common.ok": "OK",
+	"common.ok": "ΕΝΤΑΞΕΙ",
 	"common.next": "Επόμενο",
 	"common.save": "Αποθήκευση",
 	"common.saving": "Αποθήκευση …",
@@ -32,6 +43,44 @@ export const greekGuiMessages = {
 	"common.retry": "Δοκιμή ξανά",
 	"common.yes": "Ναι",
 	"common.no": "Όχι",
+
+	"emoji.search": "Αναζήτηση emojis",
+	"emoji.search_label": "Αναζήτηση emoji",
+	"emoji.pick": "Επιλέξτε ένα emoji",
+	"emoji.no_results": "Δεν βρέθηκαν emoji που να ταιριάζουν.",
+	"emoji.clear_search": "Εκκαθάριση πεδίου αναζήτησης",
+	"emoji.results": {
+		plural: {
+			one: "{count} αποτέλεσμα αναζήτησης",
+			other: "{count} αποτελέσματα αναζήτησης",
+		},
+	},
+	"emoji.category_navigation": "Κατηγορίες emoji",
+	"emoji.reactions": "Αντιδράσεις emoji",
+	"emoji.expand_reactions": "Εμφάνιση όλων των emoji",
+	"emoji.loading": "Φόρτωση εργαλείου επιλογής emoji…",
+	"emoji.loading_error":
+		"Δεν ήταν δυνατή η φόρτωση του εργαλείου επιλογής emoji.",
+	"emoji.retry_loading": "Επανάληψη φόρτωσης",
+	"emoji.skinTone.neutral": "Τόνος δέρματος: ουδέτερος",
+	"emoji.skinTone.light": "Τόνος δέρματος: ανοιχτόχρωμο",
+	"emoji.skinTone.mediumLight": "Τόνος δέρματος: μέτριο ανοιχτό",
+	"emoji.skinTone.medium": "Τόνος δέρματος: μεσαίος",
+	"emoji.skinTone.mediumDark": "Τόνος δέρματος: μέτριο σκούρο",
+	"emoji.skinTone.dark": "Τόνος δέρματος: σκούρο",
+
+	"emoji.category.smileys_people": "άνθρωποι & σώμα",
+	"emoji.category.animals_nature": "ζώα & φύση",
+	"emoji.category.food_drink": "φαγητό & ποτό",
+	"emoji.category.travel_places": "ταξίδια και μέρη",
+	"emoji.category.activities": "δραστηριότητες",
+	"emoji.category.objects": "αντικείμενα",
+	"emoji.category.symbols": "σύμβολα",
+	"emoji.category.flags": "σημαίες",
+	"emoji.category.suggested": "Συχνά Χρησιμοποιείται",
+	"emoji.category.custom": "Προσαρμοσμένα Emoji",
+	"emoji.category.suggested_recent": "Χρησιμοποιήθηκε πρόσφατα",
+	"emoji.category.preview_mood": "Ποια είναι η διάθεσή σας;",
 
 	"home.eyebrow": "Συντονιστής παιχνιδιού",
 	"home.mainMenu": "Κύριο μενού",
@@ -79,6 +128,8 @@ export const greekGuiMessages = {
 	"loadGame.existingFile": "Υπάρχον αρχείο",
 	"loadGame.importedFile": "Εισαγμένο αρχείο",
 	"loadGame.overwriteExisting": "Αντικατάσταση υπάρχοντος αρχείου",
+	"loadGame.renameToAvailableName": "Μετονομασία σε διαθέσιμο όνομα",
+	"loadGame.duplicateToAvailableName": "Διπλότυπο με διαθέσιμο όνομα",
 	"loadGame.players": {
 		plural: {
 			one: "{count} παίκτης",
@@ -107,8 +158,19 @@ export const greekGuiMessages = {
 	"scenarios.create": "Δημιουργία",
 	"scenarios.newRuleSet": "Νέο σύνολο κανόνων",
 	"scenarios.invalidRuleSet": "Μη έγκυρο σύνολο κανόνων",
-	"scenarios.ruleSetMetadata":
-		"Έκδοση {version} · {teams} ομάδες · {roles} ρόλοι",
+	"scenarios.ruleSetVersion": "Έκδοση {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ομάδα",
+			other: "{count} ομάδες",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ρόλος",
+			other: "{count} ρόλοι",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} θέση · {ruleSet}",
@@ -182,7 +244,7 @@ export const greekGuiMessages = {
 		"Αυτή είναι μόνο μια περίληψη, όχι ένα υποκατάστατο για το πλήρες κείμενο της άδειας. Το πλήρες κείμενο της άδειας διέπει.",
 	"settings.viewLicense": "Προβολή άδειας",
 	"settings.copyrightHolder": "Κάτοχος πνευματικών δικαιωμάτων",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Ανατροφοδότηση",
 	"settings.softwareLicense": "Άδεια χρήσης λογισμικού",
 	"settings.openSourceLicenses": "Άδειες τρίτων",
 	"settings.thirdPartyLicensesDescription":
@@ -668,7 +730,14 @@ export const greekGuiMessages = {
 	"scenarioEditor.editDetails": "Επεξεργασία λεπτομερειών",
 	"scenarioEditor.closeDetails": "Κλείσιμο προβολής λεπτομερειών",
 	"scenarioEditor.displayName": "Εμφανιζόμενο όνομα ({language})",
+	"scenarioEditor.order": "Παραγγελία",
 	"scenarioEditor.teamOrder": "Σειρά ομάδων",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Προεπιλεγμένη διάρκεια σε νύχτες (0 = άπειρο)",
 	"scenarioEditor.team": "Ομάδα",

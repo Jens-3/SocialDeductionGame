@@ -21,8 +21,7 @@ export function createApplicationOperationError(
 	error: unknown,
 	operationHint: ApplicationErrorOperation = "unknown",
 ): Error {
-	if (isAbortError(error) || error instanceof ApplicationOperationError)
-		return error;
+	if (error instanceof ApplicationOperationError) return error;
 	return new ApplicationOperationError(
 		applicationErrorSource(error),
 		applicationErrorExpectation(error),
@@ -97,6 +96,7 @@ function applicationErrorOperation(
 		}
 	}
 	if (isStorageOperationError(error)) {
+		// eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- Only read and write need translation. All other storage operations pass through unchanged.
 		switch (error.failure.operation) {
 			case "read":
 				return "load";
@@ -225,8 +225,4 @@ function applicationRepairable(error: unknown): boolean | undefined {
 		return error.repairable;
 	if (isStorageOperationError(error)) return error.failure.repairable;
 	return undefined;
-}
-
-function isAbortError(error: unknown): error is Error {
-	return error instanceof Error && error.name === "AbortError";
 }

@@ -2,15 +2,31 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import { createRequire } from "node:module";
+import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import {
+	auditLicenseFiles,
+	requireNoLicenseProblems,
+} from "./helpers/license_conflicts.mjs";
+import {
+	approvedMavenLicenseIdentifiers,
+	resolveMavenLicenses,
+} from "./helpers/license_maven.mjs";
+import {
 	compactContactLines,
 	escapeHtml,
-	normalizeContact,
+	licenseScopeLines,
+	mavenPomExplanationLines,
 	npmContacts,
 	renderHtmlDocument,
-} from "./license_presentation.mjs";
+} from "./helpers/license_presentation.mjs";
+import { loadLicenseReferences } from "./helpers/license_reference_catalog.mjs";
+import {
+	compileReferenceLicenseMatchers,
+	matchReferenceLicense,
+} from "./helpers/license_reference_matcher.mjs";
+import { workboxRuntimePackageEntries } from "./helpers/license_runtime_packages.mjs";
 import {
 	convertToAndroidLineEndings,
 	ensureTrailingLineBreak,
@@ -18,7 +34,8 @@ import {
 	normalizeLegalTextForComparison,
 	renderNormalizedLegalText,
 	selectApache20LicenseFiles,
-} from "./license_text_selection.mjs";
+} from "./helpers/license_text_selection.mjs";
+import { createMavenPomStore } from "./helpers/maven_pom_store.mjs";
 
 const execFileAsync = promisify(execFile);
 const projectRoot = path.resolve(import.meta.dirname, "..");
@@ -29,17 +46,38 @@ const canonicalLicenseDirectory = path.join(
 	"scripts",
 	"license-texts",
 );
-const canonicalLicenseSourcesPath = path.join(
-	canonicalLicenseDirectory,
-	"sources.json",
-);
 const mode = process.argv[2] ?? "generate";
 
-if (mode !== "generate" && mode !== "check") {
+// These development dependencies provide data included in the shipped assets.
+const shippedDataPackages = ["emojibase-data"];
+
+if (!["update", "generate", "check"].includes(mode)) {
 	throw new Error(
-		"Usage: node scripts/generate_third_party_licenses.mjs generate|check",
+		"Usage: node scripts/generate_third_party_licenses.mjs update|generate|check",
 	);
 }
+
+const androidPluginDirectory = "android/capacitor-cordova-android-plugins";
+const androidPluginDirectoryStats = await fs
+	.stat(path.join(projectRoot, androidPluginDirectory))
+	.catch((error) => {
+		if (error.code === "ENOENT") return undefined;
+		throw error;
+	});
+if (!androidPluginDirectoryStats?.isDirectory()) {
+	throw new Error(
+		`Required directory "${androidPluginDirectory}" is missing or is not a directory. Run "pnpm android:sync" first, then retry "pnpm licenses:${mode}".`,
+	);
+}
+
+// Verify references and compile the authoritative full-text matchers once.
+export const licenseReferences = await loadLicenseReferences(
+	canonicalLicenseDirectory,
+);
+export const referenceLicenseMatchers = compileReferenceLicenseMatchers(
+	licenseReferences,
+	await readJson(path.join(canonicalLicenseDirectory, "templates.json")),
+);
 
 const compatibleNpmLicenses = new Set([
 	"0BSD",
@@ -51,18 +89,6 @@ const compatibleNpmLicenses = new Set([
 	"MIT",
 	"MIT-0",
 	"Unlicense",
-]);
-
-const reviewedNpmLicenseConflicts = new Map([
-	[
-		"@capacitor/synapse@1.0.4",
-		{
-			metadataLicense: "ISC",
-			includedLicense: "MIT",
-			explanation:
-				"The published package metadata declares ISC, but its included LICENSE.md contains the MIT license.",
-		},
-	],
 ]);
 
 const reviewedNpmLicenseFileFallbacks = new Map([
@@ -87,7 +113,26 @@ function normalizeRepository(repository) {
 }
 
 async function readJson(filePath) {
-	return JSON.parse(await fs.readFile(filePath, "utf8"));
+	const content = await fs.readFile(filePath, "utf8");
+	/** @type {unknown} */
+	let value;
+	try {
+		value = JSON.parse(content);
+	} catch (error) {
+		throw new Error(`${filePath}: invalid JSON`, { cause: error });
+	}
+	if (!value || typeof value !== "object" || Array.isArray(value))
+		throw new Error(`${filePath}: expected a JSON object`);
+	return value;
+}
+
+async function readPackageMetadata(filePath) {
+	const metadata = await readJson(filePath);
+	for (const field of ["name", "version"]) {
+		if (typeof metadata[field] !== "string" || !metadata[field].trim())
+			throw new Error(`${filePath}: ${field} must be a non-empty string`);
+	}
+	return metadata;
 }
 
 async function findPackageJson(dependency, requiringPackageJson) {
@@ -137,44 +182,6 @@ function licenseExpressionIdentifiers(expression) {
 		.filter(Boolean);
 }
 
-function detectIncludedLicenses(notices) {
-	const detected = new Set();
-	if (
-		/\bMIT License\b/iu.test(notices) &&
-		/Permission is hereby granted, free of charge/iu.test(notices)
-	) {
-		detected.add("MIT");
-	}
-	if (
-		/Permission to use, copy, modify, and\/?or distribute this software/iu.test(
-			notices,
-		) &&
-		/provided that the above copyright notice and this permission notice appear in all copies/iu.test(
-			notices,
-		) &&
-		/THE SOFTWARE IS PROVIDED [“"]AS IS[”"]/iu.test(notices)
-	) {
-		detected.add("ISC");
-	}
-	if (
-		/Permission to use, copy, modify, and\/?or distribute this software/iu.test(
-			notices,
-		) &&
-		/THE SOFTWARE IS PROVIDED [“"]AS IS[”"] AND THE (?:AUTHOR|AUTHORS)/iu.test(
-			notices,
-		)
-	) {
-		detected.add("0BSD");
-	}
-	if (
-		/Apache License\s+Version 2\.0/iu.test(notices) &&
-		/https?:\/\/www\.apache\.org\/licenses\/(?:LICENSE-2\.0)?/iu.test(notices)
-	) {
-		detected.add("Apache-2.0");
-	}
-	return [...detected].sort((left, right) => left.localeCompare(right, "en"));
-}
-
 const licenseFileNamePattern =
 	/(?:^|[._-])(?:license|licence|copying)(?:$|[._-])/iu;
 const noticeFileNamePattern = /(?:^|[._-])notice(?:$|[._-])/iu;
@@ -219,7 +226,7 @@ async function readCanonicalPackageLicenseNotices(dependency, expectedLicense) {
 		dependency,
 		packageJsonPath,
 	);
-	const metadata = await readJson(dependencyPackageJson);
+	const metadata = await readPackageMetadata(dependencyPackageJson);
 	const license = declaredLicense(metadata);
 	if (!licenseExpressionIdentifiers(license ?? "").includes(expectedLicense)) {
 		throw new Error(
@@ -230,7 +237,10 @@ async function readCanonicalPackageLicenseNotices(dependency, expectedLicense) {
 		await readPackageLegalFiles(path.dirname(dependencyPackageJson))
 	).filter(({ kind }) => kind === "license");
 	const notices = renderPackageLegalFiles(licenseFiles);
-	if (!detectIncludedLicenses(notices).includes(expectedLicense)) {
+	if (
+		!licenseFiles.length ||
+		licenseFiles.some(({ text }) => !matchesLicense(text, expectedLicense))
+	) {
 		throw new Error(
 			`${dependency} does not contain a recognizable ${expectedLicense} license text`,
 		);
@@ -238,48 +248,22 @@ async function readCanonicalPackageLicenseNotices(dependency, expectedLicense) {
 	return notices;
 }
 
-async function readCanonicalLicenseText(licenseIdentifier) {
-	const sources = await readJson(canonicalLicenseSourcesPath);
-	const source = sources[licenseIdentifier];
-	if (!source || typeof source !== "object") {
-		throw new Error(
-			`Canonical license source metadata is missing for ${licenseIdentifier}`,
-		);
-	}
-	requireNonEmptyString(source.file, `${licenseIdentifier} source file`);
-	requireNonEmptyString(source.source, `${licenseIdentifier} source URL`);
-	requireNonEmptyString(source.sha256, `${licenseIdentifier} SHA-256`);
-	const fileName = source.file;
-	const sourceUrl = source.source;
-	const expectedHash = source.sha256.toLowerCase();
-	if (path.basename(fileName) !== fileName) {
-		throw new Error(
-			`${licenseIdentifier} source file must be a plain file name`,
-		);
-	}
-	if (!URL.canParse(sourceUrl)) {
-		throw new Error(`${licenseIdentifier} source URL is invalid: ${sourceUrl}`);
-	}
-	if (!/^[a-f\d]{64}$/u.test(expectedHash)) {
-		throw new Error(`${licenseIdentifier} SHA-256 is invalid`);
-	}
-
-	const text = await fs.readFile(
-		path.join(canonicalLicenseDirectory, fileName),
-		"utf8",
+function matchesLicense(text, identifier) {
+	const result = matchReferenceLicense(
+		text,
+		[identifier],
+		referenceLicenseMatchers,
 	);
-	const actualHash = createHash("sha256").update(text, "utf8").digest("hex");
-	if (actualHash !== expectedHash) {
+	return result.status === "matched" && result.identifiers[0] === identifier;
+}
+
+async function readCanonicalLicenseText(licenseIdentifier) {
+	const entry = licenseReferences.get(licenseIdentifier);
+	if (!entry || !matchesLicense(entry.text, licenseIdentifier))
 		throw new Error(
-			`${licenseIdentifier} canonical text SHA-256 mismatch: expected ${expectedHash}, got ${actualHash}`,
+			`${licenseIdentifier} canonical text does not match its reference template`,
 		);
-	}
-	if (!detectIncludedLicenses(text).includes(licenseIdentifier)) {
-		throw new Error(
-			`${fileName} does not contain a recognizable ${licenseIdentifier} license text`,
-		);
-	}
-	return { name: fileName, kind: "license", text };
+	return { name: entry.file, kind: "license", text: entry.text };
 }
 
 function noticeRecordId(component, fileName, text) {
@@ -288,13 +272,29 @@ function noticeRecordId(component, fileName, text) {
 }
 
 async function collectNpmRuntimePackages(canonicalApacheFile) {
-	const rootMetadata = await readJson(packageJsonPath);
+	const rootMetadata = await readPackageMetadata(packageJsonPath);
 	const queue = [];
-	for (const dependency of Object.keys(rootMetadata.dependencies ?? {})) {
+	for (const dependency of shippedDataPackages) {
+		if (
+			!rootMetadata.dependencies?.[dependency] &&
+			!rootMetadata.devDependencies?.[dependency]
+		)
+			throw new Error(
+				`Shipped data source ${dependency} is not declared in package.json`,
+			);
+	}
+	for (const dependency of new Set([
+		...Object.keys(rootMetadata.dependencies ?? {}),
+		...shippedDataPackages,
+	])) {
 		queue.push({ dependency, requiringPackageJson: packageJsonPath });
 	}
+	queue.push(
+		...(await workboxRuntimePackageEntries(packageJsonPath, findPackageJson)),
+	);
 
 	const packages = new Map();
+	const licenseProblems = [];
 	while (queue.length > 0) {
 		const { dependency, requiringPackageJson } = queue.shift();
 		let dependencyPackageJson;
@@ -304,11 +304,11 @@ async function collectNpmRuntimePackages(canonicalApacheFile) {
 				requiringPackageJson,
 			);
 		} catch (error) {
-			const requiringMetadata = await readJson(requiringPackageJson);
+			const requiringMetadata = await readPackageMetadata(requiringPackageJson);
 			if (requiringMetadata.optionalDependencies?.[dependency]) continue;
 			throw error;
 		}
-		const metadata = await readJson(dependencyPackageJson);
+		const metadata = await readPackageMetadata(dependencyPackageJson);
 		const key = `${metadata.name}@${metadata.version}`;
 		if (packages.has(key)) continue;
 
@@ -322,6 +322,19 @@ async function collectNpmRuntimePackages(canonicalApacheFile) {
 		const declaredIdentifiers = new Set(licenseExpressionIdentifiers(license));
 		const directory = path.dirname(dependencyPackageJson);
 		let legalFiles = await readPackageLegalFiles(directory);
+		let licenseAudit;
+		try {
+			licenseAudit = auditLicenseFiles({
+				matchers: referenceLicenseMatchers,
+				key,
+				metadataLicense: license,
+				declaredIdentifiers,
+				files: legalFiles,
+				approvedLicenses: compatibleNpmLicenses,
+			});
+		} catch (error) {
+			licenseProblems.push(error.message);
+		}
 		let licenseFiles = legalFiles.filter(({ kind }) => kind === "license");
 		let licenseFileFallback;
 		if (licenseFiles.length === 0) {
@@ -344,7 +357,7 @@ async function collectNpmRuntimePackages(canonicalApacheFile) {
 					licenseFileFallback.sourcePackage,
 					packageJsonPath,
 				);
-				const fallbackMetadata = await readJson(fallbackPackageJson);
+				const fallbackMetadata = await readPackageMetadata(fallbackPackageJson);
 				const fallbackLicense = declaredLicense(fallbackMetadata);
 				if (fallbackLicense !== license) {
 					throw new Error(
@@ -399,23 +412,8 @@ async function collectNpmRuntimePackages(canonicalApacheFile) {
 			.map(({ name }) => name);
 		const notices = renderPackageLegalFiles(legalFiles);
 
-		const includedLicenses = detectIncludedLicenses(notices);
-		const conflictingIncludedLicenses = includedLicenses.filter(
-			(includedLicense) => !declaredIdentifiers.has(includedLicense),
-		);
-		let licenseConflict;
-		if (conflictingIncludedLicenses.length > 0) {
-			licenseConflict = reviewedNpmLicenseConflicts.get(key);
-			const matchesReviewedConflict =
-				licenseConflict?.metadataLicense === license &&
-				conflictingIncludedLicenses.length === 1 &&
-				licenseConflict.includedLicense === conflictingIncludedLicenses[0];
-			if (!matchesReviewedConflict) {
-				throw new Error(
-					`${key} has conflicting license information: package metadata=${license}, included text=${includedLicenses.join(", ")}`,
-				);
-			}
-		}
+		const includedLicenses = licenseAudit?.includedLicenses ?? [];
+		const licenseConflict = licenseAudit?.licenseConflict;
 
 		packages.set(key, {
 			key,
@@ -452,122 +450,13 @@ async function collectNpmRuntimePackages(canonicalApacheFile) {
 		}
 	}
 
+	requireNoLicenseProblems(licenseProblems);
 	return [...packages.values()].sort((left, right) =>
 		left.key.localeCompare(right.key, "en"),
 	);
 }
 
-function androidLicenseFor(group, artifact) {
-	if (
-		group.startsWith("androidx.") ||
-		group.startsWith("org.jetbrains.kotlin") ||
-		group === "org.jetbrains" ||
-		group === "org.apache.cordova" ||
-		group === "com.google.guava" ||
-		group === "org.jspecify"
-	) {
-		return "Apache-2.0";
-	}
-	if (group === "io.ionic.libs" && artifact === "ionfilesystem-android") {
-		return "MIT";
-	}
-	return undefined;
-}
-
-function mavenPomUrl(group, artifact, version) {
-	const repository = group.startsWith("androidx.")
-		? "https://dl.google.com/dl/android/maven2"
-		: "https://repo.maven.apache.org/maven2";
-	return `${repository}/${group.replaceAll(".", "/")}/${artifact}/${version}/${artifact}-${version}.pom`;
-}
-
-function decodeXml(text) {
-	return text
-		.replaceAll("&lt;", "<")
-		.replaceAll("&gt;", ">")
-		.replaceAll("&quot;", '"')
-		.replaceAll("&apos;", "'")
-		.replaceAll("&amp;", "&");
-}
-
-function xmlTag(xml, tag) {
-	const match = xml.match(
-		new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "iu"),
-	);
-	return match?.[1] ? decodeXml(match[1].trim()) : undefined;
-}
-
-function parsePomLicenseMetadata(xml) {
-	const licensesBlock = xmlTag(xml, "licenses");
-	const licenses = licensesBlock
-		? [
-				...licensesBlock.matchAll(
-					/<license(?:\s[^>]*)?>([\s\S]*?)<\/license>/giu,
-				),
-			].map((match) => ({
-				name: xmlTag(match[1], "name"),
-				url: xmlTag(match[1], "url"),
-			}))
-		: [];
-	const parentBlock = xmlTag(xml, "parent");
-	const parent = parentBlock
-		? {
-				group: xmlTag(parentBlock, "groupId"),
-				artifact: xmlTag(parentBlock, "artifactId"),
-				version: xmlTag(parentBlock, "version"),
-			}
-		: undefined;
-	const organization = xmlTag(xml, "organization");
-	const developers = xmlTag(xml, "developers");
-	const contacts = [
-		organization
-			? normalizeContact(
-					{
-						name: xmlTag(organization, "name"),
-						email: xmlTag(organization, "email"),
-					},
-					"Publisher",
-					"Maven POM: organization",
-				)
-			: undefined,
-		...[
-			...(developers ?? "").matchAll(
-				/<developer(?:\s[^>]*)?>([\s\S]*?)<\/developer>/giu,
-			),
-		].map((match) =>
-			normalizeContact(
-				{ name: xmlTag(match[1], "name"), email: xmlTag(match[1], "email") },
-				"Developer",
-				"Maven POM: developers",
-			),
-		),
-	].filter(Boolean);
-	return { licenses, parent, contacts };
-}
-
-function normalizedMavenLicense(licenses, fallback) {
-	const description = licenses
-		.flatMap(({ name, url }) => [name, url])
-		.filter(Boolean)
-		.join(" ")
-		.toLowerCase();
-	if (
-		description.includes("apache license") ||
-		description.includes("apache software license") ||
-		description.includes("licenses/license-2.0")
-	) {
-		return "Apache-2.0";
-	}
-	if (
-		description.includes("mit license") ||
-		description.includes("opensource.org/license/mit")
-	) {
-		return "MIT";
-	}
-	return fallback;
-}
-
-async function fetchPomLicenseMetadata(
+async function readPomLicenseMetadata(
 	group,
 	artifact,
 	version,
@@ -578,31 +467,23 @@ async function fetchPomLicenseMetadata(
 		throw new Error(`Cyclic Maven POM parent chain at ${coordinate}`);
 	}
 	seen.add(coordinate);
-	const url = mavenPomUrl(group, artifact, version);
-	const response = await fetch(url);
-	if (!response.ok) {
-		throw new Error(`Maven POM request failed (${response.status}): ${url}`);
-	}
-	const { licenses, parent, contacts } = parsePomLicenseMetadata(
-		await response.text(),
-	);
+	const { metadata, url } = await mavenPomStore.read(group, artifact, version);
+	const { licenses, parent, contacts } = metadata;
 	const sourcedContacts = contacts.map((contact) => ({
 		...contact,
 		source: `${url} (${contact.source})`,
 	}));
-	if (licenses.length > 0)
-		return { licenses, pomUrl: url, contacts: sourcedContacts };
-	if (parent?.group && parent.artifact && parent.version) {
-		const inherited = await fetchPomLicenseMetadata(
+	let inherited;
+	if (parent?.group && parent.artifact && parent.version)
+		inherited = await readPomLicenseMetadata(
 			parent.group,
 			parent.artifact,
 			parent.version,
 			seen,
 		);
-		// Contact metadata is taken from the artifact's own POM; a parent
-		// supplying license terms does not establish the artifact's publisher.
-		return { ...inherited, contacts: sourcedContacts };
-	}
+	if (licenses.length > 0)
+		return { licenses, pomUrl: url, contacts: sourcedContacts };
+	if (inherited) return { ...inherited, contacts: sourcedContacts };
 	return { licenses: [], pomUrl: url, contacts: sourcedContacts };
 }
 
@@ -615,32 +496,82 @@ function formatEmbeddedAndroidNotices(notices) {
 		.join("\n\n");
 }
 
+async function licenseGradleExecutable(androidDirectory) {
+	if (mode === "update")
+		return path.join(
+			androidDirectory,
+			process.platform === "win32" ? "gradlew.bat" : "gradlew",
+		);
+	// --offline is a Gradle flag, not a wrapper flag. Invoke the installed
+	// distribution directly so a missing wrapper download cannot go online.
+	const properties = await fs.readFile(
+		path.join(androidDirectory, "gradle/wrapper/gradle-wrapper.properties"),
+		"utf8",
+	);
+	const property = (name) =>
+		properties.match(new RegExp(`^${name}=(.+)$`, "mu"))?.[1].trim();
+	const url = property("distributionUrl")?.replaceAll("\\:", ":");
+	if (
+		!url ||
+		property("distributionBase") !== "GRADLE_USER_HOME" ||
+		property("distributionPath") !== "wrapper/dists"
+	)
+		throw new Error(
+			"Unsupported offline Gradle wrapper configuration; use a local GRADLE_USER_HOME distribution.",
+		);
+	const archive = path.basename(new URL(url).pathname, ".zip");
+	const distribution = archive.replace(/-(?:bin|all)$/u, "");
+	const urlHash = BigInt(
+		`0x${createHash("md5").update(url).digest("hex")}`,
+	).toString(36);
+	const home =
+		process.env.GRADLE_USER_HOME || path.join(os.homedir(), ".gradle");
+	const executable = path.join(
+		home,
+		"wrapper/dists",
+		archive,
+		urlHash,
+		distribution,
+		"bin",
+		process.platform === "win32" ? "gradle.bat" : "gradle",
+	);
+	try {
+		await fs.access(executable);
+	} catch (error) {
+		throw new Error(
+			"Local Gradle distribution is unavailable. Run pnpm licenses:update to prepare the Gradle cache.",
+			{ cause: error },
+		);
+	}
+	return executable;
+}
+
 async function collectAndroidRuntimeArtifacts(canonicalApacheFile) {
 	const androidDirectory = path.join(projectRoot, "android");
-	const gradleWrapper = path.join(
-		androidDirectory,
-		process.platform === "win32" ? "gradlew.bat" : "gradlew",
-	);
+	const gradleWrapper = await licenseGradleExecutable(androidDirectory);
 	const executable =
 		process.platform === "win32"
 			? (process.env.ComSpec ?? "cmd.exe")
 			: gradleWrapper;
 	const gradleArguments = [
 		"--init-script",
-		"../scripts/android_runtime_artifacts.init.gradle",
+		"../scripts/helpers/android_runtime_artifacts.init.gradle",
 		"thirdPartyRuntimeArtifactReport",
+		"-PlicenseAuditStrict",
 		"--console=plain",
 		"--quiet",
 		"--no-configuration-cache",
+		...(mode === "update" ? [] : ["--offline"]),
 	];
 	const argumentsForProcess =
 		process.platform === "win32"
-			? ["/d", "/s", "/c", `gradlew.bat ${gradleArguments.join(" ")}`]
+			? ["/d", "/s", "/c", `""${gradleWrapper}" ${gradleArguments.join(" ")}"`]
 			: gradleArguments;
 	const { stdout } = await execFileAsync(executable, argumentsForProcess, {
 		cwd: androidDirectory,
 		maxBuffer: 32 * 1024 * 1024,
 		windowsHide: true,
+		windowsVerbatimArguments: process.platform === "win32",
 	});
 
 	const artifacts = new Map();
@@ -653,6 +584,10 @@ async function collectAndroidRuntimeArtifacts(canonicalApacheFile) {
 	if (artifacts.size === 0) {
 		throw new Error("Gradle reported no Android release-runtime artifacts");
 	}
+	const approved = await resolveMavenLicenses(
+		[...artifacts.values()],
+		readPomLicenseMetadata,
+	);
 
 	// Android's Apache license must not depend on whether the current npm
 	// runtime graph happens to contain an Apache-licensed package. The official
@@ -661,26 +596,11 @@ async function collectAndroidRuntimeArtifacts(canonicalApacheFile) {
 		"@capacitor/filesystem",
 		"MIT",
 	);
+	const licenseProblems = [];
 
 	const resolved = await Promise.all(
-		[...artifacts.values()].map(async (report) => {
-			const [group, artifact, version] = report.coordinate.split(":");
-			const reviewedLicense = androidLicenseFor(group, artifact);
-			if (!reviewedLicense) {
-				throw new Error(
-					`Android artifact has no reviewed license mapping: ${report.coordinate}`,
-				);
-			}
-			const metadata = await fetchPomLicenseMetadata(group, artifact, version);
-			const license = normalizedMavenLicense(
-				metadata.licenses,
-				reviewedLicense,
-			);
-			if (license !== reviewedLicense) {
-				throw new Error(
-					`Android license mismatch for ${report.coordinate}: POM=${license}, reviewed=${reviewedLicense}`,
-				);
-			}
+		approved.map(async (report) => {
+			const { metadata, license, licenseIdentifiers } = report;
 			const embeddedNotices = formatEmbeddedAndroidNotices(
 				report.notices ?? [],
 			);
@@ -691,18 +611,63 @@ async function collectAndroidRuntimeArtifacts(canonicalApacheFile) {
 					text,
 				}))
 				.filter(({ kind }) => kind !== undefined);
-			const licenseNotices =
-				license === "Apache-2.0"
-					? renderPackageLegalFiles(
-							selectApache20LicenseFiles(
-								embeddedLegalFiles,
-								canonicalApacheFile,
-							),
-						)
-					: ionicMit;
+			let licenseAudit;
+
+			try {
+				licenseAudit = auditLicenseFiles({
+					matchers: referenceLicenseMatchers,
+					key: report.coordinate,
+					metadataLicense: license,
+					declaredIdentifiers: new Set(licenseIdentifiers),
+					files: embeddedLegalFiles.map((file) => ({
+						...file,
+						name: file.name.replace(/^embedded /u, ""),
+					})),
+					approvedLicenses: approvedMavenLicenseIdentifiers,
+					maven: true,
+				});
+			} catch (error) {
+				licenseProblems.push(error.message);
+			}
+			// On an approved conflict, preserve the actual texts instead of adding
+			// a substitute for the license claimed only by the POM.
+			const licenseNotices = licenseAudit?.licenseConflict
+				? renderPackageLegalFiles(
+						embeddedLegalFiles.filter(({ kind }) => kind === "license"),
+					)
+				: licenseIdentifiers
+						.map((identifier) => {
+							if (identifier === "Apache-2.0")
+								return renderPackageLegalFiles(
+									selectApache20LicenseFiles(
+										embeddedLegalFiles,
+										canonicalApacheFile,
+									),
+								);
+							const matchingFiles = embeddedLegalFiles.filter(
+								({ kind, text }) =>
+									kind === "license" && matchesLicense(text, identifier),
+							);
+							if (matchingFiles.length)
+								return renderPackageLegalFiles(matchingFiles);
+							// This fallback belongs to this exact library, not arbitrary MIT packages.
+							if (
+								identifier === "MIT" &&
+								report.coordinate.startsWith(
+									"io.ionic.libs:ionfilesystem-android:",
+								)
+							)
+								return ionicMit;
+							licenseProblems.push(
+								`${report.coordinate} has no embedded ${identifier} license text`,
+							);
+							return "";
+						})
+						.join("\n\n");
 			return {
 				coordinate: report.coordinate,
 				license,
+				licenseConflict: licenseAudit?.licenseConflict,
 				pomUrl: metadata.pomUrl,
 				pomLicenses: metadata.licenses,
 				contacts: metadata.contacts,
@@ -712,6 +677,7 @@ async function collectAndroidRuntimeArtifacts(canonicalApacheFile) {
 			};
 		}),
 	);
+	requireNoLicenseProblems(licenseProblems);
 	return resolved.sort((left, right) =>
 		left.coordinate.localeCompare(right.coordinate, "en"),
 	);
@@ -873,9 +839,7 @@ function renderDocument(npmPackages, androidArtifacts) {
 		"This file is generated by scripts/generate_third_party_licenses.mjs.",
 		"Do not edit it manually.",
 		"",
-		"It lists the third-party software components included in the application",
-		"release, covering npm production dependencies and resolved Android runtime",
-		"artifacts. Development-only dependencies are excluded.",
+		...licenseScopeLines,
 		"",
 		"Each component remains subject to its own applicable license terms. The",
 		"licenses and notices listed in this file apply only to the respective",
@@ -931,6 +895,9 @@ function renderDocument(npmPackages, androidArtifacts) {
 		"",
 		"ANDROID RELEASE-RUNTIME ARTIFACT INDEX",
 		"--------------------------------------",
+		"",
+		...mavenPomExplanationLines,
+		"",
 	);
 	for (const artifact of androidArtifacts) {
 		lines.push(`${artifact.coordinate} — ${artifact.license}`);
@@ -943,6 +910,8 @@ function renderDocument(npmPackages, androidArtifacts) {
 				`  Declared: ${name ?? "unnamed license"}${url ? ` (${url})` : ""}`,
 			);
 		}
+		if (artifact.licenseConflict)
+			lines.push(`  Warning: ${artifact.licenseConflict.explanation}`);
 		audit.androidIndexCoordinates.push(artifact.coordinate);
 	}
 
@@ -1009,6 +978,12 @@ function renderDocument(npmPackages, androidArtifacts) {
 			"===============================================================================",
 			`Components: ${artifacts.map((entry) => entry.coordinate).join(", ")}`,
 			`Declared license: ${license}`,
+			...artifacts
+				.filter((artifact) => artifact.licenseConflict)
+				.map(
+					(artifact) =>
+						`Warning: ${artifact.coordinate}: ${artifact.licenseConflict.explanation}`,
+				),
 			"===============================================================================",
 			"",
 			renderNormalizedLegalText(licenseNotices),
@@ -1050,11 +1025,23 @@ function renderDocument(npmPackages, androidArtifacts) {
 	return { document, audit };
 }
 
+const mavenPomStore = createMavenPomStore(
+	path.join(projectRoot, "scripts/license-metadata/maven"),
+	{ update: mode === "update" },
+);
 const canonicalApacheFile = await readCanonicalLicenseText("Apache-2.0");
-const [npmPackages, androidArtifacts] = await Promise.all([
+const collectionResults = await Promise.allSettled([
 	collectNpmRuntimePackages(canonicalApacheFile),
 	collectAndroidRuntimeArtifacts(canonicalApacheFile),
 ]);
+requireNoLicenseProblems(
+	collectionResults.flatMap((result) =>
+		result.status === "rejected" ? [result.reason.message] : [],
+	),
+);
+const [npmPackages, androidArtifacts] = collectionResults.map(
+	(result) => result.value,
+);
 validateCollectedRuntimeData(npmPackages, androidArtifacts);
 const { document, audit } = renderDocument(npmPackages, androidArtifacts);
 validateRenderedDocument(document, npmPackages, androidArtifacts, audit);
@@ -1075,30 +1062,36 @@ for (const component of [...npmPackages, ...androidArtifacts]) {
 	}
 }
 
-for (const [filePath, renderedContent] of [
-	[outputPath, document],
-	[path.join(projectRoot, "THIRD_PARTY_LICENSES.html"), html],
-]) {
-	// Normalize both outputs, including embedded third-party texts, before checking or writing.
-	const content = convertToAndroidLineEndings(renderedContent);
-	if (mode === "check") {
-		let existing;
-		try {
-			existing = await fs.readFile(filePath, "utf8");
-		} catch {
-			throw new Error(
-				`${path.basename(filePath)} is missing; run the generator`,
-			);
+if (mode === "update") {
+	const { total, updated } = await mavenPomStore.commit();
+	console.log(
+		`update: ${total} Maven POMs verified, ${updated} updated; license output files were not changed`,
+	);
+} else
+	for (const [filePath, renderedContent] of [
+		[outputPath, document],
+		[path.join(projectRoot, "THIRD_PARTY_LICENSES.html"), html],
+	]) {
+		// Normalize both outputs, including embedded third-party texts, before checking or writing.
+		const content = convertToAndroidLineEndings(renderedContent);
+		if (mode === "check") {
+			let existing;
+			try {
+				existing = await fs.readFile(filePath, "utf8");
+			} catch {
+				throw new Error(
+					`${path.basename(filePath)} is missing; run pnpm run licenses:generate`,
+				);
+			}
+			if (existing !== content) {
+				throw new Error(
+					`${path.basename(filePath)} does not match the runtime dependencies (entries may be missing, superfluous, or outdated); run pnpm run licenses:generate`,
+				);
+			}
+		} else {
+			await fs.writeFile(filePath, content, "utf8");
 		}
-		if (existing !== content) {
-			throw new Error(
-				`${path.basename(filePath)} does not match the runtime dependencies (entries may be missing, superfluous, or outdated); run .\\update-third-party-licenses.ps1`,
-			);
-		}
-	} else {
-		await fs.writeFile(filePath, content, "utf8");
 	}
-}
 
 console.log(
 	`${mode}: ${npmPackages.length} npm packages, ${androidArtifacts.length} Android artifacts`,

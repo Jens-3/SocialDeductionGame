@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const spanishGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Música suave durante el día y la noche, con sonidos cortos cuando cambian las fases.",
+	"audio.music": "Música de fondo",
+	"audio.effects": "Efectos de sonido",
+	"audio.volume": "Volumen",
+	"audio.musicVolume": "Volumen de música",
+	"audio.effectsVolume": "Volumen de efectos de sonido",
+	"audio.start": "Iniciar audio",
+	"audio.unavailable": "El audio no está disponible en este dispositivo.",
 	"common.back": "Atrás",
+	"common.tutorial": "Tutorial de aplicación",
 	"common.cancel": "Cancelar",
 	"common.close": "Cerrar",
 	"common.later": "Más tarde",
@@ -32,6 +43,44 @@ export const spanishGuiMessages = {
 	"common.retry": "Intentar de nuevo",
 	"common.yes": "Sí",
 	"common.no": "No",
+
+	"emoji.search": "Buscar emojis",
+	"emoji.search_label": "Búsqueda de emojis",
+	"emoji.pick": "Selecciona un emoji",
+	"emoji.no_results": "No se encontraron emojis coincidentes.",
+	"emoji.clear_search": "Borrar el campo de búsqueda",
+	"emoji.results": {
+		plural: {
+			one: "{count} resultado de búsqueda",
+			many: "{count} resultados de búsqueda",
+			other: "{count} resultados de búsqueda",
+		},
+	},
+	"emoji.category_navigation": "Categorías de emojis",
+	"emoji.reactions": "Reacciones emoji",
+	"emoji.expand_reactions": "Mostrar todos los emojis",
+	"emoji.loading": "Cargando selector de emojis…",
+	"emoji.loading_error": "No se pudo cargar el selector de emoji.",
+	"emoji.retry_loading": "Reintentar cargar",
+	"emoji.skinTone.neutral": "Tono de piel: neutro",
+	"emoji.skinTone.light": "Tono de piel: claro",
+	"emoji.skinTone.mediumLight": "Tono de piel: medio claro",
+	"emoji.skinTone.medium": "Tono de piel: medio",
+	"emoji.skinTone.mediumDark": "Tono de piel: medio oscuro",
+	"emoji.skinTone.dark": "Tono de piel: oscuro",
+
+	"emoji.category.smileys_people": "personas y cuerpo",
+	"emoji.category.animals_nature": "animales y naturaleza",
+	"emoji.category.food_drink": "comida y bebida",
+	"emoji.category.travel_places": "viajes y lugares",
+	"emoji.category.activities": "actividades",
+	"emoji.category.objects": "objetos",
+	"emoji.category.symbols": "símbolos",
+	"emoji.category.flags": "banderas",
+	"emoji.category.suggested": "Frecuentemente usados",
+	"emoji.category.custom": "Emojis personalizados",
+	"emoji.category.suggested_recent": "Usados recientemente",
+	"emoji.category.preview_mood": "¿Cuál es tu estado de ánimo?",
 
 	"home.eyebrow": "Moderador del juego",
 	"home.mainMenu": "Menú principal",
@@ -81,6 +130,8 @@ export const spanishGuiMessages = {
 	"loadGame.existingFile": "Archivo existente",
 	"loadGame.importedFile": "Archivo importado",
 	"loadGame.overwriteExisting": "Sobrescribir archivo existente",
+	"loadGame.renameToAvailableName": "Cambiar el nombre a un nombre disponible",
+	"loadGame.duplicateToAvailableName": "Duplicar con un nombre disponible",
 	"loadGame.players": {
 		plural: {
 			one: "{count} jugador",
@@ -109,8 +160,21 @@ export const spanishGuiMessages = {
 	"scenarios.create": "Crear",
 	"scenarios.newRuleSet": "Nuevo conjunto de reglas",
 	"scenarios.invalidRuleSet": "Conjunto de reglas no válido",
-	"scenarios.ruleSetMetadata":
-		"Versión {version} · {teams} equipos · {roles} roles",
+	"scenarios.ruleSetVersion": "Versión {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} equipo",
+			many: "{count} equipos",
+			other: "{count} equipos",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			many: "{count} roles",
+			other: "{count} roles",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} asiento · {ruleSet}",
@@ -671,7 +735,14 @@ export const spanishGuiMessages = {
 	"scenarioEditor.editDetails": "Editar detalles",
 	"scenarioEditor.closeDetails": "Cerrar vista de detalles",
 	"scenarioEditor.displayName": "Nombre para mostrar ({language})",
+	"scenarioEditor.order": "orden",
 	"scenarioEditor.teamOrder": "Orden de equipos",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Duración predeterminada en noches (0 = infinito)",
 	"scenarioEditor.team": "Equipo",

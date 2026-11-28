@@ -19,6 +19,7 @@ import type {
 } from "../persistence/ports/dataFileTypes";
 import { DATA_FILE_CATEGORIES } from "../persistence/ports/dataFileTypes";
 import type {
+	InternalStorageCommandScheduler,
 	StorageCommandContinuation,
 	StorageCommandDecision,
 } from "../persistence/ports/storageCommand";
@@ -41,9 +42,9 @@ import {
 	resolveRecoveryBytesDev,
 	writeBytesDev,
 } from "./fileByteStorage.dev";
-import { internalStorageCommandQueue } from "./internalStorageCommandQueue";
 import {
 	classifyStorageFailureReason,
+	DevStorageInputError,
 	externalErrorDiagnostic,
 } from "./storageError";
 
@@ -65,14 +66,19 @@ export class DevDataFileStorage
 		StorageRecoveryPort,
 		InternalStorageCommandPort
 {
+	readonly #commandQueue: InternalStorageCommandScheduler;
 	readonly #pendingRecoveryRequests = new Map<
 		string,
 		{ recoveryKey: string; candidate: StorageRecoveryCandidate }
 	>();
+
+	constructor(commandQueue: InternalStorageCommandScheduler) {
+		this.#commandQueue = commandQueue;
+	}
 	async listInternalFileNames(
 		category: StandaloneDataFileCategory,
 	): Promise<string[]> {
-		return internalStorageCommandQueue.enqueue({
+		return this.#commandQueue.enqueue({
 			key: `${category}:list-file-names`,
 			execute: async () => {
 				try {
@@ -92,7 +98,7 @@ export class DevDataFileStorage
 	async listInternalFiles(
 		category: DataFileCategory,
 	): Promise<StoredFileMetadata[]> {
-		return internalStorageCommandQueue.enqueue({
+		return this.#commandQueue.enqueue({
 			key: `${category}:list-files`,
 			execute: async () => {
 				const directory = categoryDirectory(category);
@@ -118,7 +124,7 @@ export class DevDataFileStorage
 	async readAllInternal(
 		category: DataFileCategory,
 	): Promise<StoredByteDocument[]> {
-		return internalStorageCommandQueue.enqueue({
+		return this.#commandQueue.enqueue({
 			key: `${category}:read-all`,
 			execute: () => this.#readAllInternalRaw(category),
 		});
@@ -150,7 +156,7 @@ export class DevDataFileStorage
 		version: DataFileVersion = "primary",
 	): Promise<DataFileReadResult> {
 		const normalized = normalizeReference(file);
-		return internalStorageCommandQueue.enqueue({
+		return this.#commandQueue.enqueue({
 			key: `${recoveryKey(normalized)}:read:${version}`,
 			execute: () => readFileResult(normalized, version),
 		});
@@ -163,11 +169,11 @@ export class DevDataFileStorage
 		const source = normalizeRenameReference(oldFile);
 		const target = normalizeRenameReference(newFile);
 		if (source.category !== target.category)
-			throw new Error(
+			throw new DevStorageInputError(
 				"Dateien können nur innerhalb einer Kategorie umbenannt werden.",
 			);
 		if (source.fileName === target.fileName) return;
-		return internalStorageCommandQueue.enqueue({
+		return this.#commandQueue.enqueue({
 			key: `${source.category}:rename:${source.fileName}:${target.fileName}`,
 			execute: async () => {
 				const sourcePath = primaryPath(source);
@@ -198,7 +204,7 @@ export class DevDataFileStorage
 			overwriteExisting: false,
 			retryIncompleteNewFile: false,
 		};
-		return internalStorageCommandQueue.enqueue({
+		return this.#commandQueue.enqueue({
 			key: `${key}:write`,
 			recoveryKey: key,
 			execute: () => this.#writeInternalRaw(state),
@@ -214,7 +220,7 @@ export class DevDataFileStorage
 			? normalizeReference(options.previousFile)
 			: undefined;
 		if (previousFile && previousFile.category !== file.category)
-			throw new Error(
+			throw new DevStorageInputError(
 				"Dateien können nur innerhalb einer Kategorie ersetzt werden.",
 			);
 		const changesFile =
@@ -319,7 +325,7 @@ export class DevDataFileStorage
 		options: { includeBackup?: boolean; includeRecovery?: boolean } = {},
 	): Promise<void> {
 		const normalized = normalizeReference(file);
-		return internalStorageCommandQueue.enqueue({
+		return this.#commandQueue.enqueue({
 			key: `${recoveryKey(normalized)}:delete`,
 			execute: async () => {
 				await rm(primaryPath(normalized), { force: true });
@@ -380,7 +386,7 @@ export class DevDataFileStorage
 	}
 
 	async requestRecovery(key: string): Promise<StorageRecoveryRequestResult> {
-		const candidate = await internalStorageCommandQueue.enqueue({
+		const candidate = await this.#commandQueue.enqueue({
 			key: `${key}:request-recovery`,
 			execute: () => this.#readRecoveryCandidateRaw(key),
 		});
@@ -398,33 +404,29 @@ export class DevDataFileStorage
 		decision: StorageCommandDecision,
 		continuation?: StorageCommandContinuation,
 	): Promise<"completed" | "discarded"> {
-		if (
-			await internalStorageCommandQueue.continue(
-				commandId,
-				decision,
-				continuation,
-			)
-		)
+		if (await this.#commandQueue.continue(commandId, decision, continuation))
 			return "completed";
 		const request = this.#pendingRecoveryRequests.get(commandId);
 		if (!request) return "discarded";
-		this.#pendingRecoveryRequests.delete(commandId);
-		if (decision === "finishLater") return "completed";
-		if (
-			decision === "retry" ||
-			decision === "cancel" ||
-			decision === "overwrite"
-		)
-			return "discarded";
-		return internalStorageCommandQueue.enqueue({
+		if (decision === "cancel" || decision === "finishLater") {
+			this.#pendingRecoveryRequests.delete(commandId);
+			return "completed";
+		}
+		if (decision === "retry" || decision === "overwrite") return "discarded";
+		return this.#commandQueue.enqueue({
 			key: `${request.recoveryKey}:resolve-recovery`,
 			execute: async () => {
+				if (this.#pendingRecoveryRequests.get(commandId) !== request)
+					return "discarded" as const;
 				const current = await this.#readRecoveryCandidateRaw(
 					request.recoveryKey,
 				);
-				if (!current || !sameRecoveryCandidate(current, request.candidate))
+				if (!current || !sameRecoveryCandidate(current, request.candidate)) {
+					this.#pendingRecoveryRequests.delete(commandId);
 					return "discarded" as const;
+				}
 				await this.#resolveRecoveryRaw(request.recoveryKey, decision);
+				this.#pendingRecoveryRequests.delete(commandId);
 				return "completed" as const;
 			},
 		});
@@ -498,23 +500,27 @@ function categoryDirectory(category: DataFileCategory): string {
 
 function normalizeReference(file: DataFileReference): DataFileReference {
 	if (!DATA_FILE_CATEGORIES.includes(file.category))
-		throw new Error("Ungültige Datei-Kategorie.");
+		throw new DevStorageInputError("Ungültige Datei-Kategorie.");
 	if (!isNormalJsonFileName(file.fileName, file.category))
-		throw new Error("Ungültiger Dateiname.");
+		throw new DevStorageInputError("Ungültiger Dateiname.");
 	if (file.category === "library" && file.fileName !== "library.json")
-		throw new Error("Die Library-Kategorie erlaubt nur library.json.");
+		throw new DevStorageInputError(
+			"Die Library-Kategorie erlaubt nur library.json.",
+		);
 	return file;
 }
 
 function normalizeRenameReference(file: DataFileReference): DataFileReference {
 	if (file.category !== "game" && file.category !== "template")
-		throw new Error("Umbenennen wird nur für Spiele und Vorlagen unterstützt.");
+		throw new DevStorageInputError(
+			"Umbenennen wird nur für Spiele und Vorlagen unterstützt.",
+		);
 	if (
 		path.basename(file.fileName) !== file.fileName ||
 		!file.fileName.endsWith(".json") ||
 		file.fileName.includes("\0")
 	)
-		throw new Error("Ungültiger Dateiname.");
+		throw new DevStorageInputError("Ungültiger Dateiname.");
 	return file;
 }
 
@@ -606,11 +612,14 @@ function referenceFromRecoveryKey(key: string): DataFileReference {
 		!encodedFileName ||
 		!isDataFileCategory(category)
 	)
-		throw new Error("Ungültiger Recovery-Schlüssel.");
-	return normalizeReference({
-		category,
-		fileName: decodeURIComponent(encodedFileName),
-	});
+		throw new DevStorageInputError("Ungültiger Recovery-Schlüssel.");
+	let fileName: string;
+	try {
+		fileName = decodeURIComponent(encodedFileName);
+	} catch {
+		throw new DevStorageInputError("Ungültiger Recovery-Schlüssel.");
+	}
+	return normalizeReference({ category, fileName });
 }
 
 function recoveryPathFromKey(key: string, file: DataFileReference): string {

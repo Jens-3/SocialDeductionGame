@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const javaneseGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Musik alus ing wayah awan lan wengi, kanthi swara cendhak nalika fase diganti.",
+	"audio.music": "Musik latar mburi",
+	"audio.effects": "Efek swara",
+	"audio.volume": "Volume swara",
+	"audio.musicVolume": "Volume musik",
+	"audio.effectsVolume": "Volume efek swara",
+	"audio.start": "Mulai audio",
+	"audio.unavailable": "Audio ora kasedhiya ing piranti iki.",
 	"common.back": "Mbalik",
+	"common.tutorial": "Tutorial aplikasi",
 	"common.cancel": "Batal",
 	"common.close": "Nutup",
 	"common.later": "mengko",
@@ -33,6 +43,42 @@ export const javaneseGuiMessages = {
 	"common.retry": "Coba maneh",
 	"common.yes": "ya wis",
 	"common.no": "Ora",
+	"emoji.search": "Telusuri emojis",
+	"emoji.search_label": "Telusuran Emoji",
+	"emoji.pick": "Pilih emoji",
+	"emoji.no_results": "Ora ana emoji sing cocog.",
+	"emoji.clear_search": "Resiki kolom telusuran",
+	"emoji.results": {
+		plural: {
+			other: "{count} asil panelusuran",
+		},
+	},
+	"emoji.category_navigation": "Kategori Emoji",
+	"emoji.reactions": "Reaksi Emoji",
+	"emoji.expand_reactions": "Tampilake kabeh emojis",
+	"emoji.loading": "Pemilih emoji lagi dimuat.",
+	"emoji.loading_error": "Pemilih emoji ora bisa dimuat.",
+	"emoji.retry_loading": "Coba muat maneh",
+	"emoji.skinTone.neutral": "Warna kulit: netral",
+	"emoji.skinTone.light": "Nada kulit: padhang",
+	"emoji.skinTone.mediumLight": "Nada kulit: cahya sedheng",
+	"emoji.skinTone.medium": "Nada kulit: sedheng",
+	"emoji.skinTone.mediumDark": "Nada kulit: peteng sedheng",
+	"emoji.skinTone.dark": "Warna kulit: peteng",
+
+	"emoji.category.smileys_people": "wong & awak",
+	"emoji.category.animals_nature": "kewan & alam",
+	"emoji.category.food_drink": "pangan & ngombe",
+	"emoji.category.travel_places": "lelungan & panggonan",
+	"emoji.category.activities": "kegiatan",
+	"emoji.category.objects": "obyek",
+	"emoji.category.symbols": "simbol-simbol",
+	"emoji.category.flags": "gendéra",
+	"emoji.category.suggested": "Kerep Digunakake",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Bubar Digunakake",
+	"emoji.category.preview_mood": "Piye perasaanmu?",
+
 	"home.eyebrow": "Moderator game",
 	"home.mainMenu": "menu utama",
 	"home.continueGame": "Terus game",
@@ -76,6 +122,9 @@ export const javaneseGuiMessages = {
 	"loadGame.existingFile": "File sing ana",
 	"loadGame.importedFile": "File sing diimpor",
 	"loadGame.overwriteExisting": "Nimpa file sing ana",
+	"loadGame.renameToAvailableName": "Ganti jeneng dadi jeneng sing kasedhiya",
+	"loadGame.duplicateToAvailableName":
+		"Gawe salinan nganggo jeneng sing ora digunakake",
 	"loadGame.players": {
 		plural: {
 			other: "{count} pemain",
@@ -100,7 +149,17 @@ export const javaneseGuiMessages = {
 	"scenarios.create": "Nggawe",
 	"scenarios.newRuleSet": "Set aturan anyar",
 	"scenarios.invalidRuleSet": "Set aturan ora valid",
-	"scenarios.ruleSetMetadata": "Versi {version} · {teams} tim · {roles} peran",
+	"scenarios.ruleSetVersion": "Versi {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} tim",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} peran",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} kursi · {ruleSet}",
@@ -171,7 +230,7 @@ export const javaneseGuiMessages = {
 		"Kabar iki mung ringkesan lan ora ngganti teks lisensi lengkap. Mung teks lisensi lengkap sing nduweni wewenang.",
 	"settings.viewLicense": "Ndeleng lisensi",
 	"settings.copyrightHolder": "Sing nduweni hak cipta",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Umpan balik",
 	"settings.softwareLicense": "Lisensi piranti lunak",
 	"settings.openSourceLicenses": "Lisensi sumber terbuka",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -611,7 +670,14 @@ export const javaneseGuiMessages = {
 	"scenarioEditor.editDetails": "Sunting rincian",
 	"scenarioEditor.closeDetails": "Tutup tampilan rinci",
 	"scenarioEditor.displayName": "Jeneng tampilan ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Urutan tim",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Durasi standar ing bengi (0 = tanpa wates)",
 	"scenarioEditor.team": "tim",

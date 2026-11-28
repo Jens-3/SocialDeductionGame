@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const croatianGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Nježna glazba tijekom dana i noći, s kratkim zvukovima kada se mijenjaju faze.",
+	"audio.music": "Glazba u pozadini",
+	"audio.effects": "Zvučni efekti",
+	"audio.volume": "Glasnoća",
+	"audio.musicVolume": "Glasnoća glazbe",
+	"audio.effectsVolume": "Glasnoća efekata",
+	"audio.start": "Pokreni zvuk",
+	"audio.unavailable": "Zvuk nije dostupan na ovom uređaju.",
 	"common.back": "Natrag",
+	"common.tutorial": "Vodič",
 	"common.cancel": "Odustani",
 	"common.close": "Zatvori",
 	"common.later": "Kasnije",
@@ -32,6 +43,44 @@ export const croatianGuiMessages = {
 	"common.retry": "Pokušaj ponovno",
 	"common.yes": "Da",
 	"common.no": "Ne",
+
+	"emoji.search": "Pretraži emojije",
+	"emoji.search_label": "Pretraživanje emojija",
+	"emoji.pick": "Odaberite emotikon",
+	"emoji.no_results": "Nisu pronađeni odgovarajući emojiji.",
+	"emoji.clear_search": "Očisti polje za pretraživanje",
+	"emoji.results": {
+		plural: {
+			one: "{count} rezultat pretraživanja",
+			few: "{count} rezultata pretraživanja",
+			other: "{count} rezultata pretraživanja",
+		},
+	},
+	"emoji.category_navigation": "Kategorije emojija",
+	"emoji.reactions": "Emoji reakcije",
+	"emoji.expand_reactions": "Prikaži sve emojije",
+	"emoji.loading": "Učitavanje alata za odabir emotikona...",
+	"emoji.loading_error": "Birač emotikona nije se mogao učitati.",
+	"emoji.retry_loading": "Ponovno učitavanje",
+	"emoji.skinTone.neutral": "Boja kože: neutralna",
+	"emoji.skinTone.light": "Boja kože: svijetla",
+	"emoji.skinTone.mediumLight": "Nijansa kože: srednje svijetla",
+	"emoji.skinTone.medium": "Nijansa kože: srednja",
+	"emoji.skinTone.mediumDark": "Nijansa kože: srednje tamna",
+	"emoji.skinTone.dark": "Boja kože: tamna",
+
+	"emoji.category.smileys_people": "ljudi & tijelo",
+	"emoji.category.animals_nature": "životinje & priroda",
+	"emoji.category.food_drink": "hrana i piće",
+	"emoji.category.travel_places": "putovanja i mjesta",
+	"emoji.category.activities": "aktivnosti",
+	"emoji.category.objects": "objekti",
+	"emoji.category.symbols": "simboli",
+	"emoji.category.flags": "zastave",
+	"emoji.category.suggested": "Često korišteno",
+	"emoji.category.custom": "Prilagođeni Emojiji",
+	"emoji.category.suggested_recent": "Nedavno korišteno",
+	"emoji.category.preview_mood": "Kakvo je tvoje raspoloženje?",
 
 	"home.eyebrow": "Moderator igre",
 	"home.mainMenu": "Glavni izbornik",
@@ -80,6 +129,8 @@ export const croatianGuiMessages = {
 	"loadGame.existingFile": "Postojeća datoteka",
 	"loadGame.importedFile": "Uvezena datoteka",
 	"loadGame.overwriteExisting": "Prepiši postojeću datoteku",
+	"loadGame.renameToAvailableName": "Preimenuj u dostupno ime",
+	"loadGame.duplicateToAvailableName": "Dvostruki pod dostupnim imenom",
 	"loadGame.players": {
 		plural: {
 			one: "{count} igrač",
@@ -107,8 +158,21 @@ export const croatianGuiMessages = {
 	"scenarios.create": "Stvori",
 	"scenarios.newRuleSet": "Novi skup pravila",
 	"scenarios.invalidRuleSet": "Nevaljan skup pravila",
-	"scenarios.ruleSetMetadata":
-		"Verzija {version} · {teams} timova · {roles} uloga",
+	"scenarios.ruleSetVersion": "Verzija {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} tim",
+			few: "{count} ekipe",
+			other: "{count} timova",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} uloga",
+			few: "{count} uloge",
+			other: "{count} uloga",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} mjesto · {ruleSet}",
@@ -651,7 +715,14 @@ export const croatianGuiMessages = {
 	"scenarioEditor.editDetails": "Uredi detalje",
 	"scenarioEditor.closeDetails": "Zatvori prikaz detalja",
 	"scenarioEditor.displayName": "Naziv za prikaz ({language})",
+	"scenarioEditor.order": "Redoslijed",
 	"scenarioEditor.teamOrder": "Redoslijed timova",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Zadano trajanje u noćima (0 = beskonačno)",
 	"scenarioEditor.team": "Tim",
 	"scenarioEditor.firstNightOrder": "Redoslijed prve noći",

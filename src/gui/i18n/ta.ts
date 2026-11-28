@@ -1,9 +1,19 @@
-// Machine-translated Tamil localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tamilGuiMessages = {
+	"audio.title": "ஆடியோ",
+	"audio.description":
+		"பகல் மற்றும் இரவு நேரங்களில் மென்மையான இசை, கட்டங்கள் மாறும்போது குறுகிய ஒலிகளுடன்.",
+	"audio.music": "பின்னணி இசை",
+	"audio.effects": "ஒலி விளைவுகள்",
+	"audio.volume": "தொகுதி",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "ஆடியோவைத் தொடங்கு",
+	"audio.unavailable": "இந்தச் சாதனத்தில் ஆடியோ கிடைக்கவில்லை.",
 	"common.back": "மீண்டும்",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "ரத்துசெய்",
 	"common.close": "மூடு",
 	"common.later": "பின்னர்",
@@ -33,6 +43,43 @@ export const tamilGuiMessages = {
 	"common.retry": "மீண்டும் முயற்சிக்கவும்",
 	"common.yes": "ஆம்",
 	"common.no": "எண்",
+
+	"emoji.search": "எமோஜிகளைத் தேடு",
+	"emoji.search_label": "ஈமோஜி தேடல்",
+	"emoji.pick": "எமோஜியைத் தேர்ந்தெடு",
+	"emoji.no_results": "பொருந்தக்கூடிய எமோஜிகள் எதுவும் இல்லை.",
+	"emoji.clear_search": "தேடல் புலத்தை அழிக்கவும்",
+	"emoji.results": {
+		plural: {
+			one: "{count} தேடல் முடிவு",
+			other: "{count} தேடல் முடிவுகள்",
+		},
+	},
+	"emoji.category_navigation": "ஈமோஜி வகைகள்",
+	"emoji.reactions": "எமோஜி எதிர்வினைகள்",
+	"emoji.expand_reactions": "எல்லா எமோஜிகளையும் காட்டு",
+	"emoji.loading": "எமோஜி பிக்கரை ஏற்றுகிறது …",
+	"emoji.loading_error": "எமோஜி பிக்கரை ஏற்ற முடியவில்லை.",
+	"emoji.retry_loading": "மீண்டும் ஏற்றுதல்",
+	"emoji.skinTone.neutral": "தோல் நிறம்: நடுநிலை",
+	"emoji.skinTone.light": "தோல் நிறம்: ஒளி",
+	"emoji.skinTone.mediumLight": "தோல் நிறம்: நடுத்தர ஒளி",
+	"emoji.skinTone.medium": "தோல் நிறம்: நடுத்தர",
+	"emoji.skinTone.mediumDark": "தோல் நிறம்: நடுத்தர கருமை",
+	"emoji.skinTone.dark": "தோல் நிறம்: கருமை",
+
+	"emoji.category.smileys_people": "மக்கள் மற்றும் உடல்",
+	"emoji.category.animals_nature": "விலங்குகள் மற்றும் இயற்கை",
+	"emoji.category.food_drink": "உணவு மற்றும் பானம்",
+	"emoji.category.travel_places": "பயணம் மற்றும் இடங்கள்",
+	"emoji.category.activities": "நடவடிக்கைகள்",
+	"emoji.category.objects": "பொருள்கள்",
+	"emoji.category.symbols": "சின்னங்கள்",
+	"emoji.category.flags": "கொடிகள்",
+	"emoji.category.suggested": "அடிக்கடி பயன்படுத்தப்படும்",
+	"emoji.category.custom": "தனிப்பயன் ஈமோஜிகள்",
+	"emoji.category.suggested_recent": "சமீபத்தில் பயன்படுத்தப்பட்டது",
+	"emoji.category.preview_mood": "உங்கள் மனநிலை என்ன?",
 
 	"home.eyebrow": "கேம் மதிப்பீட்டாளர்",
 	"home.mainMenu": "முதன்மை மெனு",
@@ -80,6 +127,8 @@ export const tamilGuiMessages = {
 	"loadGame.existingFile": "ஏற்கனவே உள்ள கோப்பு",
 	"loadGame.importedFile": "இறக்குமதி செய்யப்பட்ட கோப்பு",
 	"loadGame.overwriteExisting": "ஏற்கனவே உள்ள கோப்பை மேலெழுதவும்",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "கிடைக்கும் பெயரில் நகல்",
 	"loadGame.players": {
 		plural: {
 			one: "{count} வீரர்",
@@ -106,8 +155,19 @@ export const tamilGuiMessages = {
 	"scenarios.create": "உருவாக்கவும்",
 	"scenarios.newRuleSet": "புதிய விதி அமைக்கப்பட்டுள்ளது",
 	"scenarios.invalidRuleSet": "தவறான விதி தொகுப்பு",
-	"scenarios.ruleSetMetadata":
-		"பதிப்பு {version} · {teams} அணிகள் · {roles} பாத்திரங்கள்",
+	"scenarios.ruleSetVersion": "பதிப்பு {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} அணி",
+			other: "{count} அணிகள்",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} பாத்திரம்",
+			other: "{count} பாத்திரங்கள்",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} இருக்கை · {ruleSet}",
@@ -180,7 +240,7 @@ export const tamilGuiMessages = {
 		"இது ஒரு சுருக்கம் மட்டுமே, முழுமையான உரிம உரைக்கு மாற்றாக இல்லை. முழு உரிம உரை நிர்வகிக்கிறது.",
 	"settings.viewLicense": "மென்பொருள் உரிமத்தைத் திறக்கவும்",
 	"settings.copyrightHolder": "காப்புரிமை வைத்திருப்பவர்",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "பின்னூட்டம்",
 	"settings.softwareLicense": "மென்பொருள் உரிமம்",
 	"settings.openSourceLicenses": "திறந்த மூல உரிமங்கள்",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -618,7 +678,14 @@ export const tamilGuiMessages = {
 	"scenarioEditor.editDetails": "விவரங்களைத் திருத்தவும்",
 	"scenarioEditor.closeDetails": "விவரக் காட்சியை மூடு",
 	"scenarioEditor.displayName": "காட்சி பெயர் ({language})",
+	"scenarioEditor.order": "ஆர்டர்",
 	"scenarioEditor.teamOrder": "குழு வரிசை",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "இரவுகளில் இயல்பு கால அளவு (0 = எல்லையற்றது)",
 	"scenarioEditor.team": "குழு",
 	"scenarioEditor.firstNightOrder": "முதல் இரவில் ஆர்டர்",

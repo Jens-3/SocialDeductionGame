@@ -1,9 +1,19 @@
-// Machine-translated Azerbaijani localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const azerbaijaniGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gecə və gündüz zərif musiqi, fazalar dəyişdikdə qısa səslər.",
+	"audio.music": "Fon musiqisi",
+	"audio.effects": "Səs effektləri",
+	"audio.volume": "Səs həcmi",
+	"audio.musicVolume": "Musiqi həcmi",
+	"audio.effectsVolume": "Səs effektlərinin həcmi",
+	"audio.start": "Audio işə salın",
+	"audio.unavailable": "Audio bu cihazda mövcud deyil.",
 	"common.back": "Geri",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Ləğv et",
 	"common.close": "Bağlayın",
 	"common.later": "sonra",
@@ -33,6 +43,43 @@ export const azerbaijaniGuiMessages = {
 	"common.retry": "yenidən cəhd edin",
 	"common.yes": "Bəli",
 	"common.no": "yox",
+
+	"emoji.search": "Emojiləri axtarın",
+	"emoji.search_label": "Emoji axtarışı",
+	"emoji.pick": "Emoji seçin",
+	"emoji.no_results": "Uyğun emoji tapılmadı.",
+	"emoji.clear_search": "Axtarış sahəsini təmizləyin",
+	"emoji.results": {
+		plural: {
+			one: "{count} axtarış nəticəsi",
+			other: "{count} axtarış nəticəsi",
+		},
+	},
+	"emoji.category_navigation": "Emoji kateqoriyaları",
+	"emoji.reactions": "Emoji reaksiyaları",
+	"emoji.expand_reactions": "Bütün emojiləri göstər",
+	"emoji.loading": "Emoji seçici yüklənir …",
+	"emoji.loading_error": "Emoji seçicisini yükləmək mümkün olmadı.",
+	"emoji.retry_loading": "Yenidən yükləməyə cəhd edin",
+	"emoji.skinTone.neutral": "Dəri tonu: neytral",
+	"emoji.skinTone.light": "Dəri tonu: açıq",
+	"emoji.skinTone.mediumLight": "Dəri tonu: orta açıq",
+	"emoji.skinTone.medium": "Dəri tonu: orta",
+	"emoji.skinTone.mediumDark": "Dəri tonu: orta tünd",
+	"emoji.skinTone.dark": "Dəri tonu: tünd",
+
+	"emoji.category.smileys_people": "insanlar və bədən",
+	"emoji.category.animals_nature": "heyvanlar və təbiət",
+	"emoji.category.food_drink": "yemək və içki",
+	"emoji.category.travel_places": "səyahət və yerlər",
+	"emoji.category.activities": "fəaliyyətləri",
+	"emoji.category.objects": "obyektlər",
+	"emoji.category.symbols": "simvollar",
+	"emoji.category.flags": "bayraqlar",
+	"emoji.category.suggested": "Tez-tez İstifadə olunur",
+	"emoji.category.custom": "Fərdi Emojilər",
+	"emoji.category.suggested_recent": "Son İstifadə Edilib",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "oyun moderatoru",
 	"home.mainMenu": "əsas menyu",
@@ -80,6 +127,8 @@ export const azerbaijaniGuiMessages = {
 	"loadGame.existingFile": "cari fayl",
 	"loadGame.importedFile": "idxal edilmiş fayl",
 	"loadGame.overwriteExisting": "Mövcud faylın üzərinə yazın",
+	"loadGame.renameToAvailableName": "İstifadə olunmayan ada dəyişdirin",
+	"loadGame.duplicateToAvailableName": "İstifadə olunmamış adla surət çıxarın",
 	"loadGame.players": {
 		plural: {
 			one: "{count} pleyer",
@@ -106,7 +155,19 @@ export const azerbaijaniGuiMessages = {
 	"scenarios.create": "Yaradın",
 	"scenarios.newRuleSet": "Yeni qaydalar dəsti",
 	"scenarios.invalidRuleSet": "Etibarsız qaydalar dəsti",
-	"scenarios.ruleSetMetadata": "Versiya {version} {teams} uyğun {roles} rolu",
+	"scenarios.ruleSetVersion": "Versiya {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} komanda",
+			other: "{count} komanda",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			other: "{count} rol",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} oturacaq {ruleSet}",
@@ -648,7 +709,14 @@ export const azerbaijaniGuiMessages = {
 	"scenarioEditor.editDetails": "Detalları redaktə edin",
 	"scenarioEditor.closeDetails": "Detal görünüşünü bağlayın",
 	"scenarioEditor.displayName": "Ekran adı ({language})",
+	"scenarioEditor.order": "sifarişi",
 	"scenarioEditor.teamOrder": "komanda sifarişi",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Gecələrdə defolt vaxt (0 = sonsuzluq)",
 	"scenarioEditor.team": "Komanda",
 	"scenarioEditor.firstNightOrder": "İlk gecə sırası",

@@ -1,9 +1,19 @@
-// Machine-translated Tetum localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tetumGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Múzika ne'ebé kmaan durante loron no kalan, ho lian badak sira bainhira faze sira muda.",
+	"audio.music": "Múzika iha kotuk",
+	"audio.effects": "Efeitu son sira",
+	"audio.volume": "Volume lian",
+	"audio.musicVolume": "Volume múzika",
+	"audio.effectsVolume": "Volume efeitu son nian",
+	"audio.start": "Hahú audio",
+	"audio.unavailable": "Audio la disponivel iha dispozitivu ida-ne'e.",
 	"common.back": "Fila fali",
+	"common.tutorial": "Tutorial aplikasaun",
 	"common.cancel": "Kansela",
 	"common.close": "Taka",
 	"common.later": "Tuir mai",
@@ -33,6 +43,43 @@ export const tetumGuiMessages = {
 	"common.retry": "Koko fali",
 	"common.yes": "Sim",
 	"common.no": "Lae",
+
+	"emoji.search": "Buska emojis",
+	"emoji.search_label": "Buska emoji",
+	"emoji.pick": "Hili emoji ida",
+	"emoji.no_results": "La hetan emoji ne'ebé hanesan.",
+	"emoji.clear_search": "Hamoos kampu peskiza nian",
+	"emoji.results": {
+		plural: {
+			one: "{count} rezultadu peskiza",
+			other: "{count} search results", // #Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Kategoria emoji",
+	"emoji.reactions": "Reasaun sira emoji nian",
+	"emoji.expand_reactions": "Hatudu emoji hotu-hotu",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Emoji picker labele karrega.",
+	"emoji.retry_loading": "Koko atu karrega fali",
+	"emoji.skinTone.neutral": "Kór kulit: neutru",
+	"emoji.skinTone.light": "Kór kulit: naroman",
+	"emoji.skinTone.mediumLight": "Kór kulit: kmaan médiu",
+	"emoji.skinTone.medium": "Kór kulit: médiu",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "ema & isin",
+	"emoji.category.animals_nature": "animál sira & natureza",
+	"emoji.category.food_drink": "hahán & hemu",
+	"emoji.category.travel_places": "viajen & fatin sira",
+	"emoji.category.activities": "atividade",
+	"emoji.category.objects": "objetu sira",
+	"emoji.category.symbols": "símbolu sira",
+	"emoji.category.flags": "bandeira sira",
+	"emoji.category.suggested": "Uza beibeik",
+	"emoji.category.custom": "Emojis Personalizadu",
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "Oinsá ita-boot nia klima?",
 
 	"home.eyebrow": "Moderadór jogu nian",
 	"home.mainMenu": "Menu prinsipál",
@@ -80,6 +127,8 @@ export const tetumGuiMessages = {
 	"loadGame.existingFile": "Arkivu ne'ebé eziste",
 	"loadGame.importedFile": "Arkivu importadu",
 	"loadGame.overwriteExisting": "Hakerek fali arkivu ne'ebé iha ona",
+	"loadGame.renameToAvailableName": "Muda naran ba naran ne'ebé la uza",
+	"loadGame.duplicateToAvailableName": "Duplika ho naran ne'ebé disponivel",
 	"loadGame.players": {
 		plural: {
 			one: "{count} jogador",
@@ -106,8 +155,19 @@ export const tetumGuiMessages = {
 	"scenarios.create": "Kria",
 	"scenarios.newRuleSet": "Regra foun ne'ebé estabelese",
 	"scenarios.invalidRuleSet": "Konjuntu regra ne'ebé la válidu",
-	"scenarios.ruleSetMetadata":
-		"Versaun {version} · {teams} ekipa sira · {roles} papél sira",
+	"scenarios.ruleSetVersion": "Versaun {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "ekipa {count}",
+			other: "ekipa {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "papél {count}",
+			other: "papél {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} kadeira · {ruleSet}",
@@ -645,7 +705,14 @@ export const tetumGuiMessages = {
 	"scenarioEditor.editDetails": "Edita detalle sira",
 	"scenarioEditor.closeDetails": "Taka haree detalle",
 	"scenarioEditor.displayName": "Hatudu naran ({language})",
+	"scenarioEditor.order": "orden",
 	"scenarioEditor.teamOrder": "Orden ekipa nian",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Durasaun padraun iha kalan sira (0 = rohan-laek)",
 	"scenarioEditor.team": "Ekipa",

@@ -67,9 +67,8 @@ pnpm run serialization:check
 
 ### 3.1 Prerequisites
 
-The engine requirements of the lockfile currently support Node.js
-`^24.19.0` or `>=26.0.0`. The project uses pnpm `12.6.0`;
-`package.json` pins this version in the `packageManager` field.
+Development requires Node.js `^26.13.1`.
+The project uses pnpm `12.23.0`; `package.json` pins this version in the `packageManager` field.
 `pnpm-lock.yaml` is the authoritative lockfile.
 
 Dependencies and development tools are installed locally in the project:
@@ -223,10 +222,39 @@ pnpm run i18n:order
 pnpm run i18n:order:check
 ```
 
-The `i18n:generate-*` scripts are targeted maintenance tools. Before running a
-writing operation, use its corresponding `probe` or `check` command where one
-is available. Completed one-time maintenance tools are stored under
-`archive/scripts` together with a rationale.
+Language variants inherit their base language and store only differing values.
+`pnpm run i18n:compact` removes identical overrides, including plural messages.
+`i18n:order:check` also rejects redundant overrides.
+
+`emoji.results` uses the app's plural rules and number formatting.
+
+#### Emoji data generator
+
+Run `pnpm run emoji:build` after updating `emoji-picker-react` or `emojibase-data`.
+The generator combines German and English search dictionaries, removes duplicate
+terms, and places the English display name last in each emoji's search-name list.
+It updates exactly two files under `src/gui/emojiPicker/`:
+
+- `shared-emojis.json`: shared inventory, bilingual search terms and English names.
+- `de-names.json`: German display-name overrides.
+
+Both files remain compact JSON with LF line endings and a final newline.
+Each output is generated in memory and compared with its existing contents.
+Unchanged files are reported separately and are not rewritten.
+The picker dynamically imports the inventory on first opening and German names
+only when German is selected. Other GUI languages reuse English emoji names.
+Vite emits separate data chunks; the APK and PWA use those build assets rather
+than copying the source JSON from `public`. PWA precaching makes the chunks
+available offline; importing and evaluating them remains deferred. Imported
+modules remain in the module cache; language changes discard assembled locale
+configurations while keeping the common inventory.
+
+All picker controls and category labels are maintained separately under
+`emoji.*` in `src/gui/i18n/`. Variants inherit their base language, with English
+fallbacks for missing translations. The emoji generator neither reads nor
+writes these GUI translations. Edit them directly in the locale modules.
+`emojibase-data` is a development dependency used during generation. Its license
+is included for attribution of the shipped data; it is not another picker.
 
 ### 5.4 Development Data
 
@@ -269,7 +297,7 @@ pnpm run android:open
 .\dev-start-android.ps1
 ```
 
-The script checks third-party licenses, builds and synchronizes the app, starts
+The script builds and synchronizes the app, then checks third-party licenses, starts
 the `Pixel_8` AVD if necessary, waits for it to finish booting, and installs the
 app. Select a different AVD as follows:
 
@@ -289,9 +317,30 @@ This option deletes all games, templates, and settings created in the app.
 After changing npm or Android runtime dependencies, update the license data
 separately:
 
+This also applies to data sources such as the development dependency
+`emojibase-data`, whose generated data is shipped with the app. The license
+generator explicitly includes these packages through `shippedDataPackages`.
+
+Workbox modules installed through `vite-plugin-pwa` and `workbox-build` whose
+code is embedded in the PWA service worker also belong in both
+`THIRD_PARTY_LICENSES` files. `scripts/helpers/license_runtime_packages.mjs` selects
+`workbox-core`, `workbox-precaching`, `workbox-routing`, and `workbox-strategies`;
+their license and notice files and package metadata use the same processing as
+other npm components. `workbox-build` itself remains excluded as a build-only
+tool. Review the selection when changing the service worker configuration in
+`vite.config.mts`. The shared license dialog displays the notices offline;
+a separate PWA license file is unnecessary.
+
 ```powershell
-.\update-third-party-licenses.ps1
+pnpm licenses:update
+pnpm run licenses:generate
 ```
+
+`licenses:update` downloads Maven POMs, including parent POMs, and refreshes the
+versioned checksum manifest in `scripts/license-metadata/maven/`. Only this mode
+uses the network. Generation and verification run offline with local POMs and
+an installed Gradle distribution and dependency cache. Missing or damaged data
+causes an error. Updating metadata does not change the license output files.
 
 Normal development startup and `pnpm run licenses:check` do not modify
 `THIRD_PARTY_LICENSES.txt`.
@@ -327,10 +376,23 @@ release with:
 .\build-release-android.ps1
 ```
 
-The script clears only `release-artifacts`, checks the lockfile, quality, and
-licenses, cleans and synchronizes the Android build, runs Android Lint, builds
-the artifacts, and verifies their signatures. On success, the directory
-contains exactly:
+The script first queries Gradle's effective signing mode through
+`:app:releaseSigningStatus`, including user and environment properties, and pins
+that requirement for subsequent Gradle invocations. When `signedRelease=false`,
+it explicitly warns about unsigned release files and adds `-unsigned` to their
+filenames. If Gradle requires signing, missing signing settings or missing or
+invalid signatures abort the build; there is no automatic fallback to unsigned releases.
+
+The script checks the lockfile, builds and
+synchronizes the web app with Android, then checks quality, licenses, and test
+coverage. It cleans the Android build outputs, runs Android Lint, builds
+the artifacts, and checks their presence, nonzero size, and release signatures.
+Only then does it clear `release-artifacts`. If files are temporarily locked,
+it retries deletion up to five times at one-second intervals. Once the directory
+is confirmed empty, it moves the three artifacts there and checks them again.
+Only after successful transfer does it clean the temporary Android build outputs.
+Previous release artifacts remain available until the build and signature checks
+have succeeded. On success, `release-artifacts` contains exactly:
 
 - `app-debug.apk`;
 - `social-deduction-game-<Version>.apk`;
@@ -346,16 +408,48 @@ distribution. The script prints the SHA-256 hash and size of each artifact.
 ```
 
 By default, the test builds a complete release and runs `releaseSmoke` on the
-existing `Pixel_8` and `Pixel_10_Pro` AVDs. Other AVDs can be specified:
+existing `Pixel_8` AVD. A different AVD can be specified:
 
 ```powershell
-.\test-release-android.ps1 -EmulatorNames Pixel_8
+.\test-release-android.ps1 -EmulatorNames Pixel_10_Pro
 ```
 
-The emulators run ephemerally, read-only, and without a window. Reports reside
+The script detects both `<version>.apk` and `<version>-unsigned.apk`. If both
+exist, select one with `-ReleaseApkPath`. Unsigned APKs are installed using a
+temporary copy signed with a test key; the release artifact remains unchanged.
+The instrumented `releaseSmoke` variant uses the debug key. The temporary copy
+and test key are removed after the test.
+
+Instrumentation runs only `ReleaseSmokeTest`. `MemoryScenarioTest` requires
+the separate memory measurement workflow with prepared data.
+
+The emulators run ephemerally and read-only, with the emulator window visible
+by default. Reports reside
 under `android/app/build/reports/release-smoke/<AVD-Name>/index.html`.
 `-SkipBuild` is permitted only if an up-to-date, synchronized release build
 already exists in the same working state.
+
+The smoke APKs are built before starting the emulator, including with `-SkipBuild`,
+so test dependency resolution failures are detected early. The Gradle configuration
+cache is disabled for the smoke build and instrumentation to expose dependency
+errors directly. If Gradle dependency metadata cannot be read (for example,
+`espresso-core/.../descriptor.bin`), ask Gradle to revalidate dependencies:
+
+```powershell
+.\test-release-android.ps1 -SkipBuild -RefreshDependencies
+```
+
+`-RefreshDependencies` applies to the smoke build and requires network access to
+the Maven repositories. It does not delete the global Gradle cache.
+If the same `descriptor.bin` read error persists, stop Gradle with
+`.\android\gradlew.bat --stop` and rename only the file identified in the error
+to a backup name (for example, `descriptor.bin.corrupt-<timestamp>`). Then rerun
+the command above so Gradle recreates the missing metadata entry.
+A subsequent POM error such as “Content is not allowed in prolog” can indicate
+corrupt `.pom` files under
+`caches/modules-2/files-2.1/<group>/<module>/<version>` as well. With Gradle
+stopped, also back up individually confirmed corrupt files (for example, files
+containing only null bytes) and retry the download.
 
 ## 7. Quality Assurance
 

@@ -1,9 +1,19 @@
-// Machine-translated Quechua localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const quechuaGuiMessages = {
+	"audio.title": "Uyarina",
+	"audio.description":
+		"P'unchawpi tutapipas llamp'u takiy, pachakuna t'ikrakuptin huch'uy uyarikuykunawan.",
+	"audio.music": "Qhipa takiy",
+	"audio.effects": "Uyarina ruwaykuna",
+	"audio.volume": "Kallpan",
+	"audio.musicVolume": "Takiy kallpan",
+	"audio.effectsVolume": "Efectokunaq kallpan",
+	"audio.start": "Uyarichiyta qallarichiy",
+	"audio.unavailable": "Kay dispositivopiqa uyarichiyqa manam kanchu.",
 	"common.back": "Qatiy",
+	"common.tutorial": "Yachachiy",
 	"common.cancel": "Cancelar",
 	"common.close": "Wisq’ay",
 	"common.later": "Qhipaman",
@@ -33,6 +43,42 @@ export const quechuaGuiMessages = {
 	"common.retry": "Hukmanta ruway",
 	"common.yes": "Arí",
 	"common.no": "Mana",
+
+	"emoji.search": "Maskanapaq emojis",
+	"emoji.search_label": "Emoji maskay",
+	"emoji.pick": "Huk emojita akllay",
+	"emoji.no_results": "Mana tupaq emojis tarisqachu.",
+	"emoji.clear_search": "Maskana pampata chuyanchay",
+	"emoji.results": {
+		plural: {
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categorías",
+	"emoji.reactions": "Emoji kutichiykuna",
+	"emoji.expand_reactions": "Tukuy emojis nisqakunata rikuchiy",
+	"emoji.loading": "Emoji akllanata q'ipichashan...",
+	"emoji.loading_error": "Emoji akllaq mana kargayta atirqanchu.",
+	"emoji.retry_loading": "Hukmanta kallpachakuy kargayta",
+	"emoji.skinTone.neutral": "Qara llimp'i: neutral",
+	"emoji.skinTone.light": "Qara llimp'i: k'anchay",
+	"emoji.skinTone.mediumLight": "Qara llimp'i: chawpi k'anchay",
+	"emoji.skinTone.medium": "Qara llimp'i: chawpi",
+	"emoji.skinTone.mediumDark": "Qara llimp'i: chawpi yana",
+	"emoji.skinTone.dark": "Qara llimp'i: yana",
+
+	"emoji.category.smileys_people": "runakuna & kurku",
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "mikhuy & upyana",
+	"emoji.category.travel_places": "viaje & lugares",
+	"emoji.category.activities": "ruwaykuna",
+	"emoji.category.objects": "imakuna",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Sapa kuti Utilizasqa",
+	"emoji.category.custom": "Emojis personalizados nisqakuna",
+	"emoji.category.suggested_recent": "Kunanllaraq llamk’achisqa",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Pukllana Kamachiq",
 	"home.mainMenu": "Hatun Menú",
@@ -81,6 +127,8 @@ export const quechuaGuiMessages = {
 	"loadGame.existingFile": "Kaq willañiqi",
 	"loadGame.importedFile": "Yaykuchisqa willañiqi",
 	"loadGame.overwriteExisting": "Kaq willañiqita llalliy",
+	"loadGame.renameToAvailableName": "Huk tarikuq sutiman tikray",
+	"loadGame.duplicateToAvailableName": "Iskay kuti ruway huk tarikuq sutiwan",
 	"loadGame.players": {
 		plural: {
 			other: "{count} pukllaqkuna",
@@ -106,8 +154,17 @@ export const quechuaGuiMessages = {
 	"scenarios.create": "Rura",
 	"scenarios.newRuleSet": "Musuq kamachiy huñu",
 	"scenarios.invalidRuleSet": "Mana allin kamachiy huñu",
-	"scenarios.ruleSetMetadata":
-		"Versión {version} · {teams} equipokuna · {roles} ruwaykuna",
+	"scenarios.ruleSetVersion": "Versión {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} equipokuna",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} ruwaykuna",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} tiyanakuna · {ruleSet}",
@@ -181,7 +238,7 @@ export const quechuaGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "Software licenciata kichay",
 	"settings.copyrightHolder": "Chay qillqap hayñinpa dueñon",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Rimaykuna",
 	"settings.softwareLicense": "Software licencia",
 	"settings.openSourceLicenses": "Kichasqa Pukyu Licenciakuna",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -643,7 +700,14 @@ export const quechuaGuiMessages = {
 	"scenarioEditor.editDetails": "Detallesta allichay",
 	"scenarioEditor.closeDetails": "Detalles qhawayta wichqay",
 	"scenarioEditor.displayName": "Qhawachiy suti ({language})",
+	"scenarioEditor.order": "orden",
 	"scenarioEditor.teamOrder": "Equipo kamachiy",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Tutakunapi ñawpaqmanta churasqa (0 = mana tukukuq)",
 	"scenarioEditor.team": "Equipo",

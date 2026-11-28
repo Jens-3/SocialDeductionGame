@@ -34,21 +34,35 @@ import { SettingsService } from "../src/application/settingsService";
 import { Player } from "../src/domain/models";
 import type { RuleSet } from "../src/domain/ruleSet";
 import { type AppProps, App as ProductionApp } from "../src/gui/App";
+import { BackNavigationProvider } from "../src/gui/backNavigation";
+import * as pickerSettings from "../src/gui/emojiPicker/settings";
+import {
+	createGuiTranslator,
+	loadGuiLanguage,
+} from "../src/gui/i18n/translate";
 import {
 	ScenarioLibrary as ScenarioLibraryComponent,
 	type ScenarioLibraryProps,
 } from "../src/gui/ScenarioLibrary";
+import { InternalStorageCommandQueue } from "../src/persistence/internalStorageCommandQueue";
 import type {
 	DataFileCategory,
 	DataFileReadResult,
 	DataFileReference,
 	DataFileStorage,
 } from "../src/persistence/ports/dataFileStorage";
+import { RecoverableStorageWriteError } from "../src/persistence/ports/dataFileStorage";
+import { trackDataFileStorageWrites } from "../src/persistence/trackedDataFileStorage";
 import { createGameExportDocument } from "../src/serialization/gameExport";
 import { createTestObjectPersistence } from "./createTestObjectPersistence";
 import { fixedClock, fixedDomainServices } from "./fixedClock";
 import { createTestGame, createTestRuleSet } from "./fixtures";
 import { GameTestFacade } from "./gameTestFacade";
+import {
+	createGuiScenarioServices,
+	loadedGames,
+	savedGameSummary,
+} from "./guiScenarioTestSupport";
 import { missingRead } from "./storageReadResult";
 
 const originalElementFromPointDescriptor = Object.getOwnPropertyDescriptor(
@@ -105,7 +119,294 @@ function createTestLibraryUseCases(storage: DataFileStorage) {
 	);
 }
 
+it("startet aus der Detailansicht mit dem Schlüssel der gewählten Vorlage", async () => {
+	const { game, library } = createGuiScenarioServices();
+	const storageKey = "template_beta.restored-1";
+	const document = { ...createTestGame(), id: "template_beta", name: "Beta" };
+	vi.spyOn(library.browse, "listObjects").mockResolvedValue({
+		status: "loaded",
+		metadata: [],
+		ids: [],
+		problems: [],
+	});
+	vi.spyOn(game.persistence, "listObjects").mockResolvedValue(
+		loadedGames([
+			savedGameSummary({ id: "template_alpha", name: "Alpha" }),
+			savedGameSummary({
+				id: document.id,
+				storageKey,
+				name: document.name,
+				restoredIndex: 1,
+			}),
+		]),
+	);
+	const load = vi
+		.spyOn(game.persistence, "loadTemplateDocument")
+		.mockResolvedValue({ ...document, isTemplate: true });
+	const prepare = vi
+		.spyOn(game.persistence, "createGameFromTemplate")
+		.mockResolvedValue({
+			id: document.id,
+			name: document.name,
+			displayName: document.name,
+			storageKey: null,
+			document,
+		});
+	render(<App gameUseCases={game} libraryUseCases={library} />);
+	fireEvent.click(screen.getByTestId("home-scenarios"));
+	fireEvent.click(await screen.findByRole("button", { name: /^Beta/ }));
+	fireEvent.click(
+		await screen.findByRole("button", {
+			name: "Neues Spiel aus dieser Vorlage",
+		}),
+	);
+	expect(load).toHaveBeenCalledWith(storageKey);
+	await waitFor(() =>
+		expect(screen.getByTestId<HTMLSelectElement>("new-game-source").value).toBe(
+			storageKey,
+		),
+	);
+	fireEvent.click(screen.getByTestId("new-game-prepare"));
+	await waitFor(() =>
+		expect(prepare).toHaveBeenCalledExactlyOnceWith(
+			storageKey,
+			undefined,
+			"de",
+		),
+	);
+});
+
+it("bietet nach einem unterbrochenen Bibliotheks-Save eine direkte Fortsetzung an", async () => {
+	const ruleSet = createTestRuleSet();
+	const persistenceActivity = new PersistenceActivityService();
+	const continueInternalCommand = vi.fn(() =>
+		Promise.resolve("completed" as const),
+	);
+	const storage = trackDataFileStorageWrites<DataFileStorage>(
+		{
+			readInternal: () =>
+				Promise.resolve({
+					status: "success",
+					bytes: new TextEncoder().encode(
+						JSON.stringify({
+							storageType: "social-deduction-app-library",
+							storageVersion: 1,
+							ruleSetsById: {},
+						}),
+					),
+				}),
+			writeInternal: (file) =>
+				Promise.reject(
+					new RecoverableStorageWriteError(
+						"Disk full",
+						"library-save",
+						"diskFull",
+						file,
+					),
+				),
+			continueInternalCommand,
+		},
+		persistenceActivity,
+	);
+	const libraryUseCases = createTestLibraryUseCases(storage);
+	render(
+		<App
+			libraryUseCases={libraryUseCases}
+			persistenceActivity={persistenceActivity}
+		/>,
+	);
+	await act(async () => {
+		await expect(
+			libraryUseCases.management.saveRuleSet(ruleSet),
+		).rejects.toMatchObject({
+			reason: "diskFull",
+		});
+	});
+
+	const dialog = await screen.findByRole("alertdialog");
+	fireEvent.click(
+		within(dialog).getByRole("button", { name: "Erneut versuchen" }),
+	);
+	await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+	expect(continueInternalCommand).toHaveBeenCalledWith("library-save", "retry");
+	await expect(
+		libraryUseCases.browse.loadRuleSet(ruleSet.id),
+	).resolves.toMatchObject({
+		id: ruleSet.id,
+	});
+});
+
+describe("Tutorial-Sprachwechsel ohne Änderung der App-Sprache", () => {
+	for (const locale of [
+		{
+			language: "de",
+			newGame: "Neues Spiel",
+			loadGame: "Spielstand laden",
+			tutorial: "Tutorial",
+			back: "Zurück",
+			initialTitle: "Deine erste Partie leiten",
+			initialContentLanguage: "de",
+			switchLabel: "English",
+			switchedTitle: "Run Your First Game",
+			switchedContentLanguage: "en",
+		},
+		{
+			language: "en",
+			newGame: "New game",
+			loadGame: "Load game",
+			tutorial: "Tutorial",
+			back: "Back",
+			initialTitle: "Run Your First Game",
+			initialContentLanguage: "en",
+			switchLabel: "Deutsch",
+			switchedTitle: "Deine erste Partie leiten",
+			switchedContentLanguage: "de",
+		},
+		{
+			language: "ja",
+			newGame: "新しいゲーム",
+			loadGame: "ゲームを読み込む",
+			tutorial: "チュートリアル",
+			back: "戻る",
+			initialTitle: "Run Your First Game",
+			initialContentLanguage: "en",
+			switchLabel: "Deutsch",
+			switchedTitle: "Deine erste Partie leiten",
+			switchedContentLanguage: "de",
+		},
+	] as const) {
+		it.each([
+			["New game", locale.newGame],
+			["Load game", locale.loadGame],
+		])(
+			`${locale.language}: %s bleibt nach dem Tutorial-Sprachwechsel lokalisiert`,
+			async (_page, pageTitle) => {
+				await loadGuiLanguage(locale.language);
+				render(
+					<App
+						initialSettings={{
+							...defaultAppSettings,
+							language: locale.language,
+						}}
+					/>,
+				);
+				fireEvent.click(screen.getByRole("button", { name: pageTitle }));
+				expect(screen.getByRole("heading", { name: pageTitle })).toBeTruthy();
+				fireEvent.click(screen.getByRole("button", { name: locale.tutorial }));
+				const initialDialog = screen.getByRole("dialog", {
+					name: locale.initialTitle,
+				});
+				expect(initialDialog.querySelector("article")?.lang).toBe(
+					locale.initialContentLanguage,
+				);
+				fireEvent.click(
+					within(initialDialog).getByRole("button", {
+						name: locale.switchLabel,
+					}),
+				);
+				const switchedDialog = screen.getByRole("dialog", {
+					name: locale.switchedTitle,
+				});
+				expect(switchedDialog.querySelector("article")?.lang).toBe(
+					locale.switchedContentLanguage,
+				);
+				expect(document.documentElement.lang).toBe(locale.language);
+				fireEvent.click(
+					within(switchedDialog).getByRole("button", { name: locale.back }),
+				);
+				expect(screen.queryByRole("dialog")).toBeNull();
+				expect(screen.getByRole("heading", { name: pageTitle })).toBeTruthy();
+				expect(document.documentElement.lang).toBe(locale.language);
+				fireEvent.click(screen.getByRole("button", { name: locale.tutorial }));
+				const reopenedDialog = screen.getByRole("dialog", {
+					name: locale.initialTitle,
+				});
+				expect(reopenedDialog.querySelector("article")?.lang).toBe(
+					locale.initialContentLanguage,
+				);
+				expect(
+					within(reopenedDialog).getByRole("button", {
+						name: locale.switchLabel,
+					}),
+				).toBeTruthy();
+				expect(document.documentElement.lang).toBe(locale.language);
+			},
+		);
+	}
+});
+
 describe("mobile Startseite", () => {
+	it.each(["fr", "de-CH"])(
+		"behält die Oberflächensprache %s beim Öffnen und Schließen des Tutorials",
+		async (language) => {
+			await loadGuiLanguage(language);
+			const t = createGuiTranslator(language);
+			render(<App initialSettings={{ ...germanTestSettings, language }} />);
+			if (language === "fr") {
+				expect(
+					screen.getByRole("button", { name: "Nouvelle partie" }),
+				).toBeTruthy();
+				expect(
+					screen.getByRole("button", { name: "Charger une partie" }),
+				).toBeTruthy();
+			}
+			for (const key of ["home.newGame", "home.loadGame"] as const) {
+				fireEvent.click(screen.getByRole("button", { name: t(key) }));
+				expect(screen.getByRole("heading", { name: t(key) })).toBeTruthy();
+				fireEvent.click(
+					screen.getByRole("button", { name: t("common.tutorial") }),
+				);
+				const dialog = screen.getByRole("dialog", {
+					name:
+						language === "fr"
+							? "Run Your First Game"
+							: "Deine erste Partie leiten",
+				});
+				expect(document.documentElement.lang).toBe(language);
+				expect(
+					within(dialog).getByRole("button", { name: t("common.back") }),
+				).toBeTruthy();
+				fireEvent.keyDown(dialog, { key: "Escape" });
+				expect(screen.getByRole("heading", { name: t(key) })).toBeTruthy();
+				expect(document.documentElement.lang).toBe(language);
+				fireEvent.click(screen.getByRole("button", { name: t("common.back") }));
+				expect(
+					screen.getByRole("navigation", { name: t("home.mainMenu") }),
+				).toBeTruthy();
+			}
+		},
+	);
+	for (const exit of ["arrow", "system"] as const) {
+		it(`gibt den Spieltext-Cache beim Verlassen der Ladeansicht frei (${exit})`, async () => {
+			const service = new GameReadService(new MemoryGameReadStorage());
+			const release = vi.spyOn(service, "releaseGameLoadCache");
+			let systemBack: (() => void) | undefined;
+			render(
+				<BackNavigationProvider
+					applicationLifecycle={{
+						isNativePlatform: () => true,
+						addBackButtonListener: (listener) => {
+							systemBack = listener;
+							return Promise.resolve(() => {});
+						},
+						exitApplication: () => {},
+					}}
+				>
+					<App gameUseCases={asGameUseCases(service)} />
+				</BackNavigationProvider>,
+			);
+			fireEvent.click(screen.getByRole("button", { name: "Spielstand laden" }));
+			await waitFor(() => expect(systemBack).toBeDefined());
+			expect(release).not.toHaveBeenCalled();
+			if (exit === "arrow")
+				fireEvent.click(screen.getByRole("button", { name: "Zurück" }));
+			else act(() => systemBack?.());
+			expect(
+				screen.getByRole("heading", { name: "Social Deduction" }),
+			).toBeDefined();
+			expect(release).toHaveBeenCalledOnce();
+		});
+	}
 	it("fragt vor dem Beenden nach und zeigt im Testbrowser den beendeten Zustand", () => {
 		render(<App />);
 		fireEvent.click(screen.getByRole("button", { name: "App beenden" }));
@@ -464,6 +765,51 @@ describe("mobile Startseite", () => {
 		).toBeDefined();
 	});
 
+	it("meldet eine verworfene Wiederherstellung und bietet die alte ID nicht erneut an", async () => {
+		const game = createTestGame();
+		const bytes = new TextEncoder().encode(
+			JSON.stringify(createGameExportDocument(game)),
+		);
+		const candidate = {
+			category: "game",
+			recoveryKey: game.id,
+			fileName: `${game.id}.json`,
+			oldBytes: bytes,
+			newBytes: bytes,
+		} as const;
+		const listRecoveries = vi
+			.fn()
+			.mockResolvedValueOnce([candidate])
+			.mockResolvedValue([]);
+		const storage: DataFileStorage = {
+			readAllInternal: () => Promise.resolve([]),
+			readInternal: () => Promise.reject(new Error("Nicht benötigt.")),
+			listRecoveries,
+			requestRecovery: () =>
+				Promise.resolve({
+					status: "decisionRequired",
+					commandId: "stale-recovery",
+					candidate,
+				}),
+			continueInternalCommand: () => Promise.resolve("discarded"),
+		};
+		render(<App gameUseCases={asGameUseCases(new GameReadService(storage))} />);
+		fireEvent.click(screen.getByRole("button", { name: "Spielstand laden" }));
+
+		const dialog = await screen.findByRole("alertdialog", {
+			name: "Unvollständiger Speichervorgang",
+		});
+		fireEvent.click(
+			within(dialog).getByRole("button", { name: "Alte Datei behalten" }),
+		);
+
+		expect((await screen.findByRole("alert")).textContent).toContain(
+			"Der Speicherbefehl kann nicht fortgesetzt werden.",
+		);
+		expect(listRecoveries).toHaveBeenCalledTimes(2);
+		expect(screen.queryByRole("alertdialog")).toBeNull();
+	});
+
 	it("meldet eine defekte Datei erst beim Öffnen der zugehörigen Auswahl", async () => {
 		const bytes = new TextEncoder().encode('{"id":"game_broken"');
 		const storage: DataFileStorage = {
@@ -609,9 +955,11 @@ describe("mobile Startseite", () => {
 	});
 
 	it("wechselt Einstellungen und Startmenü unmittelbar auf Englisch", async () => {
+		const retainLanguage = vi.spyOn(pickerSettings, "retainPickerLanguage");
 		const user = userEvent.setup();
 		render(<App />);
 		expect(document.documentElement.lang).toBe("de");
+		expect(retainLanguage).toHaveBeenLastCalledWith("de");
 
 		fireEvent.click(screen.getByRole("button", { name: "Einstellungen" }));
 		const languageSelect = screen.getByRole("combobox", {
@@ -629,6 +977,7 @@ describe("mobile Startseite", () => {
 		await user.click(englishOption);
 
 		expect(document.documentElement.lang).toBe("en");
+		expect(retainLanguage).toHaveBeenLastCalledWith("en");
 		expect(screen.getByRole("heading", { name: "Settings" })).toBeDefined();
 		expect(screen.getByLabelText("Hide expired statuses")).toBeDefined();
 		fireEvent.click(screen.getByRole("button", { name: "Back" }));
@@ -841,6 +1190,55 @@ describe("mobile Startseite", () => {
 			"Einstellungen",
 			"App beenden",
 		]);
+	});
+
+	it.each([
+		"Neues Spiel",
+		"Spielstand laden",
+		"Szenarien verwalten",
+		"Einstellungen",
+	])("setzt den Fokus beim Öffnen und Schließen von %s", async (buttonName) => {
+		const user = userEvent.setup();
+		render(<App />);
+
+		screen.getByRole("button", { name: buttonName }).focus();
+		await user.keyboard("{Enter}");
+		expect(document.activeElement).toBe(
+			screen.getByRole("heading", { name: buttonName, level: 1 }),
+		);
+
+		screen.getByRole("button", { name: "Zurück" }).focus();
+		await user.keyboard("{Enter}");
+		expect(document.activeElement).toBe(
+			screen.getByRole("button", { name: buttonName }),
+		);
+	});
+
+	it("setzt den Fokus beim Fortsetzen eines gespeicherten Spiels und bei der Rückkehr", async () => {
+		const user = userEvent.setup();
+		render(
+			<App
+				currentGameId="game_saturday"
+				currentGameName="Standard Rule Set · Samstag"
+				gameUseCases={asGameUseCases(
+					new GameReadService(new MemoryGameReadStorage()),
+				)}
+			/>,
+		);
+
+		screen.getByRole("button", { name: /Spiel fortsetzen/ }).focus();
+		await user.keyboard("{Enter}");
+		const game = await screen.findByRole("main", {
+			name: "Aktuelles Spiel · Standard Rule Set · Samstag",
+		});
+		expect(document.activeElement).toBe(game);
+
+		await user.tab();
+		expect(document.activeElement).toBe(within(game).getByTestId("game-back"));
+		await user.keyboard("{Enter}");
+		expect(document.activeElement).toBe(
+			screen.getByRole("button", { name: /Spiel fortsetzen/ }),
+		);
 	});
 
 	it("öffnet die Szenarioverwaltung und kehrt zur Startseite zurück", () => {
@@ -1128,10 +1526,27 @@ describe("mobile Startseite", () => {
 		fireEvent.change(screen.getByLabelText("Name"), {
 			target: { value: "Villager" },
 		});
-		fireEvent.click(screen.getByRole("button", { name: "Übernehmen" }));
+		const applyButton = screen.getByRole("button", { name: "Übernehmen" });
+		applyButton.focus();
+		fireEvent.click(applyButton);
 
 		expect(screen.getByLabelText<HTMLInputElement>("Name").value).toBe(
 			"Villager 2",
+		);
+		expect(document.activeElement).toBe(
+			screen.getByRole("button", { name: "Übernehmen" }),
+		);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Detailansicht schließen" }),
+		);
+		expect(document.activeElement).toBe(
+			screen.getByRole("button", { name: /^Villager 2/ }),
+		);
+		screen.getByTestId("scenario-detail-back").focus();
+		fireEvent.click(screen.getByTestId("scenario-detail-back"));
+		fireEvent.click(screen.getByRole("button", { name: "Abbrechen" }));
+		expect(document.activeElement).toBe(
+			screen.getByTestId("scenario-detail-back"),
 		);
 	});
 
@@ -1382,7 +1797,9 @@ describe("mobile Startseite", () => {
 
 		fireEvent.click(screen.getAllByRole("button", { name: "Zurück" })[0]);
 		fireEvent.click(
-			screen.getByRole("button", { name: "Spiel ohne speichern beenden" }),
+			screen.getByRole("button", {
+				name: "Ungespeicherte Änderungen verwerfen",
+			}),
 		);
 		fireEvent.click(screen.getByRole("button", { name: "Neues Spiel" }));
 		await screen.findByRole("option", { name: "Testvorlage" });
@@ -1401,10 +1818,14 @@ describe("mobile Startseite", () => {
 			target: { value: "Mein vorbereitetes Spiel" },
 		});
 		fireEvent.click(screen.getByRole("button", { name: "Spiel vorbereiten" }));
-		expect(
-			await screen.findByRole("heading", { name: "Spiel vorbereiten" }),
-		).toBeDefined();
+		const preparationTitle = await screen.findByRole("heading", {
+			name: "Spiel vorbereiten",
+		});
+		expect(document.activeElement).toBe(preparationTitle);
 		fireEvent.click(screen.getByRole("button", { name: /Zur.ck/ }));
+		expect(document.activeElement).toBe(
+			screen.getByRole("button", { name: "Spiel vorbereiten" }),
+		);
 		expect(screen.getByRole("heading", { name: "Neues Spiel" })).toBeDefined();
 		expect(screen.getByLabelText<HTMLInputElement>("Spielname").value).toBe(
 			"Mein vorbereitetes Spiel",
@@ -1436,9 +1857,9 @@ describe("mobile Startseite", () => {
 				name: /Zufällige Rollen zufällig verteilen/,
 			}),
 		);
-		expect(
-			screen.getByRole("heading", { name: "Teamverteilung" }),
-		).toBeDefined();
+		expect(screen.getByRole("heading", { name: "Teamverteilung" })).toBe(
+			document.activeElement,
+		);
 		expect(
 			screen.getByText(
 				(_, element) =>
@@ -1451,14 +1872,19 @@ describe("mobile Startseite", () => {
 		expect((distributeButton as HTMLButtonElement).disabled).toBe(true);
 		expect(distributeButton.classList.contains("button-disabled")).toBe(true);
 		fireEvent.click(screen.getByRole("button", { name: "Zurück" }));
+		expect(document.activeElement).toBe(
+			screen.getByRole("button", {
+				name: /Zufällige Rollen zufällig verteilen/,
+			}),
+		);
 		fireEvent.click(
 			screen.getByRole("button", {
 				name: /Ausgewählte Rollen zufällig verteilen/,
 			}),
 		);
-		expect(
-			screen.getByRole("heading", { name: "Rollenauswahl" }),
-		).toBeDefined();
+		expect(screen.getByRole("heading", { name: "Rollenauswahl" })).toBe(
+			document.activeElement,
+		);
 		const firstIncrease = screen.getAllByRole("button", { name: /erhöhen/ })[0];
 		fireEvent.click(firstIncrease);
 		fireEvent.click(firstIncrease);
@@ -1474,7 +1900,9 @@ describe("mobile Startseite", () => {
 		expect(screen.getByRole("group", { name: "Sitzordnung" })).toBeDefined();
 		fireEvent.click(screen.getAllByRole("button", { name: "Zurück" })[0]);
 		fireEvent.click(
-			screen.getByRole("button", { name: "Spiel ohne speichern beenden" }),
+			screen.getByRole("button", {
+				name: "Ungespeicherte Änderungen verwerfen",
+			}),
 		);
 		fireEvent.click(screen.getByRole("button", { name: "Neues Spiel" }));
 		fireEvent.click(screen.getByRole("button", { name: "Zurück" }));
@@ -1483,56 +1911,273 @@ describe("mobile Startseite", () => {
 		).toBeDefined();
 	});
 
-	it("aktiviert Spiel fortsetzen nach dem ersten Speichern und Beenden", async () => {
-		const storage = new EmptyWritableGameStorage();
-		const gameReadService = new GameReadService(storage);
-		const libraryUseCases = createTestLibraryUseCases(
-			new MemoryLibraryReadStorage(),
-		);
+	it("aktualisiert die Statusmeldung beim Phasenwechsel und behält den Fokus", async () => {
+		const user = userEvent.setup();
 		render(
 			<App
-				gameUseCases={asGameUseCases(gameReadService)}
-				libraryUseCases={libraryUseCases}
+				gameUseCases={asGameUseCases(
+					new GameReadService(new EmptyWritableGameStorage()),
+				)}
+				libraryUseCases={createTestLibraryUseCases(
+					new MemoryLibraryReadStorage(),
+				)}
 			/>,
 		);
 
-		const continueButton = screen.getByRole<HTMLButtonElement>("button", {
-			name: /Spiel fortsetzen/,
-		});
-		await waitFor(() => expect(continueButton.disabled).toBe(true));
-
-		fireEvent.click(screen.getByRole("button", { name: "Neues Spiel" }));
+		await user.click(screen.getByRole("button", { name: "Neues Spiel" }));
 		await screen.findByRole("option", { name: "Test Rules" });
-		fireEvent.change(screen.getByLabelText("Spielerzahl"), {
-			target: { value: "2" },
-		});
-		fireEvent.change(screen.getByLabelText("Spielname"), {
-			target: { value: "Erster Spielstand" },
-		});
-		fireEvent.click(screen.getByRole("button", { name: "Spiel vorbereiten" }));
-		await screen.findByRole("heading", { name: "Spiel vorbereiten" });
-		fireEvent.click(
-			screen.getByRole("button", { name: /Rollen manuell verteilen/ }),
+		await user.click(screen.getByRole("button", { name: "Spiel vorbereiten" }));
+		await user.click(
+			await screen.findByRole("button", { name: /Rollen manuell verteilen/ }),
 		);
-		await screen.findByRole("group", { name: "Sitzordnung" });
-
-		fireEvent.click(screen.getAllByRole("button", { name: "Zurück" })[0]);
-		fireEvent.click(
-			screen.getByRole("button", { name: "Spiel speichern & beenden" }),
+		const controls = within(
+			screen.getByRole("navigation", { name: "Spielablauf" }),
 		);
+		const status = controls.getByRole("status");
+		expect(status.textContent).toBe("Setup");
 
-		const enabledContinueButton = await screen.findByRole<HTMLButtonElement>(
-			"button",
-			{ name: /Spiel fortsetzen/ },
-		);
-		await waitFor(() => expect(enabledContinueButton.disabled).toBe(false));
-		fireEvent.click(enabledContinueButton);
+		const next = controls.getByRole("button", { name: "Weiter" });
+		next.focus();
+		await user.keyboard("{Enter}");
+		expect(controls.getByRole("status")).toBe(status);
+		expect(status.textContent).toBe("Nacht 1");
+		expect(document.activeElement).toBe(next);
+		await user.keyboard("{Enter}");
+		expect(status.textContent).toBe("Tag 1");
 
-		expect(
-			await screen.findByRole("heading", { name: "Erster Spielstand" }),
-		).toBeDefined();
-		expect(storage.readGameIds).toContain("game_erster_spielstand");
+		const back = controls.getByRole("button", { name: "Zurück" });
+		back.focus();
+		await user.keyboard("{Enter}");
+		expect(status.textContent).toBe("Nacht 1");
+		expect(document.activeElement).toBe(back);
+		await user.keyboard("{Enter}");
+		expect(status.textContent).toBe("Setup");
+		expect(document.activeElement).toBe(back);
 	});
+
+	it.each([false, true])(
+		"aktiviert Spiel fortsetzen nach dem Speichern und Beenden (Fokus verschoben: %s)",
+		async (focusMoved) => {
+			const storage = new EmptyWritableGameStorage();
+			const gameReadService = new GameReadService(storage);
+			const finishSave = deferred<void>();
+			const saveLoadedGame =
+				gameReadService.saveLoadedGame.bind(gameReadService);
+			vi.spyOn(gameReadService, "saveLoadedGame").mockImplementationOnce(
+				async () => {
+					await finishSave.promise;
+					return saveLoadedGame();
+				},
+			);
+			const libraryUseCases = createTestLibraryUseCases(
+				new MemoryLibraryReadStorage(),
+			);
+			render(
+				<>
+					<App
+						gameUseCases={asGameUseCases(gameReadService)}
+						libraryUseCases={libraryUseCases}
+					/>
+					<button type="button">Weitere Aktion</button>
+				</>,
+			);
+
+			const continueButton = screen.getByRole<HTMLButtonElement>("button", {
+				name: /Spiel fortsetzen/,
+			});
+			await waitFor(() => expect(continueButton.disabled).toBe(true));
+
+			fireEvent.click(screen.getByRole("button", { name: "Neues Spiel" }));
+			await screen.findByRole("option", { name: "Test Rules" });
+			fireEvent.change(screen.getByLabelText("Spielerzahl"), {
+				target: { value: "2" },
+			});
+			fireEvent.change(screen.getByLabelText("Spielname"), {
+				target: { value: "Erster Spielstand" },
+			});
+			fireEvent.click(
+				screen.getByRole("button", { name: "Spiel vorbereiten" }),
+			);
+			await screen.findByRole("heading", { name: "Spiel vorbereiten" });
+			fireEvent.click(
+				screen.getByRole("button", { name: /Rollen manuell verteilen/ }),
+			);
+			await screen.findByRole("group", { name: "Sitzordnung" });
+
+			fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
+			fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
+			fireEvent.click(screen.getAllByRole("button", { name: "Zurück" })[0]);
+			fireEvent.click(
+				screen.getByRole("button", { name: "Spiel speichern & beenden" }),
+			);
+
+			expect(document.activeElement).toBe(
+				screen.getByRole("heading", { name: "Social Deduction" }),
+			);
+			const otherButton = screen.getByRole("button", {
+				name: "Weitere Aktion",
+			});
+			if (focusMoved) otherButton.focus();
+			finishSave.resolve();
+			const enabledContinueButton = await screen.findByRole<HTMLButtonElement>(
+				"button",
+				{ name: /Spiel fortsetzen/ },
+			);
+			await waitFor(() => expect(enabledContinueButton.disabled).toBe(false));
+			expect(screen.getByRole("status").textContent).toBe(
+				"Änderungen gespeichert.",
+			);
+			await waitFor(() =>
+				expect(document.activeElement).toBe(
+					focusMoved ? otherButton : enabledContinueButton,
+				),
+			);
+			fireEvent.click(enabledContinueButton);
+
+			expect(
+				await screen.findByRole("heading", { name: "Erster Spielstand" }),
+			).toBeDefined();
+			expect(storage.readGameIds).toContain("game_erster_spielstand");
+
+			fireEvent.click(screen.getByTestId("game-back"));
+			expect(screen.getByRole("status").textContent).toBe("");
+			fireEvent.click(screen.getByRole("button", { name: "Spielstand laden" }));
+			fireEvent.click(
+				await screen.findByRole("button", { name: /^Erster Spielstand/ }),
+			);
+			const gameScreen = await screen.findByRole("main", {
+				name: /Erster Spielstand/,
+				description: "Tag 1",
+			});
+			expect(document.activeElement).toBe(gameScreen);
+		},
+	);
+
+	it.each(["retry", "back", "discard"] as const)(
+		"kehrt beim Speichern sofort ins Hauptmenü zurück und löst den Schreibfehler auf (%s)",
+		async (action) => {
+			const storage = new EmptyWritableGameStorage();
+			const queue = new InternalStorageCommandQueue();
+			const write = storage.writeInternal.bind(storage);
+			const finishFirstAttempt = deferred<void>();
+			let interrupt = false;
+			const gameReadService = new GameReadService(
+				Object.assign(storage, {
+					writeInternal: (file: DataFileReference, bytes: Uint8Array) =>
+						queue.enqueue({
+							key: file.fileName,
+							execute: async () => {
+								if (interrupt) {
+									interrupt = false;
+									await finishFirstAttempt.promise;
+									throw new RecoverableStorageWriteError(
+										"Datenträger voll",
+										undefined,
+										"diskFull",
+										file,
+									);
+								}
+								await write(file, bytes);
+							},
+							recover: () => Promise.resolve(),
+						}),
+					continueInternalCommand: async (
+						id: string,
+						decision: "retry" | "cancel",
+					) =>
+						(await queue.continue(id, decision))
+							? ("completed" as const)
+							: ("discarded" as const),
+				}),
+			);
+			gameReadService.setPreparedGame(createTestGame());
+			const original = await gameReadService.saveLoadedGame();
+			gameReadService.clearLoadedGame();
+			let systemBack: (() => void) | undefined;
+			render(
+				<BackNavigationProvider
+					applicationLifecycle={{
+						isNativePlatform: () => true,
+						addBackButtonListener: (listener) => {
+							systemBack = listener;
+							return Promise.resolve(() => {});
+						},
+						exitApplication: () => {},
+					}}
+				>
+					<App gameUseCases={asGameUseCases(gameReadService)} />
+				</BackNavigationProvider>,
+			);
+			await waitFor(() =>
+				expect(
+					screen.getByTestId<HTMLButtonElement>("home-continue").disabled,
+				).toBe(false),
+			);
+			fireEvent.click(screen.getByTestId("home-continue"));
+			await screen.findByTestId("game-back");
+			fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
+			const editedTime = gameReadService.getLoadedGame()?.document.time;
+			expect(editedTime).not.toEqual(original.document.time);
+			interrupt = true;
+			fireEvent.click(screen.getByTestId("game-back"));
+			fireEvent.click(
+				screen.getByRole("button", { name: "Spiel speichern & beenden" }),
+			);
+
+			expect(
+				screen.getByRole("heading", { name: "Social Deduction" }),
+			).toBeDefined();
+			expect(screen.queryByTestId("game-back")).toBeNull();
+			expect(screen.getByRole("status").textContent).toBe("Wird gespeichert …");
+			expect(gameReadService.getLoadedGame()?.document.time).toEqual(
+				editedTime,
+			);
+			for (const id of ["home-continue", "home-loadGame", "home-newGame"])
+				expect(screen.getByTestId<HTMLButtonElement>(id).disabled).toBe(true);
+
+			finishFirstAttempt.resolve();
+			const dialog = await screen.findByRole("alertdialog", {
+				name: "Datei konnte nicht gespeichert werden.",
+			});
+			const buttons = within(dialog).getAllByRole("button");
+			expect(buttons.map((button) => button.textContent)).toEqual([
+				"Erneut versuchen",
+				"Zurück zum Spiel",
+				"Ungespeicherte Änderungen verwerfen",
+			]);
+			if (action === "back") {
+				expect(systemBack).toBeDefined();
+				act(() => systemBack?.());
+				await screen.findByTestId("game-back");
+				expect(gameReadService.isLoadedGameDirty()).toBe(true);
+				expect(gameReadService.getLoadedGame()?.document.time).toEqual(
+					editedTime,
+				);
+				return;
+			}
+			fireEvent.click(buttons[action === "retry" ? 0 : 2]);
+			await waitFor(() =>
+				expect(
+					screen.getByTestId<HTMLButtonElement>("home-continue").disabled,
+				).toBe(false),
+			);
+			expect(
+				screen.getByTestId<HTMLButtonElement>("home-loadGame").disabled,
+			).toBe(false);
+			expect(gameReadService.getLoadedGame()).toBeUndefined();
+			if (action === "retry")
+				await waitFor(() =>
+					expect(document.activeElement).toBe(
+						screen.getByTestId("home-continue"),
+					),
+				);
+			fireEvent.click(screen.getByTestId("home-continue"));
+			await screen.findByTestId("game-back");
+			expect(gameReadService.getLoadedGame()?.document.time).toEqual(
+				action === "retry" ? editedTime : original.document.time,
+			);
+		},
+	);
 
 	it("liest beim Klick einen Spielstand über Domain und Storage", async () => {
 		const storage = new MemoryGameReadStorage();
@@ -1628,13 +2273,17 @@ describe("mobile Startseite", () => {
 		expect(
 			screen.getByRole("heading", { name: "Standard Rule Set · Samstag" }),
 		).toBeDefined();
-		const firstSeat = screen.getByRole("button", { name: "Sitzplatz 1" });
+		const firstSeat = screen.getByRole("button", {
+			name: /(?:^|, )Sitzplatz 1$/,
+		});
 		expect(firstSeat.classList.contains("seat-button--draggable")).toBe(false);
 		fireEvent.click(
 			screen.getByRole("button", { name: "Sitzordnung entsperren" }),
 		);
 		expect(firstSeat.classList.contains("seat-button--draggable")).toBe(true);
-		const thirdSeat = screen.getByRole("button", { name: "Sitzplatz 3" });
+		const thirdSeat = screen.getByRole("button", {
+			name: /(?:^|, )Sitzplatz 3$/,
+		});
 		Object.defineProperty(firstSeat, "setPointerCapture", {
 			configurable: true,
 			value: vi.fn(),
@@ -1730,7 +2379,9 @@ describe("mobile Startseite", () => {
 		const readsBeforeContinue = storage.readGameIds.length;
 		fireEvent.click(screen.getAllByRole("button", { name: "Zurück" })[0]);
 		fireEvent.click(
-			screen.getByRole("button", { name: "Spiel ohne speichern beenden" }),
+			screen.getByRole("button", {
+				name: "Ungespeicherte Änderungen verwerfen",
+			}),
 		);
 		fireEvent.click(screen.getByRole("button", { name: /Spiel fortsetzen/ }));
 		expect(
@@ -1738,7 +2389,7 @@ describe("mobile Startseite", () => {
 				name: "Standard Rule Set · Samstag",
 			}),
 		).toBeDefined();
-		expect(storage.readGameIds).toHaveLength(readsBeforeContinue);
+		expect(storage.readGameIds).toHaveLength(readsBeforeContinue + 1);
 		const continuedDocument = gameReadService.getLoadedGame()?.document as {
 			seatOrder: string[];
 		};
@@ -1747,7 +2398,7 @@ describe("mobile Startseite", () => {
 			"p_1",
 			"p_2",
 		]);
-		expect(storage.readGameIds).toEqual(["game_saturday"]);
+		expect(storage.readGameIds).toEqual(["game_saturday", "game_saturday"]);
 	});
 
 	it("öffnet Spiele gemäß dem Standard für die Sitzordnung", async () => {
@@ -1804,6 +2455,7 @@ describe("mobile Startseite", () => {
 		const gameHeading = await screen.findByRole("heading", {
 			name: "Editorspiel",
 		});
+		const baseline = structuredClone(gameReadService.getLoadedGame()?.document);
 		const gameScreenLayer = gameHeading.closest(".game-screen-layer");
 		expect(gameScreenLayer).not.toBeNull();
 		fireEvent.click(screen.getByRole("button", { name: "Spielmenü öffnen" }));
@@ -1819,15 +2471,42 @@ describe("mobile Startseite", () => {
 		if (!editorOverlay) throw new Error("Editor-Overlay fehlt.");
 		const editor = within(editorOverlay);
 		expect(editor.getByText("Aktuelles Spiel")).toBeDefined();
-		expect(
-			editor.getByRole("button", { name: "Spieler" }).hasAttribute("disabled"),
-		).toBe(false);
 		fireEvent.click(editor.getByRole("button", { name: /^Good/ }));
 		fireEvent.change(editor.getByLabelText("Name"), {
-			target: { value: "Helden" },
+			target: { value: "Nicht übernehmen" },
 		});
 		fireEvent.click(editor.getByRole("button", { name: "Übernehmen" }));
-		fireEvent.click(editor.getByRole("button", { name: "Änderung speichern" }));
+		const editorFooter = editorOverlay.querySelector("footer");
+		if (!editorFooter) throw new Error("Editoraktionen fehlen.");
+		fireEvent.click(
+			within(editorFooter).getByRole("button", { name: "Abbrechen" }),
+		);
+		expect(gameReadService.getLoadedGame()?.document).toEqual(baseline);
+		expect(gameReadService.isLoadedGameDirty()).toBe(false);
+		expect(gameScreenLayer?.hasAttribute("inert")).toBe(false);
+		expect(screen.getByRole("heading", { name: "Editorspiel" })).toBeDefined();
+		fireEvent.click(screen.getByRole("button", { name: "Spielmenü öffnen" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Teams, Rollen, Zustände verwalten" }),
+		);
+		const reopenedOverlay =
+			document.querySelector<HTMLElement>(".editor-over-game");
+		if (!reopenedOverlay) throw new Error("Erneut geöffneter Editor fehlt.");
+		const reopenedEditor = within(reopenedOverlay);
+		expect(reopenedEditor.queryByText("Nicht übernehmen")).toBeNull();
+		expect(
+			reopenedEditor
+				.getByRole("button", { name: "Spieler" })
+				.hasAttribute("disabled"),
+		).toBe(false);
+		fireEvent.click(reopenedEditor.getByRole("button", { name: /^Good/ }));
+		fireEvent.change(reopenedEditor.getByLabelText("Name"), {
+			target: { value: "Helden" },
+		});
+		fireEvent.click(reopenedEditor.getByRole("button", { name: "Übernehmen" }));
+		fireEvent.click(
+			reopenedEditor.getByRole("button", { name: "Änderung speichern" }),
+		);
 
 		expect(
 			await screen.findByRole("heading", { name: "Editorspiel" }),
@@ -2253,6 +2932,13 @@ describe("Szenarioverwaltung", () => {
 		fireEvent.click(submitRename);
 		await waitFor(() =>
 			expect(scenarioManagementService.renameScenario).toHaveBeenCalledOnce(),
+		);
+		await waitFor(() =>
+			expect(document.activeElement).toBe(
+				screen.getByRole("button", {
+					name: "Weitere Aktionen für Neue Vorlage",
+				}),
+			),
 		);
 
 		fireEvent.click(

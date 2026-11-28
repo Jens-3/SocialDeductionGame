@@ -1,0 +1,274 @@
+{
+	"0BSD": {
+		"variables": [
+			{
+				"name": "copyrightNotice",
+				"kind": "copyright",
+				"reference": "Copyright (C) YEAR by AUTHOR EMAIL",
+				"approvedHolders": ["Microsoft Corporation."],
+				"allowedSuffixes": [""]
+			}
+		]
+	},
+	"Apache-2.0": {
+		"variables": []
+	},
+	"BSD-1-Clause": {
+		"variables": [
+			{
+				"name": "copyrightNotice",
+				"kind": "copyright",
+				"reference": "Copyright (c) <year> <owner>. All rights reserved.",
+				"approvedHolders": [],
+				"allowedSuffixes": [" All rights reserved."]
+			},
+			{
+				"name": "clause1Marker",
+				"kind": "alternatives",
+				"reference": "1. Redistributions of source code",
+				"values": [
+					"1. Redistributions of source code",
+					"* Redistributions of source code",
+					"- Redistributions of source code",
+					"Redistributions of source code"
+				]
+			}
+		]
+	},
+	"BSD-2-Clause": {
+		"variables": [
+			{
+				"name": "copyrightNotice",
+				"kind": "copyright",
+				"reference": "Copyright (c) <year> <owner>",
+				"approvedHolders": [],
+				"allowedSuffixes": [""]
+			},
+			{
+				"name": "clause1Marker",
+				"kind": "alternatives",
+				"reference": "1. Redistributions of source code",
+				"values": [
+					"1. Redistributions of source code",
+					"* Redistributions of source code",
+					"- Redistributions of source code",
+					"Redistributions of source code"
+				]
+			},
+			{
+				"name": "clause2Marker",
+				"kind": "alternatives",
+				"reference": "2. Redistributions in binary form",
+				"values": [
+					"2. Redistributions in binary form",
+					"* Redistributions in binary form",
+					"- Redistributions in binary form",
+					"Redistributions in binary form"
+				]
+			}
+		]
+	},
+	"BSD-3-Clause": {
+		"variables": [
+			{
+				"name": "copyrightNotice",
+				"kind": "copyright",
+				"reference": "Copyright (c) <year> <owner>.",
+				"approvedHolders": [],
+				"allowedSuffixes": ["."]
+			},
+			{
+				"name": "endorsementHolder",
+				"kind": "organization",
+				"reference": "the copyright holder",
+				"approvedNames": ["the copyright holder"]
+			},
+			{
+				"name": "clause1Marker",
+				"kind": "alternatives",
+				"reference": "1. Redistributions of source code",
+				"values": [
+					"1. Redistributions of source code",
+					"* Redistributions of source code",
+					"- Redistributions of source code",
+					"Redistributions of source code"
+				]
+			},
+			{
+				"name": "clause2Marker",
+				"kind": "alternatives",
+				"reference": "2. Redistributions in binary form",
+				"values": [
+					"2. Redistributions in binary form",
+					"* Redistributions in binary form",
+					"- Redistributions in binary form",
+					"Redistributions in binary form"
+				]
+			},
+			{
+				"name": "clause3Marker",
+				"kind": "alternatives",
+				"reference": "3. Neither the name",
+				"values": [
+					"3. Neither the name",
+					"* Neither the name",
+					"- Neither the name",
+					"Neither the name"
+				]
+			}
+		]
+	},
+	"BSD-4-Clause": {
+		"variables": [
+			{
+				"name": "copyrightNotice",
+				"kind": "copyright",
+				"reference": "Copyright (c) <year> <owner>. All rights reserved.",
+				"approvedHolders": [],
+				"allowedSuffixes": [" All rights reserved."]
+			},
+			{
+				"name": "advertisingOrganization",
+				"kind": "organization",
+				"reference": "the organization",
+				"approvedNames": ["the organization"]
+			},
+			{
+				"name": "endorsementHolder",
+				"kind": "organization",
+				"reference": "the copyright holder",
+				"approvedNames": ["the copyright holder"]
+			},
+			{
+				"name": "disclaimerHolder",
+				"kind": "organization",
+				"reference": "COPYRIGHT HOLDER",
+				"approvedNames": ["COPYRIGHT HOLDER"]
+			},
+			{
+				"name": "clause1Marker",
+				"kind": "alternatives",
+				"reference": "1. Redistributions of source code",
+				"values": [
+					"1. Redistributions of source code",
+					"* Redistributions of source code",
+					"- Redistributions of source code",
+					"Redistributions of source code"
+				]
+			},
+			{
+				"name": "clause2Marker",
+				"kind": "alternatives",
+				"reference": "2. Redistributions in binary form",
+				"values": [
+					"2. Redistributions in binary form",
+					"* Redistributions in binary form",
+					"- Redistributions in binary form",
+					"Redistributions in binary form"
+				]
+			},
+			{
+				"name": "clause3Marker",
+				"kind": "alternatives",
+				"reference": "3. All advertising materials",
+				"values": [
+					"3. All advertising materials",
+					"* All advertising materials",
+					"- All advertising materials",
+					"All advertising materials"
+				]
+			},
+			{
+				"name": "clause4Marker",
+				"kind": "alternatives",
+				"reference": "4. Neither the name",
+				"values": [
+					"4. Neither the name",
+					"* Neither the name",
+					"- Neither the name",
+					"Neither the name"
+				]
+			}
+		]
+	},
+	"CC0-1.0": {
+		"variables": []
+	},
+	"ISC": {
+		"variables": [
+			{
+				"name": "copyrightNotice",
+				"kind": "copyright",
+				"reference": "Copyright <year> <owner>",
+				"approvedHolders": [],
+				"allowedSuffixes": [""]
+			}
+		],
+		"optionalTitle": "ISC License"
+	},
+	"MIT": {
+		"variables": [
+			{
+				"name": "copyrightNotice",
+				"kind": "copyright",
+				"reference": "Copyright (c) <year> <copyright holders>",
+				"approvedHolders": [
+					"Miles Johnson",
+					"Drifty Co.",
+					"The keep-awake developers.",
+					"Vlad Shilov <omgovich@ya.ru>",
+					"ealush",
+					"Meta Platforms, Inc. and affiliates.",
+					"Ionic",
+					"Google LLC",
+					"http://github.com/yf-hk/transliteration"
+				],
+				"allowedSuffixes": [""]
+			},
+			{
+				"name": "quotedSoftware",
+				"kind": "alternatives",
+				"reference": "\"Software\"",
+				"values": ["\"Software\"", "Software"]
+			},
+			{
+				"name": "quotedAsIs",
+				"kind": "alternatives",
+				"reference": "\"AS IS\"",
+				"values": ["\"AS IS\"", "AS IS"]
+			},
+			{
+				"name": "andOr",
+				"kind": "alternatives",
+				"reference": "and/or",
+				"values": ["and/or", "andor"]
+			},
+			{
+				"name": "conditionsColon",
+				"kind": "alternatives",
+				"reference": "following conditions:",
+				"values": ["following conditions:", "following conditions"]
+			}
+		],
+		"optionalTitle": "MIT License",
+		"copyrightFirstHeader": {
+			"title": "MIT License",
+			"optionalUrls": ["https://ionic.io"]
+		}
+	},
+	"MIT-0": {
+		"variables": [
+			{
+				"name": "copyrightNotice",
+				"kind": "copyright",
+				"reference": "Copyright <YEAR> <COPYRIGHT HOLDER>",
+				"approvedHolders": [],
+				"allowedSuffixes": [""]
+			}
+		],
+		"optionalTitle": "MIT No Attribution"
+	},
+	"Unlicense": {
+		"variables": []
+	}
+}

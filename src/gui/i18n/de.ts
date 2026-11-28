@@ -1,5 +1,16 @@
 export const germanGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Sanfte Musik bei Tag und Nacht und kurze Klänge beim Phasenwechsel.",
+	"audio.music": "Hintergrundmusik",
+	"audio.effects": "Soundeffekte",
+	"audio.volume": "Lautstärke",
+	"audio.musicVolume": "Musiklautstärke",
+	"audio.effectsVolume": "Effektlautstärke",
+	"audio.start": "Audio starten",
+	"audio.unavailable": "Audio ist auf diesem Gerät nicht verfügbar.",
 	"common.back": "Zurück",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Abbrechen",
 	"common.close": "Schließen",
 	"common.later": "Später",
@@ -29,6 +40,43 @@ export const germanGuiMessages = {
 	"common.retry": "Erneut versuchen",
 	"common.yes": "Ja",
 	"common.no": "Nein",
+
+	"emoji.search": "Emojis suchen",
+	"emoji.search_label": "Emoji-Suche",
+	"emoji.pick": "Emoji auswählen",
+	"emoji.no_results": "Keine passenden Emojis gefunden.",
+	"emoji.clear_search": "Suchfeld leeren",
+	"emoji.results": {
+		plural: {
+			one: "{count} Suchergebnis",
+			other: "{count} Suchergebnisse",
+		},
+	},
+	"emoji.category_navigation": "Emoji-Kategorien",
+	"emoji.reactions": "Emoji-Reaktionen",
+	"emoji.expand_reactions": "Alle Emojis anzeigen",
+	"emoji.loading": "Emoji-Auswahl wird geladen …",
+	"emoji.loading_error": "Die Emoji-Auswahl konnte nicht geladen werden.",
+	"emoji.retry_loading": "Laden wiederholen",
+	"emoji.skinTone.neutral": "Hautfarbe: neutral",
+	"emoji.skinTone.light": "Hautfarbe: hell",
+	"emoji.skinTone.mediumLight": "Hautfarbe: mittelhell",
+	"emoji.skinTone.medium": "Hautfarbe: mittel",
+	"emoji.skinTone.mediumDark": "Hautfarbe: mitteldunkel",
+	"emoji.skinTone.dark": "Hautfarbe: dunkel",
+
+	"emoji.category.smileys_people": "Menschen & Körper",
+	"emoji.category.animals_nature": "Tiere & Natur",
+	"emoji.category.food_drink": "Essen & Trinken",
+	"emoji.category.travel_places": "Reisen & Orte",
+	"emoji.category.activities": "Aktivitäten",
+	"emoji.category.objects": "Gegenstände",
+	"emoji.category.symbols": "Symbole",
+	"emoji.category.flags": "Flaggen",
+	"emoji.category.suggested": "Häufig verwendet",
+	"emoji.category.custom": "Benutzerdefinierte Emojis",
+	"emoji.category.suggested_recent": "Zuletzt verwendet",
+	"emoji.category.preview_mood": "Wie ist deine Stimmung?",
 
 	"home.eyebrow": "Spielleitung",
 	"home.mainMenu": "Hauptmenü",
@@ -76,6 +124,8 @@ export const germanGuiMessages = {
 	"loadGame.existingFile": "Bisherige Datei",
 	"loadGame.importedFile": "Importierte Datei",
 	"loadGame.overwriteExisting": "Bisherige Datei überschreiben",
+	"loadGame.renameToAvailableName": "Unter freiem Namen umbenennen",
+	"loadGame.duplicateToAvailableName": "Unter freiem Namen duplizieren",
 	"loadGame.players": {
 		plural: {
 			one: "{count} Spieler",
@@ -102,8 +152,19 @@ export const germanGuiMessages = {
 	"scenarios.create": "Erstellen",
 	"scenarios.newRuleSet": "Neues Regelwerk",
 	"scenarios.invalidRuleSet": "Ungültiges Regelwerk",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} Teams · {roles} Rollen",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} Team",
+			other: "{count} Teams",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} Rolle",
+			other: "{count} Rollen",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} Platz · {ruleSet}",
@@ -436,7 +497,7 @@ export const germanGuiMessages = {
 	"game.seatActionCancel": "Abbruch",
 	"game.unsavedTitle": "Spiel noch nicht gespeichert.",
 	"game.saveAndExit": "Spiel speichern & beenden",
-	"game.exitWithoutSaving": "Spiel ohne speichern beenden",
+	"game.exitWithoutSaving": "Ungespeicherte Änderungen verwerfen",
 	"game.saveFailedTitle": "Datei konnte nicht gespeichert werden.",
 	"game.targetExists": "Unter diesem Namen existiert bereits eine Datei.",
 	"game.saveRecoveryQuestion":
@@ -647,7 +708,14 @@ export const germanGuiMessages = {
 	"scenarioEditor.editDetails": "Details bearbeiten",
 	"scenarioEditor.closeDetails": "Detailansicht schließen",
 	"scenarioEditor.displayName": "DisplayName ({language})",
+	"scenarioEditor.order": "Reihenfolge",
 	"scenarioEditor.teamOrder": "Team-Reihenfolge",
+	"scenarioEditor.targetCount": "Anzahl Ziele",
+	"scenarioEditor.killTargetCount": "Anzahl Ziele für Kill",
+	"scenarioEditor.resurrectTargetCount": "Anzahl Ziele für Heilung",
+	"game.night.targetNumber": "Ziel {number}",
+	"game.night.noTarget": "Kein Ziel",
+	"game.night.zeroTargets": "Diese Fähigkeit hat 0 Ziele.",
 	"scenarioEditor.defaultDuration": "Standarddauer in Nächten (0 = unendlich)",
 	"scenarioEditor.team": "Team",
 	"scenarioEditor.firstNightOrder": "Reihenfolge in 1. Nacht",

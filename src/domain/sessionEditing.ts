@@ -56,7 +56,9 @@ export type CreateRoleParams = {
 	isUnique?: boolean;
 	unicodeEscaped?: string;
 	kills_someone?: boolean;
+	killTargetCount?: number;
 	resurrect_someone?: boolean;
+	resurrectTargetCount?: number;
 	apply_status_effect?: string[];
 };
 
@@ -71,7 +73,9 @@ export type EditRoleParams = {
 	isUnique?: boolean;
 	unicodeEscaped?: string | null;
 	kills_someone?: boolean | null;
+	killTargetCount?: number;
 	resurrect_someone?: boolean | null;
+	resurrectTargetCount?: number;
 	apply_status_effect?: string[] | null;
 };
 
@@ -366,7 +370,9 @@ export function createRole(
 		isUnique: params.isUnique ?? false,
 		unicodeEscaped: params.unicodeEscaped,
 		kills_someone: params.kills_someone,
+		killTargetCount: params.killTargetCount,
 		resurrect_someone: params.resurrect_someone,
+		resurrectTargetCount: params.resurrectTargetCount,
 		apply_status_effect: params.apply_status_effect,
 	});
 
@@ -444,6 +450,9 @@ export function editRole(
 				: params.unicodeEscaped !== undefined
 					? params.unicodeEscaped
 					: existingRole.unicodeEscaped,
+		killTargetCount: params.killTargetCount ?? existingRole.killTargetCount,
+		resurrectTargetCount:
+			params.resurrectTargetCount ?? existingRole.resurrectTargetCount,
 		kills_someone:
 			params.kills_someone === null
 				? undefined

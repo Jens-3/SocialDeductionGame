@@ -1,3 +1,4 @@
+import { repairAbilityTargetCount } from "../domain/abilityTargetCount";
 import type { GamePlayerDraft } from "../domain/gameDraft";
 import type { GameState } from "../domain/gameFactory";
 import { getDisplayName } from "../domain/localizedNames";
@@ -102,6 +103,7 @@ export type NightListEntry = {
 };
 
 export type NightAbilityOption = {
+	targetCount: number;
 	key: string;
 	action: "kill" | "resurrect" | "apply_status";
 	statusId?: string;
@@ -190,11 +192,15 @@ export function createNightListPresentation(
 				abilityOptions.push({
 					key: "kill",
 					action: "kill",
+					targetCount: repairAbilityTargetCount(actualRole.killTargetCount),
 				});
 			if (actualRole?.resurrect_someone === true)
 				abilityOptions.push({
 					key: "resurrect",
 					action: "resurrect",
+					targetCount: repairAbilityTargetCount(
+						actualRole.resurrectTargetCount,
+					),
 				});
 			for (const statusId of readArray(actualRole?.apply_status_effect)
 				.map(readText)
@@ -202,6 +208,9 @@ export function createNightListPresentation(
 				abilityOptions.push({
 					key: `status:${statusId}`,
 					action: "apply_status",
+					targetCount: repairAbilityTargetCount(
+						readRecord(statusDefinitions[statusId])?.targetCount,
+					),
 					statusId,
 					statusName:
 						readDisplayName(
@@ -453,14 +462,33 @@ export function createGameSeatSymbols(
 	document: GameState,
 	options: GameSeatEditorOptions = {},
 ): string[] {
+	return createGameSeatPresentation(document, "de", options).map(
+		(seat) => seat.symbol,
+	);
+}
+
+export function createGameSeatPresentation(
+	document: GameState,
+	language: string,
+	options: GameSeatEditorOptions = {},
+) {
 	const game = readGame(document);
 	if (!game) return [];
 	const roleSymbols = readRoleSymbols(game.ruleSetSnapshot);
+	const roleNames = readRoleNames(game.ruleSetSnapshot, language);
+	const statusNames = readStatusNames(game, language);
+	const emptySeat = {
+		symbol: SEAT_SYMBOLS.empty,
+		hasRole: false,
+		roleName: undefined,
+		visibleStatuses: [],
+		shownRoles: undefined,
+	};
 
 	return game.seatOrder.map((playerId) => {
-		if (playerId === EMPTY_PLAYER_ID) return SEAT_SYMBOLS.empty;
+		if (playerId === EMPTY_PLAYER_ID) return emptySeat;
 		const player = readRecord(game.playersById[playerId]);
-		if (!player) return SEAT_SYMBOLS.empty;
+		if (!player) return emptySeat;
 
 		const roles = readRecord(player.roles);
 		const actualRoleId = readNullableString(roles?.actualRoleId);
@@ -475,18 +503,29 @@ export function createGameSeatSymbols(
 		];
 
 		const statuses = document.playersById[playerId]?.statuses ?? [];
-		const hasVisibleStatus = statuses.some(
-			(status) =>
-				!options.hideExpiredStatuses ||
-				isPlayerStatusActiveAtNight(status, document.time.currentNight),
-		);
-		if (hasVisibleStatus) {
-			symbols.push(SEAT_SYMBOLS.hasStatus);
-		}
-		if (actualRoleId !== shownRoleId || shownRoleIds.length > 1) {
-			symbols.push(SEAT_SYMBOLS.shownRoleDiffers);
-		}
-		return symbols.join(" ");
+		const visibleStatuses = statuses
+			.filter(
+				(status) =>
+					!options.hideExpiredStatuses ||
+					isPlayerStatusActiveAtNight(status, document.time.currentNight),
+			)
+			.map((status) => statusNames.get(status.statusId) ?? status.statusId);
+		const shownRoleDiffers =
+			actualRoleId !== shownRoleId || shownRoleIds.length > 1;
+		if (visibleStatuses.length > 0) symbols.push(SEAT_SYMBOLS.hasStatus);
+		if (shownRoleDiffers) symbols.push(SEAT_SYMBOLS.shownRoleDiffers);
+		return {
+			symbol: symbols.join(" "),
+			hasRole: actualRoleId !== null,
+			roleName:
+				actualRoleId !== null && player.lifeState === "alive"
+					? roleNames.get(actualRoleId)
+					: undefined,
+			visibleStatuses,
+			shownRoles: shownRoleDiffers
+				? shownRoleIds.map((id) => roleNames.get(id) ?? id)
+				: undefined,
+		};
 	});
 }
 
@@ -824,16 +863,13 @@ function readNullableString(value: unknown): string | null {
 function toPlayerDraft(player: Player): GamePlayerDraft {
 	const roles = readPlayerRoleState(player.roles);
 	return {
-		id: player.id,
-		name: player.name,
+		...player,
 		names: player.names ? { ...player.names } : undefined,
-		lifeState: player.lifeState,
 		roles: { ...roles, shownRoleIds: [...roles.shownRoleIds] },
 		statuses: player.statuses.map((status) => ({
 			...status,
 			source: status.source ? { ...status.source } : undefined,
 		})),
-		note: player.note,
 		removed: player.removed ? { ...player.removed } : undefined,
 	};
 }

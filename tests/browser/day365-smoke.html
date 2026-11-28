@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Feuerwerk – sichtbarer Smoke-Test</title>
+		<style>
+			#smoke-panel { position: fixed; bottom: 1rem; right: 1rem; z-index: 200; max-width: min(24rem, calc(100vw - 2rem)); padding: 1rem; border: 1px solid #777; border-radius: 1rem; background: #20232a; color: #fff; font-family: system-ui, sans-serif; box-shadow: 0 4px 20px #0006; }
+			#smoke-panel h2 { margin: 0 0 .5rem; font-size: 1rem; }
+			#smoke-panel p, #smoke-panel ul { margin: .5rem 0; font-size: .85rem; }
+			#smoke-start { padding: .6rem 1rem; border: 0; border-radius: .5rem; background: #ffca68; color: #222; cursor: pointer; }
+			#smoke-start:disabled { opacity: .5; cursor: wait; }
+		</style>
+	</head>
+	<body>
+		<div id="root"></div>
+		<aside id="smoke-panel" aria-label="Sichtbarer Smoke-Test">
+			<h2>Feuerwerk: Tag 363 → 366</h2>
+			<p id="smoke-status" role="status">Testspielstand wird vorbereitet …</p>
+			<ul id="smoke-results"></ul>
+			<button id="smoke-start" type="button" disabled>Smoke-Test starten</button>
+		</aside>
+		<script type="module" src="./day365-smoke.tsx"></script>
+	</body>
+</html>

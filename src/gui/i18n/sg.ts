@@ -1,9 +1,19 @@
-// Machine-translated Sango localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const sangoGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Mozoko ti peko",
+	"audio.effects": "A-effet ti son",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Volume ti mozoko",
+	"audio.effectsVolume": "Volume ti a-effet ti son",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Kiri na peko",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "zi ni",
 	"common.close": "Akanga",
 	"common.later": "Ga na ngoi ti peko",
@@ -33,6 +43,42 @@ export const sangoGuiMessages = {
 	"common.retry": "Tara encore .",
 	"common.yes": "En",
 	"common.no": "En-en",
+
+	"emoji.search": "Gi a-emoji",
+	"emoji.search_label": "Gingo ye na lege ti emoji",
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Fa a-emoji kue .",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Tone ti poro ti tere: neutre",
+	"emoji.skinTone.light": "Ton ti poro ti tere: lumière",
+	"emoji.skinTone.mediumLight": "Ton ti poro ti tere: lumière ti popo-hoto",
+	"emoji.skinTone.medium": "Ton ti poro ti tere: moyen",
+	"emoji.skinTone.mediumDark": "Ton ti poro ti tere: moyen noir",
+	"emoji.skinTone.dark": "Ton ti poro ti tere: vukongo",
+
+	"emoji.category.smileys_people": "azo & tere",
+	"emoji.category.animals_nature": "anyama & nature",
+	"emoji.category.food_drink": "kobe ​​& ye ti nyongo ni",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "akua",
+	"emoji.category.objects": "aye",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "adrapeau",
+	"emoji.category.suggested": "A yeke sara kua na ni fani mingi",
+	"emoji.category.custom": "Emojis so a leke ni nde",
+	"emoji.category.suggested_recent": "A sara kua na ni ade ti ninga pëpe",
+	"emoji.category.preview_mood": "Humeur ti mo ayeke tongana nyen?",
 
 	"home.eyebrow": "Modérateur ti jeu",
 	"home.mainMenu": "Kota menu",
@@ -79,6 +125,10 @@ export const sangoGuiMessages = {
 	"loadGame.existingFile": "Fichier so ayeke dä",
 	"loadGame.importedFile": "Fichier so a importé ni",
 	"loadGame.overwriteExisting": "Sû na ndo ti fichier so ayeke dä awe",
+	"loadGame.renameToAvailableName":
+		"Changer iri ni na mbeni iri so a sala kusala na ni pepe",
+	"loadGame.duplicateToAvailableName":
+		"Sara mbeni copie na iri so a sara kua na ni pëpe",
 	"loadGame.players": {
 		plural: {
 			other: "{count} azo ti jouer",
@@ -104,8 +154,17 @@ export const sangoGuiMessages = {
 	"scenarios.create": "Leke",
 	"scenarios.newRuleSet": "Afini ndia so a zia",
 	"scenarios.invalidRuleSet": "Ndia so ayeke na lege ni pëpe",
-	"scenarios.ruleSetMetadata":
-		"Mbeti {version} · · {teams} équipes · {roles} akua",
+	"scenarios.ruleSetVersion": "Mbeti {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} équipes",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} akua",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} asiège · {ruleSet}",
@@ -179,7 +238,7 @@ export const sangoGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "Bâ licence ni",
 	"settings.copyrightHolder": "Zo so ayeke na droit ti sungo mbeti",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Kiri mu asango",
 	"settings.softwareLicense": "Licence ti logiciel",
 	"settings.openSourceLicenses": "A-licence ti source ouverte",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -651,7 +710,14 @@ export const sangoGuiMessages = {
 	"scenarioEditor.editDetails": "Mo leke anzene nzene ye ni",
 	"scenarioEditor.closeDetails": "Vungo anzene nzene ye",
 	"scenarioEditor.displayName": "Fa iri ti ({language})",
+	"scenarioEditor.order": "Hunda",
 	"scenarioEditor.teamOrder": "Commande ti équipe",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Durée so a fa ni na bï (0 = so ayeke na nda ni pëpe)",
 	"scenarioEditor.team": "Kundu ti azo",

@@ -5,10 +5,12 @@ import {
 	fireEvent,
 	render,
 	screen,
+	waitFor,
 	within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
+import { version } from "../package.json";
 import { defaultAppSettings } from "../src/application/appSettings";
 import { createLibraryUseCases } from "../src/application/libraryUseCases";
 import { supportedGuiLanguageTags } from "../src/gui/i18n/registry";
@@ -21,6 +23,34 @@ import { createTestObjectPersistence } from "./createTestObjectPersistence";
 import { fixedClock } from "./fixedClock";
 
 afterEach(cleanup);
+
+it("bietet getrennte Audiokanäle mit beschrifteten Lautstärkereglern", () => {
+	const onSettingsChange = vi.fn();
+	render(
+		<SettingsScreen
+			settings={{ ...defaultAppSettings, musicEnabled: true }}
+			onBack={vi.fn()}
+			onSettingsChange={onSettingsChange}
+		/>,
+	);
+	expect(
+		screen.getByTestId<HTMLInputElement>("settings-effects-volume").disabled,
+	).toBe(true);
+	fireEvent.change(screen.getByRole("slider", { name: "Musiklautstärke" }), {
+		target: { value: "65" },
+	});
+	expect(onSettingsChange).toHaveBeenLastCalledWith({
+		...defaultAppSettings,
+		musicEnabled: true,
+		musicVolume: 0.65,
+	});
+	fireEvent.click(screen.getByRole("checkbox", { name: "Soundeffekte" }));
+	expect(onSettingsChange).toHaveBeenLastCalledWith({
+		...defaultAppSettings,
+		musicEnabled: true,
+		effectsEnabled: true,
+	});
+});
 
 function SettingsScreen({
 	translationLanguage = "de",
@@ -59,7 +89,7 @@ const licenseLocales = [
 
 it.each(licenseLocales)(
 	"zeigt Version, Rechteinhaber sowie lokale Software- und Drittanbieterlizenzen auf $language",
-	({
+	async ({
 		language,
 		viewLicense,
 		close,
@@ -76,7 +106,7 @@ it.each(licenseLocales)(
 			/>,
 		);
 
-		expect(screen.getByText("1.0.1")).toBeDefined();
+		expect(screen.getByText(version)).toBeDefined();
 		expect(screen.getByText("GNU AGPL v3.0 only")).toBeDefined();
 		expect(screen.getByText("Jens Aßmus")).toBeDefined();
 		expect(screen.getByText(licenseNotice)).toBeDefined();
@@ -92,7 +122,9 @@ it.each(licenseLocales)(
 			name: viewLicense,
 		});
 
-		expect(dialog.textContent).toContain("GNU AFFERO GENERAL PUBLIC LICENSE");
+		await waitFor(() =>
+			expect(dialog.textContent).toContain("GNU AFFERO GENERAL PUBLIC LICENSE"),
+		);
 		expect(dialog.textContent).toContain("END OF TERMS AND CONDITIONS");
 
 		fireEvent.click(
@@ -119,7 +151,7 @@ it.each(licenseLocales)(
 		expect(dialog.textContent).toContain("GNU AFFERO GENERAL PUBLIC LICENSE");
 		expect(dialog.textContent).toContain("END OF TERMS AND CONDITIONS");
 
-		const htmlButton = within(thirdPartyDialog).getByRole("button", {
+		const htmlButton = await within(thirdPartyDialog).findByRole("button", {
 			name: "HTML",
 		});
 		const txtButton = within(thirdPartyDialog).getByRole("button", {
@@ -151,7 +183,7 @@ it.each(licenseLocales)(
 			"THIRD-PARTY SOFTWARE NOTICES",
 		);
 		expect(thirdPartyDialog.textContent).toContain("NPM RUNTIME PACKAGE INDEX");
-		expect(thirdPartyDialog.textContent).toContain("react@19.3.0 — MIT");
+		expect(thirdPartyDialog.textContent).toContain("react@19.3.1 — MIT");
 		expect(thirdPartyDialog.textContent).toContain(
 			"ANDROID RELEASE-RUNTIME ARTIFACT INDEX",
 		);
@@ -328,6 +360,39 @@ it("filtert Sprachen nach Sprachcode und übernimmt nur die Auswahl", async () =
 		...defaultAppSettings,
 		language: "en-GB",
 	});
+});
+
+it("führt in RTL von der Sprachsuche zur Auswahl und zurück zum Auslöser", async () => {
+	const user = userEvent.setup();
+	const onSettingsChange = vi.fn();
+	render(
+		<div dir="rtl" lang="ar">
+			<SettingsScreen
+				onBack={() => undefined}
+				settings={{ ...defaultAppSettings, language: "ar" }}
+				translationLanguage="ar"
+				onSettingsChange={onSettingsChange}
+			/>
+		</div>,
+	);
+
+	const trigger = screen.getByTestId("settings-language");
+	trigger.focus();
+	await user.keyboard("{Enter}");
+	expect(document.activeElement).toBe(screen.getByRole("searchbox"));
+	await user.tab();
+	expect(document.activeElement).toBe(
+		screen.getByTestId("settings-language-ar"),
+	);
+	await user.keyboard("{ArrowDown}");
+	expect(document.activeElement).toBe(
+		screen.getByTestId("settings-language-ar-EG"),
+	);
+	await user.tab({ shift: true });
+	expect(document.activeElement).toBe(screen.getByRole("searchbox"));
+	expect(onSettingsChange).not.toHaveBeenCalled();
+	await user.keyboard("{Escape}");
+	expect(document.activeElement).toBe(trigger);
 });
 
 it("ändert die Einstellung zum Ausblenden abgelaufener Zustände", () => {
@@ -534,6 +599,11 @@ it("bestätigt das Ersetzen durch ein aktuelles Bibliotheks-Backup", async () =>
 	);
 	const input = container.querySelector<HTMLInputElement>('input[type="file"]');
 	if (!input) throw new Error("Dateiauswahl fehlt.");
+	const status = container.querySelector('[role="status"]');
+	if (!status) throw new Error("Statusbereich fehlt.");
+	expect(status.textContent).toBe("");
+	const restoreButton = screen.getByTestId("settings-restore");
+	restoreButton.focus();
 	fireEvent.change(input, {
 		target: { files: [new File([JSON.stringify(imported)], "library.json")] },
 	});
@@ -547,6 +617,9 @@ it("bestätigt das Ersetzen durch ein aktuelles Bibliotheks-Backup", async () =>
 			.getByRole("button", { name: "Abbrechen" })
 			.classList.contains("menu-button--primary"),
 	).toBe(false);
+	fireEvent.click(within(dialog).getByTestId("settings-restore-confirm"));
+	await waitFor(() => expect(status.textContent).toMatch(/wiederhergestellt/i));
+	expect(document.activeElement).toBe(restoreButton);
 });
 
 function libraryDocument(storageVersion: number): Record<string, unknown> {

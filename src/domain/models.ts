@@ -1,3 +1,4 @@
+import { validateAbilityTargetCount } from "./abilityTargetCount";
 // src/domain/models.ts
 
 import { type HexColor, toHexColor } from "./color";
@@ -289,7 +290,9 @@ export class Role {
 	public unicodeEscaped?: string;
 	public unicodeSymbol?: string;
 	public kills_someone?: boolean;
+	public killTargetCount?: number;
 	public resurrect_someone?: boolean;
+	public resurrectTargetCount?: number;
 	public apply_status_effect?: string[];
 
 	public constructor(params: {
@@ -304,7 +307,9 @@ export class Role {
 		unicodeEscaped?: string;
 		unicodeSymbol?: string;
 		kills_someone?: boolean;
+		killTargetCount?: number;
 		resurrect_someone?: boolean;
+		resurrectTargetCount?: number;
 		apply_status_effect?: string[];
 	}) {
 		assertValidEntityId(params.id, "Role id");
@@ -323,6 +328,10 @@ export class Role {
 		);
 		this.unicodeEscaped = unicode.unicodeEscaped;
 		this.unicodeSymbol = unicode.unicodeSymbol;
+		this.killTargetCount = validateAbilityTargetCount(params.killTargetCount);
+		this.resurrectTargetCount = validateAbilityTargetCount(
+			params.resurrectTargetCount,
+		);
 		this.kills_someone = params.kills_someone;
 		this.resurrect_someone = params.resurrect_someone;
 		this.apply_status_effect = params.apply_status_effect
@@ -342,7 +351,9 @@ export class Role {
 		unicodeEscaped?: string;
 		unicodeSymbol?: string;
 		kills_someone?: boolean;
+		killTargetCount?: number;
 		resurrect_someone?: boolean;
+		resurrectTargetCount?: number;
 		apply_status_effect?: string[];
 	}): Role {
 		const trimmedName = params.name.trim();
@@ -369,7 +380,9 @@ export class Role {
 			unicodeEscaped: params.unicodeEscaped,
 			unicodeSymbol: params.unicodeSymbol,
 			kills_someone: params.kills_someone,
+			killTargetCount: params.killTargetCount,
 			resurrect_someone: params.resurrect_someone,
+			resurrectTargetCount: params.resurrectTargetCount,
 			apply_status_effect: params.apply_status_effect,
 		});
 	}
@@ -496,7 +509,9 @@ export class Role {
 			unicodeEscaped: this.unicodeEscaped,
 			unicodeSymbol: this.unicodeSymbol,
 			kills_someone: this.kills_someone,
+			killTargetCount: this.killTargetCount,
 			resurrect_someone: this.resurrect_someone,
+			resurrectTargetCount: this.resurrectTargetCount,
 			apply_status_effect: this.apply_status_effect,
 		};
 	}

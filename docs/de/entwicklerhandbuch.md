@@ -70,9 +70,8 @@ pnpm run serialization:check
 
 ### 3.1 Voraussetzungen
 
-Die Engine-Anforderungen des Lockfiles unterstützen derzeit Node.js
-`^24.19.0` oder `>=26.0.0`. Das Projekt verwendet pnpm
-`12.6.0`; `package.json` fixiert diese Version im Feld `packageManager`.
+Die Entwicklung erfordert Node.js `^26.13.1`.
+Das Projekt verwendet pnpm `12.23.0`; `package.json` fixiert diese Version im Feld `packageManager`.
 `pnpm-lock.yaml` ist das maßgebliche Lockfile.
 
 Abhängigkeiten und Entwicklungswerkzeuge werden lokal im Projekt installiert:
@@ -232,10 +231,44 @@ pnpm run i18n:order
 pnpm run i18n:order:check
 ```
 
-Die `i18n:generate-*`-Skripte sind gezielte Wartungswerkzeuge. Vor einer
-schreibenden Ausführung den zugehörigen `probe`- oder `check`-Befehl verwenden,
-sofern vorhanden. Abgeschlossene einmalige Wartungswerkzeuge liegen mit einer
-Begründung unter `archive/scripts`.
+Sprachvarianten erben ihre Basissprache und enthalten nur abweichende Werte.
+`pnpm run i18n:compact` entfernt identische Überschreibungen, auch bei
+Pluralformen. `i18n:order:check` prüft zusätzlich, dass keine solchen Duplikate
+vorhanden sind.
+
+`emoji.results` verwendet die Pluralregeln und Zahlenformatierung der App.
+
+#### Emoji-Datengenerator
+
+Nach Aktualisierungen von `emoji-picker-react` oder `emojibase-data`
+`pnpm run emoji:build` ausführen. Der Generator führt deutsche und englische
+Suchwörterbücher zusammen, entfernt doppelte Begriffe und stellt den englischen
+Anzeigenamen an das Ende jeder Suchnamensliste. Er aktualisiert genau zwei
+Dateien unter `src/gui/emojiPicker/`:
+
+- `shared-emojis.json`: gemeinsamer Emoji-Bestand, zweisprachige Suchbegriffe und englische Namen.
+- `de-names.json`: deutsche Emoji-Anzeigenamen.
+
+Beide Dateien bleiben kompakte JSON-Dateien mit LF-Zeilenenden und einem
+abschließenden Zeilenumbruch. Jede Ausgabe wird zunächst im RAM erzeugt und
+mit der bestehenden Datei verglichen. Unveränderte Dateien werden mit einer
+eigenen Meldung übersprungen und nicht neu geschrieben.
+Der Picker importiert den Bestand dynamisch beim
+ersten Öffnen, die deutschen Namen erst bei deutscher Sprache. Andere
+GUI-Sprachen verwenden englische Emoji-Namen. Vite erzeugt separate Datendateien
+für den Build; APK und PWA verwenden diese statt einer Kopie der Quell-JSON aus
+`public`. Der PWA-Cache stellt die Dateien offline bereit; Import und Auswertung
+erfolgen weiterhin erst bei Bedarf. Importierte Module bleiben im Modulcache.
+Beim Sprachwechsel werden fertige sprachabhängige Picker-Konfigurationen
+freigegeben, während der gemeinsame Bestand erhalten bleibt.
+
+Bedienelemente und Kategorienamen werden unabhängig davon unter `emoji.*` in
+`src/gui/i18n/` gepflegt. Sprachvarianten erben ihre Basissprache; fehlende
+Übersetzungen verwenden Englisch als Ausweichsprache. Der Emoji-Generator liest
+oder schreibt diese GUI-Übersetzungen nicht. Änderungen erfolgen direkt in den
+Locale-Modulen. `emojibase-data` ist eine Entwicklungsabhängigkeit für
+die Datenerzeugung. Seine Lizenz wird zur Zuordnung der ausgelieferten Daten
+aufgeführt; es ist kein zusätzlicher Picker.
 
 ### 5.4 Entwicklungsdaten
 
@@ -281,7 +314,7 @@ deren Ports.
 .\dev-start-android.ps1
 ```
 
-Das Skript prüft die Drittanbieter-Lizenzen, baut und synchronisiert die App,
+Das Skript baut und synchronisiert die App, prüft danach die Drittanbieter-Lizenzen,
 startet bei Bedarf den AVD `Pixel_8`, wartet auf den vollständigen Boot und
 installiert die App. Ein anderer AVD wird so gewählt:
 
@@ -302,9 +335,31 @@ Einstellungen.
 Nach Änderungen an npm- oder Android-Laufzeitabhängigkeiten wird der
 Lizenzbestand getrennt aktualisiert:
 
+Das gilt auch für Datenquellen wie die Entwicklungsabhängigkeit `emojibase-data`,
+deren erzeugte Daten ausgeliefert werden. Der Lizenzgenerator berücksichtigt
+diese Pakete ausdrücklich über `shippedDataPackages`.
+
+Auch die über `vite-plugin-pwa` und `workbox-build` installierten Workbox-Module,
+deren Code in den PWA-Service-Worker eingebettet wird, gehören in beide
+`THIRD_PARTY_LICENSES`-Dateien. `scripts/helpers/license_runtime_packages.mjs` wählt
+`workbox-core`, `workbox-precaching`, `workbox-routing` und `workbox-strategies`
+aus; ihre Lizenz- und Hinweisdateien sowie Paketmetadaten werden wie bei den
+übrigen npm-Komponenten verarbeitet. `workbox-build` selbst bleibt als reines
+Build-Werkzeug ausgeschlossen. Bei Änderungen an der Service-Worker-Konfiguration
+in `vite.config.mts` muss die Auswahl geprüft werden. Der gemeinsame Lizenzdialog
+zeigt die Hinweise offline an; eine separate PWA-Lizenzdatei ist nicht nötig.
+
 ```powershell
-.\update-third-party-licenses.ps1
+pnpm licenses:update
+pnpm run licenses:generate
 ```
+
+`licenses:update` lädt Maven-POMs samt Parent-POMs und aktualisiert deren
+versioniertes Prüfsummenmanifest unter `scripts/license-metadata/maven/`.
+Nur dieser Modus nutzt das Netzwerk. Generieren und Prüfen erfolgen offline
+mit lokalen POMs sowie einer bereits installierten Gradle-Distribution und
+deren Abhängigkeitscache. Fehlende oder beschädigte Daten führen zum Abbruch.
+Der Aktualisierungslauf verändert die Lizenzübersichten nicht.
 
 Der normale Entwicklungsstart und `pnpm run licenses:check` verändern
 `THIRD_PARTY_LICENSES.txt` nicht.
@@ -340,10 +395,24 @@ vollständige Release läuft über:
 .\build-release-android.ps1
 ```
 
-Das Skript leert ausschließlich `release-artifacts`, prüft Lockfile,
-Qualität und Lizenzen, bereinigt und synchronisiert den Android-Build, führt
-Android Lint aus, baut die Artefakte und prüft deren Signaturen. Bei Erfolg
-enthält das Verzeichnis exakt:
+Das Skript fragt zuerst über `:app:releaseSigningStatus` den wirksamen
+Signierungsmodus bei Gradle ab. Damit gelten auch Benutzer- und
+Umgebungsproperties. Es übernimmt diese Vorgabe für die weiteren Gradle-Aufrufe.
+Bei `signedRelease=false` warnt es ausdrücklich vor unsignierten Release-Dateien
+und kennzeichnet deren Dateinamen mit `-unsigned`. Verlangt Gradle eine Signierung,
+führen fehlende Signierungseinstellungen sowie fehlende oder ungültige Signaturen
+zum Abbruch; es gibt keinen automatischen Rückfall auf unsignierte Releases.
+
+Das Skript prüft das Lockfile, baut und synchronisiert die Web-App mit Android
+und prüft danach Qualität, Lizenzen und Testabdeckung. Es bereinigt die
+Android-Buildausgaben, führt Android Lint aus, baut die Artefakte und prüft deren Vollständigkeit, Größe
+und Release-Signaturen. Erst danach leert es `release-artifacts`. Bei
+vorübergehenden Dateisperren wiederholt es die Löschung bis zu fünfmal mit
+einer Sekunde Abstand. Nach bestätigter Leerung verschiebt es die drei
+Artefakte in das Verzeichnis und prüft sie dort erneut. Erst nach erfolgreicher
+Übernahme bereinigt es die temporären Android-Buildausgaben. Die bisherigen
+Release-Artefakte bleiben bis zur erfolgreichen Build- und Signaturprüfung
+erhalten. Bei Erfolg enthält `release-artifacts` exakt:
 
 - `app-debug.apk`;
 - `social-deduction-game-<Version>.apk`;
@@ -359,18 +428,52 @@ Verteilung. Das Skript gibt SHA-256 und Größe jedes Artefakts aus.
 ```
 
 Der Test baut standardmäßig einen vollständigen Release und prüft
-`releaseSmoke` auf den vorhandenen AVDs `Pixel_8` und `Pixel_10_Pro`. Andere
-AVDs können angegeben werden:
+`releaseSmoke` auf dem vorhandenen AVD `Pixel_8`. Ein anderer AVD kann
+angegeben werden:
 
 ```powershell
-.\test-release-android.ps1 -EmulatorNames Pixel_8
+.\test-release-android.ps1 -EmulatorNames Pixel_10_Pro
 ```
 
-Die Emulatoren laufen flüchtig, schreibgeschützt und ohne Fenster. Berichte
+Die Instrumentierung führt ausschließlich `ReleaseSmokeTest` aus.
+Das Skript erkennt sowohl `<Version>.apk` als auch `<Version>-unsigned.apk`.
+Sind beide vorhanden, muss die gewünschte Datei mit `-ReleaseApkPath` angegeben werden.
+Für unsignierte APKs wird eine temporäre, mit einem Testschlüssel signierte Kopie
+installiert; das Release-Artefakt bleibt unverändert. Die instrumentierte
+`releaseSmoke`-Variante verwendet den Debug-Schlüssel. Temporäre Testkopie und
+Testschlüssel werden nach dem Test entfernt.
+`MemoryScenarioTest` benötigt den separaten RAM-Messablauf mit vorbereiteten Daten.
+
+Die Emulatoren laufen flüchtig und schreibgeschützt; das Emulatorfenster wird
+standardmäßig angezeigt. Berichte
 liegen unter
 `android/app/build/reports/release-smoke/<AVD-Name>/index.html`.
 `-SkipBuild` ist nur zulässig, wenn im selben Arbeitsstand bereits ein
 aktueller synchronisierter Release-Build vorliegt.
+
+Die Smoke-APKs werden auch mit `-SkipBuild` vor dem Emulatorstart gebaut;
+so werden Fehler beim Auflösen der Test-Abhängigkeiten früh erkannt.
+Für Smoke-Build und Instrumentierung ist der Gradle Configuration Cache deaktiviert,
+damit Abhängigkeitsfehler direkt sichtbar bleiben. Bei nicht lesbaren
+Gradle-Abhängigkeitsmetadaten (beispielsweise `espresso-core/.../descriptor.bin`)
+kann Gradle die Abhängigkeiten erneut prüfen:
+
+```powershell
+.\test-release-android.ps1 -SkipBuild -RefreshDependencies
+```
+
+`-RefreshDependencies` gilt für den Smoke-Build und setzt einen Netzwerkzugang
+zu den Maven-Repositories voraus. Der globale Gradle-Cache wird nicht gelöscht.
+Falls derselbe `descriptor.bin`-Lesefehler bestehen bleibt, Gradle mit
+`.\android\gradlew.bat --stop` beenden und ausschließlich die in der
+Fehlermeldung genannte Datei als Sicherung umbenennen (zum Beispiel in
+`descriptor.bin.corrupt-<Zeitstempel>`). Anschließend den obigen Befehl erneut
+ausführen; Gradle legt den fehlenden Metadateneintrag neu an.
+Ein anschließender POM-Fehler wie „Content ist nicht zulässig in Prolog“ kann
+auf ebenfalls beschädigte `.pom`-Dateien unter
+`caches/modules-2/files-2.1/<Gruppe>/<Modul>/<Version>` hinweisen. Nachweislich
+beschädigte Dateien (etwa ausschließlich Nullbytes) ebenfalls bei gestopptem
+Gradle einzeln sichern und den Download wiederholen.
 
 ## 7. Qualitätssicherung
 

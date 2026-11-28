@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const polishGuiMessages = {
+	"audio.title": "Dźwięk",
+	"audio.description":
+		"Łagodna muzyka w dzień i w nocy, z krótkimi dźwiękami przy zmianie faz.",
+	"audio.music": "Muzyka w tle",
+	"audio.effects": "Efekty dźwiękowe",
+	"audio.volume": "Głośność",
+	"audio.musicVolume": "Głośność muzyki",
+	"audio.effectsVolume": "Głośność efektów dźwiękowych",
+	"audio.start": "Rozpocznij dźwięk",
+	"audio.unavailable": "Dźwięk nie jest dostępny na tym urządzeniu.",
 	"common.back": "Wstecz",
+	"common.tutorial": "Poradnik",
 	"common.cancel": "Anuluj",
 	"common.close": "Zamknij",
 	"common.later": "Później",
@@ -32,6 +43,45 @@ export const polishGuiMessages = {
 	"common.retry": "Spróbuj ponownie",
 	"common.yes": "Tak",
 	"common.no": "Nie",
+
+	"emoji.search": "Wyszukaj emotikony",
+	"emoji.search_label": "Wyszukiwanie emotikonów",
+	"emoji.pick": "Wybierz emoji",
+	"emoji.no_results": "Nie znaleziono pasujących emoji.",
+	"emoji.clear_search": "Wyczyść pole wyszukiwania",
+	"emoji.results": {
+		plural: {
+			one: "{count} wynik wyszukiwania",
+			few: "{count} wyniki wyszukiwania",
+			many: "{count} wyników wyszukiwania",
+			other: "{count} wyników wyszukiwania",
+		},
+	},
+	"emoji.category_navigation": "Kategorie emoji",
+	"emoji.reactions": "Reakcje emoji",
+	"emoji.expand_reactions": "Pokaż wszystkie emoji",
+	"emoji.loading": "Ładowanie selektora emoji…",
+	"emoji.loading_error": "Nie można załadować selektora emoji.",
+	"emoji.retry_loading": "Ponów ładowanie",
+	"emoji.skinTone.neutral": "Odcień skóry: neutralny",
+	"emoji.skinTone.light": "Odcień skóry: jasny",
+	"emoji.skinTone.mediumLight": "Odcień skóry: średnio jasny",
+	"emoji.skinTone.medium": "Odcień skóry: średni",
+	"emoji.skinTone.mediumDark": "Odcień skóry: średnio ciemny",
+	"emoji.skinTone.dark": "Odcień skóry: ciemny",
+
+	"emoji.category.smileys_people": "ludzie & ciało",
+	"emoji.category.animals_nature": "zwierzęta & przyroda",
+	"emoji.category.food_drink": "jedzenie i picie",
+	"emoji.category.travel_places": "podróże & miejsca",
+	"emoji.category.activities": "aktywność",
+	"emoji.category.objects": "przedmioty",
+	"emoji.category.symbols": "symbole",
+	"emoji.category.flags": "flagi",
+	"emoji.category.suggested": "Często używane",
+	"emoji.category.custom": "Niestandardowe emotikony",
+	"emoji.category.suggested_recent": "Ostatnio używane",
+	"emoji.category.preview_mood": "Jaki masz nastrój?",
 
 	"home.eyebrow": "Moderator gry",
 	"home.mainMenu": "Menu główne",
@@ -81,6 +131,8 @@ export const polishGuiMessages = {
 	"loadGame.existingFile": "Istniejący plik",
 	"loadGame.importedFile": "Importowany plik",
 	"loadGame.overwriteExisting": "Nadpisz istniejący plik",
+	"loadGame.renameToAvailableName": "Zmień nazwę na dostępną nazwę",
+	"loadGame.duplicateToAvailableName": "Duplikuj pod dostępną nazwą",
 	"loadGame.players": {
 		plural: {
 			one: "{count} gracz",
@@ -109,8 +161,23 @@ export const polishGuiMessages = {
 	"scenarios.create": "Utwórz",
 	"scenarios.newRuleSet": "Nowy zestaw zasad",
 	"scenarios.invalidRuleSet": "Nieprawidłowy zestaw zasad",
-	"scenarios.ruleSetMetadata":
-		"Wersja {version} · {teams} zespołów · {roles} ról",
+	"scenarios.ruleSetVersion": "Wersja {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} zespół",
+			few: "{count} drużyny",
+			many: "{count} drużyn",
+			other: "{count} drużyn",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rola",
+			few: "{count} role",
+			many: "{count} role",
+			other: "{count} role",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} miejsce · {ruleSet}",
@@ -186,7 +253,7 @@ export const polishGuiMessages = {
 		"Niniejsza informacja stanowi jedynie podsumowanie i nie zastępuje pełnego tekstu licencji. Tylko pełny tekst licencji jest miarodajny.",
 	"settings.viewLicense": "Zobacz licencję",
 	"settings.copyrightHolder": "Właściciel praw autorskich",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Informacja zwrotna",
 	"settings.softwareLicense": "Licencja na oprogramowanie",
 	"settings.openSourceLicenses": "Licencje stron trzecich",
 	"settings.thirdPartyLicensesDescription": "Licencje używanych bibliotek",
@@ -661,7 +728,14 @@ export const polishGuiMessages = {
 	"scenarioEditor.editDetails": "Edytuj szczegóły",
 	"scenarioEditor.closeDetails": "Zamknij widok szczegółów",
 	"scenarioEditor.displayName": "Nazwa wyświetlana ({language})",
+	"scenarioEditor.order": "Kolejność",
 	"scenarioEditor.teamOrder": "Kolejność zespołów",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Domyślny czas trwania w nocach (0 = bez końca)",
 	"scenarioEditor.team": "Zespół",

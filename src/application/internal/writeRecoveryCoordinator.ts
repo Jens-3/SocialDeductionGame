@@ -5,6 +5,7 @@ import type {
 	PreparedWriteRecovery,
 } from "../../persistence/objectPersistenceTypes";
 import type { ObjectRecoveryPort } from "../../persistence/ports/objectRecoveryPort";
+import type { ExportCompletion } from "../exportTypes";
 import {
 	normalizeLoadProblemActions,
 	sortLoadProblems,
@@ -13,6 +14,7 @@ import type { StorageRecoverySummary } from "../storageRecovery";
 
 type WriteRecoveryListOptions = {
 	kinds: ObjectRecoveryKind[];
+	pendingOnly?: boolean;
 	id?: (prepared: PreparedWriteRecovery) => string;
 };
 
@@ -26,10 +28,12 @@ export class WriteRecoveryCoordinator {
 		const summaries: StorageRecoverySummary[] = [];
 		for (const prepared of await this.recovery.prepareWriteRecoveries(
 			options.kinds,
-			{ ansiFallbackLocale: language },
+			{ ansiFallbackLocale: language, pendingOnly: options.pendingOnly },
 		)) {
 			const validationProblem = prepared.validationProblem;
-			const canKeepNew = prepared.hasNew && validationProblem === undefined;
+			const canKeepNew =
+				prepared.pendingSaveReason !== undefined ||
+				(prepared.hasNew && validationProblem === undefined);
 			summaries.push({
 				status: "decisionRequired",
 				decisionKind: "writeRecovery",
@@ -39,16 +43,24 @@ export class WriteRecoveryCoordinator {
 				kind: prepared.kind,
 				hasNew: prepared.hasNew,
 				canKeepNew,
-				availableActions: normalizeLoadProblemActions([
-					"keepOld",
-					...(canKeepNew ? (["keepNew", "keepBoth"] as const) : []),
-					...(prepared.hasNew ? (["export"] as const) : []),
-					"later",
-				]),
+				availableActions: prepared.pendingSaveReason
+					? ["keepOld", "keepNew"]
+					: normalizeLoadProblemActions([
+							"keepOld",
+							...(canKeepNew ? (["keepNew", "keepBoth"] as const) : []),
+							...(prepared.hasNew ? (["export"] as const) : []),
+							"later",
+						]),
+				...(prepared.pendingSaveReason
+					? { pendingSaveReason: prepared.pendingSaveReason }
+					: {}),
 				...(prepared.recoverySource
 					? { recoverySource: prepared.recoverySource }
 					: {}),
-				reason: prepared.hasNew ? "interruptedWrite" : "orphanedRecovery",
+				reason:
+					prepared.hasNew || prepared.pendingSaveReason
+						? "interruptedWrite"
+						: "orphanedRecovery",
 				...(validationProblem ? { validationProblem } : {}),
 			});
 		}
@@ -66,7 +78,7 @@ export class WriteRecoveryCoordinator {
 		return this.recovery.finishStorageCommand(commandId);
 	}
 
-	exportFailedWrite(recoveryKey: string): Promise<void> {
+	exportFailedWrite(recoveryKey: string): Promise<ExportCompletion> {
 		return this.recovery.exportFailedWrite(recoveryKey);
 	}
 }

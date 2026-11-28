@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const arabicGuiMessages = {
+	"audio.title": "الصوت",
+	"audio.description":
+		"موسيقى هادئة أثناء النهار والليل، مع أصوات قصيرة عند تغير المراحل.",
+	"audio.music": "موسيقى خلفية",
+	"audio.effects": "مؤثرات صوتية",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "حجم الموسيقى",
+	"audio.effectsVolume": "حجم المؤثرات الصوتية",
+	"audio.start": "بدء الصوت",
+	"audio.unavailable": "الصوت غير متوفر على هذا الجهاز.",
 	"common.back": "رجوع",
+	"common.tutorial": "البرنامج التعليمي",
 	"common.cancel": "إلغاء",
 	"common.close": "إغلاق",
 	"common.later": "لاحقًا",
@@ -32,6 +43,47 @@ export const arabicGuiMessages = {
 	"common.retry": "إعادة المحاولة",
 	"common.yes": "نعم",
 	"common.no": "لا",
+
+	"emoji.search": "بحث في الرموز التعبيرية",
+	"emoji.search_label": "بحث الرموز التعبيرية",
+	"emoji.pick": "اختر رمز تعبيري",
+	"emoji.no_results": "لم يتم العثور على رموز تعبيرية مطابقة.",
+	"emoji.clear_search": "مسح حقل البحث",
+	"emoji.results": {
+		plural: {
+			zero: "{count} نتائج بحث",
+			one: "{count} نتيجة بحث",
+			two: "{count} نتيجة بحث",
+			few: "{count} نتائج بحث",
+			many: "{count} نتيجة بحث",
+			other: "{count} نتيجة بحث",
+		},
+	},
+	"emoji.category_navigation": "فئات الرموز التعبيرية",
+	"emoji.reactions": "ردود الفعل التعبيرية",
+	"emoji.expand_reactions": "إظهار جميع الرموز التعبيرية",
+	"emoji.loading": "جاري تحميل منتقي الرموز التعبيرية...",
+	"emoji.loading_error": "تعذر تحميل منتقي الرموز التعبيرية.",
+	"emoji.retry_loading": "إعادة محاولة التحميل",
+	"emoji.skinTone.neutral": "لون البشرة: محايد",
+	"emoji.skinTone.light": "لون البشرة: فاتح",
+	"emoji.skinTone.mediumLight": "لون البشرة: فاتح متوسط",
+	"emoji.skinTone.medium": "لون البشرة: متوسط",
+	"emoji.skinTone.mediumDark": "لون البشرة: متوسط داكن",
+	"emoji.skinTone.dark": "لون البشرة: داكنة",
+
+	"emoji.category.smileys_people": "الناس والجسم",
+	"emoji.category.animals_nature": "الحيوانات والطبيعة",
+	"emoji.category.food_drink": "الطعام والشراب",
+	"emoji.category.travel_places": "السفر والأماكن",
+	"emoji.category.activities": "أنشطة",
+	"emoji.category.objects": "أشياء",
+	"emoji.category.symbols": "الرموز",
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "تستخدم بشكل متكرر",
+	"emoji.category.custom": "الرموز التعبيرية المخصصة",
+	"emoji.category.suggested_recent": "المستخدمة مؤخرا",
+	"emoji.category.preview_mood": "ما هو مزاجك؟",
 
 	"home.eyebrow": "مدير اللعبة",
 	"home.mainMenu": "القائمة الرئيسية",
@@ -83,6 +135,8 @@ export const arabicGuiMessages = {
 	"loadGame.existingFile": "الملف الموجود",
 	"loadGame.importedFile": "الملف المستورد",
 	"loadGame.overwriteExisting": "استبدال الملف الموجود",
+	"loadGame.renameToAvailableName": "إعادة التسمية إلى اسم متاح",
+	"loadGame.duplicateToAvailableName": "نسخة مكررة تحت اسم متاح",
 	"loadGame.players": {
 		plural: {
 			zero: "{count} لاعبين",
@@ -113,8 +167,27 @@ export const arabicGuiMessages = {
 	"scenarios.create": "إنشاء",
 	"scenarios.newRuleSet": "مجموعة قواعد جديدة",
 	"scenarios.invalidRuleSet": "مجموعة قواعد غير صالحة",
-	"scenarios.ruleSetMetadata":
-		"الإصدار {version} · {teams} فرق · {roles} أدوار",
+	"scenarios.ruleSetVersion": "الإصدار {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			zero: "{count} فرق",
+			one: "{count} فريق",
+			two: "{count} فريقان",
+			few: "{count} فرق",
+			many: "{count} فريقًا",
+			other: "{count} فريق",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			zero: "{count} أدوار",
+			one: "{count} دور",
+			two: "{count} دوران",
+			few: "{count} أدوار",
+			many: "{count} دورًا",
+			other: "{count} دور",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			zero: "{count} مقاعد · {ruleSet}",
@@ -236,7 +309,7 @@ export const arabicGuiMessages = {
 	"error.details.type": "نوع الخطأ",
 	"error.details.message": "رسالة الخطأ",
 	"error.details.cause": "السبب",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "تتبع المكدس",
 	"error.unexpected":
 		"حدث خطأ غير متوقع في التطبيق. يرجى الإبلاغ عن هذا الخطأ.",
 	"error.dataNotFound": "تعذر العثور على البيانات المحفوظة.",
@@ -654,7 +727,14 @@ export const arabicGuiMessages = {
 	"scenarioEditor.editDetails": "تعديل التفاصيل",
 	"scenarioEditor.closeDetails": "إغلاق عرض التفاصيل",
 	"scenarioEditor.displayName": "اسم العرض ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "ترتيب الفرق",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "المدة الافتراضية بالليالي (0 = بلا نهاية)",
 	"scenarioEditor.team": "الفريق",
 	"scenarioEditor.firstNightOrder": "الترتيب في الليلة الأولى",

@@ -2,7 +2,11 @@ import type { DomainFailureReason } from "../domain/domainFailure";
 import type { GameState } from "../domain/gameFactory";
 import type { CreateTemplateFromGameResult } from "../domain/templateFactory";
 import type { ObjectSerializationErrorReason } from "../persistence/objectPersistenceError";
-import type { ApplicationDecisionRequired } from "./applicationDecision";
+import type { CancelledOperation } from "../shared/cancelledOperation";
+import type {
+	ApplicationDecisionRequired,
+	ImportWriteRecoveryDecision,
+} from "./applicationDecision";
 import type {
 	ApplicationGameObjectMetadata,
 	ApplicationObjectReadProblem,
@@ -62,6 +66,8 @@ export type SavedGameImportRepairDecision = ApplicationDecisionRequired<
 >;
 
 export type SavedGameImportResult =
+	| CancelledOperation
 	| SavedGameImportSuccess
 	| SavedGameImportConflict
-	| SavedGameImportRepairDecision;
+	| SavedGameImportRepairDecision
+	| ImportWriteRecoveryDecision;

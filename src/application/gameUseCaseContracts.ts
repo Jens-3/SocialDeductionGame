@@ -18,7 +18,16 @@ import type {
 	ObjectRecoveryResolution,
 	PersistedGameObjectKind,
 } from "../persistence/objectPersistenceTypes";
-import type { ApplicationExportResult, ExportDecision } from "./exportTypes";
+import type { CancelledOperation } from "../shared/cancelledOperation";
+import type {
+	ImportDecisionAction,
+	SaveContinuationResult,
+} from "./applicationDecision";
+import type {
+	ApplicationExportResult,
+	ExportCompletion,
+	ExportDecision,
+} from "./exportTypes";
 import type { GamePreparationService } from "./gamePreparationService";
 import type {
 	LoadedGameDocument,
@@ -74,6 +83,7 @@ export type {
 
 export interface GameSessionService {
 	getLoadedGame(): LoadedGameDocument | undefined;
+	clearLoadedGame(): void;
 	setPreparedGame(game: GameState): LoadedGameDocument;
 	isLoadedGameDirty(): boolean;
 	replaceLoadedGameWithEditedCopy(document: GameState): LoadedGameDocument;
@@ -111,9 +121,11 @@ export interface GamePersistenceService {
 		kind: K,
 	): Promise<ApplicationObjectListResult<K>>;
 	clearBrowseCache(): void;
+	releaseGameLoadCache(): void;
 	createGameFromTemplate(
 		storageKey: string,
 		name?: string,
+		creationLanguage?: string,
 	): Promise<LoadedGameDocument>;
 	loadTemplateDocument(storageKey: string): Promise<GameState>;
 	loadGame(storageKey: string): Promise<LoadedGameDocument>;
@@ -124,10 +136,12 @@ export interface GamePersistenceService {
 	resolveWriteRecovery(
 		commandId: string,
 		resolution: ObjectRecoveryResolution | "cancel",
-	): Promise<ObjectRecoverySuccess | undefined>;
+	): Promise<ObjectRecoverySuccess | CancelledOperation>;
 	finishInternalStorageCommand(commandId: string): Promise<void>;
-	retryLoadedGameSave(commandId: string): Promise<LoadedGameDocument>;
-	exportFailedWrite(recoveryKey: string): Promise<void>;
+	retryLoadedGameSave(
+		commandId: string,
+	): Promise<LoadedGameDocument | CancelledOperation>;
+	exportFailedWrite(recoveryKey: string): Promise<ExportCompletion>;
 	suggestLoadedGameSaveAsName(): Promise<string>;
 	saveLoadedGameAs(name: string): Promise<LoadedGameDocument>;
 	suggestSavedGameCopyName(storageKey: string): Promise<string>;
@@ -147,17 +161,26 @@ export interface GamePersistenceService {
 	importSavedGame(selection: unknown): Promise<SavedGameImportResult>;
 	resolveSavedGameImport(
 		commandId: string,
-		resolution: "overwrite" | "keepBoth" | "repair" | "cancel",
-	): Promise<SavedGameImportResult | undefined>;
+		resolution: ImportDecisionAction,
+	): Promise<SavedGameImportResult>;
 	deleteSavedGame(storageKey: string): Promise<void>;
 	suggestLoadedGameTemplateName(templateLabel: string): Promise<string>;
 	saveLoadedGameAsTemplate(
 		name: string,
 	): Promise<SaveLoadedGameAsTemplateResult>;
+	continueGameSave(
+		commandId: string,
+		decision: "retry" | "cancel" | "finishLater" | "overwrite" | "keepBoth",
+	): Promise<LoadedGameDocument | CancelledOperation>;
+
 	continuePendingCreatedDocument(
 		commandId: string,
 		decision: "retry" | "cancel" | "finishLater" | "overwrite" | "keepBoth",
-	): Promise<LoadedGameDocument>;
+	): Promise<LoadedGameDocument | CancelledOperation>;
+	continueGameFileAction(
+		commandId: string,
+		decision: "retry" | "cancel" | "finishLater" | "overwrite" | "keepBoth",
+	): Promise<SaveContinuationResult>;
 }
 
 export type GameUseCases = {

@@ -13,10 +13,15 @@ import { useState } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import type { SavePlayerCommand } from "../src/application/gameUseCases";
+import {
+	type PlayerAbilityAction,
+	usePlayerAbility,
+} from "../src/domain/playerActions";
 import { BackNavigationProvider } from "../src/gui/backNavigation";
 import { GameScreen } from "../src/gui/GameScreen";
 import { ObjectSaveInterruptedError } from "../src/persistence/objectSaveInterruptedError";
-import { createTestLoadedGameDocument } from "./fixtures";
+import { createFixedDomainServices } from "./fixedClock";
+import { createTestGame, createTestLoadedGameDocument } from "./fixtures";
 
 const originalElementFromPointDescriptor = Object.getOwnPropertyDescriptor(
 	document,
@@ -43,7 +48,7 @@ const requiredGameScreenActions = {
 	onMoveShownRole: vi.fn(() => true),
 	onChangeShownRole: vi.fn(() => true),
 	onSave: async () => {},
-	onRestorePreviousFile: async () => {},
+	onContinueStorageCommand: async () => {},
 	onSavePlayer: vi.fn(),
 	onDeleteEmptySeat: vi.fn(() => true),
 	onDeletePlayer: vi.fn(() => true),
@@ -53,6 +58,117 @@ const requiredGameScreenActions = {
 	onEditRolesForShowing: vi.fn(),
 	onOpenSettings: vi.fn(),
 };
+
+function expectTransform(element: HTMLElement | null, transform: string) {
+	// Use the same CSS serialization for the expected and rendered values.
+	const expectedStyle = document.createElement("div").style;
+	expectedStyle.transform = transform;
+	expect(element?.style.transform).toBe(expectedStyle.transform);
+}
+
+it("behält bei einem Fehler beim Speichern unter den Namen und erlaubt das Schließen während des Schreibens", async () => {
+	const game = createTestGame();
+	let finishSave!: () => void;
+	const onSaveAs = vi
+		.fn<(name: string) => Promise<void>>()
+		.mockRejectedValueOnce(
+			new Error("Regression: Datenträger nicht erreichbar"),
+		)
+		.mockImplementationOnce(
+			() =>
+				new Promise<void>((resolve) => {
+					finishSave = resolve;
+				}),
+		);
+	const onBack = vi.fn();
+	render(
+		<GameScreen
+			{...requiredGameScreenActions}
+			game={createTestLoadedGameDocument(game, game)}
+			onBack={onBack}
+			onMoveSeat={vi.fn()}
+			onAdvanceTime={vi.fn()}
+			onRewindTime={vi.fn()}
+			onSuggestSaveAsName={() => Promise.resolve("Kopie")}
+			onSaveAs={onSaveAs}
+		/>,
+	);
+	fireEvent.click(screen.getByRole("button", { name: "Spielmenü öffnen" }));
+	fireEvent.click(
+		screen.getByRole("button", { name: "Spiel speichern unter" }),
+	);
+	const name = await screen.findByLabelText<HTMLInputElement>("Name");
+	fireEvent.change(name, { target: { value: "Meine Kopie" } });
+	fireEvent.click(screen.getByRole("button", { name: "Speichern" }));
+	await screen.findByText(/Regression: Datenträger nicht erreichbar/);
+	expect(name.value).toBe("Meine Kopie");
+	fireEvent.click(screen.getByRole("button", { name: "Speichern" }));
+	const saving = screen.getByRole<HTMLButtonElement>("button", {
+		name: "Wird gespeichert …",
+	});
+	expect(saving.disabled).toBe(true);
+	expect(name.disabled).toBe(true);
+	expect(
+		screen
+			.getAllByRole<HTMLButtonElement>("button", { name: "Schließen" })
+			.every((button) => !button.disabled),
+	).toBe(true);
+	fireEvent.click(saving);
+	expect(onSaveAs.mock.calls).toEqual([["Meine Kopie"], ["Meine Kopie"]]);
+	fireEvent.click(screen.getAllByRole("button", { name: "Schließen" })[0]);
+	expect(screen.queryByRole("dialog")).toBeNull();
+	await act(async () => {
+		finishSave();
+		await Promise.resolve();
+	});
+	expect(screen.queryByRole("dialog")).toBeNull();
+	expect(onBack).not.toHaveBeenCalled();
+	expect(screen.getByRole("group", { name: "Sitzordnung" })).toBeDefined();
+});
+
+it("schließt mit System-Zurück zuerst das Spielmenü und schützt danach die ungespeicherte Sitzung", async () => {
+	const game = createTestGame();
+	const onBack = vi.fn();
+	const onExit = vi.fn();
+	let systemBack: (() => void) | undefined;
+	render(
+		<BackNavigationProvider
+			applicationLifecycle={{
+				isNativePlatform: () => true,
+				addBackButtonListener: (listener) => {
+					systemBack = listener;
+					return Promise.resolve(() => {});
+				},
+				exitApplication: () => {},
+			}}
+		>
+			<GameScreen
+				{...requiredGameScreenActions}
+				game={createTestLoadedGameDocument(game, game)}
+				onBack={onBack}
+				onExit={onExit}
+				isDirty
+				onMoveSeat={vi.fn()}
+				onAdvanceTime={vi.fn()}
+				onRewindTime={vi.fn()}
+			/>
+		</BackNavigationProvider>,
+	);
+	await waitFor(() => expect(systemBack).toBeDefined());
+	fireEvent.click(screen.getByRole("button", { name: "Spielmenü öffnen" }));
+	act(() => systemBack?.());
+	expect(screen.queryByRole("dialog", { name: "Spielmenü" })).toBeNull();
+	expect(screen.queryByRole("alertdialog")).toBeNull();
+	expect(onBack).not.toHaveBeenCalled();
+	expect(onExit).not.toHaveBeenCalled();
+	act(() => systemBack?.());
+	const dialog = screen.getByRole("alertdialog");
+	fireEvent.click(within(dialog).getByRole("button", { name: "Abbrechen" }));
+	expect(screen.queryByRole("alertdialog")).toBeNull();
+	expect(onBack).not.toHaveBeenCalled();
+	expect(onExit).not.toHaveBeenCalled();
+	expect(screen.getByRole("group", { name: "Sitzordnung" })).toBeDefined();
+});
 
 it("klappt den Spielnamen über einen zugänglichen Schalter auf und zu", () => {
 	render(
@@ -135,7 +251,7 @@ it("schaltet den unteren Bereich in den Vollbildmodus und wieder zurück", () =>
 	).toBe(false);
 });
 
-it("schaltet über die Zeitanzeige zwischen Sitzkreis und Spielerübersicht um", () => {
+it("schaltet über die beschriftete Schaltfläche zwischen Sitzkreis und Spielerübersicht um", () => {
 	render(
 		<GameScreen
 			{...requiredGameScreenActions}
@@ -146,21 +262,30 @@ it("schaltet über die Zeitanzeige zwischen Sitzkreis und Spielerübersicht um",
 					playersById: {
 						p_anna: {
 							id: "p_anna",
-							name: "Anna",
+							name: "Anna Beispielname",
 							lifeState: "alive",
 							roles: {
 								actualRoleId: "r_empath",
 								shownRoleIds: ["r_empath"],
 								nightRoleId: "r_empath",
 							},
-							statuses: [],
+							statuses: [
+								{
+									id: "s_poisoned",
+									statusId: "d_poisoned",
+									fromNight: 0,
+									untilNight: null,
+								},
+							],
 						},
 					},
 					ruleSetSnapshot: {
 						teams: [{ id: "t_good", name: "Gut", teamOrder: 1 }],
 						roles: [{ id: "r_empath", name: "Empath", teamId: "t_good" }],
 					},
-					statusDefinitionsById: {},
+					statusDefinitionsById: {
+						d_poisoned: { id: "d_poisoned", name: "Vergiftet" },
+					},
 				},
 				{ id: "game_overview", name: "Übersichtstest" },
 			)}
@@ -171,22 +296,44 @@ it("schaltet über die Zeitanzeige zwischen Sitzkreis und Spielerübersicht um",
 		/>,
 	);
 
-	fireEvent.click(
-		screen.getByRole("button", { name: /Spielerübersicht anzeigen/ }),
-	);
+	const viewToggle = screen.getByRole("button", {
+		name: "Spielerübersicht anzeigen",
+	});
+	expect(viewToggle.textContent).toBe("Spielerübersicht anzeigen");
+	fireEvent.click(viewToggle);
 	expect(screen.getByRole("table", { name: "Spielerübersicht" })).toBeDefined();
-	expect(screen.queryByRole("button", { name: "Sitzplatz 1" })).toBeNull();
+	const selectionStatus = screen
+		.getAllByRole("status")
+		.find((status) => status.textContent === "");
+	expect(selectionStatus).toBeDefined();
+	expect(document.querySelector(".seat-button")).toBeNull();
 	expect(
 		screen.queryByRole("button", { name: "Sitzordnung entsperren" }),
 	).toBeNull();
 
-	fireEvent.click(screen.getByRole("button", { name: "Anna, Sitzplatz 1" }));
+	const player = screen.getByRole("button", {
+		name: "Anna Beispielname, Sitzplatz 1",
+	});
+	expect(player.textContent).toContain("Anna Beispielname");
+	fireEvent.click(player);
+	expect(selectionStatus?.textContent).toBe("Anna Beispielname, Sitzplatz 1");
 	expect(screen.getByLabelText<HTMLInputElement>("Spielername").value).toBe(
-		"Anna",
+		"Anna Beispielname",
 	);
+	expect(
+		screen.getByRole("textbox", { name: "Spielername" }).closest("[aria-live]"),
+	).toBeNull();
 
-	fireEvent.click(screen.getByRole("button", { name: /Sitzkreis anzeigen/ }));
-	expect(screen.getByRole("button", { name: "Sitzplatz 1" })).toBeDefined();
+	expect(screen.getByRole("button", { name: "Sitzkreis anzeigen" })).toBe(
+		viewToggle,
+	);
+	fireEvent.click(viewToggle);
+	expect(
+		screen.getByRole("button", {
+			name: "Anna Beispielname, Sitzplatz 1",
+			description: "Lebendig. Empath. Zustände – Vergiftet",
+		}),
+	).toBeDefined();
 	expect(
 		screen.getByRole("button", { name: "Sitzordnung entsperren" }),
 	).toBeDefined();
@@ -350,20 +497,28 @@ it("vergrößert den Sitzkreis schrittweise und kehrt zur Ausgangsgröße zurüc
 	const zoomIn = screen.getByRole("button", {
 		name: "Sitzkreis vergrößern",
 	});
+	const zoomControls = within(
+		screen.getByRole("group", { name: "Sitzkreis-Zoom" }),
+	);
+	const zoomValue = (percent: number) =>
+		zoomControls.getByText(`Zoomstufe: ${percent} Prozent`, {
+			selector: ".seat-zoom-value span",
+		});
+	const zoomStatus = zoomControls.getByRole("status");
 	const circle = document.querySelector<HTMLElement>(".seat-circle-content");
 	const viewport = document.querySelector<HTMLElement>(".seat-circle-viewport");
 	expect(viewport).not.toBeNull();
 	let viewportSize = 200;
 	vi.spyOn(viewport as HTMLElement, "getBoundingClientRect").mockImplementation(
-		() =>
-			({
-				width: viewportSize,
-				height: viewportSize,
-			}) as DOMRect,
+		() => new DOMRect(0, 0, viewportSize, viewportSize),
 	);
 	expect(zoomOut.hasAttribute("disabled")).toBe(true);
-	expect(screen.getByLabelText("Zoomstufe: 100 Prozent")).toBeDefined();
-	expect(circle?.style.transform).toBe("translate(0px, 0px) scale(1)");
+	expect(zoomValue(100)).toBeDefined();
+	expect(zoomStatus.textContent).toBe("");
+	expectTransform(circle, "translate(0px, 0px) scale(1)");
+	expect(
+		screen.queryByRole("group", { name: "Ausschnitt verschieben" }),
+	).toBeNull();
 	expect(viewport?.style.touchAction).toBe("pan-y");
 	const wheelBelowMinimum = new WheelEvent("wheel", {
 		bubbles: true,
@@ -372,12 +527,39 @@ it("vergrößert den Sitzkreis schrittweise und kehrt zur Ausgangsgröße zurüc
 	});
 	if (viewport) fireEvent(viewport, wheelBelowMinimum);
 	expect(wheelBelowMinimum.defaultPrevented).toBe(false);
-	expect(screen.getByLabelText("Zoomstufe: 100 Prozent")).toBeDefined();
+	expect(zoomValue(100)).toBeDefined();
+	expect(zoomStatus.textContent).toBe("");
 
 	for (let step = 0; step < 4; step += 1) fireEvent.click(zoomIn);
 	expect(zoomIn.hasAttribute("disabled")).toBe(true);
-	expect(screen.getByLabelText("Zoomstufe: 200 Prozent")).toBeDefined();
-	expect(circle?.style.transform).toBe("translate(0px, 0px) scale(2)");
+	expect(zoomValue(200)).toBeDefined();
+	expect(zoomStatus.textContent).toBe("Zoomstufe: 200 Prozent");
+	expectTransform(circle, "translate(0px, 0px) scale(2)");
+	const seat = screen.getByRole("button", { name: "Anna, Sitzplatz 1" });
+	vi.spyOn(seat, "getBoundingClientRect").mockReturnValue(
+		new DOMRect(70, -44, 60, 60),
+	);
+	act(() => seat.focus());
+	expectTransform(circle, "translate(0px, 50px) scale(2)");
+	const right = screen.getByRole("button", {
+		name: "Ausschnitt nach rechts verschieben",
+	});
+	fireEvent.click(right);
+	expectTransform(circle, "translate(-40px, 50px) scale(2)");
+	fireEvent.click(right);
+	fireEvent.click(right);
+	expectTransform(circle, "translate(-100px, 50px) scale(2)");
+	fireEvent.click(
+		screen.getByRole("button", { name: "Ausschnitt nach links verschieben" }),
+	);
+	fireEvent.click(
+		screen.getByRole("button", { name: "Ausschnitt nach unten verschieben" }),
+	);
+	expectTransform(circle, "translate(-60px, 10px) scale(2)");
+	fireEvent.click(
+		screen.getByRole("button", { name: "Ausschnitt nach oben verschieben" }),
+	);
+	expectTransform(circle, "translate(-60px, 50px) scale(2)");
 	expect(viewport?.style.touchAction).toBe("none");
 	const wheelAboveMaximum = new WheelEvent("wheel", {
 		bubbles: true,
@@ -386,7 +568,7 @@ it("vergrößert den Sitzkreis schrittweise und kehrt zur Ausgangsgröße zurüc
 	});
 	if (viewport) fireEvent(viewport, wheelAboveMaximum);
 	expect(wheelAboveMaximum.defaultPrevented).toBe(false);
-	expect(screen.getByLabelText("Zoomstufe: 200 Prozent")).toBeDefined();
+	expect(zoomValue(200)).toBeDefined();
 	Object.defineProperty(viewport, "setPointerCapture", {
 		configurable: true,
 		value: vi.fn(),
@@ -403,14 +585,14 @@ it("vergrößert den Sitzkreis schrittweise und kehrt zur Ausgangsgröße zurüc
 			clientY: 500,
 		});
 	}
-	expect(circle?.style.transform).toBe("translate(100px, 100px) scale(2)");
+	expectTransform(circle, "translate(100px, 100px) scale(2)");
 	viewportSize = 100;
 	act(() => notifyResize([], {} as ResizeObserver));
-	expect(circle?.style.transform).toBe("translate(50px, 50px) scale(2)");
+	expectTransform(circle, "translate(50px, 50px) scale(2)");
 
 	for (let step = 0; step < 4; step += 1) fireEvent.click(zoomOut);
 	expect(zoomOut.hasAttribute("disabled")).toBe(true);
-	expect(circle?.style.transform).toBe("translate(0px, 0px) scale(1)");
+	expectTransform(circle, "translate(0px, 0px) scale(1)");
 	expect(viewport?.style.touchAction).toBe("pan-y");
 
 	const wheelWithinRange = new WheelEvent("wheel", {
@@ -420,9 +602,16 @@ it("vergrößert den Sitzkreis schrittweise und kehrt zur Ausgangsgröße zurüc
 	});
 	if (viewport) fireEvent(viewport, wheelWithinRange);
 	expect(wheelWithinRange.defaultPrevented).toBe(true);
-	expect(screen.getByLabelText("Zoomstufe: 110 Prozent")).toBeDefined();
-	expect(circle?.style.transform).toBe("translate(0px, 0px) scale(1.1)");
+	expect(zoomValue(110)).toBeDefined();
+	expect(zoomStatus.textContent).toBe("Zoomstufe: 110 Prozent");
+	expectTransform(circle, "translate(0px, 0px) scale(1.1)");
 	expect(viewport?.style.touchAction).toBe("none");
+
+	fireEvent.click(screen.getByRole("button", { name: "Spielmenü öffnen" }));
+	const menu = screen.getByRole("dialog", { name: "Spielmenü" });
+	fireEvent.click(within(menu).getByRole("button", { name: "Schließen" }));
+	expect(zoomValue(110)).toBeDefined();
+	expect(zoomStatus.textContent).toBe("");
 });
 
 it("schichtet Spieler-, Rollen- und Teamfarbe mit jeweils 40 Prozent Deckkraft", () => {
@@ -471,13 +660,14 @@ it("schichtet Spieler-, Rollen- und Teamfarbe mit jeweils 40 Prozent Deckkraft",
 	);
 
 	expect(
-		screen.getByRole("button", { name: "Sitzplatz 1" }).style.backgroundImage,
+		screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }).style
+			.backgroundImage,
 	).toBe(
 		"linear-gradient(rgba(17, 34, 51, 0.4), rgba(17, 34, 51, 0.4)), linear-gradient(rgba(68, 85, 102, 0.4), rgba(68, 85, 102, 0.4)), linear-gradient(rgba(170, 187, 204, 0.4), rgba(170, 187, 204, 0.4))",
 	);
-	expect(screen.getByRole("button", { name: "Sitzplatz 1" }).style.color).toBe(
-		"var(--seat-text-light)",
-	);
+	expect(
+		screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }).style.color,
+	).toBe("var(--seat-text-light)");
 });
 
 it("richtet den Sitzkreis am ersten oder letzten Platz in beiden Laufrichtungen aus", () => {
@@ -576,15 +766,22 @@ it("dreht den Sitzkreis mit dem Nordpfeil nur bei entsperrter Sitzordnung", () =
 	);
 
 	const content = document.querySelector<HTMLElement>(".seat-circle-content");
-	const marker = screen.getByRole("button", {
-		name: "1. Sitzplatz einnorden.",
-	});
+	const marker = document.querySelector<HTMLElement>(".seat-north-marker");
+	if (!marker) throw new Error("Nordpfeil fehlt");
 	const firstSeat = document.querySelector<HTMLElement>(
 		'[data-seat-number="1"]',
 	);
-	expect(marker.hasAttribute("disabled")).toBe(false);
+	expect(marker.classList.contains("seat-north-marker--locked")).toBe(false);
 	expect(marker.style.top).toBe("3%");
 	expect(firstSeat?.style.top).toBe("10%");
+	fireEvent.click(
+		screen.getByRole("button", { name: "Im Uhrzeigersinn drehen" }),
+	);
+	expect(Number.parseFloat(firstSeat?.style.left ?? "")).toBeGreaterThan(50);
+	fireEvent.click(
+		screen.getByRole("button", { name: "Gegen den Uhrzeigersinn drehen" }),
+	);
+	expect(firstSeat?.style.left).toBe("50%");
 	vi.spyOn(content as HTMLElement, "getBoundingClientRect").mockReturnValue({
 		left: 0,
 		top: 0,
@@ -606,7 +803,10 @@ it("dreht den Sitzkreis mit dem Nordpfeil nur bei entsperrter Sitzordnung", () =
 		clientX: 100,
 		clientY: 6,
 	});
-	expect(document.querySelector(".seat-north-guide-line")).not.toBeNull();
+	const guideLine = document.querySelector<HTMLElement>(
+		".seat-north-guide-line",
+	);
+	expect(guideLine).not.toBeNull();
 	fireEvent.pointerMove(marker, {
 		pointerId: 17,
 		clientX: 194,
@@ -616,10 +816,7 @@ it("dreht den Sitzkreis mit dem Nordpfeil nur bei entsperrter Sitzordnung", () =
 	expect(firstSeat?.style.top).toBe("50%");
 	expect(marker.style.left).toBe("97%");
 	expect(marker.style.top).toBe("50%");
-	expect(
-		document.querySelector<HTMLElement>(".seat-north-guide-line")?.style
-			.transform,
-	).toBe("rotate(0rad)");
+	expectTransform(guideLine, "rotate(0rad)");
 
 	fireEvent.pointerMove(marker, {
 		pointerId: 17,
@@ -627,10 +824,7 @@ it("dreht den Sitzkreis mit dem Nordpfeil nur bei entsperrter Sitzordnung", () =
 		clientY: 100,
 	});
 	expect(firstSeat?.style.left).toBe("10%");
-	expect(
-		document.querySelector<HTMLElement>(".seat-north-guide-line")?.style
-			.transform,
-	).toBe(`rotate(${Math.PI}rad)`);
+	expectTransform(guideLine, `rotate(${Math.PI}rad)`);
 	fireEvent.pointerUp(marker, {
 		pointerId: 17,
 		clientX: 6,
@@ -639,7 +833,8 @@ it("dreht den Sitzkreis mit dem Nordpfeil nur bei entsperrter Sitzordnung", () =
 	expect(document.querySelector(".seat-north-guide-line")).toBeNull();
 
 	fireEvent.click(screen.getByRole("button", { name: "Sitzordnung sperren" }));
-	expect(marker.hasAttribute("disabled")).toBe(true);
+	expect(marker.classList.contains("seat-north-marker--locked")).toBe(true);
+	expect(screen.queryByRole("group", { name: "Sitzkreis drehen" })).toBeNull();
 });
 
 it("behält ohne Objektfarben die geerbte Schriftfarbe bei", () => {
@@ -671,9 +866,9 @@ it("behält ohne Objektfarben die geerbte Schriftfarbe bei", () => {
 		/>,
 	);
 
-	expect(screen.getByRole("button", { name: "Sitzplatz 1" }).style.color).toBe(
-		"",
-	);
+	expect(
+		screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }).style.color,
+	).toBe("");
 });
 
 it.each([
@@ -723,7 +918,7 @@ it.each([
 		);
 
 		expect(
-			screen.getByRole("button", { name: "Sitzplatz 1" }).style.color,
+			screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }).style.color,
 		).toBe(expectedTextColor);
 	},
 );
@@ -759,7 +954,7 @@ it("löscht den ausgewählten Spieler nach einer Sicherheitsabfrage", () => {
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }));
 	fireEvent.click(screen.getByRole("button", { name: "Spieler löschen" }));
 	const dialog = screen.getByRole("alertdialog", {
 		name: /Sitzplatz 1\s*Spieler: Anna\s*löschen\?/,
@@ -818,7 +1013,7 @@ it("meldet eine Spieleränderung als vollständigen SavePlayerCommand", () => {
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }));
 	const name = screen.getByLabelText("Spielername");
 	fireEvent.change(name, { target: { value: "Bea" } });
 	fireEvent.blur(name);
@@ -872,7 +1067,7 @@ it("ändert den Lebensstatus über den bestehenden SavePlayerCommand", () => {
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }));
 	const lifeState = screen.getByLabelText<HTMLSelectElement>("Lebensstatus");
 	expect(lifeState.value).toBe("dead_vote_available");
 	expect(
@@ -950,7 +1145,7 @@ it("ergänzt und löscht mehrere gezeigte Rollen über den Spielereditor", async
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }));
 	const empathRole = screen.getByRole("button", { name: "◆ Empath" });
 	fireEvent.click(empathRole);
 	const roleSelection = screen.getByRole("dialog", { name: "Gezeigte Rolle" });
@@ -1100,7 +1295,7 @@ it("speichert, verwirft oder löscht einen bestehenden Spielerzustand", () => {
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }));
 	fireEvent.click(screen.getByRole("button", { name: /Vergiftet/ }));
 	let dialog = screen.getByRole("dialog", { name: "Zustand bearbeiten" });
 	expect(
@@ -1296,7 +1491,9 @@ it("erzeugt bei einem fehlgeschlagenen Hinzufügen keinen Phantom-Sitzplatz", ()
 
 	expect(onSavePlayer).toHaveBeenCalledTimes(1);
 	expect(screen.getByRole("alertdialog")).toBeDefined();
-	expect(screen.queryByRole("button", { name: /^Sitzplatz 3$/ })).toBeNull();
+	expect(
+		screen.queryByRole("button", { name: /(?:^|, )Sitzplatz 3$/ }),
+	).toBeNull();
 });
 
 it("löscht im Setup einen Sitzplatz und dessen echten Spieler", () => {
@@ -1338,7 +1535,9 @@ it("löscht im Setup einen Sitzplatz und dessen echten Spieler", () => {
 	fireEvent.click(within(dialog).getByRole("button", { name: "OK" }));
 
 	expect(onDeletePlayer).toHaveBeenCalledWith(1);
-	expect(screen.queryByRole("button", { name: "Sitzplatz 1" })).toBeNull();
+	expect(
+		screen.queryByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }),
+	).toBeNull();
 });
 
 it("löscht für p_empty im Setup nur den leeren Sitzplatz", () => {
@@ -1410,7 +1609,7 @@ it("bietet die Sitzplatzaktionen auch neben der Detailüberschrift an", () => {
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }));
 	expect(
 		screen.getByRole("button", {
 			name: "Ausgewählten Sitzplatz 1 löschen",
@@ -1507,7 +1706,7 @@ it("bietet für einen leeren Sitz ungesetzte und neue Spieler sowie Löschen an"
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }));
 	const playerSelect = screen.getByLabelText("Spieler");
 	expect(screen.getByRole("option", { name: "Wartend" })).toBeDefined();
 	fireEvent.change(playerSelect, { target: { value: "p_waiting" } });
@@ -1538,7 +1737,7 @@ it("bietet nach einem behebbaren Schreibfehler Wiederholen und Wiederherstellen 
 			new ObjectSaveInterruptedError("Speichern fehlgeschlagen", "command-1"),
 		)
 		.mockResolvedValueOnce();
-	const onRestorePreviousFile = vi.fn(() => Promise.resolve());
+	const onContinueStorageCommand = vi.fn(() => Promise.resolve());
 	render(
 		<GameScreen
 			{...requiredGameScreenActions}
@@ -1556,7 +1755,7 @@ it("bietet nach einem behebbaren Schreibfehler Wiederholen und Wiederherstellen 
 			onAdvanceTime={vi.fn()}
 			onRewindTime={vi.fn()}
 			onSave={onSave}
-			onRestorePreviousFile={onRestorePreviousFile}
+			onContinueStorageCommand={onContinueStorageCommand}
 		/>,
 	);
 
@@ -1570,8 +1769,8 @@ it("bietet nach einem behebbaren Schreibfehler Wiederholen und Wiederherstellen 
 	expect(screen.getByRole("button", { name: "Abbrechen" })).toBeDefined();
 	fireEvent.click(screen.getByRole("button", { name: "Abbrechen" }));
 
-	await waitFor(() => expect(onRestorePreviousFile).toHaveBeenCalledOnce());
-	expect(onRestorePreviousFile).toHaveBeenCalledWith("command-1");
+	await waitFor(() => expect(onContinueStorageCommand).toHaveBeenCalledOnce());
+	expect(onContinueStorageCommand).toHaveBeenCalledWith("command-1", "cancel");
 	expect(onSave).toHaveBeenCalledOnce();
 	expect(
 		screen.queryByRole("alertdialog", {
@@ -1589,7 +1788,7 @@ it("setzt einen unterbrochenen Speicherbefehl mit Escape auf später entscheiden
 				"command-later",
 			),
 		);
-	const onFinishStorageCommand = vi.fn(() => Promise.resolve());
+	const onContinueStorageCommand = vi.fn(() => Promise.resolve());
 	render(
 		<GameScreen
 			{...requiredGameScreenActions}
@@ -1607,7 +1806,7 @@ it("setzt einen unterbrochenen Speicherbefehl mit Escape auf später entscheiden
 			onAdvanceTime={vi.fn()}
 			onRewindTime={vi.fn()}
 			onSave={onSave}
-			onFinishStorageCommand={onFinishStorageCommand}
+			onContinueStorageCommand={onContinueStorageCommand}
 		/>,
 	);
 
@@ -1619,7 +1818,10 @@ it("setzt einen unterbrochenen Speicherbefehl mit Escape auf später entscheiden
 	fireEvent.keyDown(dialog, { key: "Escape" });
 
 	await waitFor(() =>
-		expect(onFinishStorageCommand).toHaveBeenCalledWith("command-later"),
+		expect(onContinueStorageCommand).toHaveBeenCalledWith(
+			"command-later",
+			"finishLater",
+		),
 	);
 	await waitFor(() =>
 		expect(
@@ -1677,7 +1879,7 @@ it("wiederholt einen fehlgeschlagenen Storage-Befehl über seine commandId", asy
 		.mockRejectedValueOnce(
 			new ObjectSaveInterruptedError("Speichern fehlgeschlagen", "command-1"),
 		);
-	const onRetryStorageCommand = vi.fn<(commandId: string) => Promise<void>>(
+	const onContinueStorageCommand = vi.fn<(commandId: string) => Promise<void>>(
 		() => Promise.resolve(),
 	);
 	render(
@@ -1697,7 +1899,7 @@ it("wiederholt einen fehlgeschlagenen Storage-Befehl über seine commandId", asy
 			onAdvanceTime={vi.fn()}
 			onRewindTime={vi.fn()}
 			onSave={onSave}
-			onRetryStorageCommand={onRetryStorageCommand}
+			onContinueStorageCommand={onContinueStorageCommand}
 		/>,
 	);
 
@@ -1709,7 +1911,7 @@ it("wiederholt einen fehlgeschlagenen Storage-Befehl über seine commandId", asy
 	fireEvent.click(screen.getByRole("button", { name: "Erneut versuchen" }));
 
 	await waitFor(() =>
-		expect(onRetryStorageCommand).toHaveBeenCalledWith("command-1"),
+		expect(onContinueStorageCommand).toHaveBeenCalledWith("command-1", "retry"),
 	);
 	expect(onSave).toHaveBeenCalledOnce();
 	expect(
@@ -1755,36 +1957,48 @@ it("öffnet die Verwaltung der Spielobjekte über den Domain-Aufruf", () => {
 it("öffnet das Log direkt über Einstellungen als eigene Unterseite", () => {
 	const onDeleteLogEntry = vi.fn(() => true);
 	const onClearLog = vi.fn(() => true);
+	let pressHardwareBack: (() => void) | undefined;
 	render(
-		<GameScreen
-			{...requiredGameScreenActions}
-			game={createTestLoadedGameDocument(
-				{
-					seatOrder: [],
-					playersById: {},
-					ruleSetSnapshot: { roles: [] },
-					statusDefinitionsById: {},
-					log: [
-						{
-							id: "log_1",
-							night: 1,
-							phase: "night",
-							createdAt: "2026-07-29T20:15:00.000Z",
-							type: "time_advanced",
-							actor: "storyteller",
-							text: "Die erste Nacht beginnt.",
-						},
-					],
+		<BackNavigationProvider
+			applicationLifecycle={{
+				isNativePlatform: () => true,
+				exitApplication: () => undefined,
+				addBackButtonListener: (handler) => {
+					pressHardwareBack = handler;
+					return Promise.resolve(() => undefined);
 				},
-				{ id: "game_log", name: "Logtest" },
-			)}
-			onBack={vi.fn()}
-			onMoveSeat={vi.fn()}
-			onAdvanceTime={vi.fn()}
-			onRewindTime={vi.fn()}
-			onDeleteLogEntry={onDeleteLogEntry}
-			onClearLog={onClearLog}
-		/>,
+			}}
+		>
+			<GameScreen
+				{...requiredGameScreenActions}
+				game={createTestLoadedGameDocument(
+					{
+						seatOrder: [],
+						playersById: {},
+						ruleSetSnapshot: { roles: [] },
+						statusDefinitionsById: {},
+						log: [
+							{
+								id: "log_1",
+								night: 1,
+								phase: "night",
+								createdAt: "2026-07-29T20:15:00.000Z",
+								type: "time_advanced",
+								actor: "storyteller",
+								text: "Die erste Nacht beginnt.",
+							},
+						],
+					},
+					{ id: "game_log", name: "Logtest" },
+				)}
+				onBack={vi.fn()}
+				onMoveSeat={vi.fn()}
+				onAdvanceTime={vi.fn()}
+				onRewindTime={vi.fn()}
+				onDeleteLogEntry={onDeleteLogEntry}
+				onClearLog={onClearLog}
+			/>
+		</BackNavigationProvider>,
 	);
 
 	fireEvent.click(screen.getByRole("button", { name: "Spielmenü öffnen" }));
@@ -1792,18 +2006,22 @@ it("öffnet das Log direkt über Einstellungen als eigene Unterseite", () => {
 	const actions = within(
 		within(menu).getByRole("navigation", { name: "Spielaktionen" }),
 	).getAllByRole("button");
-	expect(actions.slice(-2).map((button) => button.textContent)).toEqual([
+	expect(actions.slice(-3).map((button) => button.textContent)).toEqual([
 		"📜 Log anzeigen",
 		"⚙ Einstellungen",
+		"ⓘ Tutorial",
 	]);
 
 	fireEvent.click(within(menu).getByRole("button", { name: "Log anzeigen" }));
 
-	expect(screen.getByRole("heading", { name: "Log" })).toBeDefined();
+	expect(document.activeElement).toBe(
+		screen.getByRole("heading", { name: "Log" }),
+	);
 	expect(screen.getByText("Nacht 1")).toBeDefined();
 	expect(screen.getByText("Die erste Nacht beginnt.")).toBeDefined();
 	expect(screen.queryByRole("dialog", { name: "Spielmenü" })).toBeNull();
 	const logEntry = screen.getByRole("listitem");
+	expect(screen.queryByRole("alertdialog")).toBeNull();
 	const entryDeleteButton = within(logEntry).getByRole("button", {
 		name: "Löschen",
 	});
@@ -1817,12 +2035,47 @@ it("öffnet das Log direkt über Einstellungen als eigene Unterseite", () => {
 	expect(bottomDeleteButton).toBeDefined();
 	if (!bottomDeleteButton) return;
 	fireEvent.click(bottomDeleteButton);
+	expect(onClearLog).not.toHaveBeenCalled();
+	let confirmation = screen.getByRole("alertdialog", { name: "Log löschen?" });
+	const cancel = within(confirmation).getByRole("button", { name: "Abbruch" });
+	expect(document.activeElement).toBe(cancel);
+	fireEvent.click(cancel);
+	expect(screen.queryByRole("alertdialog")).toBeNull();
+	expect(onClearLog).not.toHaveBeenCalled();
+	expect(screen.getByRole("heading", { name: "Log" })).toBeDefined();
+
+	fireEvent.click(bottomDeleteButton);
+	confirmation = screen.getByRole("alertdialog", { name: "Log löschen?" });
+	fireEvent.keyDown(confirmation, { key: "Escape" });
+	expect(screen.queryByRole("alertdialog")).toBeNull();
+	expect(screen.getByRole("heading", { name: "Log" })).toBeDefined();
+	expect(onClearLog).not.toHaveBeenCalled();
+
+	fireEvent.click(bottomDeleteButton);
+	expect(pressHardwareBack).toBeDefined();
+	act(() => pressHardwareBack?.());
+	expect(screen.queryByRole("alertdialog")).toBeNull();
+	expect(screen.getByRole("heading", { name: "Log" })).toBeDefined();
+	expect(screen.getByText("Die erste Nacht beginnt.")).toBeDefined();
+	expect(onClearLog).not.toHaveBeenCalled();
+	expect(onDeleteLogEntry).toHaveBeenCalledTimes(1);
+
+	fireEvent.click(bottomDeleteButton);
+	confirmation = screen.getByRole("alertdialog", { name: "Log löschen?" });
+	onClearLog.mockReturnValueOnce(false);
+	fireEvent.click(within(confirmation).getByRole("button", { name: "OK" }));
+	expect(
+		screen.getByRole("alertdialog", { name: "Log löschen?" }),
+	).toBeDefined();
+	onClearLog.mockClear();
+	fireEvent.click(within(confirmation).getByRole("button", { name: "OK" }));
 	expect(onClearLog).toHaveBeenCalledOnce();
+	expect(screen.queryByRole("alertdialog")).toBeNull();
 
 	fireEvent.click(screen.getByRole("button", { name: "Abbrechen" }));
-	expect(
-		screen.getByRole("button", { name: "Spielmenü öffnen" }),
-	).toBeDefined();
+	expect(screen.getByRole("button", { name: "Spielmenü öffnen" })).toBe(
+		document.activeElement,
+	);
 });
 
 it("zeigt das Spielmenü auf Englisch an", () => {
@@ -2085,7 +2338,7 @@ it("bietet bei einer Zielkollision Überschreiben, Abbrechen und Beide behalten 
 			onRewindTime={vi.fn()}
 			onSuggestSaveAsName={() => Promise.resolve("Kollision")}
 			onSaveAs={onSaveAs}
-			onContinueCreatedStorageCommand={onContinue}
+			onContinueStorageCommand={onContinue}
 		/>,
 	);
 
@@ -2153,7 +2406,7 @@ it("zeigt Fehler bei der Auflösung einer Zielkollision im Dialog an", async () 
 			onRewindTime={vi.fn()}
 			onSuggestSaveAsName={() => Promise.resolve("Kollision")}
 			onSaveAs={onSaveAs}
-			onContinueCreatedStorageCommand={onContinue}
+			onContinueStorageCommand={onContinue}
 		/>,
 	);
 
@@ -2264,12 +2517,12 @@ it("zeigt beim Sitzwechsel den Namen des neu gewählten Spielers", () => {
 	expect(zoomContent?.style.backgroundImage).toContain("bg_game_dark");
 	expect(seatBoard.style.backgroundImage).toBe("");
 
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }));
 	const firstName = screen.getByLabelText<HTMLInputElement>("Spielername");
 	fireEvent.change(firstName, { target: { value: "Anna" } });
 	expect(firstName.value).toBe("Anna");
 
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 2" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 2$/ }));
 	expect(screen.getByLabelText<HTMLInputElement>("Spielername").value).toBe(
 		"Player 2",
 	);
@@ -2312,8 +2565,8 @@ it("verschiebt Spieler auf Touchgeräten ohne den Bildschirm zu scrollen", () =>
 	fireEvent.click(
 		screen.getByRole("button", { name: "Sitzordnung entsperren" }),
 	);
-	const source = screen.getByRole("button", { name: "Sitzplatz 1" });
-	const target = screen.getByRole("button", { name: "Sitzplatz 2" });
+	const source = screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ });
+	const target = screen.getByRole("button", { name: /(?:^|, )Sitzplatz 2$/ });
 	Object.defineProperty(source, "setPointerCapture", {
 		configurable: true,
 		value: vi.fn(),
@@ -2373,6 +2626,7 @@ it("behält geöffnete Spielerdetails beim Verschieben am selben Spieler", () =>
 		},
 		{ id: "game_detail_drag", name: "Detail-Drag" },
 	);
+	// biome-ignore lint/correctness/noComponentHookFactories: Defined once per test; component identity stays stable across renders.
 	function SeatMoveHarness() {
 		const [game, setGame] = useState(initialGame);
 		return (
@@ -2399,8 +2653,8 @@ it("behält geöffnete Spielerdetails beim Verschieben am selben Spieler", () =>
 	}
 
 	render(<SeatMoveHarness />);
-	const source = screen.getByRole("button", { name: "Sitzplatz 1" });
-	const target = screen.getByRole("button", { name: "Sitzplatz 2" });
+	const source = screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ });
+	const target = screen.getByRole("button", { name: /(?:^|, )Sitzplatz 2$/ });
 	fireEvent.click(source);
 	expect(screen.getByLabelText<HTMLInputElement>("Spielername").value).toBe(
 		"Player 1",
@@ -2479,8 +2733,8 @@ it("verschiebt im Browser per Maus über denselben Pointer-Pfad wie Touch", () =
 	fireEvent.click(
 		screen.getByRole("button", { name: "Sitzordnung entsperren" }),
 	);
-	const source = screen.getByRole("button", { name: /^Sitzplatz 1$/ });
-	const target = screen.getByRole("button", { name: /^Sitzplatz 2$/ });
+	const source = screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ });
+	const target = screen.getByRole("button", { name: /(?:^|, )Sitzplatz 2$/ });
 	Object.defineProperty(source, "setPointerCapture", {
 		configurable: true,
 		value: vi.fn(),
@@ -2557,10 +2811,10 @@ it("gibt einen zurückgekehrten Sitz ohne transitionend erneut zum Ziehen frei",
 		screen.getByRole("button", { name: "Sitzordnung entsperren" }),
 	);
 	const source = screen.getByRole("button", {
-		name: /^Sitzplatz 1$/,
+		name: /(?:^|, )Sitzplatz 1$/,
 	});
 	const target = screen.getByRole("button", {
-		name: /^Sitzplatz 2$/,
+		name: /(?:^|, )Sitzplatz 2$/,
 	});
 	Object.defineProperty(source, "setPointerCapture", {
 		configurable: true,
@@ -2665,7 +2919,7 @@ it("behält die Auswahl bei, wenn der manuelle Sitzwechsel fehlschlägt", () => 
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: /^Sitzplatz 1$/ }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 1$/ }));
 	fireEvent.change(screen.getByLabelText("Sitzplatz auswählen"), {
 		target: { value: "2" },
 	});
@@ -2714,7 +2968,7 @@ it("erlaubt eine vorübergehend leere manuelle Sitzplatzeingabe und markiert den
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: /^Sitzplatz 6$/ }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 6$/ }));
 	const input = screen.getByLabelText<HTMLInputElement>("Sitzplatz manuell");
 	fireEvent.focus(input);
 	expect(selectSpy).toHaveBeenCalled();
@@ -2760,7 +3014,7 @@ it("verwirft eine manuelle Sitzplatzänderung mit Escape", () => {
 		/>,
 	);
 
-	fireEvent.click(screen.getByRole("button", { name: /^Sitzplatz 2$/ }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 2$/ }));
 	const input = screen.getByLabelText<HTMLInputElement>("Sitzplatz manuell");
 	fireEvent.focus(input);
 	fireEvent.change(input, { target: { value: "1" } });
@@ -2894,8 +3148,16 @@ it("führt im Setup durch verdeckte und aufgedeckte Spielerrollen", async () => 
 	);
 
 	fireEvent.click(screen.getByRole("button", { name: "Rollen zeigen" }));
-	expect(screen.getByText(/Zeige Anna \(Platz 1\)/)).toBeDefined();
-	fireEvent.click(screen.getByRole("button", { name: /Zeige Anna/ }));
+	const annaCard = screen.getByRole("button", {
+		name: /Zeige Anna \(Platz 1\)/,
+	});
+	const roleStatus = screen.getByRole("status");
+	expect(document.activeElement).toBe(annaCard);
+	expect(roleStatus.textContent).toBe("");
+	expect(screen.queryByText(/Empath/)).toBeNull();
+	fireEvent.click(annaCard);
+	expect(document.activeElement).toBe(annaCard);
+	expect(roleStatus.textContent).toBe("☀ Empath, ◆ Drunk, ◆ Saint");
 	const revealedRole = screen
 		.getByText("☀ Empath")
 		.closest(".role-reveal-value");
@@ -2910,27 +3172,167 @@ it("führt im Setup durch verdeckte und aufgedeckte Spielerrollen", async () => 
 	expect(screen.queryByRole("button", { name: "Weiter" })).toBeNull();
 
 	fireEvent.keyDown(window, { key: "Escape" });
-	expect(screen.getByText(/Zeige Anna \(Platz 1\)/)).toBeDefined();
+	expect(document.activeElement).toBe(annaCard);
+	expect(annaCard.textContent).toMatch(/Zeige Anna \(Platz 1\)/);
+	expect(roleStatus.textContent).toBe("");
+	expect(screen.queryByText(/Empath/)).toBeNull();
 	fireEvent.click(screen.getByRole("button", { name: /Zeige Anna/ }));
 	act(() => pressHardwareBack?.());
 	expect(screen.getByText(/Zeige Anna \(Platz 1\)/)).toBeDefined();
 
 	expect(screen.getByRole("button", { name: "Zurück" })).toBeDefined();
 	fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
-	expect(screen.getByText(/Zeige Bob \(Platz 2\)/)).toBeDefined();
+	expect(document.activeElement).toBe(
+		screen.getByRole("button", { name: /Zeige Bob \(Platz 2\)/ }),
+	);
+	expect(screen.getByRole("status").textContent).toBe("");
+	expect(screen.queryByText(/Imp/)).toBeNull();
 	act(() => pressHardwareBack?.());
-	expect(screen.getByText(/Zeige Anna \(Platz 1\)/)).toBeDefined();
+	expect(document.activeElement).toBe(
+		screen.getByRole("button", { name: /Zeige Anna \(Platz 1\)/ }),
+	);
 	act(() => pressHardwareBack?.());
-	expect(screen.getByRole("button", { name: "Rollen zeigen" })).toBeDefined();
+	expect(document.activeElement).toBe(
+		screen.getByRole("button", { name: "Rollen zeigen" }),
+	);
 
 	fireEvent.click(screen.getByRole("button", { name: "Rollen zeigen" }));
 	fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
 	expect(screen.getByText(/Zeige Bob \(Platz 2\)/)).toBeDefined();
 	fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
-	expect(screen.getByRole("button", { name: "Rollen zeigen" })).toBeDefined();
+	expect(document.activeElement).toBe(
+		screen.getByRole("button", { name: "Rollen zeigen" }),
+	);
 });
 
-it("führt eine Nachtfähigkeit aus, sperrt die Auswahl und setzt das Häkchen", () => {
+it.each([
+	{
+		name: "Zustand",
+		key: "status:d_sleeping",
+		action: "apply_status",
+		statusId: "d_sleeping",
+	},
+	{
+		name: "Heilung",
+		key: "resurrect",
+		action: "resurrect",
+		statusId: undefined,
+	},
+	{ name: "Kill", key: "kill", action: "kill", statusId: undefined },
+] as const)(
+	"vergibt $name über die Nachtliste an genau den ausgewählten Spieler",
+	({ key, action, statusId }) => {
+		const game = createTestGame();
+		const services = createFixedDomainServices();
+		game.time = { currentNight: 1, phase: "night" };
+		const actor = game.playersById.p_player1;
+		const target = game.playersById.p_player2;
+		const other = game.playersById.p_player3;
+		const role = game.ruleSetSnapshot.roles[0];
+		actor.name = "Anna";
+		target.name = "Ben";
+		other.name = "Clara";
+		actor.assignActualRole(role.id);
+		actor.roles.nightRoleId = role.id;
+		role.night = { first: { order: 1 } };
+		role.kills_someone = true;
+		role.resurrect_someone = true;
+		role.apply_status_effect = ["d_poisoned", "d_sleeping"];
+		game.statusDefinitionsById = {
+			d_poisoned: { id: "d_poisoned", name: "Vergiftet", defaultDuration: 1 },
+			d_sleeping: { id: "d_sleeping", name: "Schlafend", defaultDuration: 2 },
+		};
+		if (action === "resurrect") target.lifeState = "dead_vote_available";
+		const untouchedPlayers = structuredClone([actor, other]);
+		const onUsePlayerAbility = vi.fn(
+			(
+				actorId: string,
+				targetId: string,
+				selectedAction: PlayerAbilityAction,
+				selectedStatusId?: string,
+			) =>
+				usePlayerAbility(
+					game,
+					services,
+					actorId,
+					targetId,
+					selectedAction,
+					selectedStatusId,
+				),
+		);
+		render(
+			<GameScreen
+				{...requiredGameScreenActions}
+				game={createTestLoadedGameDocument(game, game)}
+				onBack={vi.fn()}
+				onMoveSeat={vi.fn()}
+				onAdvanceTime={vi.fn()}
+				onRewindTime={vi.fn()}
+				onUsePlayerAbility={onUsePlayerAbility}
+			/>,
+		);
+		fireEvent.click(screen.getByRole("button", { name: "Nachtliste" }));
+		fireEvent.click(screen.getByRole("button", { name: role.name }));
+		const region = within(
+			screen.getByRole("region", { name: "Aktion für 1 Anna" }),
+		);
+		const actionSelect = region.getByRole<HTMLSelectElement>("combobox", {
+			name: "Aktion",
+		});
+		expect(
+			Array.from(actionSelect.options, (option) => option.textContent),
+		).toEqual(["Tötet", "Belebt wieder", "Vergiftet", "Schlafend"]);
+		expect(
+			region.getAllByRole("combobox", { name: "Zielspieler" }),
+		).toHaveLength(1);
+		const targetSelect = region.getByRole<HTMLSelectElement>("combobox", {
+			name: "Zielspieler",
+		});
+		fireEvent.change(actionSelect, { target: { value: key } });
+		fireEvent.change(targetSelect, { target: { value: target.id } });
+		expect(onUsePlayerAbility).not.toHaveBeenCalled();
+		fireEvent.click(region.getByRole("button", { name: "Ausführen" }));
+		expect(onUsePlayerAbility).toHaveBeenCalledExactlyOnceWith(
+			actor.id,
+			target.id,
+			action,
+			statusId,
+		);
+		expect(structuredClone([actor, other])).toEqual(untouchedPlayers);
+		expect(target.lifeState).toBe(
+			action === "kill" ? "dead_vote_available" : "alive",
+		);
+		if (action === "apply_status") {
+			expect(target.statuses).toEqual([
+				expect.objectContaining({
+					statusId: "d_sleeping",
+					fromNight: 1,
+					untilNight: 2,
+					source: {
+						playerId: actor.id,
+						roleSourceType: "actual",
+						roleIdAtTime: role.id,
+						roleNameAtTime: role.name,
+					},
+				}),
+			]);
+		} else {
+			expect(target.statuses).toEqual([]);
+		}
+		expect(game.log).toHaveLength(1);
+		expect(region.getByRole("status").textContent).toContain("Ben");
+		expect(actionSelect.disabled).toBe(true);
+		expect(targetSelect.disabled).toBe(true);
+		expect(screen.getByRole<HTMLInputElement>("checkbox").checked).toBe(true);
+		fireEvent.click(region.getByRole("button", { name: "Zurück" }));
+		expect(onUsePlayerAbility).toHaveBeenCalledTimes(1);
+		expect(
+			screen.queryByRole("region", { name: "Aktion für 1 Anna" }),
+		).toBeNull();
+	},
+);
+
+it("meldet das Ergebnis der Nachtfähigkeit, sperrt die Auswahl und setzt das Häkchen", () => {
 	const onUsePlayerAbility = vi
 		.fn()
 		.mockReturnValueOnce({
@@ -2938,7 +3340,22 @@ it("führt eine Nachtfähigkeit aus, sperrt die Auswahl und setzt das Häkchen",
 			logEntry: null,
 			warning: { code: "NO_EFFECT", message: "Das Ziel lebt bereits." },
 		})
-		.mockReturnValueOnce({ changed: true, logEntry: null });
+		.mockReturnValueOnce({
+			changed: true,
+			logEntry: {
+				id: "log_resurrect_ben",
+				night: 1,
+				phase: "night",
+				createdAt: "2026-11-15T10:00:00Z",
+				type: "player_life_state_changed",
+				text: "Ben wurde wiederbelebt.",
+				payload: {
+					playerName: "Ben",
+					oldStatus: "dead_vote_available",
+					newStatus: "alive",
+				},
+			},
+		});
 	render(
 		<GameScreen
 			{...requiredGameScreenActions}
@@ -2995,32 +3412,41 @@ it("führt eine Nachtfähigkeit aus, sperrt die Auswahl und setzt das Häkchen",
 	);
 
 	fireEvent.click(screen.getByRole("button", { name: "Nachtliste" }));
-	fireEvent.click(screen.getByRole("button", { name: "Heilerin" }));
+	const actorButton = screen.getByRole("button", { name: "Heilerin" });
+	fireEvent.click(actorButton);
+	expect(document.activeElement).toBe(screen.getByLabelText("Aktion"));
 	const checkbox = screen.getByRole("checkbox");
 	fireEvent.click(screen.getByRole("button", { name: "Abbrechen" }));
 	expect((checkbox as HTMLInputElement).checked).toBe(false);
+	expect(document.activeElement).toBe(actorButton);
 
-	fireEvent.click(screen.getByRole("button", { name: "Heilerin" }));
+	fireEvent.click(actorButton);
+	const actionStatus = within(
+		screen.getByRole("region", { name: "Aktion für 1 Anna" }),
+	).getByRole("status");
+	expect(actionStatus.textContent).toBe("");
 	const sourceAndTargetSeat = screen.getByRole("button", {
-		name: "Sitzplatz 1, Quelle und Ziel",
+		name: "Anna, Sitzplatz 1, Quelle und Ziel",
 	});
 	expect(sourceAndTargetSeat.dataset.nightMarker).toBe("✦◎ Quelle/Ziel");
 	fireEvent.change(screen.getByLabelText("Zielspieler"), {
 		target: { value: "p_ben" },
 	});
 	expect(
-		screen.getByRole("button", { name: "Sitzplatz 1, Quelle" }).dataset
+		screen.getByRole("button", { name: "Anna, Sitzplatz 1, Quelle" }).dataset
 			.nightMarker,
 	).toBe("✦ Quelle");
 	expect(
-		screen.getByRole("button", { name: "Sitzplatz 2, Ziel" }).dataset
+		screen.getByRole("button", { name: "Ben, Sitzplatz 2, Ziel" }).dataset
 			.nightMarker,
 	).toBe("◎ Ziel");
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1, Quelle" }));
+	fireEvent.click(
+		screen.getByRole("button", { name: "Anna, Sitzplatz 1, Quelle" }),
+	);
 	expect(screen.getByLabelText<HTMLSelectElement>("Zielspieler").value).toBe(
 		"p_anna",
 	);
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 2" }));
+	fireEvent.click(screen.getByRole("button", { name: /(?:^|, )Sitzplatz 2$/ }));
 	expect(screen.getByLabelText<HTMLSelectElement>("Zielspieler").value).toBe(
 		"p_ben",
 	);
@@ -3055,9 +3481,13 @@ it("führt eine Nachtfähigkeit aus, sperrt die Auswahl und setzt das Häkchen",
 	);
 	fireEvent.click(screen.getByRole("button", { name: /Sitzkreis anzeigen/ }));
 	expect(
-		screen.getByRole("button", { name: "Sitzplatz 2, Ziel" }),
+		screen.getByRole("button", { name: "Ben, Sitzplatz 2, Ziel" }),
 	).toBeDefined();
-	fireEvent.click(screen.getByRole("button", { name: "Ausführen" }));
+	const executeButton = screen.getByRole("button", { name: "Ausführen" });
+	const scrollResultIntoView = vi.fn();
+	executeButton.scrollIntoView = scrollResultIntoView;
+	fireEvent.click(executeButton);
+	expect(scrollResultIntoView).not.toHaveBeenCalled();
 	expect(screen.getByRole("alert").textContent).toContain(
 		"Das Ziel lebt bereits.",
 	);
@@ -3065,31 +3495,44 @@ it("führt eine Nachtfähigkeit aus, sperrt die Auswahl und setzt das Häkchen",
 		false,
 	);
 	expect((checkbox as HTMLInputElement).checked).toBe(false);
+	expect(actionStatus.textContent).toBe("");
 
-	fireEvent.click(screen.getByRole("button", { name: "Ausführen" }));
+	fireEvent.click(executeButton);
 	expect(screen.getByLabelText<HTMLSelectElement>("Aktion").disabled).toBe(
 		true,
 	);
 	expect(screen.getByLabelText<HTMLSelectElement>("Zielspieler").disabled).toBe(
 		true,
 	);
-	expect(
-		within(screen.getByRole("region", { name: "Aktion für 1 Anna" })).getByRole(
-			"button",
-			{ name: "Zurück" },
-		),
-	).toBeDefined();
+	const actionBack = within(
+		screen.getByRole("region", { name: "Aktion für 1 Anna" }),
+	).getByRole("button", { name: "Zurück" });
+	expect(actionBack).toBe(executeButton);
+	expect(actionStatus.textContent).toMatch(
+		/Lebensstatus von Ben: .* → Lebendig\./,
+	);
+	expect(document.activeElement).toBe(actionBack);
+	expect(scrollResultIntoView).toHaveBeenCalledExactlyOnceWith({
+		behavior: "instant",
+		block: "nearest",
+		inline: "nearest",
+	});
 	expect((checkbox as HTMLInputElement).checked).toBe(true);
 	const lockedTarget = screen.getByRole("button", {
-		name: "Sitzplatz 2, Ziel",
+		name: "Ben, Sitzplatz 2, Ziel",
 	});
 	expect(lockedTarget.classList.contains("seat-button--night-locked")).toBe(
 		true,
 	);
-	fireEvent.click(screen.getByRole("button", { name: "Sitzplatz 1, Quelle" }));
+	fireEvent.click(
+		screen.getByRole("button", { name: "Anna, Sitzplatz 1, Quelle" }),
+	);
 	expect(screen.getByLabelText<HTMLSelectElement>("Zielspieler").value).toBe(
 		"p_ben",
 	);
+	fireEvent.click(actionBack);
+	expect(document.activeElement).toBe(actorButton);
+	expect(actionStatus.isConnected).toBe(false);
 });
 
 it("löscht Nachtlisten-Häkchen nur beim Wechsel von Tag n zu Nacht n+1", () => {
@@ -3135,6 +3578,17 @@ it("löscht Nachtlisten-Häkchen nur beim Wechsel von Tag n zu Nacht n+1", () =>
 	);
 	fireEvent.click(screen.getByRole("button", { name: "Nachtliste" }));
 	const checkbox = screen.getByRole<HTMLInputElement>("checkbox");
+	checkbox.focus();
+	fireEvent.keyDown(checkbox, { key: "Enter" });
+	expect(checkbox.checked).toBe(true);
+	expect(document.activeElement).toBe(checkbox);
+	fireEvent.keyDown(checkbox, { key: "Enter", repeat: true });
+	expect(checkbox.checked).toBe(true);
+	fireEvent.keyUp(checkbox, { key: "Enter" });
+	fireEvent.keyDown(checkbox, { key: "Enter" });
+	expect(checkbox.checked).toBe(false);
+	expect(document.activeElement).toBe(checkbox);
+	fireEvent.keyUp(checkbox, { key: "Enter" });
 	fireEvent.click(checkbox);
 	expect(checkbox.checked).toBe(true);
 

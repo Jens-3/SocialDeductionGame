@@ -10,6 +10,7 @@ export type LoadedGameSaveSnapshot = {
 	game: LoadedGameDocument;
 	sessionGeneration: number;
 	documentRevision: number;
+	storageBindingRevision: number;
 };
 
 /** Hält das aktive Spiel und seinen Speicherzustand im Arbeitsspeicher. */
@@ -18,11 +19,18 @@ export class LoadedGameSession {
 	#dirty = false;
 	#sessionGeneration = 0;
 	#documentRevision = 0;
+	#storageBindingRevision = 0;
 
 	getLoadedGame(): LoadedGameDocument | undefined {
 		return this.#loadedGame
 			? cloneLoadedGameDocument(this.#loadedGame)
 			: undefined;
+	}
+
+	clearLoadedGame(): void {
+		this.#sessionGeneration += 1;
+		this.#loadedGame = undefined;
+		this.#dirty = false;
 	}
 
 	requireLoadedGame(): LoadedGameDocument {
@@ -53,6 +61,7 @@ export class LoadedGameSession {
 			game: this.requireLoadedGame(),
 			sessionGeneration: this.#sessionGeneration,
 			documentRevision: this.#documentRevision,
+			storageBindingRevision: this.#storageBindingRevision,
 		};
 	}
 
@@ -61,7 +70,11 @@ export class LoadedGameSession {
 		snapshot: LoadedGameSaveSnapshot,
 	): LoadedGameDocument {
 		const current = this.requireLoadedGame();
-		if (snapshot.sessionGeneration !== this.#sessionGeneration) return current;
+		if (
+			snapshot.sessionGeneration !== this.#sessionGeneration ||
+			snapshot.storageBindingRevision !== this.#storageBindingRevision
+		)
+			return current;
 
 		const identityWasNotEdited =
 			current.document.id === snapshot.game.document.id &&
@@ -69,6 +82,18 @@ export class LoadedGameSession {
 		const document = identityWasNotEdited
 			? renameGame(current.document, saved.document.name)
 			: current.document;
+		// Already queued saves retain their original target. Their completion must
+		// not replace a binding established by an earlier save-as completion.
+		if (
+			// Establishing the first regular save target does not replace an
+			// existing binding. Newer revisions of that unsaved game may follow.
+			(current.storageKey !== null ||
+				saved.document.name !== snapshot.game.document.name) &&
+			(current.storageKey !== saved.storageKey ||
+				current.document.id !== document.id ||
+				current.document.name !== document.name)
+		)
+			this.#storageBindingRevision += 1;
 		this.#loadedGame = cloneLoadedGameDocument({
 			storageKey: saved.storageKey,
 			id: document.id,
@@ -121,6 +146,7 @@ export class LoadedGameSession {
 		if (startsNewSession) {
 			this.#sessionGeneration += 1;
 			this.#documentRevision = 0;
+			this.#storageBindingRevision = 0;
 		}
 		this.#loadedGame = cloneLoadedGameDocument(game);
 		this.#dirty = dirty;

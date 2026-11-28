@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const hausaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Waƙar bango",
+	"audio.effects": "Tasirin sauti",
+	"audio.volume": "Ƙarar sauti",
+	"audio.musicVolume": "Girman kiɗa",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Fara audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Baya",
+	"common.tutorial": "Koyarwar aikace-aikace",
 	"common.cancel": "Soke",
 	"common.close": "Rufe",
 	"common.later": "Daga baya",
@@ -32,6 +43,43 @@ export const hausaGuiMessages = {
 	"common.retry": "Sake gwadawa",
 	"common.yes": "Eh",
 	"common.no": "A’a",
+
+	"emoji.search": "Nemo emojis",
+	"emoji.search_label": "Neman emoji",
+	"emoji.pick": "Zaɓi emoji",
+	"emoji.no_results": "Ba a sami madaidaicin emojis ba.",
+	"emoji.clear_search": "A share fagen bincike",
+	"emoji.results": {
+		plural: {
+			one: "{count} sakamakon bincike",
+			other: "{count} sakamakon bincike",
+		},
+	},
+	"emoji.category_navigation": "Rukunan emoji",
+	"emoji.reactions": "Martanin emoji",
+	"emoji.expand_reactions": "Nuna duk emojis",
+	"emoji.loading": "Ana loda mai zabar emoji…",
+	"emoji.loading_error": "Ba za a iya loda mai zaɓen emoji ba.",
+	"emoji.retry_loading": "Sake gwada lodi",
+	"emoji.skinTone.neutral": "Sautin fata: tsaka tsaki",
+	"emoji.skinTone.light": "Sautin fata: haske",
+	"emoji.skinTone.mediumLight": "Sautin fata: matsakaicin haske",
+	"emoji.skinTone.medium": "Sautin fata: matsakaici",
+	"emoji.skinTone.mediumDark": "Sautin fata: matsakaicin duhu",
+	"emoji.skinTone.dark": "Sautin fata: duhu",
+
+	"emoji.category.smileys_people": "mutane & jiki",
+	"emoji.category.animals_nature": "dabbobi & yanayi",
+	"emoji.category.food_drink": "abinci & abin sha",
+	"emoji.category.travel_places": "tafiya & wurare",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "abubuwa",
+	"emoji.category.symbols": "alamomi",
+	"emoji.category.flags": "tutoci",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Emojis na al'ada",
+	"emoji.category.suggested_recent": "Anyi Amfani da Kwanan nan",
+	"emoji.category.preview_mood": "Menene yanayin ku?",
 
 	"home.eyebrow": "Mai gudanar da wasa",
 	"home.mainMenu": "Babban menu",
@@ -79,6 +127,9 @@ export const hausaGuiMessages = {
 	"loadGame.existingFile": "Fayil ɗin da yake akwai",
 	"loadGame.importedFile": "Fayil ɗin da aka shigo da shi",
 	"loadGame.overwriteExisting": "Rubuta a kan fayil ɗin da yake akwai",
+	"loadGame.renameToAvailableName": "Sake suna zuwa suna mai samuwa",
+	"loadGame.duplicateToAvailableName":
+		"Yi kwafi tare da sunan da ba a yi amfani da shi ba",
 	"loadGame.players": {
 		plural: {
 			one: "Ɗan wasa {count}",
@@ -105,8 +156,19 @@ export const hausaGuiMessages = {
 	"scenarios.create": "Ƙirƙira",
 	"scenarios.newRuleSet": "Sabon tarin ƙa’idoji",
 	"scenarios.invalidRuleSet": "Tarin ƙa’idoji mara inganci",
-	"scenarios.ruleSetMetadata":
-		"Siga {version} · ƙungiyoyi {teams} · matsayi {roles}",
+	"scenarios.ruleSetVersion": "Siga {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "ƙungiya {count}",
+			other: "ƙungiyoyi {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "matsayi {count}",
+			other: "matsayai {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "Kujera {count} · {ruleSet}",
@@ -642,7 +704,14 @@ export const hausaGuiMessages = {
 	"scenarioEditor.editDetails": "Gyara cikakkun bayanai",
 	"scenarioEditor.closeDetails": "Rufe kallon cikakkun bayanai",
 	"scenarioEditor.displayName": "Sunan nunawa ({language})",
+	"scenarioEditor.order": "Oda",
 	"scenarioEditor.teamOrder": "Tsarin ƙungiyoyi",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Tsawon lokaci na asali cikin dare (0 = babu iyaka)",
 	"scenarioEditor.team": "Ƙungiya",

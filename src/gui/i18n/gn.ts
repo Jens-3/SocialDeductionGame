@@ -1,9 +1,19 @@
-// Machine-translated Guarani localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const guaraniGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Música suave ára ha pyhare jave, ipu mbykymi oñemoambuévo fase.",
+	"audio.music": "Música de fondo",
+	"audio.effects": "Efectos de sonido",
+	"audio.volume": "Volumen",
+	"audio.musicVolume": "Música volumen",
+	"audio.effectsVolume": "Efectos volumen",
+	"audio.start": "Oñepyrũ audio",
+	"audio.unavailable": "Ko tembipuru’ípe ndojeguerekói tyapu.",
 	"common.back": "Ojevy",
+	"common.tutorial": "Aplicación mbo’epy",
 	"common.cancel": "Embogue",
 	"common.close": "Emboty",
 	"common.later": "Upe rire",
@@ -24,7 +34,7 @@ export const guaraniGuiMessages = {
 	"common.tryRepair": "Eñeha'ã emyatyrõ",
 	"common.keepBoth": "Eñongatu mokõivéva",
 	"common.restored": "Ojegueru jey {index}",
-	"common.ok": "OK",
+	"common.ok": "OĨMA",
 	"common.next": "Ambue",
 	"common.save": "Eñongatu",
 	"common.saving": "Ñeñongatu ...",
@@ -33,6 +43,42 @@ export const guaraniGuiMessages = {
 	"common.retry": "Eñeha’ã jey",
 	"common.yes": "Heẽ",
 	"common.no": "Ndaipóri",
+
+	"emoji.search": "Emojis jeheka",
+	"emoji.search_label": "Emoji jeheka",
+	"emoji.pick": "Eiporavo peteĩ emoji",
+	"emoji.no_results": "Ndojejuhúi emojis ojoajúva.",
+	"emoji.clear_search": "Emohe'o jeheka ñu",
+	"emoji.results": {
+		plural: {
+			other: "{count} jeheka renda",
+		},
+	},
+	"emoji.category_navigation": "Emoji categoría-kuéra",
+	"emoji.reactions": "Emoji rehegua reacción",
+	"emoji.expand_reactions": "Ehechauka opaite emojis",
+	"emoji.loading": "Oñemoĩngue emoji jeporaha …",
+	"emoji.loading_error": "Ndaikatúi oñemohenda pe tembiporu emoji.",
+	"emoji.retry_loading": "Eñeha'ã jey ekarga",
+	"emoji.skinTone.neutral": "Tono de piel: neutro",
+	"emoji.skinTone.light": "Yvypóra pire sa'y tesape",
+	"emoji.skinTone.mediumLight": "Pire tono: tesape mediano",
+	"emoji.skinTone.medium": "Pire sa'y: mbytepegua",
+	"emoji.skinTone.mediumDark": "Pire hũ: mediano iñypytũ",
+	"emoji.skinTone.dark": "Pire hũ: iñypytũ",
+
+	"emoji.category.smileys_people": "tapicha & tete",
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "tembi’u & mba’yru",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Py’ỹi Ojepuru",
+	"emoji.category.custom": "Emojis personalizados rehegua",
+	"emoji.category.suggested_recent": "Nda’aréi ojepuruva’ekue",
+	"emoji.category.preview_mood": "Mba'épa nde estado de ánimo?",
 
 	"home.eyebrow": "Ñembosarái Moakãhára",
 	"home.mainMenu": "Menú Principal",
@@ -81,6 +127,9 @@ export const guaraniGuiMessages = {
 	"loadGame.existingFile": "Ñe’ẽmondo oĩmava",
 	"loadGame.importedFile": "Ñe’ẽmondo ojeguerúva",
 	"loadGame.overwriteExisting": "Ehai jey vore oĩmava",
+	"loadGame.renameToAvailableName": "Embohéra jey peteĩ téra ojeguerekóvape",
+	"loadGame.duplicateToAvailableName":
+		"Ejejapo peteĩ kópia peteĩ téra ojeipurú'ỹva rehe",
 	"loadGame.players": {
 		plural: {
 			other: "{count} oha’ãva",
@@ -106,8 +155,17 @@ export const guaraniGuiMessages = {
 	"scenarios.create": "Emoheñói",
 	"scenarios.newRuleSet": "Regla pyahu ñemohenda",
 	"scenarios.invalidRuleSet": "Regla ryru ndoikóiva",
-	"scenarios.ruleSetMetadata":
-		"Versión {version} · {teams} equipo-kuéra · {roles} rembiapo",
+	"scenarios.ruleSetVersion": "Versión {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} equipo-kuéra",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} rembiapo",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} apyka · {ruleSet}",
@@ -141,7 +199,7 @@ export const guaraniGuiMessages = {
 	"scenarios.deleteQuestion": "Añetehápe oñembogue? “{name}”?",
 
 	"settings.title": "Ñemboheko",
-	"settings.general": "General",
+	"settings.general": "Opavavépe",
 	"settings.language": "Ñe’ẽ",
 	"settings.language.system": "Sistema Ñe’ẽ",
 	"settings.appearance": "Techaukaha",
@@ -180,7 +238,7 @@ export const guaraniGuiMessages = {
 		"Ko marandu ha’e peteĩ ñemombyky añónte ha nomyengoviái licencia jehaipyre henyhẽva. Pe licencia jehaipyre henyhẽva añoite oguereko autoridad.",
 	"settings.viewLicense": "Eipe’a software licencia rehegua",
 	"settings.copyrightHolder": "Derecho de autor jára",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Mandu'arãjey",
 	"settings.softwareLicense": "Software licencia rehegua",
 	"settings.openSourceLicenses": "Licencias de Fuente Abierta",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -420,7 +478,7 @@ export const guaraniGuiMessages = {
 	"game.playerWithName": "Jugador: {name}",
 	"game.deleteQuestion": "mbogue?",
 	"game.newSeatAfter": "guapy pyahu rire",
-	"game.addQuestion": "add?",
+	"game.addQuestion": "moinge?",
 	"game.seatActionCancel": "Embogue",
 	"game.unsavedTitle": "Pe ñembosarái ne’ĩra gueteri oñeñongatu.",
 	"game.saveAndExit": "Eñongatu ha esẽ ñembosaráigui",
@@ -641,7 +699,14 @@ export const guaraniGuiMessages = {
 	"scenarioEditor.editDetails": "Emohenda detalle",
 	"scenarioEditor.closeDetails": "Emboty detalle jehechauka",
 	"scenarioEditor.displayName": "Ojehechauka réra ({language})",
+	"scenarioEditor.order": "orden",
 	"scenarioEditor.teamOrder": "Equipo rembiaporã",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Ipukukue por defecto pyharekuérape (0 = infinito)",
 	"scenarioEditor.team": "Tembiporu",

@@ -1,6 +1,6 @@
-allowBuilds:
-  protobufjs: false
-  sharp: true
-minimumReleaseAgeExclude:
-  - '@capacitor/filesystem@8.1.3'
-  - '@types/node@24.19.0'
+# Security fixes until upstream consumers update their dependency ranges.
+overrides:
+  "source-map-js@<1.2.4": 1.2.4
+  "micromark-extension-math@3.1.0>katex": 0.18.10
+  "glob@>=9.0.0 <14.0.6": 14.0.6
+  "minimatch@>=7.0.0 <11.0.9": 11.0.9

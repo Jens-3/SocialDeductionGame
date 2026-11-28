@@ -2,14 +2,19 @@ import {
 	ObjectPersistenceError,
 	ObjectStorageError,
 } from "./objectPersistenceError";
+import type { ObjectExportCompletion } from "./objectPersistenceTypes";
 import { ObjectSaveInterruptedError } from "./objectSaveInterruptedError";
-import { isRecoverableStorageWriteError } from "./ports/dataFileStorage";
+import {
+	type ExternalDataFileWriteResult,
+	isRecoverableStorageWriteError,
+} from "./ports/dataFileStorage";
 import {
 	isStorageOperationError,
 	type StorageOperationResult,
 } from "./ports/storageFailure";
 import {
 	requireStorageOperationSuccess,
+	storageOperationOutcome,
 	translateStorageFailure,
 } from "./storageFailureTranslation";
 
@@ -35,6 +40,21 @@ export async function translateStorageWriteError<T>(
 		if (error instanceof ObjectPersistenceError) throw error;
 		if (isStorageOperationError(error))
 			throw translateStorageFailure(error.failure, storageOperation);
+		throw error;
+	}
+}
+
+export async function externalWriteOutcome(
+	operation: Promise<ExternalDataFileWriteResult>,
+): Promise<ObjectExportCompletion> {
+	try {
+		const result = await storageOperationOutcome(operation, "export");
+		return result.status === "cancelled"
+			? result
+			: (result.value ?? { status: "exported" });
+	} catch (error) {
+		if (isStorageOperationError(error))
+			throw translateStorageFailure(error.failure, "export");
 		throw error;
 	}
 }

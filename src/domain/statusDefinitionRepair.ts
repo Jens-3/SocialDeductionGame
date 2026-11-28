@@ -117,6 +117,7 @@ function areStatusDefinitionsEqual(
 		left.unicodeEscaped === right.unicodeEscaped &&
 		left.unicodeSymbol === right.unicodeSymbol &&
 		left.defaultDuration === right.defaultDuration &&
+		left.targetCount === right.targetCount &&
 		areLocalizedNamesEqual(left.names, right.names)
 	);
 }

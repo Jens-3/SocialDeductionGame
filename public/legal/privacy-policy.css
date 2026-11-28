@@ -12,6 +12,8 @@ body {
 	padding: 2rem 1.25rem 4rem;
 	background: Canvas;
 	color: CanvasText;
+	overflow-wrap: anywhere;
+	hyphens: auto;
 }
 
 h1,
@@ -33,6 +35,11 @@ a {
 	color: LinkText;
 }
 
+a:focus-visible {
+	outline: 3px solid CanvasText;
+	outline-offset: 2px;
+}
+
 blockquote {
 	margin: 1.5rem 0;
 	padding: 0.75rem 1rem;
@@ -42,6 +49,7 @@ blockquote {
 
 code {
 	font-size: 0.9em;
+	hyphens: none;
 }
 
 @media (max-width: 32rem) {
@@ -65,4 +73,3 @@ code {
 		color: inherit;
 	}
 }
-

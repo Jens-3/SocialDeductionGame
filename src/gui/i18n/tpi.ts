@@ -1,9 +1,19 @@
-// Machine-translated Tok Pisin localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tokPisinGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Ol 'sound effects'",
+	"audio.volume": "Sound volume",
+	"audio.musicVolume": "Musik volium",
+	"audio.effectsVolume": "Sound effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Odio i no stap long dispela divais.",
 	"common.back": "Go bek",
+	"common.tutorial": "Aplikesen tutorial",
 	"common.cancel": "Kenselim",
 	"common.close": "Klosim",
 	"common.later": "Bihain",
@@ -33,6 +43,42 @@ export const tokPisinGuiMessages = {
 	"common.retry": "Traim gen",
 	"common.yes": "Yes",
 	"common.no": "Nogat",
+
+	"emoji.search": "Painim ol emoji",
+	"emoji.search_label": "Emoji painim",
+	"emoji.pick": "Makim wanpela emoji",
+	"emoji.no_results": "Nogat wankain emoji i stap.",
+	"emoji.clear_search": "Kliarim sekim fil",
+	"emoji.results": {
+		plural: {
+			other: "{count} ol risal bilong painim",
+		},
+	},
+	"emoji.category_navigation": "Emoji kategori",
+	"emoji.reactions": "Ol emoji riaksen",
+	"emoji.expand_reactions": "Soim olgeta emoji",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Emoji picker i no inap long lodim.",
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin kala: lait",
+	"emoji.skinTone.mediumLight": "Skin kala: namel lait",
+	"emoji.skinTone.medium": "Skin kala: namel",
+	"emoji.skinTone.mediumDark": "Skin kala: namel tudak",
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "ol manmeri & bodi",
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "kaikai na dring",
+	"emoji.category.travel_places": "raun na ples",
+	"emoji.category.activities": "ol ektiviti",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "ol simbol",
+	"emoji.category.flags": "ol plak",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Kastom Emoji",
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Modereta bilong gem",
 	"home.mainMenu": "Bikpela menu",
@@ -79,12 +125,16 @@ export const tokPisinGuiMessages = {
 	"loadGame.existingFile": "Fail i stap pinis",
 	"loadGame.importedFile": "Fail ol i kisim i kam insait",
 	"loadGame.overwriteExisting": "Raitim gen ol fail we i stap pinis",
+	"loadGame.renameToAvailableName":
+		"Senisim nem i go long wanpela nem we yu no yusim yet",
+	"loadGame.duplicateToAvailableName":
+		"Mekim wanpela kopi wantaim wanpela nem we yu no yusim",
 	"loadGame.players": {
 		plural: {
 			other: "{count} pilaia",
 		},
 	},
-	"loadGame.loading": "Loading …",
+	"loadGame.loading": "Loading ...",
 	"loadGame.noMatches": "Nogat ol gem we ol i bin sevim i wankain.",
 	"loadGame.deleteQuestion": 'Tru tru rausim "{name}"?',
 	"loadGame.setup": "Setim",
@@ -104,7 +154,17 @@ export const tokPisinGuiMessages = {
 	"scenarios.create": "Wokim",
 	"scenarios.newRuleSet": "Nupela lo i stap",
 	"scenarios.invalidRuleSet": "Rul set i no stret",
-	"scenarios.ruleSetMetadata": "Version {version} · {teams} tim · {roles} wok",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} tim",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} wok",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} sia · {ruleSet}",
@@ -154,8 +214,8 @@ export const tokPisinGuiMessages = {
 		"Putim ol sia i go long sait bilong klok na raunim sekol.",
 	"settings.seatCircleCounterClockwise": "Konta-klok-wais",
 	"settings.keepScreenAwake": "Kipim skrin i kirap",
-	"settings.hapticFeedback": "Haptic feedback",
-	"settings.autoRotate": "Auto-rotate",
+	"settings.hapticFeedback": "Haptik bekim",
+	"settings.autoRotate": "Oto-rotetim",
 	"settings.accessibility": "Aksesibiliti",
 	"settings.textSize": "Sais bilong teks",
 	"settings.textSize.small": "Liklik",
@@ -177,7 +237,7 @@ export const tokPisinGuiMessages = {
 		"Dispela em i wanpela samari tasol, i no senisim ful laisens teks. Olgeta rait bilong laisens i bosim.",
 	"settings.viewLicense": "Lukim laisens",
 	"settings.copyrightHolder": "Man i holim kopirait",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Fidbek",
 	"settings.softwareLicense": "Laisens bilong sofwet",
 	"settings.openSourceLicenses": "Open-sos laisens",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -214,9 +274,9 @@ export const tokPisinGuiMessages = {
 	"error.details.copied": "Kopi",
 	"error.details.source": "Source",
 	"error.details.operation": "Operesen",
-	"error.details.subject": "Subject",
+	"error.details.subject": "Sabjek",
 	"error.details.reason": "As",
-	"error.details.diagnostic": "Diagnostic",
+	"error.details.diagnostic": "Diagnostik",
 	"error.details.type": "Kain asua",
 	"error.details.message": "Mesej bilong asua",
 	"error.details.cause": "As",
@@ -398,7 +458,7 @@ export const tokPisinGuiMessages = {
 	"game.role.night": "Nait wok",
 	"game.role.claimed": "Rol ol i tok",
 	"game.statuses": "Ol mak",
-	"game.status": "Status",
+	"game.status": "Stetes",
 	"game.statusDuration": "Nait {from}–{until}",
 	"game.openEnded": "op",
 	"game.newStatus": "Nupela status",
@@ -427,7 +487,7 @@ export const tokPisinGuiMessages = {
 	"game.nightNumber": "Nait {number}",
 	"game.dayNumber": "De {number}",
 	"game.backToGame": "Go bek long gem",
-	"game.log.title": "Log",
+	"game.log.title": "Hap diwai",
 	"game.log.empty": "Nogat log entri yet.",
 	"game.log.timeAdvanced": "Taim i go pinis: {oldTime} → {newTime}.",
 	"game.log.timeRewound": "Taim i go bek: {oldTime} → {newTime}.",
@@ -489,7 +549,7 @@ export const tokPisinGuiMessages = {
 	"game.warning.statusNotAllowed":
 		'Rol "{roleName}" i no inap long kisim status "{statusId}".',
 	"game.statusEditor.title": "Senisim status",
-	"game.statusEditor.status": "Status",
+	"game.statusEditor.status": "Stetes",
 	"game.statusEditor.fromNight": "Long nait",
 	"game.statusEditor.untilNight": "Inap long nait",
 	"game.statusEditor.note": "Toksave",
@@ -616,7 +676,14 @@ export const tokPisinGuiMessages = {
 	"scenarioEditor.editDetails": "Stretim ol ditel",
 	"scenarioEditor.closeDetails": "Klosim ditel lukluk",
 	"scenarioEditor.displayName": "Nem bilong soim ({language})",
+	"scenarioEditor.order": "oda",
 	"scenarioEditor.teamOrder": "Tim oda",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Difolt taim long nait (0 = i no gat pinis)",
 	"scenarioEditor.team": "Tim",

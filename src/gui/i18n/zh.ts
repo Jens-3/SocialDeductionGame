@@ -2,7 +2,17 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const simplifiedChineseGuiMessages = {
+	"audio.title": "音频",
+	"audio.description": "白天和晚上播放轻柔的音乐，相位变化时发出短促的声音。",
+	"audio.music": "背景音乐",
+	"audio.effects": "音效",
+	"audio.volume": "音量",
+	"audio.musicVolume": "音乐音量",
+	"audio.effectsVolume": "音效音量",
+	"audio.start": "开始音频",
+	"audio.unavailable": "音频在此设备上不可用。",
 	"common.back": "返回",
+	"common.tutorial": "教程",
 	"common.cancel": "取消",
 	"common.close": "关闭",
 	"common.later": "稍后",
@@ -32,6 +42,42 @@ export const simplifiedChineseGuiMessages = {
 	"common.retry": "重试",
 	"common.yes": "是",
 	"common.no": "否",
+
+	"emoji.search": "搜索表情符号",
+	"emoji.search_label": "表情符号搜索",
+	"emoji.pick": "选择表情符号",
+	"emoji.no_results": "找不到匹配的表情符号。",
+	"emoji.clear_search": "清除搜索字段",
+	"emoji.results": {
+		plural: {
+			other: "{count} 个搜索结果",
+		},
+	},
+	"emoji.category_navigation": "表情符号类别",
+	"emoji.reactions": "表情符号反应",
+	"emoji.expand_reactions": "显示所有表情符号",
+	"emoji.loading": "正在加载表情符号选择器...",
+	"emoji.loading_error": "无法加载表情符号选择器。",
+	"emoji.retry_loading": "重试加载",
+	"emoji.skinTone.neutral": "肤色：中性",
+	"emoji.skinTone.light": "肤色：浅色",
+	"emoji.skinTone.mediumLight": "肤色：中浅",
+	"emoji.skinTone.medium": "肤色：中等",
+	"emoji.skinTone.mediumDark": "肤色：中等深色",
+	"emoji.skinTone.dark": "肤色：深色",
+
+	"emoji.category.smileys_people": "人与身体",
+	"emoji.category.animals_nature": "动物与自然",
+	"emoji.category.food_drink": "食物与饮料",
+	"emoji.category.travel_places": "旅行与地点",
+	"emoji.category.activities": "活动",
+	"emoji.category.objects": "物品",
+	"emoji.category.symbols": "符号",
+	"emoji.category.flags": "旗帜",
+	"emoji.category.suggested": "常用",
+	"emoji.category.custom": "自定义表情",
+	"emoji.category.suggested_recent": "最近使用",
+	"emoji.category.preview_mood": "你的心情如何？",
 
 	"home.eyebrow": "游戏主持人",
 	"home.mainMenu": "主菜单",
@@ -78,6 +124,8 @@ export const simplifiedChineseGuiMessages = {
 	"loadGame.existingFile": "现有文件",
 	"loadGame.importedFile": "导入的文件",
 	"loadGame.overwriteExisting": "覆盖现有文件",
+	"loadGame.renameToAvailableName": "重命名为可用名称",
+	"loadGame.duplicateToAvailableName": "使用可用名称重复",
 	"loadGame.players": {
 		plural: {
 			other: "{count} 名玩家",
@@ -103,8 +151,17 @@ export const simplifiedChineseGuiMessages = {
 	"scenarios.create": "创建",
 	"scenarios.newRuleSet": "新规则集",
 	"scenarios.invalidRuleSet": "无效的规则集",
-	"scenarios.ruleSetMetadata":
-		"版本 {version} · {teams} 个团队 · {roles} 个角色",
+	"scenarios.ruleSetVersion": "版本 {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} 个团队",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} 个角色",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} 个座位 · {ruleSet}",
@@ -579,7 +636,14 @@ export const simplifiedChineseGuiMessages = {
 	"scenarioEditor.editDetails": "编辑详细信息",
 	"scenarioEditor.closeDetails": "关闭详细信息视图",
 	"scenarioEditor.displayName": "显示名称（{language}）",
+	"scenarioEditor.order": "顺序",
 	"scenarioEditor.teamOrder": "团队顺序",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "默认持续夜数（0 = 无限）",
 	"scenarioEditor.team": "团队",
 	"scenarioEditor.firstNightOrder": "第一夜顺序",

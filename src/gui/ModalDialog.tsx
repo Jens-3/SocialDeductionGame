@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { useBackHandler } from "./backNavigation";
 
 export type ModalDialogProps = {
+	id?: string;
 	open: boolean;
 	onClose: () => void;
 	onBack?: () => void;
@@ -22,6 +23,7 @@ const focusableSelector = [
 ].join(",");
 
 export function ModalDialog({
+	id,
 	open,
 	onClose,
 	onBack = onClose,
@@ -63,6 +65,7 @@ export function ModalDialog({
 
 	return (
 		<dialog
+			id={id}
 			ref={dialogRef}
 			className={`modal-dialog${className ? ` ${className}` : ""}`}
 			role={role}
@@ -77,6 +80,7 @@ export function ModalDialog({
 			onKeyDown={(event) => {
 				if (event.key === "Escape") {
 					event.preventDefault();
+					event.stopPropagation();
 					backHandlerRef.current();
 				}
 			}}

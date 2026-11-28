@@ -1,7 +1,18 @@
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 export const basqueGuiMessages = {
+	"audio.title": "Audioa",
+	"audio.description":
+		"Musika leuna egunez eta gauez, faseak aldatzen direnean soinu laburrekin.",
+	"audio.music": "Hondoko musika",
+	"audio.effects": "Soinu efektuak",
+	"audio.volume": "Bolumena",
+	"audio.musicVolume": "Musika bolumena",
+	"audio.effectsVolume": "Efektuen bolumena",
+	"audio.start": "Hasi audioa",
+	"audio.unavailable": "Audioa ez dago erabilgarri gailu honetan.",
 	"common.back": "Atzera",
+	"common.tutorial": "Tutoriala",
 	"common.cancel": "Ezeztatu",
 	"common.close": "Itxi",
 	"common.later": "Geroago",
@@ -31,6 +42,43 @@ export const basqueGuiMessages = {
 	"common.retry": "Berriro saiatu",
 	"common.yes": "Bai",
 	"common.no": "Ez",
+	"emoji.search": "Bilatu emojiak",
+	"emoji.search_label": "Emoji bilaketa",
+	"emoji.pick": "Hautatu emoji bat",
+	"emoji.no_results": "Ez da bat datorren emojirik aurkitu.",
+	"emoji.clear_search": "Garbitu bilaketa-eremua",
+	"emoji.results": {
+		plural: {
+			one: "{count} bilaketa-emaitza",
+			other: "{count} bilaketa-emaitzak",
+		},
+	},
+	"emoji.category_navigation": "Emoji kategoriak",
+	"emoji.reactions": "Emoji erreakzioak",
+	"emoji.expand_reactions": "Erakutsi emoji guztiak",
+	"emoji.loading": "Emoji hautatzailea kargatzen…",
+	"emoji.loading_error": "Ezin izan da emoji-hautatzailea kargatu.",
+	"emoji.retry_loading": "Kargaketa berriro saiatu",
+	"emoji.skinTone.neutral": "Azalaren tonua: neutroa",
+	"emoji.skinTone.light": "Azalaren tonua: argia",
+	"emoji.skinTone.mediumLight": "Azalaren tonua: argi ertaina",
+	"emoji.skinTone.medium": "Azalaren tonua: ertaina",
+	"emoji.skinTone.mediumDark": "Azalaren tonua: iluna ertaina",
+	"emoji.skinTone.dark": "Azalaren tonua: iluna",
+
+	"emoji.category.smileys_people": "pertsonak eta gorputza",
+	"emoji.category.animals_nature": "animaliak eta natura",
+	"emoji.category.food_drink": "janaria eta edaria",
+	"emoji.category.travel_places": "bidaiak eta lekuak",
+	"emoji.category.activities": "jarduerak",
+	"emoji.category.objects": "objektuak",
+	"emoji.category.symbols": "sinboloak",
+	"emoji.category.flags": "banderak",
+	"emoji.category.suggested": "Maiz erabiltzen da",
+	"emoji.category.custom": "Emojis pertsonalizatuak",
+	"emoji.category.suggested_recent": "Duela gutxi erabilia",
+	"emoji.category.preview_mood": "Zein da zure aldartea?",
+
 	"home.eyebrow": "Jokoaren moderatzailea",
 	"home.mainMenu": "Menu nagusia",
 	"home.continueGame": "Partida jarraitu",
@@ -75,6 +123,10 @@ export const basqueGuiMessages = {
 	"loadGame.existingFile": "Fitxategia existitzen da",
 	"loadGame.importedFile": "Fitxategia inportatua",
 	"loadGame.overwriteExisting": "Lehendik dagoen fitxategia gainditu",
+	"loadGame.renameToAvailableName":
+		"Aldatu izena erabilgarri dagoen izen batera",
+	"loadGame.duplicateToAvailableName":
+		"Bikoiztu erabilgarri dagoen izen batekin",
 	"loadGame.players": {
 		plural: {
 			one: "{count} jokalari",
@@ -100,8 +152,19 @@ export const basqueGuiMessages = {
 	"scenarios.create": "Sortu",
 	"scenarios.newRuleSet": "Arauen multzo berria",
 	"scenarios.invalidRuleSet": "Balio gabeko arauen multzoa",
-	"scenarios.ruleSetMetadata":
-		"Bertsioa {version} · {teams} ekipamenduak · {roles} rolak",
+	"scenarios.ruleSetVersion": "Bertsioa {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} talde",
+			other: "{count} talde",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			other: "{count} rol",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} eserlekua · {ruleSet}",
@@ -635,7 +698,14 @@ export const basqueGuiMessages = {
 	"scenarioEditor.editDetails": "Xehetasunak editatu",
 	"scenarioEditor.closeDetails": "Xehetasunen ikuspegia itxi",
 	"scenarioEditor.displayName": "Bistaratzeko izena ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Taldeen ordena",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Gaueko iraupen lehenetsia (0 = amaigabea)",
 	"scenarioEditor.team": "Taldea",
 	"scenarioEditor.firstNightOrder": "Lehen gaueko ordena",

@@ -192,6 +192,7 @@ function createCompleteDocument() {
 			id: "d_poisoned",
 			name: "Poisoned",
 			defaultDuration: 0,
+			targetCount: 1,
 		},
 	];
 	const player = game.playersById.p_player1;

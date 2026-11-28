@@ -39,6 +39,31 @@ async function readMetadata<K extends "game" | "template">(
 afterEach(() => setLanguage("de"));
 
 describe("GameReadService", () => {
+	it("gibt Auswahltexte explizit frei und liest danach wieder vom Speicher", async () => {
+		const game = createTestGame();
+		const storage = new ByteGameReadStorage(game.id, encodeGameDocument(game));
+		const service = new GameReadService(storage);
+		await readMetadata(service, "game");
+		service.releaseGameLoadCache();
+		await service.loadGame(game.id);
+		expect(storage.singleReadCount).toBe(1);
+		expect(service.getLoadedGame()?.document.id).toBe(game.id);
+	});
+
+	it("behält den Text nach einem fehlgeschlagenen Ladeversuch bis zum Verlassen", async () => {
+		const game = { ...createTestGame(), name: "" };
+		const readInternal = vi.fn(() =>
+			Promise.resolve(success(encodeGameDocument(game))),
+		);
+		const service = new GameReadService({ readInternal });
+		await expect(service.loadGame(game.id)).rejects.toBeDefined();
+		await expect(service.loadGame(game.id)).rejects.toBeDefined();
+		expect(readInternal).toHaveBeenCalledOnce();
+		service.releaseGameLoadCache();
+		await expect(service.loadGame(game.id)).rejects.toBeDefined();
+		expect(readInternal).toHaveBeenCalledTimes(2);
+	});
+
 	it("sendet einen identischen parallelen Ladevorgang nur einmal an Persistence", async () => {
 		const game = createTestGame();
 		const bytes = encodeGameDocument(game);
@@ -382,10 +407,11 @@ describe("GameReadService", () => {
 		});
 		expect(storage.singleReadCount).toBe(0);
 		expect(storage.allReadCount).toBe(1);
+		expect(service.getLoadedGame()?.document.name).toBe("Grüne Nacht");
 
 		service.clearBrowseCache();
 		await service.loadGame("game_utf16");
-		expect(storage.singleReadCount).toBe(0);
+		expect(storage.singleReadCount).toBe(1);
 	});
 
 	it("liest das Verzeichnis für Spiele und Vorlagen nur einmal pro Auswahl", async () => {

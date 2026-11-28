@@ -21,6 +21,10 @@ export type AppSettings = {
 	keepScreenAwake: boolean;
 	hapticFeedback: boolean;
 	autoRotate: boolean;
+	musicEnabled: boolean;
+	effectsEnabled: boolean;
+	musicVolume: number;
+	effectsVolume: number;
 };
 
 export const defaultAppSettings: AppSettings = {
@@ -36,6 +40,10 @@ export const defaultAppSettings: AppSettings = {
 	keepScreenAwake: false,
 	hapticFeedback: true,
 	autoRotate: true,
+	musicEnabled: false,
+	effectsEnabled: false,
+	musicVolume: 0.5,
+	effectsVolume: 0.5,
 };
 
 export function normalizeAppSettings(value: unknown): AppSettings {
@@ -49,6 +57,16 @@ export function normalizeAppSettings(value: unknown): AppSettings {
 
 	return {
 		language: normalizedLanguage,
+		musicEnabled: value.musicEnabled === true,
+		effectsEnabled: value.effectsEnabled === true,
+		musicVolume: normalizeVolume(
+			value.musicVolume,
+			defaultAppSettings.musicVolume,
+		),
+		effectsVolume: normalizeVolume(
+			value.effectsVolume,
+			defaultAppSettings.effectsVolume,
+		),
 		theme: isThemePreference(value.theme)
 			? value.theme
 			: defaultAppSettings.theme,
@@ -92,6 +110,12 @@ export function normalizeAppSettings(value: unknown): AppSettings {
 				? value.autoRotate
 				: defaultAppSettings.autoRotate,
 	};
+}
+
+function normalizeVolume(value: unknown, fallback: number): number {
+	return typeof value === "number" && Number.isFinite(value)
+		? Math.min(1, Math.max(0, value))
+		: fallback;
 }
 
 function normalizeLanguagePreference(value: string): string {

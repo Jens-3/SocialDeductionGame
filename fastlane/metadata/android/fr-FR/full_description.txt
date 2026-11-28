@@ -1,5 +1,7 @@
 Social Deduction Game est un assistant entièrement hors ligne destiné aux maîtres de jeu pour Loup-Garou, Mafia et autres jeux de déduction sociale.
 
+L’application permet aussi de mener des parties complexes. Chaque équipe peut regrouper plusieurs rôles, et les actions possibles de jour ou de nuit varient selon le rôle.
+
 <b>Préparer les parties</b>
 <ul>
 <li>Gérer ses propres règles, équipes, rôles et statuts</li>

@@ -27,8 +27,7 @@ werden durch `tests/architectureBoundaries.test.ts` und
 
 ### 1.1 Funktionsabhängigkeiten
 
-Das Diagramm aus `graph_SDG_functions.mmd` zeigt schichtübergreifende
-Funktionsaufrufe. `.` steht für Module direkt unter `src/`.
+Das Diagramm zeigt schichtübergreifende Funktionsaufrufe. `.` steht für Module direkt unter `src/`.
 
 ```mermaid
 flowchart LR
@@ -77,9 +76,8 @@ flowchart LR
 
 ### 1.2 Importabhängigkeiten
 
-Das Diagramm aus `graph_SDG_imports.mmd` zeigt die statischen Importe zwischen
-den Verzeichnissen. Ein Pfeil `A → B` bedeutet, dass Module aus `A` Module
-aus `B` importieren.
+Das Diagramm zeigt die statischen Importe zwischen den Verzeichnissen.
+Ein Pfeil `A → B` bedeutet, dass Module aus `A` Module aus `B` importieren.
 
 ```mermaid
 flowchart LR
@@ -253,6 +251,20 @@ Application-Verträgen verborgen.
   `TechnicalErrorDetails.tsx` und `ApplicationErrorBoundary.tsx` sind
   wiederverwendbare oder querschnittliche UI-Bausteine.
 - `backNavigation.tsx` bündelt die Zurück-Navigation.
+- `gameAudio.ts` erzeugt Hintergrundmusik für Tag und Nacht sowie Phasenwechsel-
+  und Tastenklickeffekte lokal über die Web Audio API. Die Klasse `GameAudio`
+  verwaltet getrennte Musik- und Effektlautstärken, die Wiedergabestatus
+  `off`, `playing`, `blocked` und `unavailable` sowie Audiokontext, Stimmen
+  und Timer. Bei deaktivierten oder vollständig stummen Kanälen wird der
+  Audiokontext geschlossen; alle Klänge funktionieren ohne externe Audiodateien.
+- `useGameAudio.ts` bindet `GameAudio` an React, übernimmt Einstellungen und
+  Spielphase und behandelt Benutzerinteraktionen zur Wiedergabefreigabe,
+  Tastenklicks und die Sichtbarkeit des Dokuments. Beim Aushängen schließt der
+  Hook den Audiokontext und entfernt seine Ereignisbeobachter.
+  `useAppEnvironment.tsx` liefert den Vordergrundstatus der App und begrenzt
+  Hintergrundmusik auf den Spielbildschirm; Tastenklickeffekte gelten auch in
+  Menüs. `GameScreen.tsx` zeigt bei Bedarf „Audio starten“ oder einen Hinweis
+  auf nicht verfügbare Audiowiedergabe an.
 - `applicationFailurePresentation.ts`, `applicationSuccessPresentation.ts`,
   `libraryRepairPresentation.ts` und `playerActionWarningPresentation.ts`
   übersetzen Application-Ergebnisse in sichtbare Texte und Dialoginhalte.
@@ -354,16 +366,34 @@ Storage enthält konkrete Adapter. Für Datendateien implementieren sie die
 Ports aus `persistence/ports`; Bild- und Einstellungsadapter implementieren die
 anwendungsnahen Ports aus `application/ports`.
 
-- `browserDataFileStorage.ts`, `browserImageResourceStorage.ts` und
-  `browserSettingsStorage.ts` stellen die Browser- und Entwicklungsserver-
-  Implementierungen bereit.
-- `capacitorDataFileStorage.ts`, `capacitorImageResourceStorage.ts` und
-  `capacitorSettingsStorage.ts` kapseln die native Android-/Capacitor-Ablage.
+- `indexedDbDataFileStorage.ts` speichert Spielstände, Vorlagen und die Library
+  der veröffentlichten Web-App/PWA lokal in IndexedDB. Beim ersten Start
+  übernimmt der Adapter die mitgelieferte Library. Externe Dateiimporte und
+  -exporte delegiert er an `browserDataFileStorage.ts`.
+- Persistence reiht interne PWA-Schreibaufträge ein. Bei einem Zielkonflikt
+  im Speicherdialog wartet der Auftrag auf eine Entscheidung. Lesezugriffe
+  laufen weiter. IndexedDB prüft das gewählte Ziel bei der Fortsetzung erneut
+  in der Schreibtransaktion.
+- `browserDataFileStorage.ts` verbindet interne Dateioperationen während der
+  Entwicklung mit der API des lokalen Entwicklungsservers und stellt externe
+  Dateiimporte und -exporte im Browser bereit.
+- `browserImageResourceStorage.ts` löst Bilder über die API des lokalen
+  Entwicklungsservers auf. `browserSettingsStorage.ts` speichert Einstellungen
+  sowohl während der Entwicklung als auch in der veröffentlichten Web-App/PWA
+  in `localStorage`.
+- `capacitorDataFileStorage.ts` und `capacitorSettingsStorage.ts` kapseln die
+  native Android-/Capacitor-Ablage. `capacitorImageResourceStorage.ts` löst
+  mitgelieferte Bildressourcen aus dem Bundle auf und wird auch von der
+  veröffentlichten Web-App/PWA verwendet.
 - `dataFileStorage.dev.ts`, `fileByteStorage.dev.ts` und
   `imageResourceStorage.dev.ts` dienen der lokalen Entwicklung und
   dateibasierten Testumgebung.
-- `internalStorageCommandQueue.ts` serialisiert konkurrierende interne
-  Storage-Befehle.
+- Android und PWA verwenden `persistence/queuedDataFileStorage.ts` für interne
+  Schreibaufträge. Der Android-Adapter synchronisiert Dateizugriffe während
+  des physischen Schreibens und der Wiederherstellung. Während die Queue auf
+  eine Entscheidung wartet, bleiben Lesezugriffe möglich.
+- Der Entwicklungsserver erhält seine Queue aus
+  `persistence/internalStorageCommandQueue.ts`.
 - `storageError.ts` enthält adapterspezifische Fehler und deren Einordnung.
 
 ## 10. Zentrale Verträge und Datenflüsse
@@ -419,6 +449,33 @@ interne Arbeitsdateien verwenden getrennte Operationen, auch wenn sie dieselben
 Dokumenttypen serialisieren. Unterbrochene Schreibvorgänge bleiben als
 Recovery-Fälle erkennbar; ein fehlgeschlagener Schreibvorgang darf nicht als
 erfolgreich gemeldet werden.
+
+Bei einem unterbrochenen Spiel-Speichervorgang reicht die GUI die erhaltene
+Storage-Command-ID zusammen mit der Entscheidung an
+`GamePersistenceService.continueGameSave` zurück. Dieser gemeinsame Einstieg
+gilt für normales Speichern, Speichern unter und das Anlegen einer Vorlage.
+Application leitet die Entscheidung über Persistence an Storage weiter.
+Zusätzlicher Application-Kontext dient der Namenswahl bei „Beide behalten“
+und dem anschließenden Aktualisieren der geladenen Session; sein Fehlen
+verhindert die Weiterleitung nicht. Storage prüft, ob die ID zu einem
+wartenden Auftrag gehört. Die bisherigen spezialisierten Save-Fortsetzungen
+delegieren an diesen gemeinsamen Einstieg.
+
+Die geladene Session versioniert ihre Dateizuordnung ausschließlich im RAM.
+Jeder Save-Snapshot hält diese Version neben der Dokumentrevision fest.
+Ändert ein erfolgreicher Speicherabschluss die Dateizuordnung oder die
+Spielidentität, erhöht die Session die Version. Abschlüsse mit einer älteren
+Zuordnungsversion ändern weder die aktuelle Dateizuordnung noch den Dirty-State.
+Die bereits eingereihten Storage-Aufträge behalten ihre ursprünglichen Ziele.
+Diese Versionsnummer gehört nicht zum gespeicherten Dokumentformat.
+
+Die GUI setzt beim Start und nach dem Laden einer gewählten Sprache sowohl
+`lang` als auch `dir` am HTML-Dokument. `getGuiDirection` berücksichtigt die
+Schriftvariante, etwa lateinische gegenüber arabischer Schrift. Ausrichtungen
+und Abstände folgen über logische CSS-Eigenschaften der Leserichtung.
+Technische Lizenztexte und Fehlerdetails bleiben LTR. Namen in gemischten
+Texten werden mit `bdi` isoliert; Texteingaben bestimmen ihre Richtung anhand
+des Inhalts. Die Sitzpositionen bleiben von der Leserichtung unabhängig.
 
 ### 10.4 Dokumentformate
 

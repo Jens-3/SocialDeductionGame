@@ -14,7 +14,7 @@ import type {
 	SavedStoredGameObject,
 } from "./objectPersistenceTypes";
 import { ObjectSaveInterruptedError } from "./objectSaveInterruptedError";
-import type { PendingGameSaveRegistry } from "./objectSaveWorkflow";
+import type { PendingObjectSaveRegistry } from "./objectSaveWorkflow";
 import {
 	type DataFileStorage,
 	hasDataFileCapability,
@@ -34,7 +34,7 @@ export class ObjectWritePersistence implements ObjectWritePort {
 		private readonly storage: DataFileStorage,
 		private readonly games: GameObjectPersistence,
 		private readonly ruleSets: RuleSetObjectPersistence,
-		private readonly pendingGameSaves: PendingGameSaveRegistry,
+		private readonly pendingObjectSaves: PendingObjectSaveRegistry,
 	) {}
 
 	saveObject(
@@ -56,11 +56,7 @@ export class ObjectWritePersistence implements ObjectWritePort {
 	> {
 		if (!isGameState(object))
 			return translateStorageWriteError(() =>
-				this.ruleSets.saveObject(
-					object,
-					decoding.ansiFallbackLocale,
-					options.conflictPolicy,
-				),
+				this.ruleSets.saveObject(object, decoding.ansiFallbackLocale, options),
 			);
 		return this.saveGameObject(object, options);
 	}
@@ -140,7 +136,7 @@ export class ObjectWritePersistence implements ObjectWritePort {
 		} catch (error) {
 			if (isRecoverableStorageWriteError(error)) {
 				if (error.commandId)
-					this.pendingGameSaves.set(error.commandId, prepared);
+					this.pendingObjectSaves.set(error.commandId, prepared);
 				throw new ObjectSaveInterruptedError(
 					error.diagnostic,
 					error.commandId,

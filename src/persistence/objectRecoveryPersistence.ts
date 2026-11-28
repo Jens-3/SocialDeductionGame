@@ -11,6 +11,7 @@ import {
 } from "./objectPersistenceError";
 import type {
 	ObjectDecodingOptions,
+	ObjectExportCompletion,
 	ObjectReadProblem,
 	ObjectRecoveryKind,
 	ObjectRecoveryResolution,
@@ -22,7 +23,8 @@ import type {
 	PreparedWriteRecovery,
 	RepairedObjectStore,
 } from "./objectPersistenceTypes";
-import type { PendingGameSaveRegistry } from "./objectSaveWorkflow";
+import { isObjectSaveInterruptedError } from "./objectSaveInterruptedError";
+import type { PendingObjectSaveRegistry } from "./objectSaveWorkflow";
 import {
 	type DataFileStorage,
 	hasDataFileCapability,
@@ -30,14 +32,19 @@ import {
 } from "./ports/dataFileStorage";
 import type { DataFileCategory } from "./ports/dataFileTypes";
 import type { ObjectRecoveryPort } from "./ports/objectRecoveryPort";
-import type { StorageCommandDecision } from "./ports/storageCommand";
+import type {
+	StorageCommandContinuation,
+	StorageCommandDecision,
+} from "./ports/storageCommand";
 import type {
 	StorageRecoveryCandidate,
 	StorageRecoveryResolution,
 } from "./ports/storageRecovery";
 import type { RuleSetObjectPersistence } from "./ruleSetObjectPersistence";
-import { requireStorageOperationSuccess } from "./storageFailureTranslation";
-import { translateStorageWriteError } from "./storageWriteErrorTranslation";
+import {
+	externalWriteOutcome,
+	translateStorageWriteError,
+} from "./storageWriteErrorTranslation";
 
 /** Interne Implementierung der Recovery-Capability. */
 export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
@@ -50,19 +57,35 @@ export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
 		private readonly storage: DataFileStorage,
 		private readonly games: GameObjectPersistence,
 		private readonly ruleSets: RuleSetObjectPersistence,
-		private readonly pendingGameSaves: PendingGameSaveRegistry,
+		private readonly pendingObjectSaves: PendingObjectSaveRegistry,
 	) {}
 
 	async prepareWriteRecoveries(
 		kinds: ObjectRecoveryKind[],
-		options: ObjectDecodingOptions,
+		options: ObjectDecodingOptions & { pendingOnly?: boolean },
 	): Promise<PreparedWriteRecovery[]> {
+		const categories = kinds.map(toDataFileCategory);
+		const pending = categories.includes("library")
+			? this.ruleSets.pendingWrite
+			: undefined;
+		if (pending?.callerHandlesRecovery) return [];
+		if (pending)
+			return [
+				{
+					commandId: pending.commandId,
+					recoveryKey: "library:pending-write",
+					kind: "ruleSet",
+					id: "ruleSet",
+					hasNew: false,
+					pendingSaveReason: pending.reason,
+				},
+			];
 		if (
+			options.pendingOnly ||
 			!hasDataFileCapability(this.storage, "listRecoveries") ||
 			!hasDataFileCapability(this.storage, "requestRecovery")
 		)
 			return [];
-		const categories = kinds.map(toDataFileCategory);
 		const discovered =
 			categories.length === 1
 				? await this.storage.listRecoveries(categories[0])
@@ -124,15 +147,19 @@ export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
 		commandId: string,
 		resolution: ObjectRecoveryResolution | "cancel",
 	): Promise<void> {
-		if (!hasDataFileCapability(this.storage, "continueInternalCommand"))
-			throw unsupportedDataFileCapability("continueInternalCommand");
-		const continueInternalCommand = this.storage.continueInternalCommand.bind(
-			this.storage,
-		);
+		if (this.ruleSets.pendingWrite?.commandId === commandId) {
+			if (resolution === "keepBoth") throw expiredStorageDecision();
+			const status = await this.#continueLibraryWrite(
+				commandId,
+				resolution === "keepNew" ? "retry" : "cancel",
+			);
+			if (status !== "completed") throw expiredStorageDecision();
+			return;
+		}
 		const prepared = this.#preparedRecoveries.get(commandId);
-		const candidate = prepared?.candidate;
+		if (!prepared) throw expiredStorageDecision();
+		const { candidate } = prepared;
 		if (
-			candidate &&
 			resolution !== "keepOld" &&
 			resolution !== "cancel" &&
 			(!candidate.newBytes ||
@@ -158,25 +185,40 @@ export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
 				undefined,
 				"invalidDocument",
 			);
+		const resolve = () =>
+			this.#continueInternalCommand(
+				commandId,
+				toStorageRecoveryDecision(resolution),
+			);
+		const status =
+			candidate.category === "library"
+				? await this.ruleSets.resolveStoredRecovery(resolve)
+				: await resolve();
 		this.#preparedRecoveries.delete(commandId);
-		await translateStorageWriteError(() =>
-			continueInternalCommand(commandId, toStorageRecoveryDecision(resolution)),
-		);
-		if (candidate) this.invalidateCacheForCategory(candidate.category);
+		if (status !== "completed") throw expiredStorageDecision();
+		if (candidate.category !== "library") this.games.clearCache();
 	}
 
 	async finishStorageCommand(commandId: string): Promise<void> {
-		if (!hasDataFileCapability(this.storage, "continueInternalCommand"))
-			throw unsupportedDataFileCapability("continueInternalCommand");
-		const continueInternalCommand = this.storage.continueInternalCommand.bind(
-			this.storage,
-		);
+		if (this.ruleSets.pendingWrite?.commandId === commandId) {
+			if (
+				(await this.#continueLibraryWrite(commandId, "finishLater")) !==
+				"completed"
+			)
+				throw expiredStorageDecision();
+			return;
+		}
 		const candidate = this.#preparedRecoveries.get(commandId)?.candidate;
-		this.#preparedRecoveries.delete(commandId);
-		await translateStorageWriteError(() =>
-			continueInternalCommand(commandId, "finishLater"),
+		if (!candidate && !this.pendingObjectSaves.has(commandId))
+			throw expiredStorageDecision();
+		const status = await this.#continueInternalCommand(
+			commandId,
+			"finishLater",
 		);
-		if (candidate) this.invalidateCacheForCategory(candidate.category);
+		this.#preparedRecoveries.delete(commandId);
+		this.pendingObjectSaves.delete(commandId);
+		if (status !== "completed") throw expiredStorageDecision();
+		if (candidate && candidate.category !== "library") this.games.clearCache();
 	}
 
 	async continueObjectSave(
@@ -184,16 +226,30 @@ export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
 		decision: ObjectSaveContinuationDecision,
 		continuationObject?: GameState,
 	): Promise<ObjectSaveContinuationResult> {
-		if (!hasDataFileCapability(this.storage, "continueInternalCommand"))
-			throw unsupportedDataFileCapability("continueInternalCommand");
-		const continueInternalCommand = this.storage.continueInternalCommand.bind(
-			this.storage,
-		);
+		if (this.ruleSets.pendingWrite?.commandId === commandId) {
+			if (
+				continuationObject ||
+				(decision !== "retry" &&
+					decision !== "cancel" &&
+					decision !== "finishLater")
+			)
+				throw expiredStorageDecision();
+			const status = await this.#continueLibraryWrite(commandId, decision);
+			return {
+				status:
+					status === "completed" && decision === "cancel"
+						? "cancelled"
+						: status,
+			};
+		}
+		if (!this.pendingObjectSaves.has(commandId)) return { status: "discarded" };
+		const original = this.pendingObjectSaves.get(commandId);
 		const pending = continuationObject
 			? this.games.prepareSaveObject(continuationObject, {
 					conflictPolicy: "reject",
+					previousStorageKey: original?.previousStorageKey,
 				})
-			: this.pendingGameSaves.get(commandId);
+			: original;
 		const continuation = continuationObject
 			? {
 					file: internalFileReference(
@@ -206,26 +262,62 @@ export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
 					),
 				}
 			: undefined;
-		const status = await translateStorageWriteError(() =>
-			continueInternalCommand(
-				commandId,
-				toStorageCommandDecision(decision),
-				continuation,
-			),
-		);
-		this.pendingGameSaves.delete(commandId);
+		const status = await this.#continueInternalCommand(
+			commandId,
+			toStorageCommandDecision(decision),
+			continuation,
+		).catch((error: unknown) => {
+			if (
+				continuation &&
+				pending &&
+				isObjectSaveInterruptedError(error) &&
+				error.file?.category === continuation.file.category &&
+				error.file.fileName === continuation.file.fileName
+			)
+				this.pendingObjectSaves.set(commandId, pending);
+			throw error;
+		});
+		this.pendingObjectSaves.delete(commandId);
 		this.games.clearCache();
+		if (status === "completed" && decision === "cancel")
+			return { status: "cancelled" };
 		return status === "completed"
 			? {
 					status,
-					...(pending
+					...(pending && decision !== "finishLater"
 						? { savedObject: this.games.completePreparedSave(pending) }
 						: {}),
 				}
 			: { status };
 	}
 
-	async exportFailedWrite(recoveryKey: string): Promise<void> {
+	#continueLibraryWrite(
+		commandId: string,
+		decision: "retry" | "cancel" | "finishLater",
+	) {
+		return translateStorageWriteError(() =>
+			this.ruleSets.continuePendingWrite(commandId, decision),
+		);
+	}
+
+	#continueInternalCommand(
+		commandId: string,
+		decision: StorageCommandDecision,
+		continuation?: StorageCommandContinuation,
+	): Promise<"completed" | "discarded"> {
+		if (!hasDataFileCapability(this.storage, "continueInternalCommand"))
+			throw unsupportedDataFileCapability("continueInternalCommand");
+		const continueInternalCommand = this.storage.continueInternalCommand.bind(
+			this.storage,
+		);
+		return translateStorageWriteError(() =>
+			continueInternalCommand(commandId, decision, continuation),
+		);
+	}
+
+	async exportFailedWrite(
+		recoveryKey: string,
+	): Promise<ObjectExportCompletion> {
 		if (
 			!hasDataFileCapability(this.storage, "listRecoveries") ||
 			!hasDataFileCapability(this.storage, "writeExternal")
@@ -240,7 +332,7 @@ export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
 		);
 		if (!candidate?.newBytes)
 			throw new ObjectStorageError(undefined, "export", false);
-		await requireStorageOperationSuccess(
+		return externalWriteOutcome(
 			this.storage.writeExternal(candidate.newBytes, {
 				suggestedFileName:
 					candidate.category === "library"
@@ -292,12 +384,11 @@ export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
 		);
 	}
 
-	exportUnreadableObjectStore(kind: PersistedObjectKind): Promise<void> {
+	exportUnreadableObjectStore(
+		kind: PersistedObjectKind,
+	): Promise<ObjectExportCompletion> {
 		requireRuleSetStore(kind, "export");
-		return translateStorageWriteError(
-			() => this.ruleSets.exportUnreadableLibrary(),
-			"export",
-		);
+		return this.ruleSets.exportUnreadableLibrary();
 	}
 
 	deleteObjectReadProblem(
@@ -313,7 +404,9 @@ export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
 		);
 	}
 
-	exportObjectReadProblem(problem: ObjectReadProblem): Promise<void> {
+	exportObjectReadProblem(
+		problem: ObjectReadProblem,
+	): Promise<ObjectExportCompletion> {
 		if (problem.kind === "ruleSet")
 			return Promise.reject(
 				new Error("Ein einzelnes Regelwerk kann nicht roh exportiert werden."),
@@ -343,11 +436,6 @@ export class ObjectRecoveryPersistence implements ObjectRecoveryPort {
 				keepBoth,
 			),
 		).then(() => undefined);
-	}
-
-	private invalidateCacheForCategory(category: DataFileCategory): void {
-		if (category === "library") this.ruleSets.clearCache();
-		else this.games.clearCache();
 	}
 }
 
@@ -391,6 +479,10 @@ function toStorageRecoveryDecision(
 		case "cancel":
 			return "cancel";
 	}
+}
+
+function expiredStorageDecision(): ObjectStorageError {
+	return new ObjectStorageError(undefined, "resolve", false, "decisionExpired");
 }
 
 function toStorageCommandDecision(

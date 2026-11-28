@@ -1,9 +1,19 @@
-// Machine-translated Luxembourgish localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const luxembourgishGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Hannergrond Musek",
+	"audio.effects": "Sound Effekter",
+	"audio.volume": "Klangvolumen",
+	"audio.musicVolume": "Musekvolumen",
+	"audio.effectsVolume": "Sound Effekter Volumen",
+	"audio.start": "Audio starten",
+	"audio.unavailable": "Audio ass net op dësem Apparat verfügbar.",
 	"common.back": "Zréck",
+	"common.tutorial": "Uwendung Tutorial",
 	"common.cancel": "Ofbriechen",
 	"common.close": "Zoumaachen",
 	"common.later": "Méi spéit",
@@ -33,6 +43,43 @@ export const luxembourgishGuiMessages = {
 	"common.retry": "Probéiert nach eng Kéier",
 	"common.yes": "Jo",
 	"common.no": "Nee",
+
+	"emoji.search": "Emojis sichen",
+	"emoji.search_label": "Emoji Sich",
+	"emoji.pick": "Wielt en Emoji",
+	"emoji.no_results": "Keng passende Emojis fonnt.",
+	"emoji.clear_search": "Sichfeld läschen",
+	"emoji.results": {
+		plural: {
+			one: "{count} Sichresultat",
+			other: "{count} Sichresultater",
+		},
+	},
+	"emoji.category_navigation": "Emoji Kategorien",
+	"emoji.reactions": "Emoji Reaktiounen",
+	"emoji.expand_reactions": "All Emojis weisen",
+	"emoji.loading": "Emoji Picker lueden …",
+	"emoji.loading_error": "Den Emoji Picker konnt net geluede ginn.",
+	"emoji.retry_loading": "Neistart vum Luedprozess",
+	"emoji.skinTone.neutral": "Hauttéin: neutral",
+	"emoji.skinTone.light": "Hauttéin: hell",
+	"emoji.skinTone.mediumLight": "Hauttéin: mëttel Liicht",
+	"emoji.skinTone.medium": "Hauttéin: mëttel",
+	"emoji.skinTone.mediumDark": "Hauttéin: mëttel donkel",
+	"emoji.skinTone.dark": "Hauttéin: donkel",
+
+	"emoji.category.smileys_people": "Leit & Kierper",
+	"emoji.category.animals_nature": "Déieren & Natur",
+	"emoji.category.food_drink": "Iessen & Gedrénks",
+	"emoji.category.travel_places": "reesen & Plaze",
+	"emoji.category.activities": "Aktivitéiten",
+	"emoji.category.objects": "Objeten",
+	"emoji.category.symbols": "Symboler",
+	"emoji.category.flags": "Fändelen",
+	"emoji.category.suggested": "Heefeg benotzt",
+	"emoji.category.custom": "Benotzerdefinéiert Emojis",
+	"emoji.category.suggested_recent": "Kuerzem benotzt",
+	"emoji.category.preview_mood": "Wat ass Är Stëmmung?",
 
 	"home.eyebrow": "Spill Moderator",
 	"home.mainMenu": "Haaptmenü",
@@ -80,6 +127,9 @@ export const luxembourgishGuiMessages = {
 	"loadGame.existingFile": "Bestehend Fichier",
 	"loadGame.importedFile": "Importéiert Datei",
 	"loadGame.overwriteExisting": "Iwwerschreiwe bestehend Fichier",
+	"loadGame.renameToAvailableName": "Ëmbenennen op en verfügbaren Numm",
+	"loadGame.duplicateToAvailableName":
+		"Maacht eng Kopie mat engem onbenotzten Numm",
 	"loadGame.players": {
 		plural: {
 			one: "{count} Spiller",
@@ -106,8 +156,19 @@ export const luxembourgishGuiMessages = {
 	"scenarios.create": "Schafen",
 	"scenarios.newRuleSet": "Nei Regelen gesat",
 	"scenarios.invalidRuleSet": "Ongülteg Regelenset",
-	"scenarios.ruleSetMetadata":
-		"Versioun {version} · {teams} Teams · {roles} Rollen",
+	"scenarios.ruleSetVersion": "Versioun {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} Equipe",
+			other: "{count} Équipë",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} Roll",
+			other: "{count} Rollen",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} Sëtz · {ruleSet}",
@@ -640,7 +701,14 @@ export const luxembourgishGuiMessages = {
 	"scenarioEditor.editDetails": "Detailer änneren",
 	"scenarioEditor.closeDetails": "Zoumaachen Detail Vue",
 	"scenarioEditor.displayName": "Display Numm ({language})",
+	"scenarioEditor.order": "Uerdnung",
 	"scenarioEditor.teamOrder": "Team Uerdnung",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Standard Dauer an Nuechten (0 = onendlech)",
 	"scenarioEditor.team": "Equipe",

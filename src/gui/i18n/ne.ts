@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const nepaliGuiMessages = {
+	"audio.title": "अडियो",
+	"audio.description":
+		"दिन र रातमा कोमल संगीत, चरणहरू परिवर्तन हुँदा छोटो ध्वनिहरू सहित।",
+	"audio.music": "पृष्ठभूमि संगीत",
+	"audio.effects": "ध्वनि प्रभाव",
+	"audio.volume": "ध्वनि",
+	"audio.musicVolume": "संगीतको ध्वनि",
+	"audio.effectsVolume": "इफेक्ट्स भोल्युम",
+	"audio.start": "अडियो सुरु गर्नुहोस्",
+	"audio.unavailable": "यस उपकरणमा अडियो उपलब्ध छैन।.",
 	"common.back": "पछाडि",
+	"common.tutorial": "ट्युटोरियल",
 	"common.cancel": "रद्द गर्नुहोस्",
 	"common.close": "बन्द गर्नुहोस्",
 	"common.later": "पछि",
@@ -32,6 +43,43 @@ export const nepaliGuiMessages = {
 	"common.retry": "फेरि प्रयास गर्नुहोस्",
 	"common.yes": "हो",
 	"common.no": "होइन",
+
+	"emoji.search": "इमोजीहरू खोज्नुहोस्",
+	"emoji.search_label": "इमोजी खोज",
+	"emoji.pick": "एक इमोजी चयन गर्नुहोस्",
+	"emoji.no_results": "कुनै मिल्दो इमोजी फेला परेन।",
+	"emoji.clear_search": "खोज फिल्ड खाली गर्नुहोस्",
+	"emoji.results": {
+		plural: {
+			one: "{count} खोज परिणाम",
+			other: "{count} खोज परिणाम",
+		},
+	},
+	"emoji.category_navigation": "इमोजी कोटिहरू",
+	"emoji.reactions": "इमोजी प्रतिक्रियाहरू",
+	"emoji.expand_reactions": "सबै इमोजीहरू देखाउनुहोस्",
+	"emoji.loading": "इमोजी पिकर लोड हुँदैछ …",
+	"emoji.loading_error": "इमोजी पिकर लोड हुन सकेन।",
+	"emoji.retry_loading": "पुन: लोड गर्ने प्रयास गर्नुहोस्",
+	"emoji.skinTone.neutral": "छालाको रङ: तटस्थ",
+	"emoji.skinTone.light": "छालाको रङ: हल्का",
+	"emoji.skinTone.mediumLight": "छालाको रङ: मध्यम हल्का",
+	"emoji.skinTone.medium": "छालाको रङ: मध्यम",
+	"emoji.skinTone.mediumDark": "छालाको रङ: मध्यम गाढा",
+	"emoji.skinTone.dark": "छालाको रङ: गाढा",
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "जनावर र प्रकृति",
+	"emoji.category.food_drink": "खाना र पेय",
+	"emoji.category.travel_places": "यात्रा र ठाउँहरू",
+	"emoji.category.activities": "गतिविधिहरु",
+	"emoji.category.objects": "वस्तुहरू",
+	"emoji.category.symbols": "प्रतीकहरू",
+	"emoji.category.flags": "झण्डाहरू",
+	"emoji.category.suggested": "बारम्बार प्रयोग गरिन्छ",
+	"emoji.category.custom": "अनुकूलन इमोजिस",
+	"emoji.category.suggested_recent": "हालै प्रयोग गरिएको",
+	"emoji.category.preview_mood": "तपाईको मुड कस्तो छ?",
 
 	"home.eyebrow": "खेल सञ्चालक",
 	"home.mainMenu": "मुख्य मेनु",
@@ -79,6 +127,9 @@ export const nepaliGuiMessages = {
 	"loadGame.existingFile": "अवस्थित फाइल",
 	"loadGame.importedFile": "आयात गरिएको फाइल",
 	"loadGame.overwriteExisting": "अवस्थित फाइल अधिलेखन गर्नुहोस्",
+	"loadGame.renameToAvailableName": "प्रयोग नगरिएको नाममा पुन: नामाकरण गर्नुहोस्",
+	"loadGame.duplicateToAvailableName":
+		"प्रयोग नगरिएको नामको साथ प्रतिलिपि बनाउनुहोस्",
 	"loadGame.players": {
 		plural: {
 			one: "{count} खेलाडी",
@@ -105,7 +156,19 @@ export const nepaliGuiMessages = {
 	"scenarios.create": "सिर्जना गर्नुहोस्",
 	"scenarios.newRuleSet": "नयाँ नियम सेट",
 	"scenarios.invalidRuleSet": "अमान्य नियम सेट",
-	"scenarios.ruleSetMetadata": "संस्करण {version} · {teams} टोली · {roles} भूमिका",
+	"scenarios.ruleSetVersion": "संस्करण {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} टोली",
+			other: "{count} टोलीहरू",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} भूमिका",
+			other: "{count} भूमिकाहरू",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} सिट · {ruleSet}",
@@ -219,7 +282,7 @@ export const nepaliGuiMessages = {
 	"error.details.type": "त्रुटिको प्रकार",
 	"error.details.message": "त्रुटि सन्देश",
 	"error.details.cause": "कारण",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "स्ट्याक ट्रेस",
 	"error.unexpected": "अनपेक्षित एप्लिकेसन त्रुटि। कृपया यो त्रुटि रिपोर्ट गर्नुहोस्।",
 	"error.dataNotFound": "सुरक्षित डेटा फेला पार्न सकिएन।",
 	"error.dataUnreadable": "सुरक्षित डेटा पढ्न सकिँदैन।",
@@ -609,7 +672,14 @@ export const nepaliGuiMessages = {
 	"scenarioEditor.editDetails": "विवरण सम्पादन गर्नुहोस्",
 	"scenarioEditor.closeDetails": "विवरण दृश्य बन्द गर्नुहोस्",
 	"scenarioEditor.displayName": "देखाइने नाम ({language})",
+	"scenarioEditor.order": "अर्डर",
 	"scenarioEditor.teamOrder": "टोली क्रम",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "रातहरूमा पूर्वनिर्धारित अवधि (0 = अनन्त)",
 	"scenarioEditor.team": "टोली",
 	"scenarioEditor.firstNightOrder": "पहिलो रातको क्रम",

@@ -1,9 +1,18 @@
-// Machine-translated Dzongkha localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const dzongkhaGuiMessages = {
+	"audio.title": "སྒྲ།",
+	"audio.description": "ཉིན་མཚན་གྱི་རོལ་དབྱངས་འཇམ་པོ་དང་། དུས་རིམ་འགྱུར་བ་འགྲོ་སྐབས་སྒྲ་ཐུང་ངུ།",
+	"audio.music": "རྒྱབ་ལྗོངས་རོལ་དབྱངས།",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "རོལ་དབྱངས་སྒྲ་ཚད།",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "སྒྲ་འདི་འཕྲུལ་ཆས་འདིའི་ཐོག་ལ་མེད།",
 	"common.back": "ལོག་འོང་ནི",
+	"common.tutorial": "ལག་ལེན་སློབ་ཁྲིད།",
 	"common.cancel": "ཆ་མེད་བཏང་པ་",
 	"common.close": "སྒོ་བསྡམ",
 	"common.later": "ཤུལ་ལས",
@@ -33,6 +42,42 @@ export const dzongkhaGuiMessages = {
 	"common.retry": "ཡང་བསྐྱར་འབད་རྩོལ་བསྐྱེད།",
 	"common.yes": "ཨིན",
 	"common.no": "མིང༌དགོ༌",
+
+	"emoji.search": "འཚོལ་ཞིབ་ཀྱི་ཨི་མོ་ཇི་",
+	"emoji.search_label": "ཨི་མོ་ཇི་འཚོལ་ཞིབ།",
+	"emoji.pick": "ཨི་མོ་ཇི་ཅིག་སེལ་འཐུ་འབད།",
+	"emoji.no_results": "མཐུན་པའི་ཨི་མོ་ཇི་མ་ཐོབ།",
+	"emoji.clear_search": "འཚོལ་ཞིབ་ས་ཁོངས་བསལ་",
+	"emoji.results": {
+		plural: {
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "ཨི་མོ་ཇི་དབྱེ་ཁག",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "ཨི་མོ་ཇི་ཚུ་ཆ་མཉམ་སྟོན།",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "མངོན་གསལ་བསྐྱར་དུ་ཚོད་ལྟ་",
+	"emoji.skinTone.neutral": "པགས་པའི་ཁ་དོག: བར་ལམ།",
+	"emoji.skinTone.light": "པགས་པའི་ཁ་དོག:འོད་",
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "པགས་པའི་ཁ་དོག: བར་མ།",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "མི་དང་གཟུགས་པོ།",
+	"emoji.category.animals_nature": "སེམས་ཅན་དང་རང་བྱུང་ཁམས་",
+	"emoji.category.food_drink": "ཟས་དང་འཐུང་ཆུ།",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "ལས་སྣ་",
+	"emoji.category.objects": "དངོས་པོ།",
+	"emoji.category.symbols": "མཚོན་རྟགས།",
+	"emoji.category.flags": "དར་ཆ།",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "སྲོལ་སྒྲིག་ཨི་མོ་ཇི་ཚུ།",
+	"emoji.category.suggested_recent": "འཕྲལ་ཁམས་ཅིག་ཁར་ལག་ལེན་འཐབ་ཡོདཔ།",
+	"emoji.category.preview_mood": "ཁྱོད་ཀྱི་སེམས་ཁམས་ག་འདྲ་འདུག་གམ།",
 
 	"home.eyebrow": "རྩེདམོ་འགོ་འདྲེན་པ།",
 	"home.mainMenu": "དཀར་ཆག་གཙོ་བོ།",
@@ -79,6 +124,8 @@ export const dzongkhaGuiMessages = {
 	"loadGame.existingFile": "ཡོད་བཞིན་པའི་ཡིག་སྣོད།",
 	"loadGame.importedFile": "ཡིག་སྣོད་ནང་འདྲེན་འབད་ཡོདཔ།",
 	"loadGame.overwriteExisting": "ད་ལྟོ་ཡོད་པའི་ཡིག་སྣོད་ཚབ་སྲུང་འབད།",
+	"loadGame.renameToAvailableName": "མ་བཀོལ་བའི་མིང་ཅིག་ལུ་བསྐྱར་བཏགས་འབད།",
+	"loadGame.duplicateToAvailableName": "མ་བཀོལ་བའི་མིང་ཅན་གྱི་འདྲ་བཤུས་ཅིག་བཟོ།",
 	"loadGame.players": {
 		plural: {
 			other: "{count} རྩེད་འགྲན་པ།",
@@ -104,8 +151,17 @@ export const dzongkhaGuiMessages = {
 	"scenarios.create": "བཟོ༌ནི",
 	"scenarios.newRuleSet": "ལམ་ལུགས་གསརཔ།",
 	"scenarios.invalidRuleSet": "ནུས་མེད་ལམ་ལུགས་ཆ་ཚན།",
-	"scenarios.ruleSetMetadata":
-		"ཐོན་རིམ་ {version} · {teams} སྡེ་ཚན། · {roles} འགན་འཁྲི།",
+	"scenarios.ruleSetVersion": "ཐོན་རིམ་ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} སྡེ་ཚན།",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} འགན་འཁྲི།",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} སྡོད་གནས་ · {ruleSet}",
@@ -176,7 +232,7 @@ export const dzongkhaGuiMessages = {
 		"བརྡ་དོན་འདི་ བཅུད་བསྡུས་རྐྱངམ་ཅིག་ཨིནམ་ལས་ ཆོག་ཐམ་གྱི་ཚིག་ཡིག་ཆ་ཚང་གི་ཚབ་མ་བཙུགས། ཆོག་ཐམ་གྱི་ཚིག་ཡིག་ཆ་ཚང་རྐྱངམ་ཅིག་ དབང་ཚད་ཅན་ཨིན།",
 	"settings.viewLicense": "མཉེན་ཆས་ཆོག་ཐམ་ཁ་ཕྱེ།",
 	"settings.copyrightHolder": "པར་དབང་འཛིན་མཁན།",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "བསམ་ལན",
 	"settings.softwareLicense": "མཉེན་ཆས་ཆོག་མཆན།",
 	"settings.openSourceLicenses": "ཁ་ཕྱེ་ཡོད་པའི་ཐོན་ཁུངས་ཆོག་ཐམ།",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -615,7 +671,14 @@ export const dzongkhaGuiMessages = {
 	"scenarioEditor.editDetails": "ཞུན་དག་རྒྱས་བཤད་ཚུ།",
 	"scenarioEditor.closeDetails": "རྒྱས་བཤད་ཁ་བསྡམས།",
 	"scenarioEditor.displayName": "བཀྲམ་སྟོན་མིང་ ({language})",
+	"scenarioEditor.order": "གོ་རིམ་",
 	"scenarioEditor.teamOrder": "སྡེ་ཚན་གྱི་གོ་རིམ།",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "མཚན་མོ་ཚུ་ནང་སྔོན་སྒྲིག་དུས་ཡུན་ (༠ = ཚད་མེད་)",
 	"scenarioEditor.team": "སྡེ་ཚན",
 	"scenarioEditor.firstNightOrder": "མཚན་མོ་དང་པ་ལུ་མངགས་ཉོ།",

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const kazakhGuiMessages = {
+	"audio.title": "Аудио",
+	"audio.description":
+		"Күндіз және түнде жұмсақ музыка, фазалар өзгергенде қысқа дыбыстар.",
+	"audio.music": "Фондық музыка",
+	"audio.effects": "Дыбыс әсерлері",
+	"audio.volume": "Көлем",
+	"audio.musicVolume": "Музыка көлемі",
+	"audio.effectsVolume": "Дыбыс әсерлерінің көлемі",
+	"audio.start": "Дыбысты бастау",
+	"audio.unavailable": "Аудио бұл құрылғыда қолжетімді емес.",
 	"common.back": "Артқа",
+	"common.tutorial": "Оқулық",
 	"common.cancel": "Бас тарту",
 	"common.close": "Жабу",
 	"common.later": "Кейінірек",
@@ -32,6 +43,43 @@ export const kazakhGuiMessages = {
 	"common.retry": "Қайталап көру",
 	"common.yes": "Иә",
 	"common.no": "Жоқ",
+
+	"emoji.search": "Эможилерді іздеу",
+	"emoji.search_label": "Эмоджи іздеу",
+	"emoji.pick": "Эмоджи таңдау",
+	"emoji.no_results": "Сәйкес эмодзилер табылмады.",
+	"emoji.clear_search": "Іздеу өрісін тазалау",
+	"emoji.results": {
+		plural: {
+			one: "{count} іздеу нәтижесі",
+			other: "{count} іздеу нәтижесі",
+		},
+	},
+	"emoji.category_navigation": "Эмоджи санаттары",
+	"emoji.reactions": "Эмоджи реакциялары",
+	"emoji.expand_reactions": "Барлық эмодзилерді көрсету",
+	"emoji.loading": "Эмоджи таңдау құралы жүктелуде …",
+	"emoji.loading_error": "Эмоджи таңдау құралын жүктеу мүмкін болмады.",
+	"emoji.retry_loading": "Эмодзи таңдағышты қайта жүктеу",
+	"emoji.skinTone.neutral": "Тері түсі: бейтарап",
+	"emoji.skinTone.light": "Тері түсі: ашық",
+	"emoji.skinTone.mediumLight": "Тері түсі: орташа ашық",
+	"emoji.skinTone.medium": "Тері түсі: орташа",
+	"emoji.skinTone.mediumDark": "Тері түсі: орташа күңгірт",
+	"emoji.skinTone.dark": "Тері түсі: күңгірт",
+
+	"emoji.category.smileys_people": "адамдар және дене",
+	"emoji.category.animals_nature": "жануарлар мен табиғат",
+	"emoji.category.food_drink": "тамақ пен сусын",
+	"emoji.category.travel_places": "саяхат және орындар",
+	"emoji.category.activities": "әрекеттер",
+	"emoji.category.objects": "нысандар",
+	"emoji.category.symbols": "символдар",
+	"emoji.category.flags": "жалаушалар",
+	"emoji.category.suggested": "Жиі пайдаланылады",
+	"emoji.category.custom": "Арнаулы эмодзилер",
+	"emoji.category.suggested_recent": "Жақында пайдаланылған",
+	"emoji.category.preview_mood": "Көңіл-күйіңіз қандай?",
 
 	"home.eyebrow": "Ойын жүргізушісі",
 	"home.mainMenu": "Негізгі мәзір",
@@ -80,6 +128,8 @@ export const kazakhGuiMessages = {
 	"loadGame.existingFile": "Бар файл",
 	"loadGame.importedFile": "Импортталған файл",
 	"loadGame.overwriteExisting": "Бар файлдың үстінен жазу",
+	"loadGame.renameToAvailableName": "Атын қолжетімді атқа өзгерту",
+	"loadGame.duplicateToAvailableName": "Қолжетімді атаумен көшірме",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ойыншы",
@@ -106,7 +156,19 @@ export const kazakhGuiMessages = {
 	"scenarios.create": "Жасау",
 	"scenarios.newRuleSet": "Жаңа ережелер жинағы",
 	"scenarios.invalidRuleSet": "Жарамсыз ережелер жинағы",
-	"scenarios.ruleSetMetadata": "{version} нұсқасы · {teams} топ · {roles} рөл",
+	"scenarios.ruleSetVersion": "{version} нұсқасы",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} команда",
+			other: "{count} команда",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} рөл",
+			other: "{count} рөл",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} орын · {ruleSet}",
@@ -181,7 +243,7 @@ export const kazakhGuiMessages = {
 		"Бұл лицензияның толық мәтінін алмастырмайды, тек қысқаша мәлімет. Толық лицензия мәтіні басқарады.",
 	"settings.viewLicense": "Лицензияны көру",
 	"settings.copyrightHolder": "Авторлық құқық иесі",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Кері байланыс",
 	"settings.softwareLicense": "Бағдарламалық қамтамасыз ету лицензиясы",
 	"settings.openSourceLicenses": "Ашық бастапқы код лицензиялары",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -224,7 +286,7 @@ export const kazakhGuiMessages = {
 	"error.details.type": "Қате түрі",
 	"error.details.message": "Қате хабары",
 	"error.details.cause": "Себеп",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "Стек ізі",
 	"error.unexpected":
 		"Қолданбада күтпеген қате орын алды. Осы қате туралы хабарлаңыз.",
 	"error.dataNotFound": "Сақталған деректер табылмады.",
@@ -636,7 +698,14 @@ export const kazakhGuiMessages = {
 	"scenarioEditor.editDetails": "Мәліметтерді өңдеу",
 	"scenarioEditor.closeDetails": "Мәліметтер көрінісін жабу",
 	"scenarioEditor.displayName": "Көрсетілетін атау ({language})",
+	"scenarioEditor.order": "тәртібі",
 	"scenarioEditor.teamOrder": "Топтар реті",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Әдепкі ұзақтығы түнмен (0 = шексіз)",
 	"scenarioEditor.team": "Топ",
 	"scenarioEditor.firstNightOrder": "Бірінші түндегі рет",

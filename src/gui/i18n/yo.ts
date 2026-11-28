@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const yorubaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Orin pẹlẹ nigba ọsan ati loru, pẹlu awọn ohun kukuru nigbati awọn ipele ba yipada.",
+	"audio.music": "Orin abẹlẹ",
+	"audio.effects": "Awọn ipa didun ohun",
+	"audio.volume": "Iwọn didun ohun",
+	"audio.musicVolume": "Iwọn didun orin",
+	"audio.effectsVolume": "Iwọn ipa didun ohun",
+	"audio.start": "Bẹrẹ ohun",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Padà",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Fagilé",
 	"common.close": "Pa",
 	"common.later": "Nígbamii",
@@ -32,6 +43,42 @@ export const yorubaGuiMessages = {
 	"common.retry": "Gbìyànjú lẹ́ẹ̀kansi",
 	"common.yes": "Bẹ́ẹ̀ni",
 	"common.no": "Rárá",
+
+	"emoji.search": "á¹¢awari emojis",
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Yan emoji kan",
+	"emoji.no_results": "Ko ri emojis ti o baamu.",
+	"emoji.clear_search": "Pa aaye wiwa kuro",
+	"emoji.results": {
+		plural: {
+			other: "{count} esi wiwa",
+		},
+	},
+	"emoji.category_navigation": "Emoji isori",
+	"emoji.reactions": "Awọn aati Emoji",
+	"emoji.expand_reactions": "á¹¢afihan gbogbo emojis",
+	"emoji.loading": "Nkojọpọ emoji picker…",
+	"emoji.loading_error": "Emoji picker ko le wa ni kojọpọ.",
+	"emoji.retry_loading": "Tun gbiyanju ikojọpọ",
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "eniyan & ara",
+	"emoji.category.animals_nature": "eranko & iseda",
+	"emoji.category.food_drink": "ounje & mimu",
+	"emoji.category.travel_places": "ajo & ibi",
+	"emoji.category.activities": "awọn iṣẹ-ṣiṣe",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "awọn aami",
+	"emoji.category.flags": "awọn asia",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Emojis ti aṣa",
+	"emoji.category.suggested_recent": "Laipe Lo",
+	"emoji.category.preview_mood": "Kini iṣesi rẹ?",
 
 	"home.eyebrow": "Olùdarí eré",
 	"home.mainMenu": "Àkojọ àkọ́kọ́",
@@ -78,6 +125,8 @@ export const yorubaGuiMessages = {
 	"loadGame.existingFile": "Fáìlì tó wà",
 	"loadGame.importedFile": "Fáìlì tí a gbé wọlé",
 	"loadGame.overwriteExisting": "Kọ lórí fáìlì tó wà",
+	"loadGame.renameToAvailableName": "Tun lorukọ si orukọ ti ko lo",
+	"loadGame.duplicateToAvailableName": "Ṣe ẹda kan pẹlu orukọ ti ko lo",
 	"loadGame.players": {
 		plural: {
 			other: "Àwọn oṣèré {count}",
@@ -103,7 +152,17 @@ export const yorubaGuiMessages = {
 	"scenarios.create": "Ṣẹ̀dá",
 	"scenarios.newRuleSet": "Àkójọpọ̀ òfin tuntun",
 	"scenarios.invalidRuleSet": "Àkójọpọ̀ òfin tí kò pé",
-	"scenarios.ruleSetMetadata": "Ẹ̀yà {version} · ẹgbẹ́ {teams} · ipa {roles}",
+	"scenarios.ruleSetVersion": "Ẹ̀yà {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "ẹgbẹ́ {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "ipa {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "Àwọn ìjókòó {count} · {ruleSet}",
@@ -348,7 +407,7 @@ export const yorubaGuiMessages = {
 	"game.zoomControls": "Zoom àyíká ìjókòó",
 	"game.zoomOut": "Dín Zoom àyíká ìjókòó kù",
 	"game.zoomIn": "Mú Zoom àyíká ìjókòó pọ̀",
-	"game.zoomLevel": "Ìpele Zoom: {percent}%",
+	"game.zoomLevel": "ÃŒpele Zoom: {percent}%",
 	"game.showSeatCircle": "Fi àyíká ìjókòó hàn",
 	"game.showPlayerOverview": "Fi àkótán àwọn oṣèré hàn",
 	"game.seatAccessible": "Ìjókòó {seat}{marker}",
@@ -458,7 +517,7 @@ export const yorubaGuiMessages = {
 	"game.night.on": "lórí",
 	"game.night.targetPlayer": "Oṣèré ibi-afẹ́",
 	"game.night.noEffect": "Ìṣe náà kò ní ipa kankan.",
-	"game.night.execute": "Ṣe",
+	"game.night.execute": "á¹¢e",
 	"game.night.kill": "Pa",
 	"game.night.resurrect": "Jí dìde",
 	"game.action.kill": "pa",
@@ -605,7 +664,14 @@ export const yorubaGuiMessages = {
 	"scenarioEditor.editDetails": "Ṣàtúnṣe àwọn àlàyé",
 	"scenarioEditor.closeDetails": "Pa ìwòye àlàyé",
 	"scenarioEditor.displayName": "Orúkọ fífi hàn ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Ìtòlẹ́sẹẹsẹ ẹgbẹ́",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Àkókò àìyípadà ní alẹ́ (0 = láìní òpin)",
 	"scenarioEditor.team": "Ẹgbẹ́",
 	"scenarioEditor.firstNightOrder": "Ìtòlẹ́sẹẹsẹ alẹ́ àkọ́kọ́",

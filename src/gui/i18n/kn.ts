@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const kannadaGuiMessages = {
+	"audio.title": "ಆಡಿಯೋ",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "ಹಿನ್ನೆಲೆ ಸಂಗೀತ",
+	"audio.effects": "ಧ್ವನಿ ಪರಿಣಾಮಗಳು",
+	"audio.volume": "ಸಂಪುಟ",
+	"audio.musicVolume": "ಸಂಗೀತ ಸಂಪುಟ",
+	"audio.effectsVolume": "ಧ್ವನಿ ಪರಿಣಾಮಗಳ ಪರಿಮಾಣ",
+	"audio.start": "ಆಡಿಯೊ ಪ್ರಾರಂಭಿಸಿ",
+	"audio.unavailable": "ಈ ಸಾಧನದಲ್ಲಿ ಆಡಿಯೋ ಲಭ್ಯವಿಲ್ಲ.",
 	"common.back": "ಹಿಂದೆ",
+	"common.tutorial": "ಟ್ಯುಟೋರಿಯಲ್",
 	"common.cancel": "ರದ್ದುಮಾಡಿ",
 	"common.close": "ಮುಚ್ಚಿ",
 	"common.later": "ನಂತರ",
@@ -33,6 +43,43 @@ export const kannadaGuiMessages = {
 	"common.retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
 	"common.yes": "ಹೌದು",
 	"common.no": "ಸಂ",
+	"emoji.search": "ಎಮೋಜಿಗಳನ್ನು ಹುಡುಕಿ",
+	"emoji.search_label": "ಎಮೋಜಿ ಹುಡುಕಾಟ",
+	"emoji.pick": "ಎಮೋಜಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+	"emoji.no_results": "ಯಾವುದೇ ಹೊಂದಾಣಿಕೆಯ ಎಮೋಜಿಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+	"emoji.clear_search": "ಹುಡುಕಾಟ ಕ್ಷೇತ್ರವನ್ನು ತೆರವುಗೊಳಿಸಿ",
+	"emoji.results": {
+		plural: {
+			one: "{count} ಹುಡುಕಾಟ ಫಲಿತಾಂಶ",
+			other: "{count} ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು",
+		},
+	},
+	"emoji.category_navigation": "ಎಮೋಜಿ ವಿಭಾಗಗಳು",
+	"emoji.reactions": "ಎಮೋಜಿ ಪ್ರತಿಕ್ರಿಯೆಗಳು",
+	"emoji.expand_reactions": "ಎಲ್ಲಾ ಎಮೋಜಿಗಳನ್ನು ತೋರಿಸಿ",
+	"emoji.loading": "ಎಮೋಜಿ ಪಿಕರ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ …",
+	"emoji.loading_error": "ಎಮೋಜಿ ಪಿಕರ್ ಅನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.",
+	"emoji.retry_loading": "ಲೋಡ್ ಮಾಡಲು ಮರುಪ್ರಯತ್ನಿಸಿ",
+	"emoji.skinTone.neutral": "ಚರ್ಮದ ಬಣ್ಣ: ತಟಸ್ಥ",
+	"emoji.skinTone.light": "ಚರ್ಮದ ಬಣ್ಣ: ಬೆಳಕು",
+	"emoji.skinTone.mediumLight": "ಚರ್ಮದ ಬಣ್ಣ: ಮಧ್ಯಮ ಬೆಳಕು",
+	"emoji.skinTone.medium": "ಚರ್ಮದ ಬಣ್ಣ: ಮಧ್ಯಮ",
+	"emoji.skinTone.mediumDark": "ಚರ್ಮದ ಬಣ್ಣ: ಮಧ್ಯಮ ಗಾಢ",
+	"emoji.skinTone.dark": "ಚರ್ಮದ ಬಣ್ಣ: ಗಾಢ",
+
+	"emoji.category.smileys_people": "ಜನರು ಮತ್ತು ದೇಹ",
+	"emoji.category.animals_nature": "ಪ್ರಾಣಿಗಳು ಮತ್ತು ಪ್ರಕೃತಿ",
+	"emoji.category.food_drink": "ಆಹಾರ ಮತ್ತು ಪಾನೀಯ",
+	"emoji.category.travel_places": "ಪ್ರಯಾಣ ಮತ್ತು ಸ್ಥಳಗಳು",
+	"emoji.category.activities": "ಚಟುವಟಿಕೆಗಳು",
+	"emoji.category.objects": "ವಸ್ತುಗಳು",
+	"emoji.category.symbols": "ಚಿಹ್ನೆಗಳು",
+	"emoji.category.flags": "ಧ್ವಜಗಳು",
+	"emoji.category.suggested": "ಆಗಾಗ್ಗೆ ಬಳಸಲಾಗುತ್ತದೆ",
+	"emoji.category.custom": "ಕಸ್ಟಮ್ ಎಮೋಜಿಗಳು",
+	"emoji.category.suggested_recent": "ಇತ್ತೀಚೆಗೆ ಬಳಸಲಾಗಿದೆ",
+	"emoji.category.preview_mood": "ನಿಮ್ಮ ಮನಸ್ಥಿತಿ ಏನು?",
+
 	"home.eyebrow": "ಆಟದ ಮಾಡರೇಟರ್",
 	"home.mainMenu": "ಮುಖ್ಯ ಮೆನು",
 	"home.continueGame": "ಆಟವನ್ನು ಮುಂದುವರಿಸಿ",
@@ -77,6 +124,8 @@ export const kannadaGuiMessages = {
 	"loadGame.existingFile": "ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಫೈಲ್",
 	"loadGame.importedFile": "ಆಮದು ಮಾಡಿದ ಫೈಲ್",
 	"loadGame.overwriteExisting": "ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಫೈಲ್ ಅನ್ನು ಓವರ್ರೈಟ್ ಮಾಡಿ",
+	"loadGame.renameToAvailableName": "ಲಭ್ಯವಿರುವ ಹೆಸರಿಗೆ ಮರುಹೆಸರಿಸಿ",
+	"loadGame.duplicateToAvailableName": "ಲಭ್ಯವಿರುವ ಹೆಸರಿನಡಿಯಲ್ಲಿ ನಕಲು",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ಪ್ಲೇಯರ್",
@@ -102,8 +151,19 @@ export const kannadaGuiMessages = {
 	"scenarios.create": "ರಚಿಸಿ",
 	"scenarios.newRuleSet": "ಹೊಸ ನಿಯಮವನ್ನು ಹೊಂದಿಸಲಾಗಿದೆ",
 	"scenarios.invalidRuleSet": "ಅಮಾನ್ಯ ನಿಯಮವನ್ನು ಹೊಂದಿಸಲಾಗಿದೆ",
-	"scenarios.ruleSetMetadata":
-		"ಆವೃತ್ತಿ {version} · {teams} ತಂಡಗಳು · {roles} ಪಾತ್ರಗಳು",
+	"scenarios.ruleSetVersion": "ಆವೃತ್ತಿ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ತಂಡ",
+			other: "{count} ತಂಡಗಳು",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ಪಾತ್ರ",
+			other: "{count} ಪಾತ್ರಗಳು",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ಸೀಟ್ · {ruleSet}",
@@ -598,7 +658,14 @@ export const kannadaGuiMessages = {
 	"scenarioEditor.editDetails": "ವಿವರಗಳನ್ನು ಸಂಪಾದಿಸಿ",
 	"scenarioEditor.closeDetails": "ವಿವರ ವೀಕ್ಷಣೆಯನ್ನು ಮುಚ್ಚಿ",
 	"scenarioEditor.displayName": "ಪ್ರದರ್ಶನ ಹೆಸರು ({language})",
+	"scenarioEditor.order": "ಆರ್ಡರ್",
 	"scenarioEditor.teamOrder": "ತಂಡದ ಆದೇಶ",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ರಾತ್ರಿಗಳಲ್ಲಿ ಡೀಫಾಲ್ಟ್ ಅವಧಿ (0 = ಅನಂತ)",
 	"scenarioEditor.team": "ತಂಡ",
 	"scenarioEditor.firstNightOrder": "ಮೊದಲ ರಾತ್ರಿ ಆರ್ಡರ್",

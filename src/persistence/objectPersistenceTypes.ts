@@ -2,6 +2,7 @@ import type { DomainFailureReason } from "../domain/domainFailure";
 import type { GamePhase, GameState } from "../domain/gameFactory";
 import type { LibraryRepairReport } from "../domain/libraryContainerRepair";
 import type { RuleSet } from "../domain/ruleSet";
+import type { CancelledOperation } from "../shared/cancelledOperation";
 import type {
 	ObjectSerializationErrorReason,
 	ObjectStorageErrorReason,
@@ -77,14 +78,18 @@ export type SavedStoredGameObject = {
 export type GameObjectSaveOptions = {
 	previousStorageKey?: string | null;
 	conflictPolicy?: "reject" | "replace";
+	resolveTargetConflict?: boolean;
 	identityPolicy?: "deriveFromName" | "preserve";
 };
 
 export type RuleSetSaveOptions = {
 	conflictPolicy?: "reject" | "replace";
+	preserveNewerVersion?: boolean;
+	callerHandlesRecovery?: boolean;
 };
 
 export type ObjectSaveContinuationResult =
+	| CancelledOperation
 	| { status: "discarded" }
 	| { status: "completed"; savedObject?: SavedStoredGameObject };
 
@@ -281,6 +286,7 @@ export type PreparedWriteRecovery = {
 	id: string;
 	kind: ObjectRecoveryKind;
 	hasNew: boolean;
+	pendingSaveReason?: "targetExists" | "diskFull" | "writeFailure";
 	validationProblem?: ObjectContentProblem;
 	recoverySource?: ObjectRecoverySource;
 };
@@ -341,6 +347,7 @@ type ObjectImportRepairDecision = {
 };
 
 export type ObjectImportPreparation =
+	| CancelledOperation
 	| ImportedObject
 	| ObjectImportRepairDecision;
 
@@ -350,8 +357,13 @@ export type ObjectExportOptions = {
 	delivery?: "save" | "share";
 };
 
-export type ObjectExportResult =
+export type ObjectExportCompletion =
 	| { status: "exported" }
+	| { status: "downloadRequested" }
+	| CancelledOperation;
+
+export type ObjectExportResult =
+	| ObjectExportCompletion
 	| {
 			status: "conflict";
 			reason: "targetExists";

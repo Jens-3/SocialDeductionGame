@@ -1,9 +1,19 @@
-// Machine-translated Kinyarwanda localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const kinyarwandaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Umuziki wibanze",
+	"audio.effects": "Ingaruka zijwi",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Ingano yumuziki",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Tangira amajwi",
+	"audio.unavailable": "Ijwi ntiriboneka kuri iki gikoresho.",
 	"common.back": "Inyuma",
+	"common.tutorial": "Inyigisho yo gusaba",
 	"common.cancel": "Kureka",
 	"common.close": "Funga",
 	"common.later": "Nyuma",
@@ -33,6 +43,43 @@ export const kinyarwandaGuiMessages = {
 	"common.retry": "Ongera ugerageze",
 	"common.yes": "Yego",
 	"common.no": "Oya",
+
+	"emoji.search": "Shakisha emojis",
+	"emoji.search_label": "Gushakisha Emoji",
+	"emoji.pick": "Hitamo emoji",
+	"emoji.no_results": "Nta emojis ihuye yabonetse.",
+	"emoji.clear_search": "Sobanura neza umurima w'ishakisha",
+	"emoji.results": {
+		plural: {
+			one: "Ibisubizo {count} by'ishakisha",
+			other: "{count} search results", // #Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Ibyiciro bya Emoji",
+	"emoji.reactions": "Emoji reaction",
+	"emoji.expand_reactions": "Erekana emojis zose",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Uwatoraguye emoji ntashobora gupakirwa.",
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Ijwi ryuruhu: ritabogamye",
+	"emoji.skinTone.light": "Ijwi ryuruhu: urumuri",
+	"emoji.skinTone.mediumLight": "Ijwi ryuruhu: urumuri ruciriritse",
+	"emoji.skinTone.medium": "Ijwi ryuruhu: hagati",
+	"emoji.skinTone.mediumDark": "Ijwi ryuruhu: umwijima wo hagati",
+	"emoji.skinTone.dark": "Ijwi ryuruhu: umwijima",
+
+	"emoji.category.smileys_people": "abantu & umubiri",
+	"emoji.category.animals_nature": "inyamaswa & kamere",
+	"emoji.category.food_drink": "ibiryo n'ibinyobwa",
+	"emoji.category.travel_places": "ingendo & ahantu",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "Ibintu",
+	"emoji.category.symbols": "ibimenyetso",
+	"emoji.category.flags": "ibendera",
+	"emoji.category.suggested": "Byakoreshejwe kenshi",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Byakoreshejwe vuba aha",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Umuyobozi w'imikino",
 	"home.mainMenu": "Ibikubiyemo",
@@ -80,6 +127,8 @@ export const kinyarwandaGuiMessages = {
 	"loadGame.existingFile": "Idosiye iriho",
 	"loadGame.importedFile": "Idosiye yatumijwe mu mahanga",
 	"loadGame.overwriteExisting": "Andika dosiye iriho",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "Umukinnyi {count}",
@@ -106,8 +155,19 @@ export const kinyarwandaGuiMessages = {
 	"scenarios.create": "Kurema",
 	"scenarios.newRuleSet": "Amategeko mashya",
 	"scenarios.invalidRuleSet": "Amategeko atemewe",
-	"scenarios.ruleSetMetadata":
-		"Inyandiko {version} · {teams} amakipe · {roles} inshingano",
+	"scenarios.ruleSetVersion": "Inyandiko {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "ikipe {count}",
+			other: "amakipe {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} inshingano", // Fallback count wording remains under linguistic review.
+			other: "{count} inshingano", // Fallback count wording remains under linguistic review.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "Intebe {count} · {ruleSet}",
@@ -639,7 +699,14 @@ export const kinyarwandaGuiMessages = {
 	"scenarioEditor.editDetails": "Hindura ibisobanuro",
 	"scenarioEditor.closeDetails": "Funga ibisobanuro birambuye",
 	"scenarioEditor.displayName": "Erekana izina ({language})",
+	"scenarioEditor.order": "Tegeka",
 	"scenarioEditor.teamOrder": "Urutonde rw'itsinda",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Igihe gisanzwe nijoro (0 = ntarengwa)",
 	"scenarioEditor.team": "Ikipe",
 	"scenarioEditor.firstNightOrder": "Tegeka ijoro ryambere",

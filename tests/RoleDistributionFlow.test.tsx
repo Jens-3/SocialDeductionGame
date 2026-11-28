@@ -16,6 +16,84 @@ import { createTestGame } from "./fixtures";
 afterEach(cleanup);
 
 describe("Gemeinsame Rollenverteilungsoberfläche", () => {
+	it.each(["de", "en"])(
+		"warnt für Teams ohne Rollen erst ab einem Spieler (%s)",
+		(language) => {
+			const game = createTestGame(3);
+			render(
+				<RoleDistributionFlow
+					game={game}
+					language={language}
+					onBack={vi.fn()}
+					onDistribute={vi.fn()}
+				/>,
+			);
+			fireEvent.click(
+				screen.getByRole("button", {
+					name:
+						language === "de"
+							? /Zufällige Rollen zufällig verteilen/
+							: /Distribute random roles randomly/,
+				}),
+			);
+			expect(screen.queryByRole("img")).toBeNull();
+			const increaseEmpty = screen.getByRole("button", {
+				name: language === "de" ? "Unknown erhöhen" : "Increase Unknown",
+			});
+			fireEvent.click(increaseEmpty);
+			const warning = screen.getByRole("img", {
+				name:
+					language === "de"
+						? /Team „Unknown“.*keine Rollen/
+						: /team “Unknown”.*no roles/,
+			});
+			expect(warning.textContent).toBe("⚠");
+			expect(warning.parentElement?.textContent).toContain("Unknown");
+			expect(warning.title).toBe(warning.getAttribute("aria-label"));
+			fireEvent.click(increaseEmpty);
+			expect(screen.getAllByRole("img")).toHaveLength(1);
+			const decreaseEmpty = screen.getByRole("button", {
+				name: language === "de" ? "Unknown verringern" : "Decrease Unknown",
+			});
+			fireEvent.click(decreaseEmpty);
+			expect(screen.getAllByRole("img")).toHaveLength(1);
+			fireEvent.click(decreaseEmpty);
+			expect(screen.queryByRole("img")).toBeNull();
+			fireEvent.click(
+				screen.getByRole("button", {
+					name: language === "de" ? "Good erhöhen" : "Increase Good",
+				}),
+			);
+			expect(screen.queryByRole("img")).toBeNull();
+		},
+	);
+
+	it("bewahrt die Warnung bei mehrfach ausgewählten einzigartigen Rollen", () => {
+		render(
+			<RoleDistributionFlow
+				game={createTestGame(3)}
+				onBack={vi.fn()}
+				onDistribute={vi.fn()}
+			/>,
+		);
+		fireEvent.click(
+			screen.getByRole("button", {
+				name: /Ausgewählte Rollen zufällig verteilen/,
+			}),
+		);
+		const increase = screen.getByRole("button", { name: "◆ Seer erhöhen" });
+		fireEvent.click(increase);
+		expect(screen.queryByRole("img")).toBeNull();
+		fireEvent.click(increase);
+		expect(
+			screen.getByRole("img", {
+				name: "Einzigartige Rolle mehrfach ausgewählt",
+			}).textContent,
+		).toBe("⚠");
+		fireEvent.click(screen.getByRole("button", { name: "◆ Seer verringern" }));
+		expect(screen.queryByRole("img")).toBeNull();
+	});
+
 	it("belegt die aktuelle Teamverteilung vor und bestätigt das Überschreiben", () => {
 		const game = createTestGame(3);
 		game.playersById.p_player1?.assignActualRole("r_seer");
@@ -156,39 +234,73 @@ describe("Gemeinsame Rollenverteilungsoberfläche", () => {
 		).toBeDefined();
 	});
 
-	it("zeigt ein Team ohne Rollen als lokalisierten Eingabefehler", () => {
-		const game = createTestGame(1);
-		const unknownTeam = game.ruleSetSnapshot.teams.find(
-			(team) => team.id === "t_unknown",
-		);
-		if (!unknownTeam) throw new Error("Testteam fehlt.");
-		unknownTeam.name = "Unbekannt";
-		const service = new GamePreparationService(createFixedDomainServices());
-		render(
-			<RoleDistributionFlow
-				game={game}
-				onBack={vi.fn()}
-				onDistribute={(mode, counts) => {
-					service.distributeRoles(game, mode, counts, "de");
-				}}
-			/>,
-		);
+	it.each([false, true])(
+		"zeigt ein Team ohne Rollen als lokalisierten Eingabefehler (mit Bestätigung: %s)",
+		(confirmOverwrite) => {
+			const game = createTestGame(1);
+			if (confirmOverwrite)
+				game.playersById.p_player1?.assignActualRole("r_seer");
+			const unknownTeam = game.ruleSetSnapshot.teams.find(
+				(team) => team.id === "t_unknown",
+			);
+			if (!unknownTeam) throw new Error("Testteam fehlt.");
+			unknownTeam.name = "Unbekannt";
+			const service = new GamePreparationService(createFixedDomainServices());
+			const onDistribute = vi.fn<
+				Parameters<typeof RoleDistributionFlow>[0]["onDistribute"]
+			>((mode, counts) => {
+				service.distributeRoles(game, mode, counts, "de");
+			});
+			render(
+				<RoleDistributionFlow
+					game={game}
+					onBack={vi.fn()}
+					onDistribute={onDistribute}
+					confirmOverwrite={confirmOverwrite}
+				/>,
+			);
 
-		fireEvent.click(
-			screen.getByRole("button", {
-				name: /Zufällige Rollen zufällig verteilen/,
-			}),
-		);
-		fireEvent.click(screen.getByRole("button", { name: "Unbekannt erhöhen" }));
-		fireEvent.click(screen.getByRole("button", { name: "Rollen verteilen" }));
+			fireEvent.click(
+				screen.getByRole("button", {
+					name: /Zufällige Rollen zufällig verteilen/,
+				}),
+			);
+			fireEvent.click(
+				screen.getByRole("button", { name: "Unbekannt erhöhen" }),
+			);
+			const distribute = () => {
+				fireEvent.click(
+					screen.getByRole("button", { name: "Rollen verteilen" }),
+				);
+				if (confirmOverwrite)
+					fireEvent.click(
+						within(screen.getByRole("alertdialog")).getByRole("button", {
+							name: "Rollen neu verteilen",
+						}),
+					);
+			};
+			distribute();
 
-		const error = screen.getByText(
-			"Rollenverteilung fehlgeschlagen: Für Team „Unbekannt“ wurde 1 Spieler angefordert, aber das Team hat keine Rollen.",
-		);
-		expect(error.classList).toContain("load-error");
-		expect(error.textContent).not.toContain("Unerwarteter Anwendungsfehler");
-		expect(error.textContent).not.toContain("t_unknown");
-	});
+			expect(screen.queryByRole("alertdialog")).toBeNull();
+			const error = screen.getByRole("alert");
+			expect(error.textContent).toBe(
+				"Rollenverteilung fehlgeschlagen: Für Team „Unbekannt“ wurde 1 Spieler angefordert, aber das Team hat keine Rollen.",
+			);
+			expect(screen.getByLabelText("Anzahl Unbekannt").textContent).toBe("1");
+			fireEvent.click(
+				screen.getByRole("button", { name: "Unbekannt verringern" }),
+			);
+			fireEvent.click(screen.getByRole("button", { name: "Good erhöhen" }));
+			distribute();
+			expect(onDistribute).toHaveBeenCalledTimes(2);
+			expect(onDistribute).toHaveBeenLastCalledWith("teams", {
+				t_unknown: 0,
+				t_good: 1,
+			});
+			expect(screen.queryByRole("alert")).toBeNull();
+			expect(screen.queryByRole("alertdialog")).toBeNull();
+		},
+	);
 
 	it("zeigt zu wenige verschiedene Rollen auf Englisch als Eingabefehler", () => {
 		const game = createTestGame(2);

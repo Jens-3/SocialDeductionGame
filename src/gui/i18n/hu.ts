@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const hungarianGuiMessages = {
+	"audio.title": "Hang",
+	"audio.description":
+		"Lengéd zene nappal és éjszaka, rövid hangokkal, amikor a fázisok változnak.",
+	"audio.music": "Háttérzene",
+	"audio.effects": "Hangeffektusok",
+	"audio.volume": "Kötet",
+	"audio.musicVolume": "Zene kötet",
+	"audio.effectsVolume": "Effektusok hangereje",
+	"audio.start": "Hang indítása",
+	"audio.unavailable": "A hang nem érhető el ezen az eszközön.",
 	"common.back": "Vissza",
+	"common.tutorial": "Oktatóanyag",
 	"common.cancel": "Mégse",
 	"common.close": "Bezárás",
 	"common.later": "Később",
@@ -32,6 +43,43 @@ export const hungarianGuiMessages = {
 	"common.retry": "Újrapróbálkozás",
 	"common.yes": "Igen",
 	"common.no": "Nem",
+
+	"emoji.search": "Emoji-keresés",
+	"emoji.search_label": "Emoji keresés",
+	"emoji.pick": "Válassz ki egy hangulatjelet",
+	"emoji.no_results": "Nem található egyező hangulatjel.",
+	"emoji.clear_search": "Keresőmező törlése",
+	"emoji.results": {
+		plural: {
+			one: "{count} találat",
+			other: "{count} keresési eredmény",
+		},
+	},
+	"emoji.category_navigation": "Emoji-kategóriák",
+	"emoji.reactions": "Emoji reakciók",
+	"emoji.expand_reactions": "Az összes hangulatjel megjelenítése",
+	"emoji.loading": "Az emoji-választó betöltése…",
+	"emoji.loading_error": "Az emoji-választót nem sikerült betölteni.",
+	"emoji.retry_loading": "Próbáld újra a betöltést",
+	"emoji.skinTone.neutral": "Bőrtónus: semleges",
+	"emoji.skinTone.light": "Bőrtónus: világos",
+	"emoji.skinTone.mediumLight": "Bőrtónus: közepesen világos",
+	"emoji.skinTone.medium": "Bőrtónus: közepes",
+	"emoji.skinTone.mediumDark": "Bőrtónus: közepesen sötét",
+	"emoji.skinTone.dark": "Bőrtónus: sötét",
+
+	"emoji.category.smileys_people": "emberek & test",
+	"emoji.category.animals_nature": "állatok és természet",
+	"emoji.category.food_drink": "étel és ital",
+	"emoji.category.travel_places": "utazás és helyek",
+	"emoji.category.activities": "tevékenységek",
+	"emoji.category.objects": "objektumok",
+	"emoji.category.symbols": "szimbólumok",
+	"emoji.category.flags": "zászlók",
+	"emoji.category.suggested": "Gyakran használt",
+	"emoji.category.custom": "Egyéni emojik",
+	"emoji.category.suggested_recent": "Legutóbb használt",
+	"emoji.category.preview_mood": "Mi a hangulatod?",
 
 	"home.eyebrow": "Játékmoderátor",
 	"home.mainMenu": "Főmenü",
@@ -79,6 +127,9 @@ export const hungarianGuiMessages = {
 	"loadGame.existingFile": "Meglévő fájl",
 	"loadGame.importedFile": "Importált fájl",
 	"loadGame.overwriteExisting": "Meglévő fájl felülírása",
+	"loadGame.renameToAvailableName": "Átnevezés egy elérhető névre",
+	"loadGame.duplicateToAvailableName":
+		"Készítsen másolatot nem használt névvel",
 	"loadGame.players": {
 		plural: {
 			one: "{count} játékos",
@@ -105,8 +156,19 @@ export const hungarianGuiMessages = {
 	"scenarios.create": "Létrehozás",
 	"scenarios.newRuleSet": "Új szabálykészlet",
 	"scenarios.invalidRuleSet": "Érvénytelen szabálykészlet",
-	"scenarios.ruleSetMetadata":
-		"Verzió: {version} · {teams} csapat · {roles} szerep",
+	"scenarios.ruleSetVersion": "Verzió: {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} csapat",
+			other: "{count} csapatok",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} szerepet",
+			other: "{count} szerepek",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ülőhely · {ruleSet}",
@@ -180,7 +242,7 @@ export const hungarianGuiMessages = {
 		"Ez a közlemény csak egy összefoglaló, és nem helyettesíti a teljes licencszöveget. Csak a teljes licencszöveg a mérvadó.",
 	"settings.viewLicense": "Licenc megtekintése",
 	"settings.copyrightHolder": "A szerzői jog tulajdonosa",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Visszacsatolás",
 	"settings.softwareLicense": "Szoftver licenc",
 	"settings.openSourceLicenses": "Harmadik felek licencei",
 	"settings.thirdPartyLicensesDescription": "A felhasznált könyvtárak licencei",
@@ -641,7 +703,14 @@ export const hungarianGuiMessages = {
 	"scenarioEditor.editDetails": "Részletek szerkesztése",
 	"scenarioEditor.closeDetails": "Részletes nézet bezárása",
 	"scenarioEditor.displayName": "Megjelenítési név ({language})",
+	"scenarioEditor.order": "Rendelés",
 	"scenarioEditor.teamOrder": "Csapatok sorrendje",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Alapértelmezett időtartam éjszakákban (0 = korlátlan)",
 	"scenarioEditor.team": "Csapat",

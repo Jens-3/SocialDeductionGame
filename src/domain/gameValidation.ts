@@ -17,6 +17,7 @@ import type {
 	StatusDefinition,
 } from "./gameFactory";
 import { repairIds } from "./gameIdRepair";
+import { getDisplayName } from "./localizedNames";
 import {
 	type LifeState,
 	type LocalizedNames,
@@ -28,7 +29,13 @@ import {
 import { EMPTY_PLAYER_ID } from "./reservedIds";
 import type { RuleSet, RuleSetDraft } from "./ruleSet";
 import { createRuleSetFromDraft } from "./ruleSetValidation";
-import { createIdFromText, type IdArea, isIdForArea } from "./stringSanitizer";
+import {
+	createIdFromText,
+	createUniqueId,
+	createUniqueIdFromName,
+	type IdArea,
+	isIdForArea,
+} from "./stringSanitizer";
 
 export class GameRuleSetValidationError extends DomainOperationError {
 	constructor(cause: DomainOperationError) {
@@ -101,10 +108,19 @@ function toGameDraft(source: GameDraft | GameState): GameDraft {
 }
 
 /** Erzeugt ausschließlich im RAM eine unabhängige Game-Kopie einer Vorlage. */
-export function convertTemplateToGame(template: GameState): GameState {
+export function convertTemplateToGame(
+	template: GameState,
+	language = "de",
+): GameState {
 	const validatedTemplate = hydrateGameState(structuredClone(template));
 	if (!validatedTemplate.isTemplate)
 		throw invalidGame("Das Dokument ist keine Vorlage.", false);
+	validatedTemplate.name = getDisplayName(validatedTemplate, language);
+	validatedTemplate.names = undefined;
+	for (const player of Object.values(validatedTemplate.playersById)) {
+		player.name = getDisplayName(player, language);
+		player.names = undefined;
+	}
 	return hydrateGameState({
 		...validatedTemplate,
 		isTemplate: false,
@@ -126,10 +142,13 @@ export function repairGameDraft(
 	draft: GameDraft,
 ): GameDraftRepairResult | string {
 	const cloned = structuredClone(draft);
+	const playerIdChanges = repairDraftPlayerIds(cloned);
 	const repairable = {
 		...cloned,
 		statusDefinitionsById: createStatusDefinitionRecord(cloned.ruleSetSnapshot),
-		playersById: createRepairablePlayerRecord(cloned.players),
+		playersById: Object.fromEntries(
+			cloned.players.map((player) => [player.id, player]),
+		),
 	} as unknown as GameState;
 	const result = repairIds(repairable);
 	if (typeof result === "string") return result;
@@ -144,20 +163,54 @@ export function repairGameDraft(
 			...repairedDraft,
 			players: Object.values(playersById),
 		},
-		changeCount: result,
+		changeCount: playerIdChanges + result,
 	};
 }
 
-function createRepairablePlayerRecord(
-	players: GamePlayerDraft[],
-): Record<string, GamePlayerDraft> {
-	const result: Record<string, GamePlayerDraft> = {};
-	for (const [index, player] of players.entries()) {
-		let recordId = player.id;
-		while (result[recordId]) recordId = `${player.id}_duplicate_${index + 1}`;
-		result[recordId] = player;
+function repairDraftPlayerIds(draft: GameDraft): number {
+	const firstPlayersById = new Map<string, GamePlayerDraft>();
+	const usedIds = new Set([
+		EMPTY_PLAYER_ID,
+		...draft.players
+			.filter(({ id }) => isIdForArea(id, "player"))
+			.map(({ id }) => id),
+	]);
+	const pending: GamePlayerDraft[] = [];
+	for (const player of draft.players) {
+		const first = !firstPlayersById.has(player.id);
+		if (first) firstPlayersById.set(player.id, player);
+		if (
+			!first ||
+			player.id === EMPTY_PLAYER_ID ||
+			!isIdForArea(player.id, "player")
+		)
+			pending.push(player);
 	}
-	return result;
+	if (!pending.length) return 0;
+
+	for (const player of pending) {
+		const { id } =
+			player.id === EMPTY_PLAYER_ID
+				? createUniqueIdFromName(player.name, "player", usedIds)
+				: createUniqueId(player.id, "player", usedIds);
+		player.id = id;
+		usedIds.add(id);
+	}
+
+	// Eine Referenz auf eine doppelte ID bleibt beim ersten Spieler der Datei.
+	let changedCount = pending.length;
+	draft.seatOrder = draft.seatOrder.map((id) => {
+		if (id === EMPTY_PLAYER_ID) return id;
+		const repairedId = firstPlayersById.get(id)?.id ?? id;
+		if (repairedId !== id && !isIdForArea(id, "player")) changedCount++;
+		return repairedId;
+	});
+	for (const player of draft.players)
+		for (const { source } of player.statuses)
+			if (source)
+				source.playerId =
+					firstPlayersById.get(source.playerId)?.id ?? source.playerId;
+	return changedCount;
 }
 
 /** Hydriert und prüft jedes RuleSet über dieselbe fachliche Domain-Grenze. */

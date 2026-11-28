@@ -85,8 +85,23 @@ function lineStart(source, position) {
 function parseLocalization(source, filePath) {
 	const object = findTranslationObject(source, filePath);
 	const fileName = path.basename(filePath);
-	const properties = [...object.properties];
-	if (properties.length === 0) {
+	const inherited = object.properties.filter(
+		(property) => property.type === "SpreadElement",
+	);
+	if (
+		inherited.length > 1 ||
+		(inherited.length &&
+			(object.properties[0] !== inherited[0] ||
+				inherited[0].argument.type !== "Identifier"))
+	) {
+		throw new Error(
+			`${fileName}: only one leading base-language spread is supported`,
+		);
+	}
+	const properties = object.properties.filter(
+		(property) => property.type !== "SpreadElement",
+	);
+	if (properties.length === 0 && inherited.length === 0) {
 		throw new Error(`${fileName}: translation object is empty`);
 	}
 
@@ -104,6 +119,7 @@ function parseLocalization(source, filePath) {
 		lineStart(source, property.start),
 	);
 	const closingBraceStart = lineStart(source, object.end - 1);
+	/** @type {Map<string, string>} */
 	const blocks = new Map();
 	for (let index = 0; index < properties.length; index += 1) {
 		const end = starts[index + 1] ?? closingBraceStart;
@@ -113,15 +129,18 @@ function parseLocalization(source, filePath) {
 	return {
 		keys,
 		blocks,
-		prefix: source.slice(0, starts[0]),
+		inheritsBase: inherited.length > 0,
+		prefix: source.slice(0, starts[0] ?? closingBraceStart),
 		suffix: source.slice(closingBraceStart),
 	};
 }
 
-function assertSameKeys(fileName, referenceKeys, actualKeys) {
+function assertSameKeys(fileName, referenceKeys, actualKeys, inheritsBase) {
 	const referenceSet = new Set(referenceKeys);
 	const actualSet = new Set(actualKeys);
-	const missing = referenceKeys.filter((key) => !actualSet.has(key));
+	const missing = inheritsBase
+		? []
+		: referenceKeys.filter((key) => !actualSet.has(key));
 	const additional = actualKeys.filter((key) => !referenceSet.has(key));
 	if (missing.length === 0 && additional.length === 0) return;
 	throw new Error(
@@ -145,7 +164,12 @@ for (const fileName of localeFileNames) {
 	const filePath = path.join(i18nDirectory, fileName);
 	const source = await fs.readFile(filePath, "utf8");
 	const localization = parseLocalization(source, filePath);
-	assertSameKeys(fileName, reference.keys, localization.keys);
+	assertSameKeys(
+		fileName,
+		reference.keys,
+		localization.keys,
+		localization.inheritsBase,
+	);
 
 	const orderedBody = reference.keys
 		.map((key) => localization.blocks.get(key))

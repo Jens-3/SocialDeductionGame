@@ -17,6 +17,41 @@ Mit der App lassen sich insbesondere:
 - Nachtaktionen in der vorgesehenen Reihenfolge abarbeiten;
 - Spielstände, Vorlagen und Regelwerke sichern und übertragen.
 
+### 1.1 Native Android-App und Web-App/PWA
+
+Die App ist als native Android-App und als Web-App verfügbar. Die Web-App kann
+direkt im Browser oder als installierte Progressive Web App (PWA) verwendet
+werden, auch auf Android. Beide Varianten verwenden dieselbe Oberfläche und
+Spiellogik. Ihre gespeicherten Daten werden nicht automatisch miteinander
+abgeglichen; zum Übertragen dienen die Export- und Importfunktionen.
+
+### 1.2 Web-App öffnen und installieren
+
+Die [Installationswebsite](https://jens-3.github.io/SocialDeductionGame/) bietet
+den Button „Web-App öffnen“ und Installationsanleitungen. Die
+[Web-App](https://jens-3.github.io/SocialDeductionGame/app/) lässt sich auch
+direkt öffnen. Für den ersten Aufruf ist eine Internetverbindung erforderlich.
+Die App vollständig laden lassen, damit ihre Dateien für die Offline-Nutzung
+zwischengespeichert werden können.
+
+Die Installation erfolgt auf der geöffneten App-Seite:
+
+- **iPhone und iPad:** In Safari über „Teilen → Zum Home-Bildschirm“ hinzufügen.
+  Falls angeboten, „Als Web-App öffnen“ aktivieren und mit „Hinzufügen“
+  bestätigen.
+- **Android:** In Chrome das Dreipunkt-Menü öffnen und die Funktion zum
+  Installieren der Web-App beziehungsweise Hinzufügen zum Startbildschirm
+  wählen. Die Installation bestätigen.
+- **Computer:** In einem unterstützten Browser, etwa Chrome oder Edge, das
+  Installationssymbol in der Adressleiste oder die entsprechende Menüfunktion
+  verwenden.
+
+Die Menübezeichnungen hängen von Browser und Betriebssystem ab. Aktuelle
+Anleitungen bieten [Apple](https://support.apple.com/de-de/guide/iphone/iphea86e5236/ios)
+und [Google Chrome](https://support.google.com/chrome/answer/9658361?hl=de&co=GENIE.Platform%3DAndroid).
+Anschließend kann die PWA über ihr App-Symbol gestartet werden. Die App kann
+auch ohne Installation im Browser genutzt werden.
+
 ## 2. Grundbegriffe
 
 - **Regelwerk:** Enthält Teams, Rollen, Zustände und Regeln für ein Spiel.
@@ -198,6 +233,10 @@ Verwaltungsaktionen.
 Das bloße Navigieren aus der Spielansicht entfernt das aktuelle Spiel nicht aus
 dem Arbeitsspeicher. Es kann über „Spiel fortsetzen“ erneut geöffnet werden.
 
+Vor dem Schließen eines Browser-Tabs oder PWA-Fensters das Spiel ausdrücklich
+speichern. „Spiel fortsetzen“ gilt nur für die laufende App-Sitzung; nach einem
+Neuladen wird der zuletzt gespeicherte Stand über „Spielstand laden“ geöffnet.
+
 Wiederhergestellte Kopien können nicht direkt über „Spiel speichern“ das
 Original ersetzen. Sie müssen zuerst über „Spiel speichern unter“ als reguläre
 Kopie gesichert werden.
@@ -222,6 +261,11 @@ Unter „Einstellungen → Daten“ stehen zwei zentrale Aktionen zur Verfügung
 - **Bibliothek wiederherstellen:** Prüft eine ausgewählte Backup-Datei und
   zeigt vor dem Ersetzen eine Vorschau.
 
+Das Library-Backup enthält die Regelwerke. Spielstände und Vorlagen werden
+separat über ihre jeweiligen Exportfunktionen gesichert. Exportierte
+JSON-Dateien können auf einem anderen Gerät oder in der anderen App-Variante
+wieder importiert werden.
+
 Ungültige einzelne Regelwerke werden in der Vorschau aufgeführt. Erst nach der
 Bestätigung wird die interne Library ersetzt. Ein Fehler vor oder während der
 Prüfung verändert die bestehende Library nicht.
@@ -245,6 +289,7 @@ Die Einstellungen umfassen:
 
 - App-Sprache oder Systemsprache;
 - System-, helles oder dunkles Farbschema;
+- Hintergrundmusik und Soundeffekte mit getrennten Lautstärken;
 - kleine, normale oder große Textdarstellung;
 - reduzierte Bewegung;
 - abgelaufene Zustände ausblenden;
@@ -260,26 +305,110 @@ Die Einstellungen umfassen:
 zum Hauptmenü gespeichert. Schlägt das Speichern fehl, kann es erneut versucht
 oder für diesen Zeitpunkt abgebrochen werden.
 
+Die Einstellungen für haptisches Feedback, das Wachhalten des Bildschirms und
+die automatische Bildschirmdrehung steuern derzeit nur die native Android-App.
+In der Web-App/PWA haben diese Schalter keine Wirkung. Ausrichtung und
+Bildschirmabschaltung richten sich dort nach Browser und Geräteeinstellungen.
+
+### 10.1 Audio
+
+Unter „Einstellungen → Audio“ können „Hintergrundmusik“ und „Soundeffekte“
+unabhängig voneinander eingeschaltet werden. Beide sind standardmäßig aus.
+Jeder Kanal besitzt einen eigenen Lautstärkeregler von 0 bis 100 Prozent;
+der voreingestellte Wert ist jeweils 50 Prozent. Bei ausgeschaltetem Kanal
+ist sein Regler deaktiviert. Eine Lautstärke von 0 Prozent schaltet den
+jeweiligen Kanal stumm.
+
+Die Hintergrundmusik spielt im Spielbildschirm während Tag und Nacht mit
+unterschiedlichen Melodien. Während der Vorbereitung und außerhalb des
+Spielbildschirms bleibt sie aus. Die Soundeffekte umfassen kurze Klänge beim
+Wechsel zu Tag oder Nacht und einen Tastenklick beim Betätigen von Buttons,
+auch in Menüs.
+
+Bei gesperrter automatischer Audiowiedergabe erscheint im Spielbildschirm
+„Audio starten“. Eine Berührung oder Tastatureingabe kann die Wiedergabe
+ebenfalls freigeben. Unterstützt das Gerät die Audiowiedergabe nicht, erscheint
+ein entsprechender Hinweis. Die Audiofunktionen stehen in der Android-App und
+in der Web-App/PWA zur Verfügung; alle Klänge werden lokal erzeugt und sind
+offline nutzbar.
+
+Im Hintergrund beziehungsweise bei einem ausgeblendeten Browser-Tab pausiert
+die Audiowiedergabe. Bei der Rückkehr richtet sie sich nach den aktuellen
+Einstellungen und der Spielphase; gegebenenfalls muss sie erneut freigegeben
+werden.
+
 ## 11. Import, Export und Teilen
 
-Regelwerke, Vorlagen, Spielstände und Library-Backups können als Dateien
-exportiert werden. Auf Android steht zusätzlich die Systemfunktion zum Teilen
-zur Verfügung. Exporte verändern die internen Daten nicht.
+Regelwerke, Vorlagen, Spielstände und Library-Backups können als JSON-Dateien
+exportiert werden. In der nativen Android-App steht zusätzlich die
+Systemfunktion zum Teilen zur Verfügung. Exporte verändern die internen Daten
+nicht.
 
 Beim Import werden Dateiname und Speicherort durch den Android- beziehungsweise
 Browser-Dateidialog bestimmt. Die App zeigt keine absoluten lokalen
 Browser-Dateipfade an.
 
+Die Web-App/PWA verwendet je nach Browser einen Speicherdialog oder startet
+einen Download. Auch Safari kann Exporte als Downloads ausgeben. Bei einem
+Download kann die App dessen endgültige Speicherung nicht bestätigen.
+Anschließend im Downloadbereich des Browsers beziehungsweise in der Dateien-App
+prüfen, ob die JSON-Datei vorhanden ist. Zum Weitergeben kann die gespeicherte
+Datei über die Funktionen des Browsers oder Betriebssystems geteilt werden.
+
 ## 12. Datenschutz und Offline-Nutzung
 
-Die App ist für die vollständige Offline-Nutzung ausgelegt. Interne
-Spielstände, Vorlagen, Regelwerke und Einstellungen liegen im privaten
-App-Speicher. Externe Dateien entstehen nur durch eine ausdrücklich gewählte
-Import-, Export-, Backup- oder Teilen-Aktion.
+### 12.1 Lokale Daten und Datenschutz
+
+Spielinhalte und Einstellungen werden lokal gespeichert und nicht automatisch
+an den Entwickler übertragen. Die native Android-App verwendet ihren privaten
+App-Speicher. In der veröffentlichten Web-App/PWA liegen Spielstände, Vorlagen
+und die Library in der Browserdatenbank IndexedDB; Einstellungen liegen im
+lokalen Browser-Speicher.
+
+Die Daten der Web-App gehören zur jeweiligen Website (Protokoll, Domain und
+Port) und zum verwendeten Browserprofil. Andere Browser, Geräte und die native Android-App
+erhalten sie nicht automatisch. Ein Wechsel kann deshalb eine andere oder
+zunächst leere Datensammlung anzeigen. Wichtige Inhalte vor einem Wechsel
+exportieren und in der gewünschten Umgebung importieren.
+
+Beim Online-Aufruf lädt der Browser App-Dateien vom Hostinganbieter. Dies ist
+von der lokalen Speicherung der Spielinhalte getrennt. Einzelheiten beschreibt
+die [Datenschutzerklärung](../../public/legal/de/privacy-policy.md), einschließlich
+der Verarbeitung von Verbindungsdaten beim Website-Besuch.
+
+### 12.2 Offline starten
+
+Die native Android-App ist nach der Installation offline nutzbar. Die
+Web-App/PWA benötigt beim ersten Aufruf Internet, bis App-Dateien, Sprachdateien
+und Startdaten vollständig zwischengespeichert sind. Danach kann sie über das
+App-Symbol oder ihre bisherige Browseradresse offline geöffnet werden.
+
+Vor einem Spiel ohne Internet die App einmal bei bestehender Verbindung
+vollständig laden lassen und anschließend den Offline-Start ausprobieren.
+Falls der Offline-Start nicht gelingt, erneut mit Internetverbindung öffnen.
+Eine andere Domain oder ein anderes Browserprofil verwendet einen
+eigenen Speicher und hat die Dateien möglicherweise noch nicht geladen.
+
+### 12.3 Neue PWA-Versionen
+
+Bei bestehender Internetverbindung kann der Browser eine neue Version im
+Hintergrund laden. Ein laufendes Spiel wird dafür nicht automatisch neu geladen.
+Vor dem Wechsel das Spiel speichern, alle Tabs und Fenster dieser Web-App/PWA
+schließen und die App erneut öffnen, um eine wartende Version zu aktivieren.
+
+### 12.4 Daten löschen und sichern
 
 Beim Zurücksetzen der App-Daten durch Android werden alle internen
-Spielstände, Vorlagen, Regelwerke und Einstellungen gelöscht. Extern
-exportierte Sicherungen bleiben davon unberührt.
+Spielstände, Vorlagen, Regelwerke und Einstellungen der nativen App gelöscht.
+In der Web-App/PWA entfernt das Löschen der Website-Daten im Browser auch diese
+Inhalte und den Offline-Cache. Das Entfernen des PWA-Symbols allein gewährleistet
+nicht, dass die Website-Daten gelöscht werden.
+
+Browser können lokale Daten durch ihre Speicherverwaltung entfernen; in privaten
+Browserfenstern sind sie möglicherweise nur während der Sitzung verfügbar.
+Für dauerhaft benötigte Spielstände daher ein reguläres Browserprofil verwenden
+und regelmäßig JSON-Sicherungen exportieren. Außerhalb der App gespeicherte
+Exporte bleiben beim Löschen der App- oder Website-Daten erhalten.
 
 ---
 

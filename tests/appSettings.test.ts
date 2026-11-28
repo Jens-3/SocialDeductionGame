@@ -12,6 +12,40 @@ import { language, setLanguage } from "../src/config";
 afterEach(() => setLanguage("de"));
 
 describe("App-Einstellungen", () => {
+	it("normalisiert Audiopegel und speichert reine Audioänderungen", async () => {
+		expect(
+			normalizeAppSettings({ musicVolume: -1, effectsVolume: 2 }),
+		).toMatchObject({
+			musicVolume: 0,
+			effectsVolume: 1,
+			musicEnabled: false,
+			effectsEnabled: false,
+		});
+		expect(
+			normalizeAppSettings({
+				musicVolume: Number.NaN,
+				effectsVolume: Number.POSITIVE_INFINITY,
+			}),
+		).toMatchObject({
+			musicVolume: 0.5,
+			effectsVolume: 0.5,
+			musicEnabled: false,
+			effectsEnabled: false,
+		});
+		const storage = new MemorySettingsStorage(defaultAppSettings);
+		const service = new SettingsService(storage);
+		await service.load();
+		service.beginEditing();
+		const changed = {
+			...defaultAppSettings,
+			musicEnabled: true,
+			effectsVolume: 0.2,
+		};
+		service.updateEditing(changed);
+		service.finishEditing();
+		await service.synchronizeOnHome();
+		expect(storage.savedSettings).toEqual(changed);
+	});
 	it("initialisiert die Einstellungen beim ersten Startmenübesuch", async () => {
 		const storedSettings = { ...defaultAppSettings, theme: "dark" as const };
 		const storage = new MemorySettingsStorage(storedSettings);
@@ -317,6 +351,51 @@ describe("App-Einstellungen", () => {
 		completeSave?.();
 		await firstSave;
 	});
+
+	it.each(["home", "direct"] as const)(
+		"schreibt nach einem laufenden Home-Save den neuesten Stand (%s)",
+		async (method) => {
+			let persisted = { ...defaultAppSettings };
+			let finishFirstWrite!: () => void;
+			const firstWrite = new Promise<void>((resolve) => {
+				finishFirstWrite = resolve;
+			});
+			const attempts: AppSettings[] = [];
+			const storage: SettingsStorage = {
+				load: () => Promise.resolve(persisted),
+				save: async (settings) => {
+					attempts.push(settings);
+					if (attempts.length === 1) await firstWrite;
+					persisted = { ...settings };
+				},
+			};
+			const service = new SettingsService(storage);
+			await service.load();
+			service.beginEditing();
+			const older = service.updateEditing({
+				...defaultAppSettings,
+				textSize: "small",
+			});
+			const first = service.synchronizeOnHome();
+			const latest = { ...defaultAppSettings, textSize: "large" as const };
+			if (method === "home") service.updateEditing(latest);
+			const second =
+				method === "direct"
+					? service.save(latest)
+					: service.synchronizeOnHome();
+
+			try {
+				expect(attempts).toEqual([older]);
+			} finally {
+				finishFirstWrite();
+			}
+			await Promise.all([first, second]);
+			expect(attempts).toEqual([older, latest]);
+			await expect(new SettingsService(storage).load()).resolves.toEqual(
+				latest,
+			);
+		},
+	);
 });
 
 class MemorySettingsStorage implements SettingsStorage {

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const danishGuiMessages = {
+	"audio.title": "Lyd",
+	"audio.description":
+		"Blød musik om dagen og natten med korte lyde, når faserne skifter.",
+	"audio.music": "Baggrundsmusik",
+	"audio.effects": "Lydeffekter",
+	"audio.volume": "Lydstyrke",
+	"audio.musicVolume": "Musikvolumen",
+	"audio.effectsVolume": "Lydeffektvolumen",
+	"audio.start": "Start lyd",
+	"audio.unavailable": "Lyd er ikke tilgængelig på denne enhed.",
 	"common.back": "Tilbage",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Annuller",
 	"common.close": "Luk",
 	"common.later": "Senere",
@@ -32,6 +43,43 @@ export const danishGuiMessages = {
 	"common.retry": "Prøv igen",
 	"common.yes": "Ja",
 	"common.no": "Nej",
+
+	"emoji.search": "Søg efter emojis",
+	"emoji.search_label": "Emoji-søgning",
+	"emoji.pick": "Vælg en emoji",
+	"emoji.no_results": "Ingen matchende emojis fundet.",
+	"emoji.clear_search": "Ryd søgefelt",
+	"emoji.results": {
+		plural: {
+			one: "{count} søgeresultat",
+			other: "{count} søgeresultater",
+		},
+	},
+	"emoji.category_navigation": "Emoji-kategorier",
+	"emoji.reactions": "Emoji-reaktioner",
+	"emoji.expand_reactions": "Vis alle emojis",
+	"emoji.loading": "Indlæser emoji-vælger …",
+	"emoji.loading_error": "Emoji-vælgeren kunne ikke indlæses.",
+	"emoji.retry_loading": "Prøv at indlæse igen",
+	"emoji.skinTone.neutral": "Hudfarve: neutral",
+	"emoji.skinTone.light": "Hudfarve: lys",
+	"emoji.skinTone.mediumLight": "Hudfarve: medium lys",
+	"emoji.skinTone.medium": "Hudfarve: medium",
+	"emoji.skinTone.mediumDark": "Hudfarve: medium mørk",
+	"emoji.skinTone.dark": "Hudfarve: mørk",
+
+	"emoji.category.smileys_people": "mennesker & krop",
+	"emoji.category.animals_nature": "dyr & natur",
+	"emoji.category.food_drink": "mad & drikke",
+	"emoji.category.travel_places": "rejser & steder",
+	"emoji.category.activities": "aktiviteter",
+	"emoji.category.objects": "objekter",
+	"emoji.category.symbols": "symboler",
+	"emoji.category.flags": "flag",
+	"emoji.category.suggested": "Hyppigt anvendte",
+	"emoji.category.custom": "Brugerdefinerede emojis",
+	"emoji.category.suggested_recent": "Senest anvendte",
+	"emoji.category.preview_mood": "Hvad er dit humør?",
 
 	"home.eyebrow": "Spilleder",
 	"home.mainMenu": "Hovedmenu",
@@ -79,6 +127,8 @@ export const danishGuiMessages = {
 	"loadGame.existingFile": "Eksisterende fil",
 	"loadGame.importedFile": "Importeret fil",
 	"loadGame.overwriteExisting": "Overskriv eksisterende fil",
+	"loadGame.renameToAvailableName": "Omdøb til et ubrugt navn",
+	"loadGame.duplicateToAvailableName": "Duplikat under et tilgængeligt navn",
 	"loadGame.players": {
 		plural: {
 			one: "{count} spiller",
@@ -105,8 +155,19 @@ export const danishGuiMessages = {
 	"scenarios.create": "Opret",
 	"scenarios.newRuleSet": "Nyt regelsæt",
 	"scenarios.invalidRuleSet": "Ugyldigt regelsæt",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} hold · {roles} roller",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} hold",
+			other: "{count} hold",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rolle",
+			other: "{count} roller",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} plads · {ruleSet}",
@@ -633,7 +694,14 @@ export const danishGuiMessages = {
 	"scenarioEditor.editDetails": "Rediger detaljer",
 	"scenarioEditor.closeDetails": "Luk detaljevisning",
 	"scenarioEditor.displayName": "Visningsnavn ({language})",
+	"scenarioEditor.order": "Bestille",
 	"scenarioEditor.teamOrder": "Holdrækkefølge",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Standardvarighed i nætter (0 = uendelig)",
 	"scenarioEditor.team": "Hold",
 	"scenarioEditor.firstNightOrder": "Rækkefølge den første nat",

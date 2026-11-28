@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const bulgarianGuiMessages = {
+	"audio.title": "Аудио",
+	"audio.description":
+		"Нежна музика през деня и нощта, с кратки звуци при смяна на фазите.",
+	"audio.music": "Фонова музика",
+	"audio.effects": "Звукови ефекти",
+	"audio.volume": "Обем",
+	"audio.musicVolume": "Сила на звука на музиката",
+	"audio.effectsVolume": "Сила на звука на звуковите ефекти",
+	"audio.start": "Стартиране на аудио",
+	"audio.unavailable": "Аудиото не е налично на това устройство.",
 	"common.back": "Назад",
+	"common.tutorial": "Урок",
 	"common.cancel": "Отказ",
 	"common.close": "Затвори",
 	"common.later": "По-късно",
@@ -32,6 +43,44 @@ export const bulgarianGuiMessages = {
 	"common.retry": "Опитайте отново",
 	"common.yes": "Да",
 	"common.no": "Не",
+
+	"emoji.search": "Търсене на емотикони",
+	"emoji.search_label": "Търсене на емотикони",
+	"emoji.pick": "Изберете емотикони",
+	"emoji.no_results": "Няма намерени съответстващи емотикони.",
+	"emoji.clear_search": "Изчистване на полето за търсене",
+	"emoji.results": {
+		plural: {
+			one: "{count} резултат от търсене",
+			other: "{count} резултати от търсене",
+		},
+	},
+	"emoji.category_navigation": "Категории емотикони",
+	"emoji.reactions": "Реакции на емоджи",
+	"emoji.expand_reactions": "Покажи всички емотикони",
+	"emoji.loading": "Зареждане на инструмента за избор на емотикони...",
+	"emoji.loading_error":
+		"Инструментът за избор на емоджи не можа да се зареди.",
+	"emoji.retry_loading": "Опитай отново да заредиш",
+	"emoji.skinTone.neutral": "Тен на кожата: неутрален",
+	"emoji.skinTone.light": "Цент на кожата: светъл",
+	"emoji.skinTone.mediumLight": "Тен на кожата: средно светъл",
+	"emoji.skinTone.medium": "Тен на кожата: среден",
+	"emoji.skinTone.mediumDark": "Тен на кожата: средно тъмен",
+	"emoji.skinTone.dark": "Цвят на кожата: тъмен",
+
+	"emoji.category.smileys_people": "хора и тяло",
+	"emoji.category.animals_nature": "животни и природа",
+	"emoji.category.food_drink": "храна и напитки",
+	"emoji.category.travel_places": "пътувания и места",
+	"emoji.category.activities": "дейности",
+	"emoji.category.objects": "обекти",
+	"emoji.category.symbols": "символи",
+	"emoji.category.flags": "знамена",
+	"emoji.category.suggested": "Често използван",
+	"emoji.category.custom": "Персонализирани емотикони",
+	"emoji.category.suggested_recent": "Наскоро използван",
+	"emoji.category.preview_mood": "какво ти е настроението",
 
 	"home.eyebrow": "Модератор на играта",
 	"home.mainMenu": "Главно меню",
@@ -80,6 +129,8 @@ export const bulgarianGuiMessages = {
 	"loadGame.existingFile": "Съществуващ файл",
 	"loadGame.importedFile": "Импортиран файл",
 	"loadGame.overwriteExisting": "Презапиши съществуващия файл",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Направете копие с неизползвано име",
 	"loadGame.players": {
 		plural: {
 			one: "{count} играч",
@@ -106,8 +157,19 @@ export const bulgarianGuiMessages = {
 	"scenarios.create": "Създай",
 	"scenarios.newRuleSet": "Нов набор от правила",
 	"scenarios.invalidRuleSet": "Невалиден набор от правила",
-	"scenarios.ruleSetMetadata":
-		"Версия {version} · {teams} отбора · {roles} роли",
+	"scenarios.ruleSetVersion": "Версия {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} отбор",
+			other: "{count} отбора",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} роля",
+			other: "{count} роли",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} място · {ruleSet}",
@@ -647,7 +709,14 @@ export const bulgarianGuiMessages = {
 	"scenarioEditor.editDetails": "Редактирай подробностите",
 	"scenarioEditor.closeDetails": "Затвори подробния изглед",
 	"scenarioEditor.displayName": "Показвано име ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Ред на отборите",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Продължителност по подразбиране в нощи (0 = безкрайно)",
 	"scenarioEditor.team": "Отбор",

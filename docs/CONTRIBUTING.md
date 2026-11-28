@@ -23,8 +23,8 @@ agree that your contribution may be distributed under this license.
 
 The supported runtime versions are:
 
-- Node.js `^24.19.0` or `>=26.0.0`;
-- pnpm `12.6.0`.
+- Node.js `^26.13.1`;
+- pnpm `12.23.0`.
 
 Install dependencies and start the development server:
 
@@ -183,8 +183,7 @@ pnpm run i18n:order:check
 ```
 
 Use writing localization scripts only after their corresponding `probe` or
-`check` operation where available. Completed one-time maintenance scripts
-belong under `archive/scripts` with a rationale.
+`check` operation where available.
 
 ## Dependencies and Licenses
 
@@ -193,11 +192,15 @@ After changing npm or Android runtime dependencies, regenerate and verify the
 third-party license inventory:
 
 ```powershell
-.\update-third-party-licenses.ps1
+pnpm licenses:update
+pnpm run licenses:generate
 pnpm run licenses:check
 ```
 
-Commit the resulting `THIRD_PARTY_LICENSES.txt` update when it changes.
+Only `licenses:update` accesses the network; it refreshes the versioned POMs
+and checksum manifest in `scripts/license-metadata/maven/`. Generation and
+verification use local POMs and Gradle's offline mode. Commit the updated Maven
+metadata and any resulting changes to `THIRD_PARTY_LICENSES.txt` and `.html`.
 
 ## Submitting a Change
 

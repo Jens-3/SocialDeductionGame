@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const scottishGaelicGuiMessages = {
+	"audio.title": "Fuaim",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Ceòl cùl",
+	"audio.effects": "Buaidhean fuaim",
+	"audio.volume": "Meud fuaim",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Tòisich claisneachd",
+	"audio.unavailable": "Chan eil fuaim ri fhaighinn air an inneal seo.",
 	"common.back": "Air ais",
+	"common.tutorial": "Oideachadh",
 	"common.cancel": "Sguir dheth",
 	"common.close": "Dùin",
 	"common.later": "Nas fhaide air adhart",
@@ -32,6 +43,45 @@ export const scottishGaelicGuiMessages = {
 	"common.retry": "Feuch ris a-rithist",
 	"common.yes": "Tha",
 	"common.no": "Chan eil",
+
+	"emoji.search": "Lorg emojis",
+	"emoji.search_label": "Rannsachadh Emoji",
+	"emoji.pick": "Tagh emoji",
+	"emoji.no_results": "Cha deach emojis co-ionnan a lorg.",
+	"emoji.clear_search": "Raoin rannsachaidh soilleir",
+	"emoji.results": {
+		plural: {
+			one: "{count} toradh an rannsachaidh",
+			two: "{count} toradh rannsachaidh",
+			few: "{count} toraidhean luirg",
+			other: "{count} toraidhean luirg",
+		},
+	},
+	"emoji.category_navigation": "Roinnean Emoji",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Seall a h-uile emojis",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Feuch ris a’ luchdachadh a-rithist",
+	"emoji.skinTone.neutral": "Tòn craiceann: neodrach",
+	"emoji.skinTone.light": "Tòn craiceann: aotrom",
+	"emoji.skinTone.mediumLight": "Ton a’ chraicinn: solas meadhanach",
+	"emoji.skinTone.medium": "Tòn a’ chraicinn: meadhanach",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Tòn craiceann: dorcha",
+
+	"emoji.category.smileys_people": "daoine & corp",
+	"emoji.category.animals_nature": "beathaichean & nàdar",
+	"emoji.category.food_drink": "biadh & deoch",
+	"emoji.category.travel_places": "siubhal & àiteachan",
+	"emoji.category.activities": "gnìomhan",
+	"emoji.category.objects": "nithean",
+	"emoji.category.symbols": "samhlaidhean",
+	"emoji.category.flags": "brataichean",
+	"emoji.category.suggested": "Glè thric air a chleachdadh",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Air a chleachdadh o chionn ghoirid",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Modaràtor a’ gheama",
 	"home.mainMenu": "Prìomh chlàr-taice",
@@ -81,6 +131,9 @@ export const scottishGaelicGuiMessages = {
 	"loadGame.existingFile": "Faidhle a tha ann",
 	"loadGame.importedFile": "Faidhle air ion-phortadh",
 	"loadGame.overwriteExisting": "Sgrìobh thairis air an fhaidhle a tha ann",
+	"loadGame.renameToAvailableName": "Ath-ainmich gu ainm a tha ri fhaighinn",
+	"loadGame.duplicateToAvailableName":
+		"Dèan lethbhreac dheth fo ainm a tha ri fhaighinn",
 	"loadGame.players": {
 		plural: {
 			one: "{count} cluicheadair",
@@ -110,8 +163,23 @@ export const scottishGaelicGuiMessages = {
 	"scenarios.create": "Cruthaich",
 	"scenarios.newRuleSet": "Seata riaghailtean ùr",
 	"scenarios.invalidRuleSet": "Seata riaghailtean mì-dhligheach",
-	"scenarios.ruleSetMetadata":
-		"Tionndadh {version} · {teams} sgiobaidhean · {roles} dreuchdan",
+	"scenarios.ruleSetVersion": "Tionndadh {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} sgioba", // Proposed count wording; full counting paradigm remains unverified.
+			two: "{count} sgioba", // Proposed count wording; full counting paradigm remains unverified.
+			few: "{count} sgiobaidhean", // Proposed count wording; full counting paradigm remains unverified.
+			other: "{count} sgioba", // Proposed count wording; full counting paradigm remains unverified.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} phàirt", // Proposed count wording; full counting paradigm remains unverified.
+			two: "{count} phàirt", // Proposed count wording; full counting paradigm remains unverified.
+			few: "{count} pàirtean", // Proposed count wording; full counting paradigm remains unverified.
+			other: "{count} pàirt", // Proposed count wording; full counting paradigm remains unverified.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} suidheachan · {ruleSet}",
@@ -406,7 +474,7 @@ export const scottishGaelicGuiMessages = {
 	"game.unlockSeatOrder": "Neo-ghlais òrdugh nan suidheachan",
 	"game.lockSeatOrder": "Glais òrdugh nan suidheachan",
 	"game.playerOverview": "Foir-shealladh nan cluicheadairean",
-	"game.seatOrder": "Òrdugh nan suidheachan",
+	"game.seatOrder": "Ã’rdugh nan suidheachan",
 	"game.zoomControls": "Sùm cearcall nan suidheachan",
 	"game.zoomOut": "Sùm a-mach à cearcall nan suidheachan",
 	"game.zoomIn": "Sùm a-steach air cearcall nan suidheachan",
@@ -715,7 +783,14 @@ export const scottishGaelicGuiMessages = {
 	"scenarioEditor.editDetails": "Deasaich mion-fhiosrachadh",
 	"scenarioEditor.closeDetails": "Dùin sealladh a’ mhion-fhiosrachaidh",
 	"scenarioEditor.displayName": "Ainm taisbeanaidh ({language})",
-	"scenarioEditor.teamOrder": "Òrdugh nan sgiobaidhean",
+	"scenarioEditor.order": "Òrdugh",
+	"scenarioEditor.teamOrder": "Ã’rdugh nan sgiobaidhean",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Fad bunaiteach ann an oidhcheannan (0 = gun chrìoch)",
 	"scenarioEditor.team": "Sgioba",

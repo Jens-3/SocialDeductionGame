@@ -1,9 +1,19 @@
-// Machine-translated Afrikaans localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const afrikaansGuiMessages = {
+	"audio.title": "Oudio",
+	"audio.description":
+		"Sagte musiek gedurende dag en nag, met kort klanke wanneer fases verander.",
+	"audio.music": "Agtergrondmusiek",
+	"audio.effects": "Klankeffekte",
+	"audio.volume": "Klankvolume",
+	"audio.musicVolume": "Musiekvolume",
+	"audio.effectsVolume": "Klankeffekte volume",
+	"audio.start": "Begin oudio",
+	"audio.unavailable": "Oudio is nie op hierdie toestel beskikbaar nie.",
 	"common.back": "Terug",
+	"common.tutorial": "Tutoriaal",
 	"common.cancel": "Kanselleer",
 	"common.close": "Sluit",
 	"common.later": "Later",
@@ -33,6 +43,43 @@ export const afrikaansGuiMessages = {
 	"common.retry": "Probeer weer",
 	"common.yes": "Ja",
 	"common.no": "No",
+
+	"emoji.search": "Soek emoji's",
+	"emoji.search_label": "Emoji-soektog",
+	"emoji.pick": "Kies 'n emoji",
+	"emoji.no_results": "Geen passende emoji's gevind nie.",
+	"emoji.clear_search": "Maak soekveld skoon",
+	"emoji.results": {
+		plural: {
+			one: "{count} soekresultaat",
+			other: "{count} soekresultate",
+		},
+	},
+	"emoji.category_navigation": "Emoji-kategorieë",
+	"emoji.reactions": "Emoji-reaksies",
+	"emoji.expand_reactions": "Wys alle emoji's",
+	"emoji.loading": "Laai tans emoji-kieser …",
+	"emoji.loading_error": "Die emoji-kieser kon nie gelaai word nie.",
+	"emoji.retry_loading": "Probeer weer laai",
+	"emoji.skinTone.neutral": "Velkleur: neutraal",
+	"emoji.skinTone.light": "Velkleur: lig",
+	"emoji.skinTone.mediumLight": "Velkleur: medium lig",
+	"emoji.skinTone.medium": "Velkleur: medium",
+	"emoji.skinTone.mediumDark": "Velkleur: medium donker",
+	"emoji.skinTone.dark": "Velkleur: donker",
+
+	"emoji.category.smileys_people": "mense en liggaam",
+	"emoji.category.animals_nature": "diere & natuur",
+	"emoji.category.food_drink": "kos en drinkgoed",
+	"emoji.category.travel_places": "reis en plekke",
+	"emoji.category.activities": "aktiwiteite",
+	"emoji.category.objects": "voorwerpe",
+	"emoji.category.symbols": "simbole",
+	"emoji.category.flags": "vlae",
+	"emoji.category.suggested": "Gereeld gebruik",
+	"emoji.category.custom": "Pasgemaakte Emoji's",
+	"emoji.category.suggested_recent": "Onlangs gebruik",
+	"emoji.category.preview_mood": "Wat is jou bui?",
 
 	"home.eyebrow": "Speletjie moderator",
 	"home.mainMenu": "Hoofkieslys",
@@ -80,6 +127,8 @@ export const afrikaansGuiMessages = {
 	"loadGame.existingFile": "Bestaande lêer",
 	"loadGame.importedFile": "Ingevoerde lêer",
 	"loadGame.overwriteExisting": "Oorskryf bestaande lêer",
+	"loadGame.renameToAvailableName": "Hernoem na 'n beskikbare naam",
+	"loadGame.duplicateToAvailableName": "Dupliseer onder 'n beskikbare naam",
 	"loadGame.players": {
 		plural: {
 			one: "{count} speler",
@@ -106,8 +155,19 @@ export const afrikaansGuiMessages = {
 	"scenarios.create": "Skep",
 	"scenarios.newRuleSet": "Nuwe reëlstel",
 	"scenarios.invalidRuleSet": "Ongeldige reëlstel",
-	"scenarios.ruleSetMetadata":
-		"Weergawe {version} · {teams} spanne · {roles} rolle",
+	"scenarios.ruleSetVersion": "Weergawe {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} span",
+			other: "{count} spanne",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			other: "{count} rolle",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} sitplek · {ruleSet}",
@@ -641,7 +701,14 @@ export const afrikaansGuiMessages = {
 	"scenarioEditor.editDetails": "Wysig besonderhede",
 	"scenarioEditor.closeDetails": "Maak detailaansig toe",
 	"scenarioEditor.displayName": "Vertoonnaam ({language})",
+	"scenarioEditor.order": "volgorde",
 	"scenarioEditor.teamOrder": "Spanbestelling",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Verstekduur in nagte (0 = oneindig)",
 	"scenarioEditor.team": "Span",
 	"scenarioEditor.firstNightOrder": "Bestel op eerste nag",

@@ -5,6 +5,7 @@ import type { DomainServices } from "./domainServices";
 import { repairIds } from "./gameIdRepair";
 import type { GameState } from "./gameState";
 import type { Instant } from "./instant";
+import { getDisplayName } from "./localizedNames";
 import { Player, Role, Team } from "./models";
 import type { RuleSet } from "./ruleSet";
 import type { StatusDefinition } from "./statusDefinition";
@@ -30,6 +31,12 @@ export type CreateGameFromRuleSetParams = {
 	 * "<RuleSet-Name> — YYYY-MM-DD — <N> Spieler"
 	 */
 	name?: string;
+	/** Bereits übersetzte Standardtexte der Oberfläche zum Erstellungszeitpunkt. */
+	defaultNames?: {
+		language: string;
+		playerLabel: string;
+		playerCountLabel: string;
+	};
 
 	/**
 	 * Optional.
@@ -49,7 +56,12 @@ export function createGameFromRuleSet(
 	const gameId = params.gameId ?? params.services.idGenerator.createId("game");
 	const gameName =
 		normalizeOptionalText(params.name) ??
-		createDefaultGameName(params.ruleSet, params.playerCount, now);
+		createDefaultGameName(
+			params.ruleSet,
+			params.playerCount,
+			now,
+			params.defaultNames,
+		);
 
 	const playersById: Record<string, Player> = {};
 	const seatOrder: string[] = [];
@@ -59,7 +71,7 @@ export function createGameFromRuleSet(
 
 		const player = Player.create({
 			id: playerId,
-			name: `Player ${index}`,
+			name: `${params.defaultNames?.playerLabel ?? "Player"} ${index}`,
 		});
 
 		playersById[playerId] = player;
@@ -107,8 +119,12 @@ export function createDefaultGameName(
 	ruleSet: RuleSet,
 	playerCount: number,
 	instant: Instant,
+	defaultNames?: CreateGameFromRuleSetParams["defaultNames"],
 ): string {
-	return `${ruleSet.name} — ${formatDateForName(instant)} — ${playerCount} Spieler`;
+	const ruleSetName = defaultNames
+		? getDisplayName(ruleSet, defaultNames.language)
+		: ruleSet.name;
+	return `${ruleSetName} — ${formatDateForName(instant)} — ${defaultNames?.playerCountLabel ?? `${playerCount} Spieler`}`;
 }
 
 function validateCreateGameParams(params: CreateGameFromRuleSetParams): void {
@@ -272,7 +288,9 @@ function cloneRuleSet(ruleSet: RuleSet): RuleSet {
 					unicodeEscaped: role.unicodeEscaped,
 					unicodeSymbol: role.unicodeSymbol,
 					kills_someone: role.kills_someone,
+					killTargetCount: role.killTargetCount,
 					resurrect_someone: role.resurrect_someone,
+					resurrectTargetCount: role.resurrectTargetCount,
 					apply_status_effect: role.apply_status_effect,
 				}),
 		),
@@ -309,6 +327,7 @@ function cloneStatusDefinition(definition: StatusDefinition): StatusDefinition {
 		unicodeEscaped: definition.unicodeEscaped,
 		unicodeSymbol: definition.unicodeSymbol,
 		defaultDuration: definition.defaultDuration,
+		targetCount: definition.targetCount,
 	};
 }
 

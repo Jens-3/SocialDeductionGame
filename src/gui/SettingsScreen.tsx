@@ -1,5 +1,4 @@
-import { useId, useRef, useState } from "react";
-import agplLicenseText from "../../LICENSE?raw";
+import { lazy, Suspense, useId, useRef, useState } from "react";
 import { appMetadata } from "../application/appMetadata";
 import type {
 	AppSettings,
@@ -10,13 +9,22 @@ import type {
 	LibraryBackupService,
 	LibraryRestorePreview,
 } from "../application/libraryUseCases";
-import { guiErrorText } from "./applicationFailurePresentation";
-import { applicationObjectSuccessText } from "./applicationSuccessPresentation";
+import { exportStatus, guiErrorText } from "./applicationFailurePresentation";
+import {
+	applicationObjectSuccessText,
+	downloadRequestedText,
+} from "./applicationSuccessPresentation";
 import { supportedGuiLanguageTags } from "./i18n/registry";
 import { createGuiTranslator } from "./i18n/translate";
 import { ModalDialog } from "./ModalDialog";
-import { ThirdPartyLicenseViews } from "./ThirdPartyLicenseViews";
 import { thirdPartyLicenseSubtitle } from "./thirdPartyLicenseSubtitle";
+
+const SoftwareLicenseText = lazy(() => import("./SoftwareLicenseText"));
+const ThirdPartyLicenseViews = lazy(() =>
+	import("./ThirdPartyLicenseViews").then((module) => ({
+		default: module.ThirdPartyLicenseViews,
+	})),
+);
 
 export type SettingsScreenProps = {
 	onBack: () => void;
@@ -169,20 +177,33 @@ export function SettingsScreen({
 	const exportBackup = async () => {
 		if (!libraryBackupService) return;
 		setLibraryError(undefined);
+		setLibraryMessage(undefined);
 		try {
-			await libraryBackupService.exportLibraryBackup();
-			setLibraryMessage(t("settings.backupCreated"));
+			const result = await libraryBackupService.exportLibraryBackup();
+			const status = exportStatus(result, t);
+			if (status === "cancelled") return;
+			setLibraryMessage(
+				status === "downloadRequested"
+					? downloadRequestedText("library", translationLanguage)
+					: t("settings.backupCreated"),
+			);
 		} catch (error) {
-			if (error instanceof DOMException && error.name === "AbortError") return;
 			setLibraryError(guiErrorText(error, t));
 		}
 	};
 	const shareBackup = async () => {
 		if (!libraryBackupService) return;
 		setLibraryError(undefined);
+		setLibraryMessage(undefined);
 		try {
-			await libraryBackupService.shareLibraryBackup();
-			setLibraryMessage(t("settings.backupShared"));
+			const result = await libraryBackupService.shareLibraryBackup();
+			const status = exportStatus(result, t);
+			if (status === "cancelled") return;
+			setLibraryMessage(
+				status === "downloadRequested"
+					? downloadRequestedText("library", translationLanguage)
+					: t("settings.backupShared"),
+			);
 		} catch (error) {
 			setLibraryError(guiErrorText(error, t));
 		}
@@ -200,19 +221,18 @@ export function SettingsScreen({
 				restorePreview.commandId,
 				resolution,
 			);
+			setRestoreFile(undefined);
+			setRestorePreview(undefined);
+			if (result.status === "cancelled") return;
 			const discarded =
 				resolution === "importValidObjects"
-					? (result?.preview.discardedObjectCount ?? 0)
+					? result.preview.discardedObjectCount
 					: 0;
 			setLibraryMessage(
 				discarded > 0
 					? t("settings.restoreDiscarded", { count: discarded })
-					: result
-						? applicationObjectSuccessText(result, t)
-						: t("settings.restoreComplete"),
+					: applicationObjectSuccessText(result, t),
 			);
-			setRestoreFile(undefined);
-			setRestorePreview(undefined);
 		} catch (error) {
 			setLibraryError(guiErrorText(error, t));
 		} finally {
@@ -252,10 +272,14 @@ export function SettingsScreen({
 						disabled={isSaving}
 						onClick={onBack}
 					>
-						<span aria-hidden="true">‹</span>
+						<span className="navigation-back-icon" aria-hidden="true">
+							‹
+						</span>
 						<span className="visually-hidden">{t("common.back")}</span>
 					</button>
-					<h1 id="settings-title">{t("settings.title")}</h1>
+					<h1 id="settings-title" tabIndex={-1}>
+						{t("settings.title")}
+					</h1>
 				</header>
 
 				<SettingsGroup title={t("settings.general")}>
@@ -287,6 +311,67 @@ export function SettingsScreen({
 							["dark", t("settings.theme.dark")],
 						]}
 					/>
+				</SettingsGroup>
+
+				<SettingsGroup title={t("audio.title")}>
+					<p className="prototype-note">{t("audio.description")}</p>
+					{(["music", "effects"] as const).map((channel) => {
+						const enabledKey =
+							channel === "music" ? "musicEnabled" : "effectsEnabled";
+						const volumeKey =
+							channel === "music" ? "musicVolume" : "effectsVolume";
+						return (
+							<div key={channel}>
+								<label className="setting-row">
+									<span>
+										{t(channel === "music" ? "audio.music" : "audio.effects")}
+									</span>
+									<input
+										type="checkbox"
+										className="switch-input"
+										data-testid={`settings-${channel}-enabled`}
+										checked={settings[enabledKey]}
+										disabled={isSaving}
+										onChange={(event) =>
+											onSettingsChange({
+												...settings,
+												[enabledKey]: event.target.checked,
+											})
+										}
+									/>
+								</label>
+								<label className="setting-row setting-row--adaptive">
+									<span>
+										{t("audio.volume")}{" "}
+										<output role="none">
+											{Math.round(settings[volumeKey] * 100)} %
+										</output>
+									</span>
+									<input
+										className="setting-row__control"
+										type="range"
+										min="0"
+										max="100"
+										step="1"
+										data-testid={`settings-${channel}-volume`}
+										aria-label={t(
+											channel === "music"
+												? "audio.musicVolume"
+												: "audio.effectsVolume",
+										)}
+										value={Math.round(settings[volumeKey] * 100)}
+										disabled={isSaving || !settings[enabledKey]}
+										onChange={(event) =>
+											onSettingsChange({
+												...settings,
+												[volumeKey]: Number(event.target.value) / 100,
+											})
+										}
+									/>
+								</label>
+							</div>
+						);
+					})}
 				</SettingsGroup>
 
 				<SettingsGroup title={t("settings.duringGame")}>
@@ -499,15 +584,17 @@ export function SettingsScreen({
 						ref={restoreInputRef}
 						type="file"
 						accept=".json,application/json"
-						className="visually-hidden"
+						hidden
 						aria-label={t("settings.restoreLibrary")}
 						onChange={(event) => {
 							const file = event.target.files?.[0];
 							if (file && libraryBackupService) {
 								setLibraryError(undefined);
+								setLibraryMessage(undefined);
 								void libraryBackupService
 									.prepareLibraryBackupRestore(file)
 									.then((preview) => {
+										if ("status" in preview) return;
 										setRestoreFile(file);
 										setRestorePreview(preview);
 									})
@@ -519,11 +606,12 @@ export function SettingsScreen({
 						}}
 					/>
 				</SettingsGroup>
-				{libraryMessage ? (
-					<p className="prototype-note" role="status">
-						{libraryMessage}
-					</p>
-				) : null}
+				<p
+					className={libraryMessage ? "prototype-note" : "visually-hidden"}
+					role="status"
+				>
+					{libraryMessage}
+				</p>
 				{libraryError ? (
 					<p className="load-error" role="alert">
 						{libraryError}
@@ -682,7 +770,9 @@ export function SettingsScreen({
 						<p className="license-dialog__copyright">
 							{appMetadata.copyrightNotice}
 						</p>
-						<pre className="license-dialog__text">{agplLicenseText}</pre>
+						<Suspense fallback={<p role="status">{t("loadGame.loading")}</p>}>
+							<SoftwareLicenseText />
+						</Suspense>
 					</ModalDialog>
 				) : null}
 				{isThirdPartyLicensesOpen ? (
@@ -706,7 +796,9 @@ export function SettingsScreen({
 								<span className="visually-hidden">{t("common.close")}</span>
 							</button>
 						</header>
-						<ThirdPartyLicenseViews />
+						<Suspense fallback={<p role="status">{t("loadGame.loading")}</p>}>
+							<ThirdPartyLicenseViews />
+						</Suspense>
 					</ModalDialog>
 				) : null}
 			</section>
@@ -771,9 +863,10 @@ function SettingSelect({
 	disabled?: boolean;
 }) {
 	return (
-		<label className="setting-row">
+		<label className="setting-row setting-row--adaptive">
 			<span>{label}</span>
 			<select
+				className="setting-row__control"
 				data-testid={testId}
 				value={value}
 				disabled={disabled}
@@ -808,8 +901,11 @@ function LanguageSelect({
 }) {
 	const [isOpen, setIsOpen] = useState(false);
 	const [query, setQuery] = useState("");
+	const [focusedOption, setFocusedOption] = useState(value);
+	const dialogId = useId();
 	const titleId = useId();
-	const listId = useId();
+	const selectedLabelId = useId();
+	const listRef = useRef<HTMLDivElement>(null);
 	const selectedLabel =
 		options.find(([optionValue]) => optionValue === value)?.[1] ?? value;
 	const normalizedQuery = normalizeLanguageSearch(query);
@@ -818,37 +914,51 @@ function LanguageSelect({
 			normalizedQuery,
 		),
 	);
+	const tabOption = filteredOptions.some(([option]) => option === focusedOption)
+		? focusedOption
+		: filteredOptions[0]?.[0];
+	const open = () => {
+		setFocusedOption(value);
+		setIsOpen(true);
+	};
 	const close = () => {
 		setIsOpen(false);
 		setQuery("");
 	};
 
 	return (
-		<div className="setting-row language-select">
+		<div className="setting-row setting-row--adaptive language-select">
 			<span>{label}</span>
 			<button
 				type="button"
 				data-testid={testId}
-				className="language-select__trigger"
+				className="setting-row__control language-select__trigger"
 				role="combobox"
 				aria-label={label}
-				aria-haspopup="listbox"
+				aria-haspopup="dialog"
 				aria-expanded={isOpen}
-				aria-controls={listId}
+				aria-controls={isOpen ? dialogId : undefined}
+				aria-describedby={selectedLabelId}
 				disabled={disabled}
-				onClick={() => setIsOpen(true)}
+				onClick={open}
 				onKeyDown={(event) => {
 					if (event.key !== "ArrowDown") return;
 					event.preventDefault();
-					setIsOpen(true);
+					open();
 				}}
 			>
-				<span>{selectedLabel}</span>
-				<span aria-hidden="true">⌄</span>
+				<bdi id={selectedLabelId}>{selectedLabel}</bdi>
+				<span aria-hidden="true">
+					<svg viewBox="0 0 24 24" focusable="false">
+						<title>{label}</title>
+						<path d="m6 9 6 6 6-6" />
+					</svg>
+				</span>
 			</button>
 
 			{isOpen ? (
 				<ModalDialog
+					id={dialogId}
 					open
 					onClose={close}
 					className="language-picker action-sheet"
@@ -859,7 +969,6 @@ function LanguageSelect({
 						<button
 							type="button"
 							className="sheet-close-button"
-							data-modal-initial-focus
 							onClick={close}
 						>
 							<span aria-hidden="true">×</span>
@@ -876,6 +985,8 @@ function LanguageSelect({
 						</span>
 						<span className="visually-hidden">{label}</span>
 						<input
+							data-modal-initial-focus
+							dir="auto"
 							type="search"
 							value={query}
 							placeholder={label}
@@ -883,7 +994,7 @@ function LanguageSelect({
 						/>
 					</label>
 					<div
-						id={listId}
+						ref={listRef}
 						role="listbox"
 						aria-label={label}
 						className="language-picker__list"
@@ -894,6 +1005,36 @@ function LanguageSelect({
 								data-testid={testId ? `${testId}-${optionValue}` : undefined}
 								role="option"
 								aria-selected={optionValue === value}
+								tabIndex={optionValue === tabOption ? 0 : -1}
+								onFocus={() => setFocusedOption(optionValue)}
+								onKeyDown={(event) => {
+									const index = filteredOptions.findIndex(
+										([option]) => option === optionValue,
+									);
+									let next: number;
+									switch (event.key) {
+										case "ArrowDown":
+											next = index + 1;
+											break;
+										case "ArrowUp":
+											next = index - 1;
+											break;
+										case "Home":
+											next = 0;
+											break;
+										case "End":
+											next = filteredOptions.length - 1;
+											break;
+										default:
+											return;
+									}
+									event.preventDefault();
+									listRef.current
+										?.querySelectorAll<HTMLButtonElement>(
+											"button[role='option']",
+										)
+										[next]?.focus();
+								}}
 								className="language-picker__option"
 								key={optionValue}
 								onClick={() => {
@@ -901,8 +1042,10 @@ function LanguageSelect({
 									close();
 								}}
 							>
-								<span>{optionLabel}</span>
-								{optionValue === "system" ? null : <small>{optionValue}</small>}
+								<bdi>{optionLabel}</bdi>
+								{optionValue === "system" ? null : (
+									<small dir="ltr">{optionValue}</small>
+								)}
 							</button>
 						))}
 					</div>

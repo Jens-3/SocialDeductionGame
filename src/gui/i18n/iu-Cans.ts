@@ -1,7 +1,18 @@
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 export const inuktitutSyllabicsGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "ᑐᓄ",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "ᖁᔭᓈᕐᓂᖅ",
 	"common.close": "ᖃᓂᑦᑐᖅ",
 	"common.later": "ᐅᐊᑦᑎᐊᕈᒃᑲᓐᓂᖅ",
@@ -31,6 +42,44 @@ export const inuktitutSyllabicsGuiMessages = {
 	"common.retry": "ᐆᒃᑐᒃᑲᓐᓂᕆᑦ",
 	"common.yes": "ᐄ",
 	"common.no": "ᐋᒃᑲ",
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "ᐃᒧᔨ ᕿᓂᕐᓂᖅ",
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} ᕿᓂᕐᓂᐅᑉ ᓴᖅᑭᑕᖓ",
+			two: "{count} ᕿᓂᕐᓂᐅᔪᑦ ᓴᖅᑭᑕᐅᔪᑦ",
+			other: "{count} ᕿᓂᕐᓂᐅᔪᑦ ᓴᖅᑭᑕᐅᔪᑦ",
+		},
+	},
+	"emoji.category_navigation": "Emoji-ᑯᑦ ᐊᕕᒃᑐᖅᓯᒪᓂᖏᑦ",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Show all emojis", // Not translated yet
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "ᐆᒃᑐᒃᑲᓐᓂᕐᓗᒍ ᐅᓯᔭᐅᓂᖓ",
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "ᐊᒥᐅᑉ ᖃᓄᐃᑦᑑᓂᖓ: ᕿᑎᐊᓃᑦᑐᖅ ᑖᖅᑐᐊᓗᒃ",
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "ᐆᒪᔪᐃᑦ ᐊᒻᒪ ᓄᓇ",
+	"emoji.category.food_drink": "ᓂᖀᑦ ᐃᒥᐊᓗᐃᓪᓗ",
+	"emoji.category.travel_places": "ᐊᐅᓪᓚᕐᓂᖅ ᐊᒻᒪ ᐃᓂᐅᔪᑦ",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "ᓇᓗᓇᐃᒃᑯᑕᐃᑦ",
+	"emoji.category.flags": "ᓴᐃᒻᒪᑎ",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "ᒫᓐᓇᕈᓘᓚᐅᖅᑐᖅ ᐊᑐᖅᑕᐅᓚᐅᖅᑐᖅ",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
+
 	"home.eyebrow": "ᐱᙳᐊᕐᓂᐅᔪᒥ ᐊᐅᓚᑦᑎᔨ",
 	"home.mainMenu": "ᓂᕆᔭᒃᓴᓪᓗᐊᑕᐃᑦ",
 	"home.continueGame": "ᑲᔪᓯᓗᓂ ᐱᙳᐊᕐᓂᖅ",
@@ -76,6 +125,8 @@ export const inuktitutSyllabicsGuiMessages = {
 	"loadGame.existingFile": "ᐱᑕᖃᖅᑐᖅ ᐸᐃᑉᐹᖅ",
 	"loadGame.importedFile": "ᑎᑭᑎᑕᐅᓯᒪᔪᖅ ᐸᐃᑉᐹᖅ",
 	"loadGame.overwriteExisting": "ᑎᑎᕋᒃᑲᓐᓂᕐᓗᒍ ᒫᓐᓇᐅᔪᖅ ᑎᑎᖅᑲᖁᑎ",
+	"loadGame.renameToAvailableName": "ᐊᑎᖓ ᐊᓯᔾᔨᕐᓗᒍ ᐊᑐᐃᓐᓇᐅᔪᒧᑦ ᐊᑎᕐᒧᑦ",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ᐱᙳᐊᖅᑎ",
@@ -102,8 +153,21 @@ export const inuktitutSyllabicsGuiMessages = {
 	"scenarios.create": "ᓴᓇᓗᑎᑦ",
 	"scenarios.newRuleSet": "ᓄᑖᖅ ᒪᓕᒐᖅ ᐋᖅᑭᒃᑕᐅᓯᒪᔪᖅ",
 	"scenarios.invalidRuleSet": "ᐊᑐᙱᑦᑐᖅ ᒪᓕᒐᖅ ᐋᖅᑭᒃᑕᐅᓯᒪᔪᖅ",
-	"scenarios.ruleSetMetadata":
-		"ᐋᖅᑭᒃᓯᒪᓂᖓ {version} · {teams} ᑕᐱᕇᑦ · {roles} ᐱᓕᕆᐊᒃᓴᑦ",
+	"scenarios.ruleSetVersion": "ᐋᖅᑭᒃᓯᒪᓂᖓ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ᑕᐱᕇᑦ",
+			two: "{count} ᑕᐱᕇᑦ",
+			other: "{count} ᑕᐱᕇᑦ",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ᐱᓕᕆᐊᒃᓴᑦ", // Machine translation not verified; existing wording retained.
+			two: "{count} ᐱᓕᕆᐊᒃᓴᑦ", // Machine translation not verified; existing wording retained.
+			other: "{count} ᐱᓕᕆᐊᒃᓴᑦ", // Machine translation not verified; existing wording retained.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ᐃᒃᓯᕙᐅᑕᖅ · {ruleSet}",
@@ -177,7 +241,7 @@ export const inuktitutSyllabicsGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "ᒪᑐᐃᕐᓗᒍ ᖃᕆᑕᐅᔭᒃᑯᑦ ᓚᐃᓴᓐᓯ",
 	"settings.copyrightHolder": "ᑎᑎᕋᖅᑕᐅᓯᒪᔪᓄᑦ ᐱᔪᓐᓇᐅᑎᖃᖅᑎ",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "ᐅᖃᐅᓯᐅᔪᑦ",
 	"settings.softwareLicense": "ᖃᕆᑕᐅᔭᕐᒧᑦ ᓚᐃᓴᓐᓯ",
 	"settings.openSourceLicenses": "ᒪᑐᐃᖓᔪᑦ ᓚᐃᓴᓐᓯᑦ",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -461,7 +525,7 @@ export const inuktitutSyllabicsGuiMessages = {
 	"game.night.noActiveRoles": "ᐅᓐᓄᒃᑯᑦ ᑕᕐᕆᔭᒐᒃᓴᖅᑕᖃᔾᔮᖏᑦᑐᖅ ᐅᓐᓄᒃ.",
 	"game.night.actionFor": "ᖃᓄᐃᓕᐅᕆᐊᕐᓂᖅ ᐅᕗᖓ {player}",
 	"game.night.action": "ᐱᓕᕆᐊᖅ",
-	"game.night.on": "ᖄᖓᓂ",
+	"game.night.on": "á–„á–“á“‚",
 	"game.night.targetPlayer": "ᑐᕌᒐᕆᔭᐅᔪᖅ ᐱᙳᐊᖅᑎ",
 	"game.night.noEffect": "ᖃᓄᐃᓕᐅᕐᓂᐅᔪᖅ ᐊᑦᑐᐃᓂᖃᓚᐅᓐᖏᓚᖅ.",
 	"game.night.execute": "ᐊᑐᓕᖅᑎᑕᐅᓂᖓ",
@@ -615,7 +679,14 @@ export const inuktitutSyllabicsGuiMessages = {
 	"scenarioEditor.editDetails": "ᐋᖅᑭᒋᐊᕐᓗᒋᑦ ᓇᓗᓇᐃᔭᖅᓯᒪᔪᑦ",
 	"scenarioEditor.closeDetails": "ᒪᑐᓗᒍ ᓇᓗᓇᐃᔭᖅᓯᒪᔪᖅ ᑕᑯᓐᓇᒐᖅ",
 	"scenarioEditor.displayName": "ᑕᑯᒃᓴᐅᔪᖅ ᐊᑎᖓ ({language})",
+	"scenarioEditor.order": "ᑎᓕᓯᔾᔪᑦ",
 	"scenarioEditor.teamOrder": "ᑕᐱᕇᑦ ᑎᑭᓴᐃᓂᖏᑦ",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ᐊᑯᓂᐅᑎᒋᓂᖓ ᐅᓐᓄᒃᑯᑦ (0 = ᐃᓱᖃᙱᑦᑐᖅ)",
 	"scenarioEditor.team": "ᐱᓕᕆᖃᑎᒌᑦ",
 	"scenarioEditor.firstNightOrder": "ᑎᑭᓴᐃᓂᖅ ᓯᕗᓪᓕᖅᐹᒥ ᐅᓐᓄᖓᓂ",

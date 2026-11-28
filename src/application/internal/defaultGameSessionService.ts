@@ -58,6 +58,10 @@ export class DefaultGameSessionService implements GameSessionService {
 		return this.#session.getLoadedGame();
 	}
 
+	clearLoadedGame(): void {
+		this.#session.clearLoadedGame();
+	}
+
 	setPreparedGame(game: GameState): LoadedGameDocument {
 		return this.#session.setPreparedGame(game);
 	}

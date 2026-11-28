@@ -48,6 +48,7 @@ import type {
 import type {
 	DocumentSyntaxRepair,
 	ObjectContentProblem,
+	ObjectExportCompletion,
 	ObjectExportOptions,
 	ObjectListResult,
 	ObjectReadProblemForKind,
@@ -57,6 +58,7 @@ import type {
 	PreparedObjectStoreRestore,
 	RepairedObjectStore,
 	RuleSetObjectMetadata,
+	RuleSetSaveOptions,
 } from "./objectPersistenceTypes";
 import type {
 	DataFileReadResult,
@@ -64,6 +66,7 @@ import type {
 } from "./ports/dataFileStorage";
 import {
 	hasDataFileCapability,
+	isRecoverableStorageWriteError,
 	unsupportedDataFileCapability,
 } from "./ports/dataFileStorage";
 import { translateSerializationFailure } from "./serializationFailureTranslation";
@@ -71,10 +74,22 @@ import {
 	requireStorageOperationSuccess,
 	translateStorageFailure,
 } from "./storageFailureTranslation";
+import { externalWriteOutcome } from "./storageWriteErrorTranslation";
 
 export class RuleSetObjectPersistence {
 	#cache?: RuleSetLibraryCache;
+	#loadingCache?: Promise<RuleSetLibraryCache>;
 	#usingTemporaryCache = false;
+	#writeTail = Promise.resolve();
+	#pendingWrite?: {
+		commandId: string;
+		reason: "targetExists" | "writeFailure" | "diskFull";
+		callerHandlesRecovery: boolean;
+		cache: RuleSetLibraryCache;
+		release: () => void;
+		done: Promise<void>;
+		continuing?: boolean;
+	};
 	readonly #pendingRestores = new Map<
 		string,
 		{
@@ -154,29 +169,53 @@ export class RuleSetObjectPersistence {
 	async saveObject(
 		ruleSet: RuleSet,
 		ansiFallbackLocale: string,
-		conflictPolicy: "reject" | "replace" = "replace",
+		{
+			conflictPolicy = "replace",
+			preserveNewerVersion = false,
+			callerHandlesRecovery = false,
+		}: RuleSetSaveOptions = {},
 	): Promise<RuleSet> {
 		if (!hasDataFileCapability(this.storage, "writeInternal"))
 			throw unsupportedDataFileCapability("writeInternal");
 		const validated = createRuleSetFromDraft(ruleSet, {
 			mode: "stored",
 		}).ruleSet;
-		const cache = await this.loadLibrary(ansiFallbackLocale);
-		this.#assertWritableCache();
-		if (conflictPolicy === "reject" && cache.ruleSetsById.has(validated.id))
-			throw new ObjectStorageError(undefined, "save", false, "targetExists");
-		cache.ruleSetsById.set(validated.id, cacheRuleSet(validated));
-		await this.writeLibrary(cache);
-		return validated;
+		return this.#updateLibrary(
+			ansiFallbackLocale,
+			(ruleSetsById) => {
+				const current = ruleSetsById.get(validated.id);
+				if (
+					preserveNewerVersion &&
+					current?.status === "valid" &&
+					current.summary.version > validated.version
+				)
+					throw new ObjectStorageError(
+						`currentVersion=${current.summary.version}; importedVersion=${validated.version}`,
+						"import",
+						false,
+						"decisionRequired",
+						undefined,
+						{ kind: "ruleSet", id: validated.id },
+					);
+				if (conflictPolicy === "reject" && current)
+					throw new ObjectStorageError(
+						undefined,
+						"save",
+						false,
+						"targetExists",
+					);
+				ruleSetsById.set(validated.id, cacheRuleSet(validated));
+				return validated;
+			},
+			callerHandlesRecovery,
+		);
 	}
 
 	async deleteObject(id: string, ansiFallbackLocale: string): Promise<void> {
-		const cache = await this.loadLibrary(ansiFallbackLocale);
-		this.#assertWritableCache();
-		if (!cache.ruleSetsById.has(id))
-			throw new ObjectStorageError(undefined, "delete", false);
-		cache.ruleSetsById.delete(id);
-		await this.writeLibrary(cache);
+		await this.#updateLibrary(ansiFallbackLocale, (ruleSetsById) => {
+			if (!ruleSetsById.delete(id))
+				throw new ObjectStorageError(undefined, "delete", false);
+		});
 	}
 
 	async replaceObject(
@@ -187,15 +226,14 @@ export class RuleSetObjectPersistence {
 		const validated = createRuleSetFromDraft(ruleSet, {
 			mode: "stored",
 		}).ruleSet;
-		const cache = await this.loadLibrary(ansiFallbackLocale);
-		this.#assertWritableCache();
-		if (!cache.ruleSetsById.has(oldId))
-			throw new ObjectStorageError(undefined, "save", false);
-		if (validated.id !== oldId && cache.ruleSetsById.has(validated.id))
-			throw new ObjectStorageError(undefined, "save", false, "targetExists");
-		cache.ruleSetsById.delete(oldId);
-		cache.ruleSetsById.set(validated.id, cacheRuleSet(validated));
-		await this.writeLibrary(cache);
+		await this.#updateLibrary(ansiFallbackLocale, (ruleSetsById) => {
+			if (!ruleSetsById.has(oldId))
+				throw new ObjectStorageError(undefined, "save", false);
+			if (validated.id !== oldId && ruleSetsById.has(validated.id))
+				throw new ObjectStorageError(undefined, "save", false, "targetExists");
+			ruleSetsById.delete(oldId);
+			ruleSetsById.set(validated.id, cacheRuleSet(validated));
+		});
 		return {
 			document: validated,
 			reference: {
@@ -211,34 +249,153 @@ export class RuleSetObjectPersistence {
 		return encodeRuleSetExportDocument(ruleSet);
 	}
 
-	clearCache(): void {
-		if (this.#usingTemporaryCache) return;
-		this.#cache = undefined;
+	#updateLibrary<Result>(
+		ansiFallbackLocale: string,
+		update: (ruleSetsById: RuleSetLibraryCache["ruleSetsById"]) => Result,
+		callerHandlesRecovery = false,
+	): Promise<Result> {
+		return this.#queueWrite(async () => {
+			this.#assertWritableCache();
+			const current = await this.loadLibrary(ansiFallbackLocale);
+			const cache = { ...current, ruleSetsById: new Map(current.ruleSetsById) };
+			const result = update(cache.ruleSetsById);
+			await this.#writeLibrary(
+				cache,
+				encodeLibraryCache(cache),
+				true,
+				callerHandlesRecovery,
+			);
+			return result;
+		});
 	}
 
-	async writeLibrary(cache = this.#cache): Promise<void> {
+	#queueWrite<Result>(operation: () => Promise<Result>): Promise<Result> {
+		const result = this.#writeTail.then(operation);
+		// Return the interruption to the caller while holding the queue open for
+		// the storage decision. The continuation goes directly to the adapter.
+		this.#writeTail = result.then(
+			() => undefined,
+			() => this.#pendingWrite?.done,
+		);
+		return result;
+	}
+
+	get pendingWrite():
+		| {
+				commandId: string;
+				reason: "targetExists" | "writeFailure" | "diskFull";
+				callerHandlesRecovery: boolean;
+		  }
+		| undefined {
+		const pending = this.#pendingWrite;
+		return (
+			pending && {
+				commandId: pending.commandId,
+				reason: pending.reason,
+				callerHandlesRecovery: pending.callerHandlesRecovery,
+			}
+		);
+	}
+
+	async continuePendingWrite(
+		commandId: string,
+		decision: "retry" | "cancel" | "finishLater",
+	): Promise<"completed" | "discarded"> {
+		const pending = this.#pendingWrite;
+		if (pending?.commandId !== commandId) return "discarded";
+		if (pending.continuing)
+			throw new ObjectStorageError(undefined, "resolve", true);
+		if (!hasDataFileCapability(this.storage, "continueInternalCommand"))
+			throw unsupportedDataFileCapability("continueInternalCommand");
+		pending.continuing = true;
+		try {
+			const status = await this.storage.continueInternalCommand(
+				commandId,
+				decision,
+			);
+			if (status === "completed" && decision === "retry")
+				this.#commitCache(pending.cache);
+			else if (status === "discarded" || decision === "finishLater")
+				this.#invalidateCache();
+			this.#pendingWrite = undefined;
+			pending.release();
+			return status;
+		} catch (error) {
+			if (isRecoverableStorageWriteError(error) && error.commandId) {
+				pending.commandId = error.commandId;
+				pending.reason = error.reason;
+			}
+			throw error;
+		} finally {
+			pending.continuing = false;
+		}
+	}
+
+	async resolveStoredRecovery(
+		resolve: () => Promise<"completed" | "discarded">,
+	): Promise<"completed" | "discarded"> {
+		return this.#queueWrite(async () => {
+			const status = await resolve();
+			if (status === "completed") this.#invalidateCache();
+			return status;
+		});
+	}
+
+	#invalidateCache(): void {
+		this.#loadingCache = undefined;
+		if (!this.#usingTemporaryCache) this.#cache = undefined;
+	}
+
+	#commitCache(cache: RuleSetLibraryCache): void {
+		this.#loadingCache = undefined;
+		this.#cache = cache;
+		this.#usingTemporaryCache = false;
+	}
+
+	async #writeLibrary(
+		cache: RuleSetLibraryCache,
+		bytes: Uint8Array,
+		backup: boolean,
+		callerHandlesRecovery = false,
+	): Promise<void> {
 		if (!hasDataFileCapability(this.storage, "writeInternal"))
 			throw unsupportedDataFileCapability("writeInternal");
-		if (!cache) throw new Error("Der RuleSet-Library-Cache fehlt.");
-		this.#assertWritableCache();
-		this.#cache = cache;
-		await requireStorageOperationSuccess(
-			this.storage.writeInternal(
-				internalFileReference("library", "library"),
-				encodeLibraryCache(cache),
-				{ backup: true },
-			),
-		);
+		try {
+			await requireStorageOperationSuccess(
+				this.storage.writeInternal(
+					internalFileReference("library", "library"),
+					bytes,
+					{ backup },
+				),
+			);
+		} catch (error) {
+			if (isRecoverableStorageWriteError(error) && error.commandId) {
+				let release!: () => void;
+				const done = new Promise<void>((resolve) => {
+					release = resolve;
+				});
+				this.#pendingWrite = {
+					commandId: error.commandId,
+					reason: error.reason,
+					callerHandlesRecovery,
+					cache,
+					done,
+					release,
+				};
+			}
+			throw error;
+		}
+		this.#commitCache(cache);
 	}
 
 	async exportLibrary(
 		ansiFallbackLocale: string,
 		options: ObjectExportOptions = {},
-	): Promise<void> {
+	): Promise<ObjectExportCompletion> {
 		if (!hasDataFileCapability(this.storage, "writeExternal"))
 			throw unsupportedDataFileCapability("writeExternal");
 		const cache = await this.loadLibrary(ansiFallbackLocale);
-		await requireStorageOperationSuccess(
+		return externalWriteOutcome(
 			this.storage.writeExternal(encodeLibraryCache(cache), {
 				suggestedFileName: "library_backup.json",
 				description: "Bibliothek",
@@ -247,33 +404,36 @@ export class RuleSetObjectPersistence {
 		);
 	}
 
-	async restoreLibrary(cache: RuleSetLibraryCache): Promise<void> {
-		if (!hasDataFileCapability(this.storage, "writeInternal"))
-			throw unsupportedDataFileCapability("writeInternal");
-		await requireStorageOperationSuccess(
-			this.storage.writeInternal(
-				internalFileReference("library", "library"),
-				encodeLibraryCache(cache),
-				{ backup: true },
-			),
-		);
-		this.#cache = cache;
-		this.#usingTemporaryCache = false;
-	}
-
 	async createEmptyLibrary(mode: "stored" | "temporary"): Promise<void> {
-		const document = decodeCurrentLibraryDocument(createEmptyLibraryDocument());
-		const bytes = encodeLibraryDocument(document);
-		if (mode === "stored") {
-			await this.writeRecoveredLibrary(bytes, "und");
-			return;
-		}
-		this.#cache = this.decodeLibraryBytes(bytes, "und");
-		this.#usingTemporaryCache = true;
+		await this.#queueWrite(async () => {
+			const document = decodeCurrentLibraryDocument(
+				createEmptyLibraryDocument(),
+			);
+			const bytes = encodeLibraryDocument(document);
+			const cache = this.decodeLibraryBytes(bytes, "und");
+			if (mode === "stored") await this.#writeLibrary(cache, bytes, false);
+			else {
+				this.#commitCache(cache);
+				this.#usingTemporaryCache = true;
+			}
+		});
 	}
 
 	async loadLibrary(ansiFallbackLocale: string): Promise<RuleSetLibraryCache> {
 		if (this.#cache) return this.#cache;
+		if (this.#loadingCache) return this.#loadingCache;
+		const loading = this.#readLibrary(ansiFallbackLocale);
+		this.#loadingCache = loading;
+		try {
+			const cache = await loading;
+			if (this.#loadingCache === loading) this.#cache = cache;
+			return cache;
+		} finally {
+			if (this.#loadingCache === loading) this.#loadingCache = undefined;
+		}
+	}
+
+	async #readLibrary(ansiFallbackLocale: string): Promise<RuleSetLibraryCache> {
 		const result = await this.storage.readInternal(
 			internalFileReference("library", "library"),
 		);
@@ -289,10 +449,7 @@ export class RuleSetObjectPersistence {
 				);
 			throw translateStorageFailure(result.error, "load");
 		}
-		const bytes = result.bytes;
-		const cache = this.decodeLibraryBytes(bytes, ansiFallbackLocale);
-		this.#cache = cache;
-		return cache;
+		return this.decodeLibraryBytes(result.bytes, ansiFallbackLocale);
 	}
 
 	decodeLibraryBytes(
@@ -473,7 +630,7 @@ export class RuleSetObjectPersistence {
 				throw new Error(
 					"Der beschädigte Store muss vor dem Import repariert werden.",
 				);
-			await this.restoreLibrary(
+			await this.#restoreLibrary(
 				pending.repairedObjects ?? pending.validObjects,
 			);
 			this.#pendingRestores.delete(commandId);
@@ -484,7 +641,7 @@ export class RuleSetObjectPersistence {
 				throw new Error(
 					"Eine teilweise ungültige Library kann nicht ungeprüft ersetzt werden.",
 				);
-			await this.restoreLibrary(
+			await this.#restoreLibrary(
 				resolution === "repair"
 					? (pending.repairedObjects ?? pending.validObjects)
 					: pending.validObjects,
@@ -494,8 +651,14 @@ export class RuleSetObjectPersistence {
 		}
 		if (resolution !== "replace")
 			throw new Error("Für eine gültige Library ist nur Ersetzen zulässig.");
-		await this.restoreLibrary(pending.validObjects);
+		await this.#restoreLibrary(pending.validObjects);
 		this.#pendingRestores.delete(commandId);
+	}
+
+	#restoreLibrary(cache: RuleSetLibraryCache): Promise<void> {
+		return this.#queueWrite(() =>
+			this.#writeLibrary(cache, encodeLibraryCache(cache), true),
+		);
 	}
 
 	async readRecoverySources(): Promise<RuleSetLibraryRecoverySources> {
@@ -539,6 +702,12 @@ export class RuleSetObjectPersistence {
 	async repairLibrary(
 		ansiFallbackLocale: string,
 	): Promise<RepairedObjectStore> {
+		return this.#queueWrite(() => this.#repairLibrary(ansiFallbackLocale));
+	}
+
+	async #repairLibrary(
+		ansiFallbackLocale: string,
+	): Promise<RepairedObjectStore> {
 		const sources = await this.readRecoverySources();
 		if (!sources.original)
 			throw new ObjectStorageError(undefined, "load", false, "missingLibrary");
@@ -561,7 +730,11 @@ export class RuleSetObjectPersistence {
 			const bytes = encodeLibraryDocument(
 				decodeCurrentLibraryDocument(repaired.document),
 			);
-			await this.writeRecoveredLibrary(bytes, ansiFallbackLocale);
+			await this.#writeLibrary(
+				this.decodeLibraryBytes(bytes, ansiFallbackLocale),
+				bytes,
+				false,
+			);
 			return {
 				report: repaired.report,
 				syntaxRepairs: syntaxRepair.operations.map(toDocumentSyntaxRepair),
@@ -575,26 +748,13 @@ export class RuleSetObjectPersistence {
 		}
 	}
 
-	async writeRecoveredLibrary(
-		bytes: Uint8Array,
-		ansiFallbackLocale: string,
-	): Promise<RuleSetLibraryCache> {
-		if (!hasDataFileCapability(this.storage, "writeInternal"))
-			throw unsupportedDataFileCapability("writeInternal");
-		const cache = this.decodeLibraryBytes(bytes, ansiFallbackLocale);
-		await requireStorageOperationSuccess(
-			this.storage.writeInternal(
-				internalFileReference("library", "library"),
-				bytes,
-				{ backup: false },
-			),
+	async restoreInternalBackup(ansiFallbackLocale: string): Promise<void> {
+		await this.#queueWrite(() =>
+			this.#restoreInternalBackup(ansiFallbackLocale),
 		);
-		this.#cache = cache;
-		this.#usingTemporaryCache = false;
-		return cache;
 	}
 
-	async restoreInternalBackup(ansiFallbackLocale: string): Promise<void> {
+	async #restoreInternalBackup(ansiFallbackLocale: string): Promise<void> {
 		const sources = await this.readRecoverySources();
 		if (!sources.backup) throw new ObjectStorageError(undefined, "load", false);
 		const validationProblem = this.validateLibraryBytes(
@@ -622,10 +782,14 @@ export class RuleSetObjectPersistence {
 				validationProblem.details,
 				validationProblem.reason,
 			);
-		await this.writeRecoveredLibrary(sources.backup, ansiFallbackLocale);
+		await this.#writeLibrary(
+			this.decodeLibraryBytes(sources.backup, ansiFallbackLocale),
+			sources.backup,
+			false,
+		);
 	}
 
-	async exportUnreadableLibrary(): Promise<void> {
+	async exportUnreadableLibrary(): Promise<ObjectExportCompletion> {
 		if (!hasDataFileCapability(this.storage, "writeExternal"))
 			throw unsupportedDataFileCapability("writeExternal");
 		const sources = await this.readRecoverySources();
@@ -636,7 +800,7 @@ export class RuleSetObjectPersistence {
 				false,
 				"missingLibrary",
 			);
-		await requireStorageOperationSuccess(
+		return externalWriteOutcome(
 			this.storage.writeExternal(sources.original, {
 				suggestedFileName: "library_unreadable.json",
 				description: "Bibliothek",

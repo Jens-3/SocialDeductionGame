@@ -1,0 +1,13 @@
+Neu:
+* Offline-Emoji-Auswahl mit deutscher und englischer Suche.
+* Optionale Musik und Effekte, getrennte Lautstärken, anfangs aus.
+* Ein Easter Egg
+
+Verbessert:
+* Übersetzungen, besonders Team- und Rollenzahlen.
+* Layout auf kleinen Displays und Speicherbedarf beim Laden.
+* Neue Spiel- und Spielernamen nutzen die bei Erstellung gewählte Sprache.
+
+Behoben:
+* Gesamtes Spiellog löschen nur nach Bestätigung.
+* Teamweise Rollenverteilung warnt bei Spielern für Teams ohne Rollen.

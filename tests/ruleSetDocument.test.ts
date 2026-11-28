@@ -26,7 +26,16 @@ describe("RuleSet-Dokumentstruktur", () => {
 	});
 
 	it("dekodiert ein strukturell korrektes Dokument zu einem typisierten Entwurf", () => {
-		expect(decodeRuleSetDocument(minimalDocument)).toEqual(minimalDocument);
+		expect(decodeRuleSetDocument(minimalDocument)).toEqual({
+			...minimalDocument,
+			roles: [
+				{
+					...minimalDocument.roles[0],
+					killTargetCount: 1,
+					resurrectTargetCount: 1,
+				},
+			],
+		});
 	});
 
 	it("lehnt falsche Feld- und Elementtypen in der Strukturprüfung ab", () => {

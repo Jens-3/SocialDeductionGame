@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { normalizeId } from "../src/domain/stringSanitizer";
 import { createTemplateFromGame } from "../src/domain/templateFactory";
 import { createObjectPersistence } from "../src/persistence/objectPersistence";
@@ -8,6 +8,7 @@ import type {
 	DataFileStorage,
 	DataFileWriteOptions,
 } from "../src/persistence/ports/dataFileStorage";
+import { storageFailure } from "../src/persistence/ports/storageFailure";
 import { fixedDomainServices } from "./fixedClock";
 import { createTestGame, createTestRuleSet } from "./fixtures";
 import { missingRead } from "./storageReadResult";
@@ -15,6 +16,46 @@ import { missingRead } from "./storageReadResult";
 const decoding = { ansiFallbackLocale: "de" } as const;
 
 describe("ObjectPersistence-Löschung", () => {
+	it.each(["conflict", "diskFull"])(
+		"löscht die alte Vorlage bei einem fehlgeschlagenen Ersatz (%s) nicht",
+		async (failure) => {
+			const deleteInternal = vi.fn(() => Promise.resolve());
+			const writeInternal = vi.fn(() =>
+				failure === "conflict"
+					? Promise.resolve({
+							status: "conflict" as const,
+							reason: "targetExists" as const,
+						})
+					: Promise.reject(storageFailure("write", "diskFull")),
+			);
+			const persistence = createObjectPersistence(
+				{
+					readInternal: (file) => Promise.resolve(missingRead(file)),
+					writeInternal,
+					deleteInternal,
+				},
+				fixedDomainServices,
+			);
+			const template = createTemplateFromGame({
+				game: createTestGame(),
+				services: fixedDomainServices,
+				name: "Neu",
+			}).template;
+			await expect(
+				persistence.write.replaceObject(
+					normalizeId("template_alt", "template"),
+					template,
+					decoding,
+					"restored_2",
+				),
+			).rejects.toMatchObject({
+				operation: "save",
+				reason: failure === "conflict" ? "targetExists" : "diskFull",
+			});
+			expect(writeInternal).toHaveBeenCalledOnce();
+			expect(deleteInternal).not.toHaveBeenCalled();
+		},
+	);
 	it.each([
 		{
 			kind: "game" as const,

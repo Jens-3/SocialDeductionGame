@@ -68,7 +68,9 @@ export function repairUnknownRoleAndPlayerIds(game: GameState): number {
 			unicodeEscaped: role.unicodeEscaped,
 			unicodeSymbol: role.unicodeSymbol,
 			kills_someone: role.kills_someone,
+			killTargetCount: role.killTargetCount,
 			resurrect_someone: role.resurrect_someone,
+			resurrectTargetCount: role.resurrectTargetCount,
 			apply_status_effect: role.apply_status_effect,
 		});
 		game.playersById = replaceRoleReferences(

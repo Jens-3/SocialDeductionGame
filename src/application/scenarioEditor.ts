@@ -47,6 +47,8 @@ export type RoleEditorValues = {
 	isUnique: boolean;
 	unicodeEscaped: string | null;
 	killsSomeone: boolean;
+	killTargetCount?: number;
+	resurrectTargetCount?: number;
 	resurrectSomeone: boolean;
 	applyStatusEffect: string[];
 };
@@ -57,6 +59,7 @@ type GeneralEditorValues = {
 	color?: string | null;
 	teamOrder?: number;
 	defaultDuration?: number;
+	targetCount?: number;
 };
 
 type ScenarioEditorUpdateValues<Section extends ScenarioEditorSection> =
@@ -77,9 +80,12 @@ export type ScenarioEditorItem = {
 	unicodeEscaped?: string;
 	unicodeSymbol?: string;
 	killsSomeone?: boolean;
+	killTargetCount?: number;
+	resurrectTargetCount?: number;
 	resurrectSomeone?: boolean;
 	applyStatusEffect?: string[];
 	defaultDuration?: number;
+	targetCount?: number;
 };
 
 export class ScenarioEditorSession {
@@ -169,7 +175,6 @@ export class ScenarioEditorSession {
 				displayName: getDisplayName(team, this.#language),
 				localizedName: team.names?.[this.#language]?.trim() ?? "",
 				color: team.color,
-				secondary: `Reihenfolge ${team.teamOrder}`,
 				teamOrder: team.teamOrder,
 			}));
 		if (section === "roles") {
@@ -201,6 +206,8 @@ export class ScenarioEditorSession {
 						unicodeEscaped: role.unicodeEscaped,
 						unicodeSymbol: role.unicodeSymbol,
 						killsSomeone: role.kills_someone === true,
+						killTargetCount: role.killTargetCount ?? 1,
+						resurrectTargetCount: role.resurrectTargetCount ?? 1,
 						resurrectSomeone: role.resurrect_someone === true,
 						applyStatusEffect: [...(role.apply_status_effect ?? [])],
 						secondary: team
@@ -237,6 +244,7 @@ export class ScenarioEditorSession {
 				displayName: getDisplayName(status, this.#language),
 				localizedName: status.names?.[this.#language]?.trim() ?? "",
 				defaultDuration: status.defaultDuration ?? 1,
+				targetCount: status.targetCount ?? 1,
 			}));
 	}
 
@@ -367,6 +375,8 @@ export class ScenarioEditorSession {
 					isUnique: updateValues.isUnique,
 					unicodeEscaped: updateValues.unicodeEscaped?.trim() || null,
 					kills_someone: updateValues.killsSomeone,
+					killTargetCount: updateValues.killTargetCount,
+					resurrectTargetCount: updateValues.resurrectTargetCount,
 					resurrect_someone: updateValues.resurrectSomeone,
 					apply_status_effect: updateValues.applyStatusEffect,
 				},
@@ -384,6 +394,7 @@ export class ScenarioEditorSession {
 				name,
 				names,
 				defaultDuration: updateValues.defaultDuration,
+				targetCount: updateValues.targetCount,
 			});
 		this.#game = result.game;
 		this.#dirty = true;

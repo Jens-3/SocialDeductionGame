@@ -1,9 +1,19 @@
-// Machine-translated Shona localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const shonaGuiMessages = {
+	"audio.title": "Odhiyo",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Mumhanzi weshure",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Vhoriyamu",
+	"audio.musicVolume": "Vhoriyamu yemimhanzi",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Tanga audio",
+	"audio.unavailable": "Audio haisipo pamudziyo uyu.",
 	"common.back": "Kumashure",
+	"common.tutorial": "Chidzidzo chekushandisa",
 	"common.cancel": "Kanzura",
 	"common.close": "Vhara",
 	"common.later": "Gare gare",
@@ -33,6 +43,43 @@ export const shonaGuiMessages = {
 	"common.retry": "Edza zvakare",
 	"common.yes": "Hongu",
 	"common.no": "Kwete",
+
+	"emoji.search": "Tsvaga maEmojis",
+	"emoji.search_label": "Emoji kutsvaga",
+	"emoji.pick": "Sarudza emoji",
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} yekutsvaga mhinduro",
+			other: "{count} mhinduro dzekutsvaga",
+		},
+	},
+	"emoji.category_navigation": "Zvikamu zveEmoji",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Ratidza ma emojis ese",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Chinhonga emoji chatadza kurodha.",
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: kwazvakarerekera",
+	"emoji.skinTone.light": "Skin tone: chiedza",
+	"emoji.skinTone.mediumLight": "Kutaridzika kweganda: chiedza chepakati",
+	"emoji.skinTone.medium": "Skin tone: zviripakati",
+	"emoji.skinTone.mediumDark": "Ganda reganda: rima riri pakati nepakati",
+	"emoji.skinTone.dark": "Ganda reganda: rakasviba",
+
+	"emoji.category.smileys_people": "vanhu & muviri",
+	"emoji.category.animals_nature": "mhuka & zvisikwa",
+	"emoji.category.food_drink": "chikafu nekunwa",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "zvinhu",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "mireza",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Ichangobva Kushandiswa",
+	"emoji.category.preview_mood": "Unonzwa sei?",
 
 	"home.eyebrow": "Mutevedzeri wemutambo",
 	"home.mainMenu": "Menyu huru",
@@ -80,6 +127,8 @@ export const shonaGuiMessages = {
 	"loadGame.existingFile": "faira iripo",
 	"loadGame.importedFile": "Yakapinzwa kunze faira",
 	"loadGame.overwriteExisting": "Nyora pamusoro faira iripo",
+	"loadGame.renameToAvailableName": "Rename kune zita risingashandiswe",
+	"loadGame.duplicateToAvailableName": "Gadzira kopi ine zita risingashandiswe",
 	"loadGame.players": {
 		plural: {
 			one: "{count} mutambi",
@@ -106,8 +155,19 @@ export const shonaGuiMessages = {
 	"scenarios.create": "Gadzira",
 	"scenarios.newRuleSet": "Mutemo mutsva wakaiswa",
 	"scenarios.invalidRuleSet": "mutemo usiriwo wakaiswa",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} zvikwata · {roles} mabasa",
+	"scenarios.ruleSetVersion": "Shanduro {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} chikwata",
+			other: "{count} zvikwata", // Fallback count wording remains under linguistic review.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} basa", // Fallback count wording remains under linguistic review.
+			other: "{count} mabasa", // Fallback count wording remains under linguistic review.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} chigaro · {ruleSet}",
@@ -154,7 +214,7 @@ export const shonaGuiMessages = {
 	"settings.seatCircleNorthFirst":
 		"Isa chigaro chekutanga kumusoro kwedenderedzwa rekugara chati.",
 	"settings.seatCircleNorthLast": "Orient last seat at the top.", // This value isn't accurate translated, yet.
-	"settings.seatCircleClockwise": "Clockwise", // This value isn't accurate translated, yet.
+	"settings.seatCircleClockwise": "clockwise",
 	"settings.seatCircleCounterClockwise": "Counterclockwise", // This value isn't accurate translated, yet.
 	"settings.keepScreenAwake": "Chengetedza skrini yakamuka",
 	"settings.hapticFeedback": "Haptic mhinduro",
@@ -368,7 +428,7 @@ export const shonaGuiMessages = {
 	"game.zoomLevel": "Zoom level: {percent} muzana",
 	"game.showSeatCircle": "Ratidza denderedzwa rekugara",
 	"game.showPlayerOverview": "Ratidza mucherechedzo wevatambi",
-	"game.seatAccessible": "Seat {seat}{marker}",
+	"game.seatAccessible": "Chigaro {seat}{marker}",
 	"game.sourceAndTargetSuffix": ", tsime uye chinangwa",
 	"game.sourceSuffix": ", tsime",
 	"game.targetSuffix": ", chinangwa",
@@ -635,7 +695,14 @@ export const shonaGuiMessages = {
 	"scenarioEditor.editDetails": "Rongedza ruzivo",
 	"scenarioEditor.closeDetails": "Vhara tsanangudzo yekuona",
 	"scenarioEditor.displayName": "Ratidza zita ({language})",
+	"scenarioEditor.order": "odha",
 	"scenarioEditor.teamOrder": "Chikwata kurongeka",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Default yenguva muhusiku (0 = isingaperi)",
 	"scenarioEditor.team": "Chikwata",
 	"scenarioEditor.firstNightOrder": "Odha pahusiku hwekutanga",

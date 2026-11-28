@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { RuleSetExportService } from "../src/application/ruleSetExportService";
 import { Role, Team } from "../src/domain/models";
 import type { RuleSet } from "../src/domain/ruleSet";
@@ -94,6 +94,41 @@ describe("RuleSetExportService", () => {
 		);
 		expect(writeCount).toBe(0);
 	});
+
+	it.each(
+		(
+			["killTargetCount", "resurrectTargetCount", "targetCount"] as const
+		).flatMap((field) => [-1, 1.5, 100].map((count) => ({ field, count }))),
+	)(
+		"verweigert $field = $count vor dem Schreiben einer Exportdatei",
+		async ({ field, count }) => {
+			const writeExternal = vi.fn(() => Promise.resolve());
+			const storage: DataFileStorage = {
+				readInternal: (file) => Promise.resolve(missingRead(file)),
+				writeExternal,
+			};
+			const ruleSet = createRuleSet();
+			if (field === "targetCount")
+				ruleSet.statuses = [
+					{ id: "d_sleeping", name: "Schlafend", targetCount: count },
+				];
+			else ruleSet.roles[0][field] = count;
+			const error = await new RuleSetExportService(
+				createTestObjectPersistence(storage, fixedDomainServices).transfer,
+			)
+				.exportRuleSet(ruleSet)
+				.catch((caught: unknown) => caught);
+			expect(error).toMatchObject({
+				source: "domain",
+				reason: "invalidObject",
+			});
+			expect(error).toHaveProperty(
+				"diagnostic",
+				expect.stringContaining("zwischen 0 und 99"),
+			);
+			expect(writeExternal).not.toHaveBeenCalled();
+		},
+	);
 
 	it("liefert Exportkonflikte ohne Command-ID als neu zu startende Entscheidung", async () => {
 		const attempts: unknown[] = [];

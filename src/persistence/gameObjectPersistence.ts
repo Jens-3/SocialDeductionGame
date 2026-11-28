@@ -38,6 +38,7 @@ import type {
 	LatestStoredGameObject,
 	LoadedStoredGameObject,
 	ObjectContentProblem,
+	ObjectExportCompletion,
 	ObjectListResult,
 	ObjectReadProblemForKind,
 	PersistedGameObjectKind,
@@ -62,6 +63,7 @@ import {
 	requireStorageOperationSuccess,
 	translateStorageFailure,
 } from "./storageFailureTranslation";
+import { externalWriteOutcome } from "./storageWriteErrorTranslation";
 
 type PreparedGameSave = Omit<SavedStoredGameObject, "storedAt"> & {
 	writeOptions: DataFileWriteOptions;
@@ -69,6 +71,7 @@ type PreparedGameSave = Omit<SavedStoredGameObject, "storedAt"> & {
 
 export class GameObjectPersistence {
 	readonly #loadedTexts = new Map<string, string>();
+	readonly #textCacheGenerations = { game: 0, template: 0 };
 
 	constructor(
 		private readonly storage: DataFileStorage,
@@ -81,6 +84,7 @@ export class GameObjectPersistence {
 		ansiFallbackLocale: string,
 		cachedText?: string,
 	): Promise<LoadedStoredGameObject> {
+		const generation = this.#textCacheGenerations[kind];
 		const id = documentIdFromStorageKey(storageKey);
 		const parsedFileName = parseInternalDocumentFileName(
 			kind,
@@ -102,7 +106,8 @@ export class GameObjectPersistence {
 			const bytes = requireStoredGameBytes(result);
 			text = decodeGameBytes(bytes, ansiFallbackLocale);
 		}
-		this.#loadedTexts.set(cacheKey, text);
+		if (generation === this.#textCacheGenerations[kind])
+			this.#loadedTexts.set(cacheKey, text);
 		const document = this.decodeObjectText(text, id, kind);
 		return {
 			document,
@@ -148,6 +153,7 @@ export class GameObjectPersistence {
 		kind: K,
 		ansiFallbackLocale: string,
 	): Promise<ObjectListResult<K>> {
+		const generation = this.#textCacheGenerations[kind];
 		if (!hasDataFileCapability(this.storage, "readAllInternal"))
 			throw unsupportedDataFileCapability("readAllInternal");
 		let storedDocuments: StoredByteDocument[];
@@ -162,7 +168,8 @@ export class GameObjectPersistence {
 		} catch (error) {
 			throw toGameStorageError(error, "load");
 		}
-		this.#clearCachedKind(kind);
+		if (generation === this.#textCacheGenerations[kind])
+			this.#clearCachedKind(kind);
 		const modifiedAtByFileName = new Map(
 			storedFileMetadata.map(({ fileName, modifiedAt }) => [
 				fileName,
@@ -306,7 +313,8 @@ export class GameObjectPersistence {
 					});
 					continue;
 				}
-				this.#loadedTexts.set(`${kind}:${storageKey}`, text);
+				if (generation === this.#textCacheGenerations[kind])
+					this.#loadedTexts.set(`${kind}:${storageKey}`, text);
 				metadata.push(
 					createGameObjectMetadata(
 						game,
@@ -404,7 +412,13 @@ export class GameObjectPersistence {
 	}
 
 	clearCache(): void {
-		this.#loadedTexts.clear();
+		this.clearTextCache("game");
+		this.clearTextCache("template");
+	}
+
+	clearTextCache(kind: PersistedGameObjectKind): void {
+		this.#textCacheGenerations[kind]++;
+		this.#clearCachedKind(kind);
 	}
 
 	#clearCachedKind(kind: PersistedGameObjectKind): void {
@@ -503,6 +517,7 @@ export class GameObjectPersistence {
 						? false
 						: changesFile,
 			backup: kind === "template" && options.previousStorageKey !== null,
+			...(options.resolveTargetConflict ? { resolveTargetConflict: true } : {}),
 			...(previousStorageKey && changesFile
 				? { previousFile: fileReferenceFromStorageKey(previousStorageKey) }
 				: {}),
@@ -611,7 +626,9 @@ export class GameObjectPersistence {
 		this.clearCache();
 	}
 
-	async exportObjectReadProblem(problem: GameObjectReadProblem): Promise<void> {
+	async exportObjectReadProblem(
+		problem: GameObjectReadProblem,
+	): Promise<ObjectExportCompletion> {
 		if (!hasDataFileCapability(this.storage, "writeExternal"))
 			throw unsupportedDataFileCapability("writeExternal");
 		let bytes = problem.sourceBytes;
@@ -628,7 +645,7 @@ export class GameObjectPersistence {
 			bytes = requireStoredGameBytes(result, "export");
 		}
 		try {
-			await requireStorageOperationSuccess(
+			return await externalWriteOutcome(
 				this.storage.writeExternal(bytes, {
 					suggestedFileName:
 						problem.reason === "invalidFileName"

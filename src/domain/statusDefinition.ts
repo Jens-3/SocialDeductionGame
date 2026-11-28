@@ -5,4 +5,5 @@ export type StatusDefinition = {
 	unicodeEscaped?: string;
 	unicodeSymbol?: string;
 	defaultDuration?: number;
+	targetCount?: number;
 };

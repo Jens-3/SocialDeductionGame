@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const malteseGuiMessages = {
+	"audio.title": "Awdjo",
+	"audio.description":
+		"Mużika ġentili matul il-ġurnata u l-lejl, b'ħsejjes qosra meta jinbidlu l-fażijiet.",
+	"audio.music": "Mużika fl-isfond",
+	"audio.effects": "Effetti tal-ħoss",
+	"audio.volume": "Volum",
+	"audio.musicVolume": "Volum tal-mużika",
+	"audio.effectsVolume": "Volum tal-effetti",
+	"audio.start": "Ibda l-awdjo",
+	"audio.unavailable": "L-awdjo mhux disponibbli fuq dan l-apparat.",
 	"common.back": "Lura",
+	"common.tutorial": "Tutorja",
 	"common.cancel": "Ikkanċella",
 	"common.close": "Agħlaq",
 	"common.later": "Aktar tard",
@@ -32,6 +43,46 @@ export const malteseGuiMessages = {
 	"common.retry": "Erġa’ pprova",
 	"common.yes": "Iva",
 	"common.no": "Le",
+
+	"emoji.search": "Fittex emojis",
+	"emoji.search_label": "Tiftix Emoji",
+	"emoji.pick": "Agħżel emoji",
+	"emoji.no_results": "L-ebda emojis li jaqblu ma nstab.",
+	"emoji.clear_search": "Iċċara l-qasam tat-tfittxija",
+	"emoji.results": {
+		plural: {
+			one: "{count} riżultat tat-tfittxija",
+			two: "{count} riżultati tat-tfittxija",
+			few: "{count} riżultati tat-tfittxija",
+			many: "{count}-il riżultat tat-tfittxija",
+			other: "{count} riżultat tat-tfittxija",
+		},
+	},
+	"emoji.category_navigation": "Kategoriji Emoji",
+	"emoji.reactions": "Reazzjonijiet Emoji",
+	"emoji.expand_reactions": "Uri l-emojis kollha",
+	"emoji.loading": "Qed jitgħabba l-għażla tal-emoji…",
+	"emoji.loading_error": "Il-picker tal-emoji ma setax jitgħabba.",
+	"emoji.retry_loading": "Erġa' pprova tgħabbi",
+	"emoji.skinTone.neutral": "Ton tal-ġilda: newtrali",
+	"emoji.skinTone.light": "Ton tal-ġilda: ħafif",
+	"emoji.skinTone.mediumLight": "Ton tal-ġilda: dawl medju",
+	"emoji.skinTone.medium": "Ton tal-ġilda: medju",
+	"emoji.skinTone.mediumDark": "Ton tal-ġilda: skur medju",
+	"emoji.skinTone.dark": "Ton tal-ġilda: skur",
+
+	"emoji.category.smileys_people": "nies u korp",
+	"emoji.category.animals_nature": "annimali u natura",
+	"emoji.category.food_drink": "ikel u xorb",
+	"emoji.category.travel_places": "ivvjaġġar u postijiet",
+	"emoji.category.activities": "attivitajiet",
+	"emoji.category.objects": "oġġetti",
+	"emoji.category.symbols": "simboli",
+	"emoji.category.flags": "bnadar",
+	"emoji.category.suggested": "Użati ta 'Spiss",
+	"emoji.category.custom": "Emojis personalizzati",
+	"emoji.category.suggested_recent": "Użat Riċentement",
+	"emoji.category.preview_mood": "X'inhi l-burdata tiegħek?",
 
 	"home.eyebrow": "Moderatur tal-logħba",
 	"home.mainMenu": "Menu prinċipali",
@@ -82,6 +133,8 @@ export const malteseGuiMessages = {
 	"loadGame.existingFile": "Fajl eżistenti",
 	"loadGame.importedFile": "Fajl importat",
 	"loadGame.overwriteExisting": "Ikteb fuq il-fajl eżistenti",
+	"loadGame.renameToAvailableName": "Semmi mill-ġdid għal isem disponibbli",
+	"loadGame.duplicateToAvailableName": "Agħmel kopja b'isem mhux użat",
 	"loadGame.players": {
 		plural: {
 			one: "{count} plejer",
@@ -111,8 +164,25 @@ export const malteseGuiMessages = {
 	"scenarios.create": "Oħloq",
 	"scenarios.newRuleSet": "Sett ta’ regoli ġdid",
 	"scenarios.invalidRuleSet": "Sett ta’ regoli mhux validu",
-	"scenarios.ruleSetMetadata":
-		"Verżjoni {version} · {teams} timijiet · {roles} rwoli",
+	"scenarios.ruleSetVersion": "Verżjoni {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} tim",
+			two: "{count} timijiet",
+			few: "{count} timijiet",
+			many: "{count} timijiet",
+			other: "{count} timijiet",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rwol",
+			two: "{count} rwoli",
+			few: "{count} rwoli",
+			many: "{count} rwoli",
+			other: "{count} rwoli",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} siġġu · {ruleSet}",
@@ -236,7 +306,7 @@ export const malteseGuiMessages = {
 	"error.details.type": "Tip ta’ żball",
 	"error.details.message": "Messaġġ ta’ żball",
 	"error.details.cause": "Kawża",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "Munzell traċċa",
 	"error.unexpected":
 		"Żball mhux mistenni fl-applikazzjoni. Jekk jogħġbok irrapporta dan l-iżball.",
 	"error.dataNotFound": "Id-data ssejvjata ma setgħetx tinstab.",
@@ -678,7 +748,14 @@ export const malteseGuiMessages = {
 	"scenarioEditor.editDetails": "Editja d-dettalji",
 	"scenarioEditor.closeDetails": "Agħlaq il-veduta tad-dettalji",
 	"scenarioEditor.displayName": "Isem għall-wiri ({language})",
+	"scenarioEditor.order": "ordni",
 	"scenarioEditor.teamOrder": "Ordni tat-timijiet",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Tul awtomatiku f’iljieli (0 = bla limitu)",
 	"scenarioEditor.team": "Tim",
 	"scenarioEditor.firstNightOrder": "Ordni fl-ewwel lejl",

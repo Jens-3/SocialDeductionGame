@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const latvianGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Maiga mūzika dienā un naktī ar īsām skaņām, kad mainās fāzes.",
+	"audio.music": "Fona mūzika",
+	"audio.effects": "Skaņas efekti",
+	"audio.volume": "Sējums",
+	"audio.musicVolume": "Mūzikas skaļums",
+	"audio.effectsVolume": "Skaņas efektu skaļums",
+	"audio.start": "Sākt audio",
+	"audio.unavailable": "Audio šajā ierīcē nav pieejams.",
 	"common.back": "Atpakaļ",
+	"common.tutorial": "Lietošanas apmācība",
 	"common.cancel": "Atcelt",
 	"common.close": "Aizvērt",
 	"common.later": "Vēlāk",
@@ -32,6 +43,44 @@ export const latvianGuiMessages = {
 	"common.retry": "Mēģināt vēlreiz",
 	"common.yes": "Jā",
 	"common.no": "Nē",
+
+	"emoji.search": "Meklēt emocijzīmes",
+	"emoji.search_label": "Emoji meklēšana",
+	"emoji.pick": "Atlasiet emocijzīmi",
+	"emoji.no_results": "Netika atrasta neviena atbilstoša emocijzīme.",
+	"emoji.clear_search": "Notīrīt meklēšanas lauku",
+	"emoji.results": {
+		plural: {
+			zero: "{count} meklēšanas rezultātu",
+			one: "{count} meklēšanas rezultāts",
+			other: "{count} meklēšanas rezultāti",
+		},
+	},
+	"emoji.category_navigation": "Emoji kategorijas",
+	"emoji.reactions": "Emocijzīmju reakcijas",
+	"emoji.expand_reactions": "Rādīt visas emocijzīmes",
+	"emoji.loading": "Notiek emocijzīmju atlasītāja ielāde…",
+	"emoji.loading_error": "Emocijzīmju atlasītāju nevarēja ielādēt.",
+	"emoji.retry_loading": "Mēģināt vēlreiz ielādēt",
+	"emoji.skinTone.neutral": "Ādas tonis: neitrāls",
+	"emoji.skinTone.light": "Ādas tonis: gaišs",
+	"emoji.skinTone.mediumLight": "Ādas tonis: vidēji gaišs",
+	"emoji.skinTone.medium": "Ādas tonis: vidējs",
+	"emoji.skinTone.mediumDark": "Ādas tonis: vidēji tumšs",
+	"emoji.skinTone.dark": "Ādas tonis: tumšs",
+
+	"emoji.category.smileys_people": "cilvēki un ķermenis",
+	"emoji.category.animals_nature": "dzīvnieki un daba",
+	"emoji.category.food_drink": "ēdiens un dzēriens",
+	"emoji.category.travel_places": "ceļojumi un vietas",
+	"emoji.category.activities": "aktivitātes",
+	"emoji.category.objects": "objektus",
+	"emoji.category.symbols": "simboliem",
+	"emoji.category.flags": "karogi",
+	"emoji.category.suggested": "Bieži lietots",
+	"emoji.category.custom": "Pielāgotas emocijzīmes",
+	"emoji.category.suggested_recent": "Nesen Lietots",
+	"emoji.category.preview_mood": "Kāds tev noskaņojums?",
 
 	"home.eyebrow": "Spēles vadītājs",
 	"home.mainMenu": "Galvenā izvēlne",
@@ -80,6 +129,8 @@ export const latvianGuiMessages = {
 	"loadGame.existingFile": "Esošais fails",
 	"loadGame.importedFile": "Importētais fails",
 	"loadGame.overwriteExisting": "Pārrakstīt esošo failu",
+	"loadGame.renameToAvailableName": "Pārdēvēt uz neizmantotu nosaukumu",
+	"loadGame.duplicateToAvailableName": "Dublikāts ar pieejamu nosaukumu",
 	"loadGame.players": {
 		plural: {
 			zero: "{count} spēlētāju",
@@ -107,8 +158,21 @@ export const latvianGuiMessages = {
 	"scenarios.create": "Izveidot",
 	"scenarios.newRuleSet": "Jauna noteikumu kopa",
 	"scenarios.invalidRuleSet": "Nederīga noteikumu kopa",
-	"scenarios.ruleSetMetadata":
-		"Versija {version} · {teams} komandas · {roles} lomas",
+	"scenarios.ruleSetVersion": "Versija {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			zero: "{count} komandu", // Integer counts reviewed; decimal wording remains unverified.
+			one: "{count} komanda", // Integer counts reviewed; decimal wording remains unverified.
+			other: "{count} komandas", // Integer counts reviewed; decimal wording remains unverified.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			zero: "{count} lomu", // Integer counts reviewed; decimal wording remains unverified.
+			one: "{count} loma", // Integer counts reviewed; decimal wording remains unverified.
+			other: "{count} lomas", // Integer counts reviewed; decimal wording remains unverified.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			zero: "{count} vietu · {ruleSet}",
@@ -639,7 +703,14 @@ export const latvianGuiMessages = {
 	"scenarioEditor.editDetails": "Rediģēt detalizētu informāciju",
 	"scenarioEditor.closeDetails": "Aizvērt detalizēto skatu",
 	"scenarioEditor.displayName": "Parādāmais nosaukums ({language})",
+	"scenarioEditor.order": "Pasūtiet",
 	"scenarioEditor.teamOrder": "Komandu secība",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Noklusējuma ilgums naktīs (0 = bezgalīgs)",
 	"scenarioEditor.team": "Komanda",
 	"scenarioEditor.firstNightOrder": "Secība pirmajā naktī",

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tamahaqGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "ⴻⵇⵇⴻⵍ",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "ⵙⴻⴼⵙⴻⵅ",
 	"common.close": "ⴻⵇⵇⴻⵏ",
 	"common.later": "ⴰⵔ ⵜⵉⴽⴽⵉ",
@@ -32,6 +43,43 @@ export const tamahaqGuiMessages = {
 	"common.retry": "ⴰⵍⴻⵙ ⴰⵔⵎⵓⴷ",
 	"common.yes": "ⵉⵀ",
 	"common.no": "ⵓⵀⵓ",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} search result", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Show all emojis", // Not translated yet
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "food & drink", // Not translated yet
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "ⴰⵎⵙⴻⴷⴷⴰⵢ ⵏ ⵓⵔⴰⵔ",
 	"home.mainMenu": "ⵓⵎⵓⵖ ⴰⴳⴻⵊⴷⴰⵏ",
@@ -79,6 +127,8 @@ export const tamahaqGuiMessages = {
 	"loadGame.existingFile": "ⴻⵅⵉⵙⵜⵉⵏⴳ ⴰⴼⴰⵢⵍⵓ",
 	"loadGame.importedFile": "ⵢⴻⵜⵜⵓⵙⵙⴻⴽⵛⴻⵎ ⴰⴼⴰⵢⵍⵓ",
 	"loadGame.overwriteExisting": "ⴰⵔⵓ ⴻⵅⵉⵙⵜⵉⵏⴳ ⴰⴼⴰⵢⵍⵓ",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ⴰⵎⵓⵔⴰⵔ",
@@ -105,8 +155,19 @@ export const tamahaqGuiMessages = {
 	"scenarios.create": "ⵙⵏⵓⵍⴼⵓ",
 	"scenarios.newRuleSet": "ⵜⴰⴳⵔⵓⵎⵎⴰ ⵜⴰⵎⴰⵢⵏⵓⵜ ⵏ ⵉⵍⵓⴳⴰⵏ",
 	"scenarios.invalidRuleSet": "ⴰⵔⴰⵎⴻⵖⵜⵓ ⵜⴰⴳⵔⵓⵎⵎⴰ ⵏ ⵉⵍⵓⴳⴰⵏ",
-	"scenarios.ruleSetMetadata":
-		"ⵍⵇⴻⵎ {version} · {teams} ⵜⵉⵔⵓⴱⴰⵄ · {roles} ⵜⵉⵡⵓⵔⵉⵡⵉⵏ",
+	"scenarios.ruleSetVersion": "ⵍⵇⴻⵎ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ⵜⵉⵔⵓⴱⴰⵄ", // Machine translation not verified; existing wording retained.
+			other: "{count} ⵜⵉⵔⵓⴱⴰⵄ", // Machine translation not verified; existing wording retained.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ⵜⵉⵡⵓⵔⵉⵡⵉⵏ", // Machine translation not verified; existing wording retained.
+			other: "{count} ⵜⵉⵡⵓⵔⵉⵡⵉⵏ", // Machine translation not verified; existing wording retained.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ⴰⵎⴽⴰⵏ · {ruleSet}",
@@ -406,7 +467,7 @@ export const tamahaqGuiMessages = {
 	"game.role.night": "ⵜⴰⵡⵓⵔⵉ ⵏ ⵢⵉⴹ",
 	"game.role.claimed": "ⵢⴻⵜⵜⵡⴰⵏⵏⴰ ⵜⴰⵡⵓⵔⵉ",
 	"game.statuses": "ⴰⴷⴷⴰⴷⴻⵏ",
-	"game.status": "ⴰⴷⴷⴰⴷ",
+	"game.status": "â´°â´·â´·â´°â´·",
 	"game.statusDuration": "ⵉⴹ {from}–{until}",
 	"game.openEnded": "ⵍⴷⵉ",
 	"game.newStatus": "ⴰⴷⴷⴰⴷ ⴰⵎⴰⵢⵏⵓ",
@@ -502,7 +563,7 @@ export const tamahaqGuiMessages = {
 	"game.warning.statusNotAllowed":
 		"ⵜⴰⵡⵓⵔⵉ “{roleName}” ⵎⴰⵢ ⵓⵔ ⵙⵏⴻⵙ ⴰⴷⴷⴰⴷ “{statusId}”.",
 	"game.statusEditor.title": "ⵥⵔⴻⴳ ⴰⴷⴷⴰⴷ",
-	"game.statusEditor.status": "ⴰⴷⴷⴰⴷ",
+	"game.statusEditor.status": "â´°â´·â´·â´°â´·",
 	"game.statusEditor.fromNight": "ⵙⴻⴳ ⵉⴹ",
 	"game.statusEditor.untilNight": "ⵓⵏⵜⵉⵍ ⵉⴹ",
 	"game.statusEditor.note": "ⵜⴰⵣⵎⵉⵍⵜ",
@@ -633,7 +694,14 @@ export const tamahaqGuiMessages = {
 	"scenarioEditor.editDetails": "ⵥⵔⴻⴳ ⵜⴰⵍⵇⴰⵢⵜ",
 	"scenarioEditor.closeDetails": "ⴻⵇⵇⴻⵏ ⴷⴻⵜⴰⵉⵍ ⵠⵉⴻⵡ",
 	"scenarioEditor.displayName": "ⵉⵙⴻⵎ ⵏ ⵓⵙⴽⴰⵏ ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "ⴰⵎⵉⵣⵣⵡⴻⵔ ⵏ ⵜⵉⵔⵓⴱⴰⵄ",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ⴰⵎⴻⵣⵡⴻⵔ ⴰⵏⵣⴰⵢ ⴷⴻⴳ ⵏⵉⴳⵀⵜⵙ (0 = ⵉⵏⴼⵉⵏⵉⵜⴻ)",
 	"scenarioEditor.team": "ⵜⴰⵔⴱⴰⵄⵜ",
 	"scenarioEditor.firstNightOrder": "ⴰⵎⵉⵣⵣⵡⴻⵔ ⵖⴻⴼ ⵉⴹ ⴰⵎⴻⵣⵡⴰⵔⵓ",

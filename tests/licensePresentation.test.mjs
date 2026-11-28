@@ -4,7 +4,7 @@ import {
 	contactLines,
 	npmContacts,
 	renderHtmlDocument,
-} from "../scripts/license_presentation.mjs";
+} from "../scripts/helpers/license_presentation.mjs";
 
 describe("License presentation", () => {
 	it("keeps authors separate from publishers and preserves contact provenance", () => {
@@ -41,12 +41,16 @@ describe("License presentation", () => {
 				[
 					{
 						key: "package<one>@1",
-						license: "MIT",
+						license: "ISC",
 						legalFiles: [
 							{ name: "LICENSE", text: hostileText },
 							{ name: "NOTICE", text: "npm notice" },
 						],
-						licenseConflict: { explanation: "conflict explanation" },
+						licenseConflict: {
+							metadataLicense: "ISC",
+							includedLicense: "MIT",
+							explanation: "conflict explanation",
+						},
 						licenseFileFallback: {
 							sourceKey: "fallback",
 							explanation: "fallback explanation",
@@ -76,14 +80,29 @@ describe("License presentation", () => {
 			),
 		).toBe(true);
 		expect(
+			sections.map((section) => section.querySelector("summary").textContent),
+		).toEqual([
+			"package<one>@1 License conflict (declared ISC, included MIT)",
+			"group:artifact:1 Apache-2.0",
+		]);
+		expect(
 			[...document.querySelectorAll("pre")].map(
 				(element) => element.textContent,
 			),
 		).toEqual([hostileText, "npm notice", "Android license", "Android notice"]);
 		expect(document.querySelector("script, notice")).toBeNull();
 		expect(
-			document.querySelector("style, link[rel='stylesheet'], [style]"),
+			document.querySelector("body style, link[rel='stylesheet'], [style]"),
 		).toBeNull();
+		const [mainRule, preRule, summaryRule] = [
+			...document.querySelector("head style").sheet.cssRules,
+		];
+		expect(mainRule.selectorText).toBe("main");
+		expect(mainRule.style.getPropertyValue("overflow-wrap")).toBe("anywhere");
+		expect(preRule.selectorText).toBe("pre");
+		expect(preRule.style.getPropertyValue("white-space")).toBe("pre-wrap");
+		expect(summaryRule.selectorText).toBe("summary");
+		expect(summaryRule.style.getPropertyValue("min-block-size")).toBe("24px");
 		expect(document.body.textContent).not.toContain("Not specified");
 		expect(sections[0].textContent).toContain("conflict explanation");
 		expect(sections[0].textContent).toContain("fallback explanation");

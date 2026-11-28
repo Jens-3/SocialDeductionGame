@@ -4,8 +4,10 @@ import { hydrateGameState } from "../../domain/gameValidation";
 import type { RuleSet } from "../../domain/ruleSet";
 import { renameRuleSet, renameTemplate } from "../../domain/scenarioRenaming";
 import { normalizeId } from "../../domain/stringSanitizer";
+import type { ObjectRecoveryPort } from "../../persistence/ports/objectRecoveryPort";
 import type { ObjectTransferPort } from "../../persistence/ports/objectTransferPort";
 import type { ObjectWritePort } from "../../persistence/ports/objectWritePort";
+import type { SaveContinuationResult } from "../applicationDecision";
 import { expectedApplicationError } from "../applicationError";
 import type { ApplicationExportResult, ExportDecision } from "../exportTypes";
 import type {
@@ -27,10 +29,14 @@ export class DefaultScenarioManagementService
 		private readonly write: ObjectWritePort,
 		private readonly transfer: ObjectTransferPort,
 		private readonly objectWriter: ApplicationObjectWriter,
+		private readonly recovery: ObjectRecoveryPort,
 	) {}
 
-	async saveRuleSet(ruleSet: RuleSet): Promise<void> {
-		await this.objectWriter.saveObject(ruleSet);
+	async saveRuleSet(
+		ruleSet: RuleSet,
+		options?: { callerHandlesRecovery?: boolean },
+	): Promise<void> {
+		await this.objectWriter.saveObject(ruleSet, options);
 	}
 
 	async saveTemplate(document: GameState): Promise<void> {
@@ -38,6 +44,16 @@ export class DefaultScenarioManagementService
 		if (!template.isTemplate)
 			throw expectedApplicationError("save", "template", "invalidDocument");
 		await this.objectWriter.saveObject(template);
+	}
+
+	async continueScenarioSave(
+		commandId: string,
+		decision: "retry" | "cancel",
+	): Promise<SaveContinuationResult> {
+		const result = await this.recovery.continueObjectSave(commandId, decision);
+		if (result.status === "discarded")
+			throw expectedApplicationError("resolve", "unknown", "decisionExpired");
+		return result.status === "cancelled" ? result : { status: "saved" };
 	}
 
 	async exportTemplate(

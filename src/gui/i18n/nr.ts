@@ -1,9 +1,19 @@
-// Machine-translated Southern Ndebele localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const southernNdebeleGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Umvumo omnene emini nobusuku, ngemisindo emifitjhani lokha nakutjhuguluka iingaba.",
+	"audio.music": "Umculo wangemuva",
+	"audio.effects": "Imiphumela yemisindo",
+	"audio.volume": "Ivolumu",
+	"audio.musicVolume": "Ivolumu yomvumo",
+	"audio.effectsVolume": "Ivolumu yemiphumela yemisindo",
+	"audio.start": "Thoma umsindo",
+	"audio.unavailable": "Umsindo awutholakali kule divayisi.",
 	"common.back": "Emuva",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Khansela",
 	"common.close": "Vala",
 	"common.later": "Ngokukhamba kwesikhathi",
@@ -33,6 +43,43 @@ export const southernNdebeleGuiMessages = {
 	"common.retry": "Linga godu",
 	"common.yes": "Iye",
 	"common.no": "Awa",
+
+	"emoji.search": "Sesha ama-emoji",
+	"emoji.search_label": "I-emoji search",
+	"emoji.pick": "Khetha i-emoji",
+	"emoji.no_results": "Akukatholakali ama-emoji ahambelanako.",
+	"emoji.clear_search": "Sula indawo yokusesha",
+	"emoji.results": {
+		plural: {
+			one: "{count} umphumela wokusesha",
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Iinkoro zama-emoji",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Tjengisa woke ama-emoji",
+	"emoji.loading": "Ukulayisha isikhethi se-emoji …",
+	"emoji.loading_error": "I-emoji picker ayikwazanga ukulayishwa.",
+	"emoji.retry_loading": "Linga ukulayisha godu",
+	"emoji.skinTone.neutral": "Ithoni yesikhumba: engathathi ihlangothi",
+	"emoji.skinTone.light": "Umbala wesikhumba: ukukhanya",
+	"emoji.skinTone.mediumLight": "Umbala wesikhumba: ukukhanya okuphakathi",
+	"emoji.skinTone.medium": "Umbala wesikhumba: phakathi",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "abantu nomzimba",
+	"emoji.category.animals_nature": "iinlwana nemvelo",
+	"emoji.category.food_drink": "ukudla nokusela",
+	"emoji.category.travel_places": "ukukhamba neendawo",
+	"emoji.category.activities": "imisebenzi",
+	"emoji.category.objects": "izinto",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "amaflegi",
+	"emoji.category.suggested": "Isetjenziswa kanengi",
+	"emoji.category.custom": "Ama-emoji akhethekileko",
+	"emoji.category.suggested_recent": "Isetjenziswe muva nje",
+	"emoji.category.preview_mood": "Unjani umuzwa wakho?",
 
 	"home.eyebrow": "Umlawuli womdlalo",
 	"home.mainMenu": "Imenyu ekulu",
@@ -80,6 +127,10 @@ export const southernNdebeleGuiMessages = {
 	"loadGame.existingFile": "Ifayela elikhona",
 	"loadGame.importedFile": "Ifayela elingenisiweko",
 	"loadGame.overwriteExisting": "Tlola phezu kwefayela elikhona",
+	"loadGame.renameToAvailableName":
+		"Tjhugulula ibizo libe libizo elingasetjenziswako",
+	"loadGame.duplicateToAvailableName":
+		"Yenza ikhophi enegama elingasetjenziswa",
 	"loadGame.players": {
 		plural: {
 			one: "{count} umdlali",
@@ -106,8 +157,24 @@ export const southernNdebeleGuiMessages = {
 	"scenarios.create": "Yenza",
 	"scenarios.newRuleSet": "Umthetho omutjha",
 	"scenarios.invalidRuleSet": "Umthetho ongasebenziko",
-	"scenarios.ruleSetMetadata":
-		"Inguqulo {version} · {teams} amaqembu · {roles} izindima",
+	"scenarios.ruleSetVersion": "Inguqulo {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} isiqhema", // Fallback count wording remains under linguistic review.
+			other: "iinqhema ezi-{count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		// Conflicting category constructions remain under linguistic review.
+		integerRanges: [
+			{ min: 2, max: 5, template: "iindima ezi-{count}" },
+			{ min: 7, max: 7, template: "iindima ezili-{count}" },
+		],
+		plural: {
+			one: "{count} indima", // Fallback count wording remains under linguistic review.
+			other: "{count} iindima", // Fallback count wording remains under linguistic review.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} isihlalo · {ruleSet}",
@@ -182,7 +249,7 @@ export const southernNdebeleGuiMessages = {
 		"Isaziso lesi sisifinyezo kwaphela begodu asithathi indawo yomtlolo opheleleko welayisense. Umtlolo welayisense opheleleko kwaphela onegunya.",
 	"settings.viewLicense": "Vula ilayisense yesofthiwe",
 	"settings.copyrightHolder": "Umnikazi welungelo lokutlola",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Umbiko obuyako",
 	"settings.softwareLicense": "Ilayisensi yesofthiwe",
 	"settings.openSourceLicenses": "Amalayisense womthombo ovulekileko",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -486,7 +553,7 @@ export const southernNdebeleGuiMessages = {
 		"Akukho zindima ezisebenzako ebusuku ngalobubusuku.",
 	"game.night.actionFor": "Isenzo se-{player}",
 	"game.night.action": "Isenzo",
-	"game.night.on": "on",
+	"game.night.on": "phezu",
 	"game.night.targetPlayer": "Umdlali ohlosiweko",
 	"game.night.noEffect": "Isenzo asizange sibe nomphumela.",
 	"game.night.execute": "Yenza",
@@ -649,7 +716,14 @@ export const southernNdebeleGuiMessages = {
 	"scenarioEditor.editDetails": "Hlela imininingwana",
 	"scenarioEditor.closeDetails": "Vala ukubuka imininingwana",
 	"scenarioEditor.displayName": "Ibizo lokutjengisa ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "I-oda lesiqhema",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Isikhathi esijayelekileko ngobusuku (0 = esingapheliko)",
 	"scenarioEditor.team": "Isiqhema",

@@ -1,9 +1,19 @@
-// Machine-translated Georgian localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const georgianGuiMessages = {
+	"audio.title": "აუდიო",
+	"audio.description":
+		"ნაზი მუსიკა დღისა და ღამის განმავლობაში, მოკლე ხმებით, როდესაც ფაზები იცვლება.",
+	"audio.music": "ფონური მუსიკა",
+	"audio.effects": "ხმოვანი ეფექტები",
+	"audio.volume": "ტომი",
+	"audio.musicVolume": "მუსიკის მოცულობა",
+	"audio.effectsVolume": "ხმის ეფექტების მოცულობა",
+	"audio.start": "აუდის დაწყება",
+	"audio.unavailable": "აუდიო მიუწვდომელია ამ მოწყობილობაზე.",
 	"common.back": "უკან",
+	"common.tutorial": "სამეურვეო პროგრამა",
 	"common.cancel": "გაუქმება",
 	"common.close": "დახურვა",
 	"common.later": "მოგვიანებით",
@@ -33,6 +43,43 @@ export const georgianGuiMessages = {
 	"common.retry": "სცადეთ ხელახლა",
 	"common.yes": "დიახ",
 	"common.no": "არა",
+
+	"emoji.search": "ემოჯიების ძიება",
+	"emoji.search_label": "Emoji ძიება",
+	"emoji.pick": "აირჩიეთ emoji",
+	"emoji.no_results": "შესატყვისი ემოჯი ვერ მოიძებნა.",
+	"emoji.clear_search": "საძიებო ველის გასუფთავება",
+	"emoji.results": {
+		plural: {
+			one: "{count} ძიების შედეგი",
+			other: "{count} ძიების შედეგი",
+		},
+	},
+	"emoji.category_navigation": "Emoji კატეგორიები",
+	"emoji.reactions": "Emoji რეაქციები",
+	"emoji.expand_reactions": "ყველა emoji-ის ჩვენება",
+	"emoji.loading": "Emoji ამომრჩევი იტვირთება…",
+	"emoji.loading_error": "Emoji ამომრჩევი ვერ ჩაიტვირთა.",
+	"emoji.retry_loading": "ხელახლა სცადეთ ჩატვირთვა",
+	"emoji.skinTone.neutral": "კანის ტონალობა: ნეიტრალური",
+	"emoji.skinTone.light": "კანის ტონალობა: ღია",
+	"emoji.skinTone.mediumLight": "კანის ტონალობა: საშუალო ღია",
+	"emoji.skinTone.medium": "კანის ტონალობა: საშუალო",
+	"emoji.skinTone.mediumDark": "კანის ტონალობა: საშუალო მუქი",
+	"emoji.skinTone.dark": "კანის ტონალობა: მუქი",
+
+	"emoji.category.smileys_people": "ხალხი და სხეული",
+	"emoji.category.animals_nature": "ცხოველები და ბუნება",
+	"emoji.category.food_drink": "საკვები და სასმელი",
+	"emoji.category.travel_places": "მოგზაურობა და ადგილები",
+	"emoji.category.activities": "საქმიანობა",
+	"emoji.category.objects": "ობიექტები",
+	"emoji.category.symbols": "სიმბოლოები",
+	"emoji.category.flags": "დროშები",
+	"emoji.category.suggested": "ხშირად გამოყენებული",
+	"emoji.category.custom": "მორგებული Emojis",
+	"emoji.category.suggested_recent": "ცოტა ხნის წინ გამოყენებული",
+	"emoji.category.preview_mood": "როგორი განწყობა გაქვთ?",
 
 	"home.eyebrow": "თამაშის მოდერატორი",
 	"home.mainMenu": "მთავარი მენიუ",
@@ -80,6 +127,8 @@ export const georgianGuiMessages = {
 	"loadGame.existingFile": "არსებული ფაილი",
 	"loadGame.importedFile": "იმპორტირებული ფაილი",
 	"loadGame.overwriteExisting": "არსებული ფაილის გადაწერა",
+	"loadGame.renameToAvailableName": "გადარქმევა ხელმისაწვდომი სახელით",
+	"loadGame.duplicateToAvailableName": "დუბლიკატი ხელმისაწვდომი სახელით",
 	"loadGame.players": {
 		plural: {
 			one: "{count} პლეერი",
@@ -106,8 +155,19 @@ export const georgianGuiMessages = {
 	"scenarios.create": "შექმნა",
 	"scenarios.newRuleSet": "წესების ახალი ნაკრები",
 	"scenarios.invalidRuleSet": "წესების არასწორი ნაკრები",
-	"scenarios.ruleSetMetadata":
-		"ვერსია {version} · {teams} გუნდები · {roles} როლები",
+	"scenarios.ruleSetVersion": "ვერსია {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} გუნდი",
+			other: "{count} გუნდი",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} როლი",
+			other: "{count} როლი",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} სავარძელი · {ruleSet}",
@@ -634,7 +694,14 @@ export const georgianGuiMessages = {
 	"scenarioEditor.editDetails": "დეტალების რედაქტირება",
 	"scenarioEditor.closeDetails": "დეტალური ხედის დახურვა",
 	"scenarioEditor.displayName": "საჩვენებელი სახელი ({language})",
+	"scenarioEditor.order": "შეკვეთა",
 	"scenarioEditor.teamOrder": "გუნდური შეკვეთა",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"ნაგულისხმევი ხანგრძლივობა ღამეებში (0 = უსასრულო)",
 	"scenarioEditor.team": "გუნდი",

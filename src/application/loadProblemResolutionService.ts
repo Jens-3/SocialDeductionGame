@@ -1,4 +1,5 @@
 import type { LibraryRepairReport } from "../domain/libraryContainerRepair";
+import type { ExportCompletion } from "./exportTypes";
 import type { GamePersistenceService } from "./gameUseCases";
 import type {
 	LibraryBrowseService,
@@ -22,10 +23,15 @@ export type QueuedLoadProblem = LoadProblemDescriptor &
 		| { queueType: "library"; value: LibraryLoadProblem }
 	);
 
-export type RememberedLoadProblemResult = {
-	applied: boolean;
-	libraryRepairReport?: LibraryRepairReport;
-};
+export type RememberedLoadProblemResult =
+	| ({ applied: false; libraryRepairReport?: undefined } & Exclude<
+			ExportCompletion,
+			{ status: "exported" }
+	  >)
+	| {
+			applied: boolean;
+			libraryRepairReport?: LibraryRepairReport;
+	  };
 
 export type AppliedRememberedProblem = {
 	problem: QueuedLoadProblem;
@@ -81,15 +87,26 @@ export class LoadProblemResolutionService {
 		shouldRemember = false,
 	): Promise<RememberedLoadProblemResult> {
 		if (!problem.availableActions.includes(action)) return { applied: false };
-		if (shouldRemember) this.decisions.remember(problem, action);
+		const result = await this.#resolve(problem, action);
+		if (shouldRemember && result.applied)
+			this.decisions.remember(problem, action);
+		return result;
+	}
 
+	async #resolve(
+		problem: QueuedLoadProblem,
+		action: LoadProblemAction,
+	): Promise<RememberedLoadProblemResult> {
 		if (problem.queueType === "write") {
 			if (problem.value.kind === "ruleSet") {
 				if (!this.libraryRecoveryService) return { applied: false };
-				if (action === "export")
-					await this.libraryRecoveryService.exportFailedWrite(
+				if (action === "export") {
+					const result = await this.libraryRecoveryService.exportFailedWrite(
 						problem.value.recoveryKey,
 					);
+					if (result.status !== "exported")
+						return { ...result, applied: false };
+				}
 				if (action === "later" || action === "export")
 					await this.libraryRecoveryService.finishInternalStorageCommand(
 						problem.value.commandId,
@@ -106,10 +123,13 @@ export class LoadProblemResolutionService {
 				else return { applied: false };
 			} else {
 				if (!this.gamePersistenceService) return { applied: false };
-				if (action === "export")
-					await this.gamePersistenceService.exportFailedWrite(
+				if (action === "export") {
+					const result = await this.gamePersistenceService.exportFailedWrite(
 						problem.value.recoveryKey,
 					);
+					if (result.status !== "exported")
+						return { ...result, applied: false };
+				}
 				if (action === "later" || action === "export")
 					await this.gamePersistenceService.finishInternalStorageCommand(
 						problem.value.commandId,
@@ -146,9 +166,12 @@ export class LoadProblemResolutionService {
 				};
 			}
 			if (!this.objectReadProblemService) return { applied: false };
-			if (action === "export")
-				await this.objectReadProblemService.export(problem.value);
-			else if (action === "delete")
+			if (action === "export") {
+				const result = await this.objectReadProblemService.export(
+					problem.value,
+				);
+				if (result.status === "cancelled") return { ...result, applied: false };
+			} else if (action === "delete")
 				await this.objectReadProblemService.delete(problem.value);
 			else if (
 				action === "repair" ||
@@ -177,9 +200,11 @@ export class LoadProblemResolutionService {
 			return { applied: true, libraryRepairReport: success.report };
 		} else if (action === "createEmpty")
 			await this.libraryRecoveryService.createAndStoreEmptyLibrary();
-		else if (action === "export")
-			await this.libraryRecoveryService.exportInternalLibraryRaw();
-		else if (action === "later")
+		else if (action === "export") {
+			const result =
+				await this.libraryRecoveryService.exportInternalLibraryRaw();
+			if (result.status === "cancelled") return { ...result, applied: false };
+		} else if (action === "later")
 			await this.libraryRecoveryService.useEmptyLibraryInMemory();
 		else return { applied: false };
 		return { applied: true };

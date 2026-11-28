@@ -1,22 +1,32 @@
-// Machine-translated Seychellois Creole localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const seychelloisCreoleGuiMessages = {
+	"audio.title": "Odyo",
+	"audio.description":
+		"lanmizik dous pandan lizour ek aswar, avek bann son kourt ler bann faz i sanze.",
+	"audio.music": "Background music",
+	"audio.effects": "Lefe son",
+	"audio.volume": "Volim",
+	"audio.musicVolume": "Volim lanmizik",
+	"audio.effectsVolume": "Volim lefe son",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Odyo pa disponib lo sa laparey.",
 	"common.back": "Retourn",
+	"common.tutorial": "Leson laplikasyon",
 	"common.cancel": "kennsel",
 	"common.close": "Fermen",
 	"common.later": "pli tar",
 	"common.import": "Enportasyon",
 	"common.export": "Eksporte",
 	"common.share": "partaze",
-	"common.rename": "Rename",
+	"common.rename": "sanz non",
 	"common.duplicate": "Double",
 	"common.delete": "Efas",
 	"common.deletePermanently": "Efas permanan",
 	"common.name": "Non",
 	"common.unknown": "enkoni",
-	"common.detailsParenthetical": "(Details)",
+	"common.detailsParenthetical": "(Detay)",
 	"common.schemaVersion": "Versyon Schema",
 	"common.actionsFor": "Aksyon pour",
 	"common.moreActionsFor": "Plis aksyon pour {name}",
@@ -33,6 +43,43 @@ export const seychelloisCreoleGuiMessages = {
 	"common.retry": "esey ankor",
 	"common.yes": "wi",
 	"common.no": "non",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "resers emoji",
+	"emoji.pick": "Selekte en emoji",
+	"emoji.no_results": "Napa okenn emoji ki koresponn.",
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} rezilta resers",
+			other: "{count} rezilta resers",
+		},
+	},
+	"emoji.category_navigation": "Kategori emoji",
+	"emoji.reactions": "Reaksyon emoji",
+	"emoji.expand_reactions": "montre tou bann emoji",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Sa emoji picker pa'n kapab ganny load.",
+	"emoji.retry_loading": "Resey loading",
+	"emoji.skinTone.neutral": "Ton lapo: net",
+	"emoji.skinTone.light": "Ton lapo: leze",
+	"emoji.skinTone.mediumLight": "Ton lapo: mwayen leze",
+	"emoji.skinTone.medium": "Ton lapo: mwayen",
+	"emoji.skinTone.mediumDark": "Ton lapo: mwayen nwanr",
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "zannimo ek lanatir",
+	"emoji.category.food_drink": "manze ek bwar",
+	"emoji.category.travel_places": "vwayaz ek landrwa",
+	"emoji.category.activities": "aktivite",
+	"emoji.category.objects": "lobze",
+	"emoji.category.symbols": "senbol",
+	"emoji.category.flags": "bann paviyon",
+	"emoji.category.suggested": "servi souvan",
+	"emoji.category.custom": "bann emoji personnalize",
+	"emoji.category.suggested_recent": "resaman servi",
+	"emoji.category.preview_mood": "ki ou lanbyans?",
 
 	"home.eyebrow": "Moderater zwe",
 	"home.mainMenu": "meni prensipal",
@@ -80,13 +127,15 @@ export const seychelloisCreoleGuiMessages = {
 	"loadGame.existingFile": "dosye egzistan",
 	"loadGame.importedFile": "Dosye enporte",
 	"loadGame.overwriteExisting": "overwrite existing dosye",
+	"loadGame.renameToAvailableName": "Rename to a available name",
+	"loadGame.duplicateToAvailableName": "Doub anba en non disponib",
 	"loadGame.players": {
 		plural: {
 			one: "{count} zwer",
 			other: "{count} zwer",
 		},
 	},
-	"loadGame.loading": "Loading …",
+	"loadGame.loading": "pe load …",
 	"loadGame.noMatches": "Napa okenn zwe ki'n ganny prezerve ki koresponn.",
 	"loadGame.deleteQuestion": "vreman retir “{name}”?",
 	"loadGame.setup": "Setup",
@@ -106,8 +155,19 @@ export const seychelloisCreoleGuiMessages = {
 	"scenarios.create": "kree",
 	"scenarios.newRuleSet": "Nouvo lareg",
 	"scenarios.invalidRuleSet": "en set lareg envalid",
-	"scenarios.ruleSetMetadata":
-		"Versyon {version} · {teams} lekip · {roles} rol",
+	"scenarios.ruleSetVersion": "Versyon {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} tim",
+			other: "{count} bann lekip",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			other: "{count} bann rol",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} seat · {ruleSet}",
@@ -171,7 +231,7 @@ export const seychelloisCreoleGuiMessages = {
 	"settings.exportLibrary": "Bibliotek eksport",
 	"settings.shareBackup": "partaz backup",
 	"settings.shareLibrary": "anvoy bibliotek an servan en lot app",
-	"settings.backupShared": "Backup shared.",
+	"settings.backupShared": "backup in ganny partaze.",
 	"settings.restoreLibrary": "restor bibliotek",
 	"settings.replaceLibrary": "ranplas bibliotek",
 	"settings.deleteAllData": "Efas tou lenformasyon",
@@ -181,7 +241,7 @@ export const seychelloisCreoleGuiMessages = {
 		"sa notis i zis en rezimen e i pa ranplas teks laysenns konplet. zis teks laysenns konplet ki otoriter.",
 	"settings.viewLicense": "ouver laysenns lozisyel",
 	"settings.copyrightHolder": "Detenter drwa doter",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Kontrandi",
 	"settings.softwareLicense": "laysenns lozisyel",
 	"settings.openSourceLicenses": "bann laysenns open-source",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -224,7 +284,7 @@ export const seychelloisCreoleGuiMessages = {
 	"error.details.type": "Kalite lerer",
 	"error.details.message": "Mesaz lerer",
 	"error.details.cause": "lakoz",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "tras pil",
 	"error.unexpected":
 		"lerer laplikasyon ki pa ti ekspekte. silvouple raport sa lerer.",
 	"error.dataNotFound":
@@ -563,7 +623,7 @@ export const seychelloisCreoleGuiMessages = {
 	"recovery.library.export": "Bibliotek eksport",
 	"rolesForShowing.title": "bann rol pou ganny montre",
 	"rolesForShowing.closePreview": "Ferm avangou",
-	"rolesForShowing.freeText": "Free text",
+	"rolesForShowing.freeText": "teks lib",
 	"rolesForShowing.roles": "bann rol",
 	"rolesForShowing.removeRole": "Retir {name}",
 	"rolesForShowing.empty": "Napa okenn rol ki'n ganny selekte pour le moman.",
@@ -635,7 +695,14 @@ export const seychelloisCreoleGuiMessages = {
 	"scenarioEditor.editDetails": "edit detay",
 	"scenarioEditor.closeDetails": "ferm detay",
 	"scenarioEditor.displayName": "Display name ({language})",
+	"scenarioEditor.order": "Lord",
 	"scenarioEditor.teamOrder": "lord lekip",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Dirasyon par defo an nwit (0 = enfini)",
 	"scenarioEditor.team": "lekip",
 	"scenarioEditor.firstNightOrder": "komann premye swar",
@@ -652,7 +719,7 @@ export const seychelloisCreoleGuiMessages = {
 	"scenarioEditor.useColor": "servi kouler",
 	"scenarioEditor.editColor": "edit kouler",
 	"scenarioEditor.colorPickerTitle": "swazir kouler",
-	"scenarioEditor.colorCode": "RGB hex code",
+	"scenarioEditor.colorCode": "kod hex RGB",
 	"scenarioEditor.colorPreview": "Previ kouler",
 	"scenarioEditor.apply": "fer laplikasyon",
 	"scenarioEditor.deleteQuestion": "vreman retir “{name}”?",

@@ -23,6 +23,7 @@ export type StorageRecoverySummary = ApplicationDecisionRequired<
 		id: string;
 		kind: PersistedObjectKind;
 		hasNew: boolean;
+		pendingSaveReason?: "targetExists" | "diskFull" | "writeFailure";
 		canKeepNew: boolean;
 		availableActions: readonly LoadProblemAction[];
 		validationProblem?: ObjectContentProblem;

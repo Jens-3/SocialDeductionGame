@@ -1,3 +1,4 @@
+import { validateAbilityTargetCount } from "./abilityTargetCount";
 import { type HexColor, isHexColor } from "./color";
 import {
 	DomainOperationError,
@@ -143,7 +144,9 @@ function createStoredRuleSetFromDraft(draft: RuleSetDraft): RuleSet {
 			unicodeEscaped: unicode.unicodeEscaped,
 			unicodeSymbol: unicode.unicodeSymbol,
 			kills_someone: role.kills_someone,
+			killTargetCount: role.killTargetCount,
 			resurrect_someone: role.resurrect_someone,
+			resurrectTargetCount: role.resurrectTargetCount,
 			apply_status_effect: role.apply_status_effect,
 		});
 		if (!teamIds.has(hydrated.teamId))
@@ -174,6 +177,7 @@ function createStoredRuleSetFromDraft(draft: RuleSetDraft): RuleSet {
 			unicodeEscaped: unicode.unicodeEscaped,
 			unicodeSymbol: unicode.unicodeSymbol,
 			defaultDuration: duration,
+			targetCount: validateAbilityTargetCount(status.targetCount),
 		};
 	});
 	assertNoDuplicateIds(statuses?.map((status) => status.id) ?? [], "Status-ID");
@@ -239,6 +243,8 @@ function assertRuleSetExportableUnchecked(ruleSet: RuleSet): void {
 
 	const roleIds = new Set<string>();
 	for (const role of ruleSet.roles) {
+		validateAbilityTargetCount(role.killTargetCount);
+		validateAbilityTargetCount(role.resurrectTargetCount);
 		assertExportId(role.id, "role.id", "role");
 		assertExportText(role.name, "role.name");
 		assertExportLocalizedNames(role.names, `role "${role.id}".names`);
@@ -269,6 +275,7 @@ function assertRuleSetExportableUnchecked(ruleSet: RuleSet): void {
 
 	const entityIds = new Set([...teamIds, ...roleIds]);
 	for (const status of ruleSet.statuses ?? []) {
+		validateAbilityTargetCount(status.targetCount);
 		assertExportId(status.id, "status.id", "statusDefinition");
 		assertExportText(status.name, "status.name");
 		assertExportLocalizedNames(status.names, `status "${status.id}".names`);
@@ -391,7 +398,9 @@ function importRole(
 		unicodeEscaped: unicode.unicodeEscaped,
 		unicodeSymbol: unicode.unicodeSymbol,
 		kills_someone: draft.kills_someone,
+		killTargetCount: draft.killTargetCount,
 		resurrect_someone: draft.resurrect_someone,
+		resurrectTargetCount: draft.resurrectTargetCount,
 		apply_status_effect: draft.apply_status_effect?.map(
 			(statusId, statusIndex) =>
 				createIdFromText(
@@ -423,6 +432,7 @@ function importStatusDefinition(
 		unicodeEscaped: unicode.unicodeEscaped,
 		unicodeSymbol: unicode.unicodeSymbol,
 		defaultDuration: duration,
+		targetCount: validateAbilityTargetCount(draft.targetCount),
 	};
 }
 

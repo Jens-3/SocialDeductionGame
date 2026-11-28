@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const lowerSorbianGuiMessages = {
+	"audio.title": "Awdijo",
+	"audio.description":
+		"Miła muzika wódnjo a w nocy a krotke zuki pśi změnje fazow.",
+	"audio.music": "slězynowa muzika",
+	"audio.effects": "zukowe efekty",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "mócnosć muziki",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Startuj awdijo",
+	"audio.unavailable": "Awdijo njejo na toś tom rěźe k dispoziciji.",
 	"common.back": "Slědk",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Wótpowěźeś",
 	"common.close": "Zacyń",
 	"common.later": "Pózdźej",
@@ -32,6 +43,45 @@ export const lowerSorbianGuiMessages = {
 	"common.retry": "Wopytajśo hyšći raz",
 	"common.yes": "Jo",
 	"common.no": "Ně",
+	"emoji.search": "Emojis pytaś",
+	"emoji.search_label": "Emoji-prochnik",
+	"emoji.pick": "Emopija wuzwóliś",
+	"emoji.no_results": "Žedno góźece emojis namakane.",
+	"emoji.clear_search": "Pytańske pólo wuprozniś.",
+	"emoji.results": {
+		plural: {
+			one: "{count} wuslědk pytanja",
+			two: "{count} wuslědki pytarjow",
+			few: "{count} wuslědki pytaju",
+			other: "{count} wuslědki pytarjow",
+		},
+	},
+	"emoji.category_navigation": "Emoji-kategorije",
+	"emoji.reactions": "Emoji-reakcije",
+	"emoji.expand_reactions": "Wšykne emojis pokazaś",
+	"emoji.loading": "Wšykne emojis pokazaś …",
+	"emoji.loading_error": "Wuběranje emoije njejsu mógli zlodowaś.",
+	"emoji.retry_loading": "Lodu wóspjetowaś",
+	"emoji.skinTone.neutral": "Barwa kóže: neutralna",
+	"emoji.skinTone.light": "Barwa kóže: swětło",
+	"emoji.skinTone.mediumLight": "Barwa kóže: z pitśku swětła",
+	"emoji.skinTone.medium": "Barwa kóže: srjejź",
+	"emoji.skinTone.mediumDark": "Barwa kóže: srjejźnośmowa",
+	"emoji.skinTone.dark": "Barwa kóže: śamno",
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "food & drink", // Not translated yet
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
+
 	"home.eyebrow": "Wjednik graśa",
 	"home.mainMenu": "Głowne menu",
 	"home.continueGame": "pókšacowaś graśe",
@@ -78,6 +128,8 @@ export const lowerSorbianGuiMessages = {
 	"loadGame.existingFile": "Pjerwjejšna dataja",
 	"loadGame.importedFile": "importěrowana dataja",
 	"loadGame.overwriteExisting": "pśepiš pjerwjejšnu dataju",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} grajaŕ",
@@ -105,8 +157,23 @@ export const lowerSorbianGuiMessages = {
 	"scenarios.create": "Stwór",
 	"scenarios.newRuleSet": "Nowa sajźba pšawidłow",
 	"scenarios.invalidRuleSet": "Njepłaśiwa sajźba pšawidłow",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} teamy · {roles} role",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} Team",
+			two: "{count} Team",
+			few: "{count} Teamy",
+			other: "{count} Team",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rola",
+			two: "{count} roli",
+			few: "{count} role",
+			other: "{count} rolow",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} dypk · {ruleSet}",
@@ -643,7 +710,14 @@ export const lowerSorbianGuiMessages = {
 	"scenarioEditor.editDetails": "Wobźěłaj detaile",
 	"scenarioEditor.closeDetails": "Bliske detailne póglědanje",
 	"scenarioEditor.displayName": "Pokazane mě ({language})",
+	"scenarioEditor.order": "rěd",
 	"scenarioEditor.teamOrder": "Teamowy pórěd",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Standardny cas w nocach (0 = njekóńcny)",
 	"scenarioEditor.team": "Team",
 	"scenarioEditor.firstNightOrder": "Skazaś na 1. noc",

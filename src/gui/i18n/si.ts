@@ -1,9 +1,18 @@
-// Machine-translated Sinhala localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const sinhalaGuiMessages = {
+	"audio.title": "ශ්‍රව්‍ය",
+	"audio.description": "දවල් සහ රාත්‍රියේ මෘදු සංගීතය, අදියර වෙනස් වන විට කෙටි ශබ්ද සහිතව.",
+	"audio.music": "පසුබිම් සංගීතය",
+	"audio.effects": "ශබ්ද ප්‍රයෝග",
+	"audio.volume": "වෙළුම",
+	"audio.musicVolume": "සංගීත පරිමාව",
+	"audio.effectsVolume": "ශබ්ද ප්‍රයෝග පරිමාව",
+	"audio.start": "ශ්‍රව්‍ය අරඹන්න",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "ආපසු",
+	"common.tutorial": "යෙදුම් නිබන්ධනය",
 	"common.cancel": "අවලංගු කරන්න",
 	"common.close": "වසන්න",
 	"common.later": "පසුව",
@@ -33,6 +42,43 @@ export const sinhalaGuiMessages = {
 	"common.retry": "නැවත උත්සාහ කරන්න",
 	"common.yes": "ඔව්",
 	"common.no": "අංක",
+
+	"emoji.search": "ඉමෝජි සොයන්න",
+	"emoji.search_label": "ඉමොජි සෙවීම",
+	"emoji.pick": "ඉමොජියක් තෝරන්න",
+	"emoji.no_results": "ගැළපෙන ඉමෝජි හමු නොවීය.",
+	"emoji.clear_search": "සෙවුම් ක්ෂේත්‍රය හිස් කරන්න",
+	"emoji.results": {
+		plural: {
+			one: "{count} සෙවුම් ප්රතිඵලයක්",
+			other: "{count} සෙවුම් ප්‍රතිඵල",
+		},
+	},
+	"emoji.category_navigation": "ඉමොජි කාණ්ඩ",
+	"emoji.reactions": "ඉමොජි ප්‍රතික්‍රියා",
+	"emoji.expand_reactions": "සියලු ඉමෝජි පෙන්වන්න",
+	"emoji.loading": "ඉමොජි පිකර් පූරණය කරමින් …",
+	"emoji.loading_error": "ඉමොජි පිකර් පූරණය කළ නොහැකි විය.",
+	"emoji.retry_loading": "පූරණය කිරීමට නැවත උත්සාහ කරන්න",
+	"emoji.skinTone.neutral": "සමේ වර්ණය: මධ්‍යස්ථ",
+	"emoji.skinTone.light": "සමේ වර්ණය: ආලෝකය",
+	"emoji.skinTone.mediumLight": "සමේ වර්ණය: මධ්‍යම ආලෝකය",
+	"emoji.skinTone.medium": "සමේ වර්ණය: මධ්‍යම",
+	"emoji.skinTone.mediumDark": "සමේ වර්ණය: මධ්‍යම අඳුරු",
+	"emoji.skinTone.dark": "සමේ වර්ණය: අඳුරු",
+
+	"emoji.category.smileys_people": "මිනිසුන් සහ ශරීරය",
+	"emoji.category.animals_nature": "සතුන් සහ ස්වභාවය",
+	"emoji.category.food_drink": "කෑම බීම",
+	"emoji.category.travel_places": "ගමන් සහ ස්ථාන",
+	"emoji.category.activities": "ක්රියාකාරකම්",
+	"emoji.category.objects": "වස්තූන්",
+	"emoji.category.symbols": "සංකේත",
+	"emoji.category.flags": "කොඩි",
+	"emoji.category.suggested": "නිතර භාවිතා වේ",
+	"emoji.category.custom": "අභිරුචි ඉමෝජි",
+	"emoji.category.suggested_recent": "මෑතකදී භාවිතා කරන ලදී",
+	"emoji.category.preview_mood": "ඔබේ මනෝභාවය කුමක්ද?",
 
 	"home.eyebrow": "ක්‍රීඩා පරිපාලක",
 	"home.mainMenu": "ප්‍රධාන මෙනුව",
@@ -80,6 +126,8 @@ export const sinhalaGuiMessages = {
 	"loadGame.existingFile": "පවතින ගොනුව",
 	"loadGame.importedFile": "ආයාත කළ ගොනුව",
 	"loadGame.overwriteExisting": "පවතින ගොනුව උඩින් ලියන්න",
+	"loadGame.renameToAvailableName": "භාවිතා නොකළ නමකට නැවත නම් කරන්න",
+	"loadGame.duplicateToAvailableName": "භාවිතා නොකළ නමකින් පිටපතක් සාදන්න",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ක්‍රීඩකයා",
@@ -106,8 +154,19 @@ export const sinhalaGuiMessages = {
 	"scenarios.create": "සාදන්න",
 	"scenarios.newRuleSet": "නව රීතිය",
 	"scenarios.invalidRuleSet": "වලංගු නොවන රීති කට්ටලයක්",
-	"scenarios.ruleSetMetadata":
-		"අනුවාදය {version} · {teams} කණ්ඩායම් · {roles} භූමිකාවන්",
+	"scenarios.ruleSetVersion": "අනුවාදය {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "කණ්ඩායම් {count}ක්",
+			other: "කණ්ඩායම් {count}ක්",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} භූමිකාව",
+			other: "{count} භූමිකාවන්",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ආසනය · {ruleSet}",
@@ -178,7 +237,7 @@ export const sinhalaGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "මෘදුකාංග බලපත්රය විවෘත කරන්න",
 	"settings.copyrightHolder": "ප්‍රකාශන හිමිකම් දරන්නා",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "ප්රතිපෝෂණ",
 	"settings.softwareLicense": "මෘදුකාංග බලපත්රය",
 	"settings.openSourceLicenses": "විවෘත මූලාශ්‍ර බලපත්‍ර",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -598,7 +657,14 @@ export const sinhalaGuiMessages = {
 	"scenarioEditor.editDetails": "විස්තර සංස්කරණය කරන්න",
 	"scenarioEditor.closeDetails": "විස්තර දසුන වසන්න",
 	"scenarioEditor.displayName": "සංදර්ශක නම ({language})",
+	"scenarioEditor.order": "ඇණවුම",
 	"scenarioEditor.teamOrder": "කණ්ඩායම් අනුපිළිවෙල",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "රාත්‍රීවල පෙරනිමි කාලසීමාව (0 = අනන්ත)",
 	"scenarioEditor.team": "කණ්ඩායම",
 	"scenarioEditor.firstNightOrder": "පළමු රාත්‍රියේ ඇණවුම",

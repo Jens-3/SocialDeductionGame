@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const estonianGuiMessages = {
+	"audio.title": "Heli",
+	"audio.description":
+		"Mahe muusika päeval ja öösel, lühikeste helidega, kui faasid muutuvad.",
+	"audio.music": "Taustamuusika",
+	"audio.effects": "Heliefektid",
+	"audio.volume": "Köide",
+	"audio.musicVolume": "Muusika helitugevus",
+	"audio.effectsVolume": "Efektide helitugevus",
+	"audio.start": "Käivita heli",
+	"audio.unavailable": "Heli pole selles seadmes saadaval.",
 	"common.back": "Tagasi",
+	"common.tutorial": "Õpetus",
 	"common.cancel": "Tühista",
 	"common.close": "Sulge",
 	"common.later": "Hiljem",
@@ -32,6 +43,43 @@ export const estonianGuiMessages = {
 	"common.retry": "Proovi uuesti",
 	"common.yes": "Jah",
 	"common.no": "Ei",
+
+	"emoji.search": "Otsi emotikone",
+	"emoji.search_label": "Emotikonide otsing",
+	"emoji.pick": "Valige emotikon",
+	"emoji.no_results": "Sobivaid emotikone ei leitud.",
+	"emoji.clear_search": "Tühjenda otsinguväli",
+	"emoji.results": {
+		plural: {
+			one: "{count} otsingutulemus",
+			other: "{count} otsingutulemust",
+		},
+	},
+	"emoji.category_navigation": "Emotikonide kategooriad",
+	"emoji.reactions": "Emotikonide reaktsioonid",
+	"emoji.expand_reactions": "Kuva kõik emotikonid",
+	"emoji.loading": "Emotikonide valija laadimine …",
+	"emoji.loading_error": "Emotikonide valijat ei saanud laadida.",
+	"emoji.retry_loading": "Proovi uuesti laadida",
+	"emoji.skinTone.neutral": "Nahatoon: neutraalne",
+	"emoji.skinTone.light": "Nahatoon: hele",
+	"emoji.skinTone.mediumLight": "Nahatoon: keskmiselt hele",
+	"emoji.skinTone.medium": "Nahatoon: keskmine",
+	"emoji.skinTone.mediumDark": "Nahatoon: keskmiselt tume",
+	"emoji.skinTone.dark": "Nahatoon: tume",
+
+	"emoji.category.smileys_people": "inimesed ja keha",
+	"emoji.category.animals_nature": "loomad ja loodus",
+	"emoji.category.food_drink": "toit ja jook",
+	"emoji.category.travel_places": "reisimine ja kohad",
+	"emoji.category.activities": "tegevused",
+	"emoji.category.objects": "objektid",
+	"emoji.category.symbols": "sümbolid",
+	"emoji.category.flags": "lipud",
+	"emoji.category.suggested": "Sageli kasutatud",
+	"emoji.category.custom": "Kohandatud emojid",
+	"emoji.category.suggested_recent": "Hiljuti kasutatud",
+	"emoji.category.preview_mood": "Mis tuju sul on?",
 
 	"home.eyebrow": "Mängujuht",
 	"home.mainMenu": "Peamenüü",
@@ -79,6 +127,8 @@ export const estonianGuiMessages = {
 	"loadGame.existingFile": "Olemasolev fail",
 	"loadGame.importedFile": "Imporditud fail",
 	"loadGame.overwriteExisting": "Kirjuta olemasolev fail üle",
+	"loadGame.renameToAvailableName": "Nimeta ümber saadaolevaks nimeks",
+	"loadGame.duplicateToAvailableName": "Duplikaat saadaoleva nime all",
 	"loadGame.players": {
 		plural: {
 			one: "{count} mängija",
@@ -105,8 +155,19 @@ export const estonianGuiMessages = {
 	"scenarios.create": "Loo",
 	"scenarios.newRuleSet": "Uus reeglistik",
 	"scenarios.invalidRuleSet": "Vigane reeglistik",
-	"scenarios.ruleSetMetadata":
-		"Versioon {version} · {teams} meeskonda · {roles} rolli",
+	"scenarios.ruleSetVersion": "Versioon {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} meeskond",
+			other: "{count} meeskonnad",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} roll",
+			other: "{count} rollid",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} koht · {ruleSet}",
@@ -627,7 +688,14 @@ export const estonianGuiMessages = {
 	"scenarioEditor.editDetails": "Muuda üksikasju",
 	"scenarioEditor.closeDetails": "Sulge üksikasjade vaade",
 	"scenarioEditor.displayName": "Kuvatav nimi ({language})",
+	"scenarioEditor.order": "Telli",
 	"scenarioEditor.teamOrder": "Meeskondade järjestus",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Vaikimisi kestus öödes (0 = piiramatu)",
 	"scenarioEditor.team": "Meeskond",
 	"scenarioEditor.firstNightOrder": "Järjekord esimesel ööl",

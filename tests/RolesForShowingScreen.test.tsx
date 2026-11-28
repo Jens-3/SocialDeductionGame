@@ -58,9 +58,16 @@ describe("Editor für Rollen zum Zeigen", () => {
 		).toHaveLength(1);
 
 		fireEvent.click(screen.getByRole("button", { name: "Anzeigen" }));
-		const preview = screen.getByRole("button", { name: "Anzeige schließen" });
+		const preview = screen.getByRole("button", {
+			name: "Anzeige schließen",
+			description: /^Auswahl:\s+◆ Seer$/,
+		});
 		expect(preview.textContent).toBe("Auswahl:\n◆ Seer");
+		expect(document.activeElement).toBe(preview);
 		fireEvent.click(preview);
+		expect(document.activeElement).toBe(
+			screen.getByRole("button", { name: "Anzeigen" }),
+		);
 		fireEvent.click(screen.getByRole("button", { name: "Speichern" }));
 
 		expect(onSave).toHaveBeenCalledWith({

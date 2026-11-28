@@ -1,9 +1,19 @@
-// Machine-translated Kirundi localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const kirundiGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Umuziki wo mu nyuma",
+	"audio.effects": "Ijwi ry'ingaruka",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Gutangura amajwi",
+	"audio.unavailable": "Ijwi ntaboneka kuri iki gikoresho.",
 	"common.back": "Inyuma",
+	"common.tutorial": "Inyigisho",
 	"common.cancel": "Gukuraho",
 	"common.close": "Gufunga",
 	"common.later": "Munyuma",
@@ -33,6 +43,43 @@ export const kirundiGuiMessages = {
 	"common.retry": "Subira ugerageze",
 	"common.yes": "Ego",
 	"common.no": "Oya",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Emoji gushakisha",
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} igisubizo c'ubushakashatsi",
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Ivyiciro vya Emoji",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Erekana emojis zose",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Igitoranya emoji nticashoboye gushirwako.",
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Ibara ry'urukoba: umuco",
+	"emoji.skinTone.mediumLight": "Ibara ry'urukoba: umuco uringaniye",
+	"emoji.skinTone.medium": "Ibara ry'urukoba: riri hagati",
+	"emoji.skinTone.mediumDark": "Ibara ry'urukoba: ryirabura hagati",
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "abantu n'umubiri",
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "ivyokurya n'ivyo kunywa",
+	"emoji.category.travel_places": "ingendo n'ibibanza",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "amabendera",
+	"emoji.category.suggested": "Ikoreshwa kenshi",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Iherutse gukoreshwa",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Umuyobozi w'umukino",
 	"home.mainMenu": "Ivyokurya nyamukuru",
@@ -80,6 +127,8 @@ export const kirundiGuiMessages = {
 	"loadGame.existingFile": "Dosiye iriho",
 	"loadGame.importedFile": "Dosiye yashizwe hanze",
 	"loadGame.overwriteExisting": "Kwandika hejuru dosiye iriho",
+	"loadGame.renameToAvailableName": "Hindura izina mu izina ritakoreshwa",
+	"loadGame.duplicateToAvailableName": "Kora kopi n'izina ritakoreshejwe",
 	"loadGame.players": {
 		plural: {
 			one: "Umukinyi {count}",
@@ -106,8 +155,19 @@ export const kirundiGuiMessages = {
 	"scenarios.create": "Rema",
 	"scenarios.newRuleSet": "Itegeko rishasha ryashizweho",
 	"scenarios.invalidRuleSet": "Itegeko ritagira akamaro",
-	"scenarios.ruleSetMetadata":
-		"Verisiyo {version} · {teams} imigwi · {roles} uruhara",
+	"scenarios.ruleSetVersion": "Verisiyo {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "umugwi {count}",
+			other: "imigwi {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} uruhara",
+			other: "{count} uruhara",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "Icicaro {count} · {ruleSet}",
@@ -430,7 +490,7 @@ export const kirundiGuiMessages = {
 	"game.saveAndExit": "Bika kandi usohoke mu rukino",
 	"game.exitWithoutSaving": "Sohoka mu rukino utazigamye",
 	"game.saveFailedTitle": "Dosiye ntiyashoboye kubikwa.",
-	"game.targetExists": "A file with this name already exists.",
+	"game.targetExists": "Dosiye ifise iri zina irasanzwe iriho.",
 	"game.saveRecoveryQuestion":
 		"Woshima gukora iki ku gikorwa co gukiza cananiwe?",
 	"game.storageCommandInactive": "Itegeko ryo kubika ntirigikora.",
@@ -641,7 +701,14 @@ export const kirundiGuiMessages = {
 	"scenarioEditor.editDetails": "Guhindura ibisobanuro",
 	"scenarioEditor.closeDetails": "Gufunga ido n'ido",
 	"scenarioEditor.displayName": "Izina ry'iyerekanwa ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Itegeko ry'ikipe",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Igihe mburabuzi mu majoro (0 = nta mpera)",
 	"scenarioEditor.team": "Ikipe",
 	"scenarioEditor.firstNightOrder": "Itegeko mw'ijoro rya mbere",

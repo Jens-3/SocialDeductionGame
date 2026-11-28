@@ -1,6 +1,10 @@
 import type { ObjectRecoveryResolution } from "../../persistence/objectPersistenceTypes";
-import type { ObjectRecoveryPort } from "../../persistence/ports/objectRecoveryPort";
-import { expectedApplicationError } from "../applicationError";
+import type { CancelledOperation } from "../../shared/cancelledOperation";
+import {
+	ApplicationOperationError,
+	expectedApplicationError,
+} from "../applicationError";
+import type { ExportCompletion } from "../exportTypes";
 import type { LoadedGameDocument } from "../gameTypes";
 import type { ObjectRecoverySuccess } from "../objectSuccess";
 import type { StorageRecoverySummary } from "../storageRecovery";
@@ -9,15 +13,12 @@ import {
 	executeApplicationOperation,
 } from "./applicationErrorMapping";
 import type { GameCatalog } from "./gameCatalog";
-import type { LoadedGameSession } from "./loadedGameSession";
 import type { PendingGameSaveWorkflow } from "./pendingGameSaveWorkflow";
 import type { PersistenceOperationRegistry } from "./persistenceOperationRegistry";
 import type { WriteRecoveryCoordinator } from "./writeRecoveryCoordinator";
 
 /** Orchestriert Wiederaufnahme und Auflösung unterbrochener Game-Schreibvorgänge. */
 export class DefaultGameRecoveryService {
-	readonly #recovery: ObjectRecoveryPort;
-	readonly #session: LoadedGameSession;
 	readonly #catalog: GameCatalog;
 	readonly #writeRecovery: WriteRecoveryCoordinator;
 	readonly #pendingSave: PendingGameSaveWorkflow;
@@ -28,15 +29,11 @@ export class DefaultGameRecoveryService {
 	>();
 
 	constructor(
-		recovery: ObjectRecoveryPort,
-		session: LoadedGameSession,
 		catalog: GameCatalog,
 		writeRecovery: WriteRecoveryCoordinator,
 		pendingSave: PendingGameSaveWorkflow,
 		operations: PersistenceOperationRegistry,
 	) {
-		this.#recovery = recovery;
-		this.#session = session;
 		this.#catalog = catalog;
 		this.#writeRecovery = writeRecovery;
 		this.#pendingSave = pendingSave;
@@ -70,7 +67,7 @@ export class DefaultGameRecoveryService {
 	async resolveWriteRecovery(
 		commandId: string,
 		resolution: ObjectRecoveryResolution | "cancel",
-	): Promise<ObjectRecoverySuccess | undefined> {
+	): Promise<ObjectRecoverySuccess | CancelledOperation> {
 		return this.#operations.continue(commandId, () =>
 			this.#resolveWriteRecovery(commandId, resolution),
 		);
@@ -79,23 +76,28 @@ export class DefaultGameRecoveryService {
 	async #resolveWriteRecovery(
 		commandId: string,
 		resolution: ObjectRecoveryResolution | "cancel",
-	): Promise<ObjectRecoverySuccess | undefined> {
-		const summary =
-			this.#writeRecoveriesByCommandId.get(commandId) ??
-			(await this.listWriteRecoveries()).find(
-				(candidate) => candidate.commandId === commandId,
-			);
+	): Promise<ObjectRecoverySuccess | CancelledOperation> {
+		const summary = this.#writeRecoveriesByCommandId.get(commandId);
 		if (!summary)
 			throw expectedApplicationError("resolve", "unknown", "decisionExpired");
 		try {
 			await this.#writeRecovery.resolveWriteRecovery(commandId, resolution);
 		} catch (error) {
-			throw createContextualApplicationOperationError(error, "recover");
+			const failure = createContextualApplicationOperationError(
+				error,
+				"recover",
+			);
+			if (
+				failure instanceof ApplicationOperationError &&
+				failure.reason === "decisionExpired"
+			)
+				this.#writeRecoveriesByCommandId.delete(commandId);
+			throw failure;
 		}
 		this.#writeRecoveriesByCommandId.delete(commandId);
 		this.#pendingSave.finishInterruptedLoadedGameSave(commandId);
 		this.#catalog.clearBrowseCache();
-		if (resolution === "cancel") return undefined;
+		if (resolution === "cancel") return { status: "cancelled" };
 		return {
 			status: "recovered",
 			kind: summary.kind,
@@ -117,32 +119,17 @@ export class DefaultGameRecoveryService {
 			() => this.#writeRecovery.finishInternalStorageCommand(commandId),
 			"resolve",
 		);
+		this.#writeRecoveriesByCommandId.delete(commandId);
 		this.#pendingSave.finishInterruptedLoadedGameSave(commandId);
 	}
 
-	async retryLoadedGameSave(commandId: string): Promise<LoadedGameDocument> {
-		return this.#operations.continue(commandId, () =>
-			this.#retryLoadedGameSave(commandId),
-		);
+	async retryLoadedGameSave(
+		commandId: string,
+	): Promise<LoadedGameDocument | CancelledOperation> {
+		return this.#pendingSave.continueGameSave(commandId, "retry");
 	}
 
-	async #retryLoadedGameSave(commandId: string): Promise<LoadedGameDocument> {
-		this.#session.requireLoadedGame();
-		const snapshot = this.#pendingSave.getInterruptedLoadedGameSave(commandId);
-		if (!snapshot)
-			throw expectedApplicationError("resolve", "game", "decisionExpired");
-		const confirmation = await executeApplicationOperation(
-			() => this.#recovery.continueObjectSave(commandId, "retry"),
-			"save",
-		);
-		if (confirmation.status !== "completed" || !confirmation.savedObject)
-			throw expectedApplicationError("resolve", "game", "decisionExpired");
-		this.#pendingSave.finishInterruptedLoadedGameSave(commandId);
-		this.#catalog.clearBrowseCache();
-		return this.#session.commitSavedGame(confirmation.savedObject, snapshot);
-	}
-
-	async exportFailedWrite(recoveryKey: string): Promise<void> {
+	async exportFailedWrite(recoveryKey: string): Promise<ExportCompletion> {
 		return this.#operations.run(`export:failed-write:${recoveryKey}`, () =>
 			executeApplicationOperation(
 				() => this.#writeRecovery.exportFailedWrite(recoveryKey),

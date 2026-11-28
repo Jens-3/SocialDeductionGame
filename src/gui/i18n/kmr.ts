@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const kurmanjiKurdishGuiMessages = {
+	"audio.title": "Deng",
+	"audio.description":
+		"Di roj û şev de muzîka nerm, dema ku qonax diguherin bi dengên kurt.",
+	"audio.music": "Mûzîka paşîn",
+	"audio.effects": "Efektên deng",
+	"audio.volume": "Cild",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Destpêkirina deng",
+	"audio.unavailable": "Adyo li ser vê cîhazê peyda nabe.",
 	"common.back": "Paş",
+	"common.tutorial": "Hîndariya serîlêdanê",
 	"common.cancel": "Betal bike",
 	"common.close": "Bigire",
 	"common.later": "Paşê",
@@ -32,6 +43,43 @@ export const kurmanjiKurdishGuiMessages = {
 	"common.retry": "Dîsa biceribîne",
 	"common.yes": "Erê",
 	"common.no": "Na",
+
+	"emoji.search": "Li emojikan bigere",
+	"emoji.search_label": "Lêgerîna Emoji",
+	"emoji.pick": "Emojiyekî hilbijêre",
+	"emoji.no_results": "Emojiyên lihevhatî nehatin dîtin.",
+	"emoji.clear_search": "Qada lêgerînê paqij bike",
+	"emoji.results": {
+		plural: {
+			one: "{count} Encama lêgerînê",
+			other: "{count} encamên lêgerînê",
+		},
+	},
+	"emoji.category_navigation": "Kategoriyên emoji",
+	"emoji.reactions": "Reaksiyonên emoji",
+	"emoji.expand_reactions": "Hemû emojî nîşan bide",
+	"emoji.loading": "Hilbijêra emoji tê barkirin…",
+	"emoji.loading_error": "Hilbijêra emoji nehat barkirin.",
+	"emoji.retry_loading": "Ji nû ve barkirin",
+	"emoji.skinTone.neutral": "Tengê çerm: bêalî",
+	"emoji.skinTone.light": "Tengê çerm: ronahî",
+	"emoji.skinTone.mediumLight": "Tengê çerm: ronahiya navîn",
+	"emoji.skinTone.medium": "Rengê çerm: navîn",
+	"emoji.skinTone.mediumDark": "Tengê çerm: navîn tarî",
+	"emoji.skinTone.dark": "Tengê çerm: tarî",
+
+	"emoji.category.smileys_people": "mirov û laş",
+	"emoji.category.animals_nature": "heywan & xweza",
+	"emoji.category.food_drink": "xwarin û vexwarin",
+	"emoji.category.travel_places": "rêwîtiyê & cihan",
+	"emoji.category.activities": "çalakiyên",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "sembolên",
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Pir caran tê bikaranîn",
+	"emoji.category.custom": "Emojiyên xwerû",
+	"emoji.category.suggested_recent": "Demên dawî de bi kar anîn",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Birêvebirê lîstikê",
 	"home.mainMenu": "Menuya sereke",
@@ -79,6 +127,8 @@ export const kurmanjiKurdishGuiMessages = {
 	"loadGame.existingFile": "Pelê heyî",
 	"loadGame.importedFile": "Pelê têxistî",
 	"loadGame.overwriteExisting": "Li ser pelê heyî binivîse",
+	"loadGame.renameToAvailableName": "Biguherîne navekî berdest",
+	"loadGame.duplicateToAvailableName": "Kopiyek bi navekî nebikaranîn çêbikin",
 	"loadGame.players": {
 		plural: {
 			one: "{count} lîstikvan",
@@ -105,7 +155,19 @@ export const kurmanjiKurdishGuiMessages = {
 	"scenarios.create": "Çêbike",
 	"scenarios.newRuleSet": "Koma rêzikan a nû",
 	"scenarios.invalidRuleSet": "Koma rêzikan a nederbasdar",
-	"scenarios.ruleSetMetadata": "Guherto {version} · {teams} tîm · {roles} rol",
+	"scenarios.ruleSetVersion": "Guherto {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} tîma",
+			other: "{count} tîmên",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rola",
+			other: "{count} rol",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} cih · {ruleSet}",
@@ -629,7 +691,14 @@ export const kurmanjiKurdishGuiMessages = {
 	"scenarioEditor.editDetails": "Hûragahiyan sererast bike",
 	"scenarioEditor.closeDetails": "Dîtina hûragahiyan bigire",
 	"scenarioEditor.displayName": "Navê nîşandanê ({language})",
+	"scenarioEditor.order": "Emir",
 	"scenarioEditor.teamOrder": "Rêza tîman",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Demê standard bi şevan (0 = bêdawî)",
 	"scenarioEditor.team": "Tîm",
 	"scenarioEditor.firstNightOrder": "Rêza şeva yekem",

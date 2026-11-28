@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const oromoGuiMessages = {
+	"audio.title": "Sagalee",
+	"audio.description":
+		"Muuziqaa laafaa guyyaa fi halkan, yeroo jijjiiramaa sagaleewwan gaggabaaboo wajjin.",
+	"audio.music": "Muuziqaa duubaa",
+	"audio.effects": "Miidhaalee sagalee",
+	"audio.volume": "Hamma sagalee",
+	"audio.musicVolume": "Hamma sagalee muuziqaa",
+	"audio.effectsVolume": "Sagalee miiraa",
+	"audio.start": "Sagalee jalqabi",
+	"audio.unavailable": "Sagaleen meeshaa kanarra hin argamu.",
 	"common.back": "Duubatti",
+	"common.tutorial": "Qajeelfama",
 	"common.cancel": "Dhiisi",
 	"common.close": "Cufi",
 	"common.later": "Booda",
@@ -32,6 +43,43 @@ export const oromoGuiMessages = {
 	"common.retry": "Irra deebi'i yaali",
 	"common.yes": "Eeyyee",
 	"common.no": "Lakki",
+
+	"emoji.search": "Imoojii barbaadi",
+	"emoji.search_label": "Barbaacha imoojii",
+	"emoji.pick": "Imoojii filadhu",
+	"emoji.no_results": "Imoojiin walsimsiisu hin argamne.",
+	"emoji.clear_search": "Dirree barbaacha qulqulleessi",
+	"emoji.results": {
+		plural: {
+			one: "Bu'aa barbaacha {count}",
+			other: "Bu'aawwan barbaacha {count}",
+		},
+	},
+	"emoji.category_navigation": "Gosoota imoojii",
+	"emoji.reactions": "Deebiiwwan Imoojii",
+	"emoji.expand_reactions": "Imoojii hunda agarsiisi",
+	"emoji.loading": "Filannoo imoojii fe'aa jira …",
+	"emoji.loading_error": "Filannoon imoojii fe'amuu hin dandeenye.",
+	"emoji.retry_loading": "Irra deebi'ii fe'i",
+	"emoji.skinTone.neutral": "Halluu gogaa: giddu-galeessaa kan hin taane",
+	"emoji.skinTone.light": "Halluu gogaa: ifaa",
+	"emoji.skinTone.mediumLight": "Halluu gogaa: giddu-galeessa ifaa",
+	"emoji.skinTone.medium": "Halluu gogaa: giddu-galeessa",
+	"emoji.skinTone.mediumDark": "Halluu gogaa: giddu-galeessa dukkanaa'aa",
+	"emoji.skinTone.dark": "Halluu gogaa: dukkanaa'aa",
+
+	"emoji.category.smileys_people": "namoota & qaama",
+	"emoji.category.animals_nature": "bineensota & uumama",
+	"emoji.category.food_drink": "nyaataa fi dhugaatii",
+	"emoji.category.travel_places": "imala & iddoowwan",
+	"emoji.category.activities": "gochaalee",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "alaabaa",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Bulchaa taphaa",
 	"home.mainMenu": "Baafata guddaa",
@@ -79,6 +127,9 @@ export const oromoGuiMessages = {
 	"loadGame.existingFile": "Faayila jiru",
 	"loadGame.importedFile": "Faayila galfame",
 	"loadGame.overwriteExisting": "Faayila jiru irratti barreessi",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName":
+		"Maqaa hin fayyadamneen waraabbii hojjedhu",
 	"loadGame.players": {
 		plural: {
 			one: "{count} taphataa",
@@ -105,8 +156,19 @@ export const oromoGuiMessages = {
 	"scenarios.create": "Uumi",
 	"scenarios.newRuleSet": "Tuuta seeraa haaraa",
 	"scenarios.invalidRuleSet": "Tuuta seeraa sirrii hin taane",
-	"scenarios.ruleSetMetadata":
-		"fooyya'iinsa {version} · {teams} gareewwan · {roles} gaheewwan",
+	"scenarios.ruleSetVersion": "fooyya'iinsa {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "garee {count}",
+			other: "garee {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} gahee hojii",
+			other: "{count} gahee hojii",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} teessoo · {ruleSet}",
@@ -180,7 +242,7 @@ export const oromoGuiMessages = {
 		"Kun gabaabduu qofa malee barreeffama hayyamaa guutuu bakka bu'aa miti. Barreeffamni hayyamaa guutuun ni bulcha.",
 	"settings.viewLicense": "Hayyama sooftiweerii banaa",
 	"settings.copyrightHolder": "Abbaa mirga waraabbii",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Duubdeebii",
 	"settings.softwareLicense": "Hayyama sooftiweerii",
 	"settings.openSourceLicenses": "Hayyama open-source",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -639,7 +701,14 @@ export const oromoGuiMessages = {
 	"scenarioEditor.editDetails": "Bal'ina gulaali",
 	"scenarioEditor.closeDetails": "Mul'ata bal'inaa cufi",
 	"scenarioEditor.displayName": "Maqaa agarsiisaa ({language})",
+	"scenarioEditor.order": "Ajajuu",
 	"scenarioEditor.teamOrder": "Tartiiba garee",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Turtii durtii halkan keessatti (0 = daangaa hin qabu)",
 	"scenarioEditor.team": "Garee",

@@ -3,7 +3,7 @@ import { GameObjectPersistence } from "./gameObjectPersistence";
 import type { InternalFileNameRepairResult } from "./objectPersistenceInternalTypes";
 import { ObjectReadPersistence } from "./objectReadPersistence";
 import { ObjectRecoveryPersistence } from "./objectRecoveryPersistence";
-import { PendingGameSaveRegistry } from "./objectSaveWorkflow";
+import { PendingObjectSaveRegistry } from "./objectSaveWorkflow";
 import { ObjectTransferPersistence } from "./objectTransferPersistence";
 import { ObjectWritePersistence } from "./objectWritePersistence";
 import type { DataFileStorage } from "./ports/dataFileStorage";
@@ -28,12 +28,12 @@ export function createObjectPersistence(
 ): ObjectPersistenceComponents {
 	const games = new GameObjectPersistence(storage, domainServices);
 	const ruleSets = new RuleSetObjectPersistence(storage);
-	const pendingGameSaves = new PendingGameSaveRegistry();
+	const pendingObjectSaves = new PendingObjectSaveRegistry();
 	const write = new ObjectWritePersistence(
 		storage,
 		games,
 		ruleSets,
-		pendingGameSaves,
+		pendingObjectSaves,
 	);
 
 	return {
@@ -49,7 +49,7 @@ export function createObjectPersistence(
 			storage,
 			games,
 			ruleSets,
-			pendingGameSaves,
+			pendingObjectSaves,
 		),
 		maintenance: {
 			repairInternalDataFileNames: () => write.repairInternalDataFileNames(),

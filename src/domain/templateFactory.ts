@@ -248,6 +248,9 @@ function collectSetupStatusesByOldPlayerId(
 			continue;
 		}
 
+		if (!Object.hasOwn(game.statusDefinitionsById, extracted.status.statusId))
+			continue;
+
 		if (!game.playersById[extracted.playerId]) {
 			warnings.push({
 				code: "SETUP_STATUS_LOG_PLAYER_MISSING",

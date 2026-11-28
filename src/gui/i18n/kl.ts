@@ -1,7 +1,18 @@
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 export const kalaallisutGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Nipit sunniutaat",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Nipilersornerup annertussusaa",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Atortumi tassani nipit atorneqarsinnaanngilaq.",
 	"common.back": "Taarsiullugu",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Annaasaqarneq",
 	"common.close": "Suliaq",
 	"common.later": "Kingusinnerusukkut",
@@ -31,6 +42,43 @@ export const kalaallisutGuiMessages = {
 	"common.retry": "Misilittariaqarpat",
 	"common.yes": "Aap",
 	"common.no": "Nr",
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Emojinik ujarlerneq",
+	"emoji.pick": "Emojimik toqqaagit",
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} ujaasinermi inerneq",
+			other: "{count} ujaasinermi inernerit",
+		},
+	},
+	"emoji.category_navigation": "Emoji-t immikkoortui",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Emojit tamarmik takutikkit",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Emoji-mik toqqaasoq ikkussorneqarsinnaasimanngilaq.",
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Amip qanoq ittuunera: neutrali",
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Amip qanoq ittuunera: medium lys",
+	"emoji.skinTone.medium": "Amip qalipaataa: agguaqatigiissillugu",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "inuit & timi",
+	"emoji.category.animals_nature": "uumasut & pinngortitaq",
+	"emoji.category.food_drink": "nerisassat & imeruersaatit",
+	"emoji.category.travel_places": "angalanerit & sumiiffiit",
+	"emoji.category.activities": "sammisassat",
+	"emoji.category.objects": "objektit",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Atorneqartartoq",
+	"emoji.category.custom": "Emojit naleqqussagaasut",
+	"emoji.category.suggested_recent": "Kingullermik Atorneqartoq",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
+
 	"home.eyebrow": "Spilleder",
 	"home.mainMenu": "Pingaarnertut nerisassiorneq",
 	"home.continueGame": "Ingerlaqqigit spilleq",
@@ -75,6 +123,8 @@ export const kalaallisutGuiMessages = {
 	"loadGame.existingFile": "Arkivik pioreersoq",
 	"loadGame.importedFile": "Fileq tunineqarsimasoq",
 	"loadGame.overwriteExisting": "Allattorsimaffik pioreersoq",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} spiller",
@@ -101,8 +151,19 @@ export const kalaallisutGuiMessages = {
 	"scenarios.create": "Pilersitsineq",
 	"scenarios.newRuleSet": "Maleruagassat nutaat",
 	"scenarios.invalidRuleSet": "Maleruagassat atuunneq ajortut",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} holdit · {roles} roller",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} holdimik",
+			other: "{count} holdinik",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rolle",
+			other: "{count} rollerit",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} seat · {ruleSet}",
@@ -176,7 +237,7 @@ export const kalaallisutGuiMessages = {
 		"Nalunaarusiaq una naatsumik allaaserineqarpoq akuersissummillu allaaserisaq tamakkerlugu taarserneqanngilaq. Akuersissummi allaaserisaq tamakkerlugu kisimi oqartussaassuseqarpoq.",
 	"settings.viewLicense": "Software-imut akuersissut ammaruk",
 	"settings.copyrightHolder": "Pisinnaatitaaffimmik piginnittuusoq",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Utertitsiviginninneq",
 	"settings.softwareLicense": "Softwaremut akuersissut",
 	"settings.openSourceLicenses": "Avammut akuersissutit",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -418,7 +479,7 @@ export const kalaallisutGuiMessages = {
 	"game.life.doubleDeadVoteSpentShort":
 		"Marloriaq toqusoq · qinersineq atorneqartoq",
 	"game.noRole": "Rolleqanngilaq",
-	"game.team": "Team",
+	"game.team": "Suleqatigiit",
 	"game.rolesWithoutTeam": "Holdimik peqanngilaq",
 	"game.role.actual": "Ilumut rolle",
 	"game.role.shown": "Rolle takutinneqarpoq",
@@ -667,10 +728,17 @@ export const kalaallisutGuiMessages = {
 	"scenarioEditor.editDetails": "Immikkuualuttut allanngortikkit",
 	"scenarioEditor.closeDetails": "Qanittumik kisitsisit takusinnaavatit",
 	"scenarioEditor.displayName": "Aqqa takutinneqartoq ({language})",
+	"scenarioEditor.order": "orden",
 	"scenarioEditor.teamOrder": "Teamtilbud",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Unnuit atorlugit sivisussuseq nalinginnaasoq (0 = naassaanngitsoq)",
-	"scenarioEditor.team": "Team",
+	"scenarioEditor.team": "Suleqatigiit",
 	"scenarioEditor.firstNightOrder": "Unnuk siulleq inniminniineq",
 	"scenarioEditor.otherNightOrder": "Unnuk aappaat inniminniineq",
 	"scenarioEditor.unique": "Immikkuullarissumik?",

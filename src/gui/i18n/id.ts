@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const indonesianGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Musik lembut siang dan malam, dengan suara pendek saat fase berubah.",
+	"audio.music": "Musik latar belakang",
+	"audio.effects": "Efek suara",
+	"audio.volume": "Volume suara",
+	"audio.musicVolume": "Volume musik",
+	"audio.effectsVolume": "Volume efek suara",
+	"audio.start": "Mulai audio",
+	"audio.unavailable": "Audio tidak tersedia di perangkat ini.",
 	"common.back": "Kembali",
+	"common.tutorial": "Tutorial aplikasi",
 	"common.cancel": "Batal",
 	"common.close": "Tutup",
 	"common.later": "Nanti",
@@ -32,6 +43,42 @@ export const indonesianGuiMessages = {
 	"common.retry": "Coba lagi",
 	"common.yes": "Ya",
 	"common.no": "Tidak",
+
+	"emoji.search": "Telusuri emoji",
+	"emoji.search_label": "Penelusuran Emoji",
+	"emoji.pick": "Pilih emoji",
+	"emoji.no_results": "Tidak ditemukan emoji yang cocok.",
+	"emoji.clear_search": "Hapus kolom pencarian",
+	"emoji.results": {
+		plural: {
+			other: "{count} hasil penelusuran",
+		},
+	},
+	"emoji.category_navigation": "Kategori Emoji",
+	"emoji.reactions": "Reaksi emoji",
+	"emoji.expand_reactions": "Tampilkan semua emoji",
+	"emoji.loading": "Memuat alat pilih emoji …",
+	"emoji.loading_error": "Pemilih emoji tidak dapat dimuat.",
+	"emoji.retry_loading": "Coba lagi memuat",
+	"emoji.skinTone.neutral": "Warna kulit: netral",
+	"emoji.skinTone.light": "Warna kulit: terang",
+	"emoji.skinTone.mediumLight": "Warna kulit: terang sedang",
+	"emoji.skinTone.medium": "Warna kulit: sedang",
+	"emoji.skinTone.mediumDark": "Warna kulit: gelap sedang",
+	"emoji.skinTone.dark": "Warna kulit: gelap",
+
+	"emoji.category.smileys_people": "orang & tubuh",
+	"emoji.category.animals_nature": "hewan & alam",
+	"emoji.category.food_drink": "makanan & minuman",
+	"emoji.category.travel_places": "perjalanan & tempat",
+	"emoji.category.activities": "kegiatan",
+	"emoji.category.objects": "objek",
+	"emoji.category.symbols": "simbol",
+	"emoji.category.flags": "bendera",
+	"emoji.category.suggested": "Sering Digunakan",
+	"emoji.category.custom": "Emoji Khusus",
+	"emoji.category.suggested_recent": "Baru-baru ini Digunakan",
+	"emoji.category.preview_mood": "Bagaimana suasana hatimu?",
 
 	"home.eyebrow": "Moderator permainan",
 	"home.mainMenu": "Menu utama",
@@ -79,6 +126,8 @@ export const indonesianGuiMessages = {
 	"loadGame.existingFile": "File yang ada",
 	"loadGame.importedFile": "File yang diimpor",
 	"loadGame.overwriteExisting": "Timpa file yang ada",
+	"loadGame.renameToAvailableName": "Ganti nama menjadi nama yang tersedia",
+	"loadGame.duplicateToAvailableName": "Gandakan dengan nama yang tersedia",
 	"loadGame.players": {
 		plural: {
 			other: "{count} pemain",
@@ -104,7 +153,17 @@ export const indonesianGuiMessages = {
 	"scenarios.create": "Buat",
 	"scenarios.newRuleSet": "Set aturan baru",
 	"scenarios.invalidRuleSet": "Set aturan tidak valid",
-	"scenarios.ruleSetMetadata": "Versi {version} · {teams} tim · {roles} peran",
+	"scenarios.ruleSetVersion": "Versi {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} tim",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} peran",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} kursi · {ruleSet}",
@@ -365,7 +424,7 @@ export const indonesianGuiMessages = {
 	"game.seatAccessible": "Kursi {seat}{marker}",
 	"game.sourceAndTargetSuffix": ", sumber dan target",
 	"game.sourceSuffix": ", sumber",
-	"game.targetSuffix": ", target",
+	"game.targetSuffix": ", sasaran",
 	"game.deleteSeat": "Hapus kursi {seat}",
 	"game.addPlayerAfterSeat": "Tambah pemain setelah kursi {seat}",
 	"game.flow": "Alur permainan",
@@ -625,7 +684,14 @@ export const indonesianGuiMessages = {
 	"scenarioEditor.editDetails": "Edit detail",
 	"scenarioEditor.closeDetails": "Tutup tampilan detail",
 	"scenarioEditor.displayName": "Nama tampilan ({language})",
+	"scenarioEditor.order": "Memesan",
 	"scenarioEditor.teamOrder": "Urutan tim",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Durasi default dalam malam (0 = tanpa batas)",
 	"scenarioEditor.team": "Tim",

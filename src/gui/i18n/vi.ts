@@ -1,9 +1,19 @@
-// Machine-translated Vietnamese localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const vietnameseGuiMessages = {
+	"audio.title": "Âm thanh",
+	"audio.description":
+		"Âm nhạc nhẹ nhàng cả ngày lẫn đêm, với những âm thanh ngắn khi các giai đoạn thay đổi.",
+	"audio.music": "Nhạc nền",
+	"audio.effects": "Hiệu ứng âm thanh",
+	"audio.volume": "Khối lượng",
+	"audio.musicVolume": "Âm lượng nhạc",
+	"audio.effectsVolume": "Âm lượng hiệu ứng âm thanh",
+	"audio.start": "Bắt đầu âm thanh",
+	"audio.unavailable": "Âm thanh không có sẵn trên thiết bị này.",
 	"common.back": "Quay lại",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Hủy",
 	"common.close": "Đóng",
 	"common.later": "Sau",
@@ -33,6 +43,42 @@ export const vietnameseGuiMessages = {
 	"common.retry": "Thử lại",
 	"common.yes": "Có",
 	"common.no": "Không",
+
+	"emoji.search": "Tìm kiếm biểu tượng cảm xúc",
+	"emoji.search_label": "Tìm kiếm biểu tượng cảm xúc",
+	"emoji.pick": "Chọn biểu tượng cảm xúc",
+	"emoji.no_results": "Không tìm thấy biểu tượng cảm xúc nào phù hợp.",
+	"emoji.clear_search": "Xóa trường tìm kiếm",
+	"emoji.results": {
+		plural: {
+			other: "{count} kết quả tìm kiếm",
+		},
+	},
+	"emoji.category_navigation": "Danh mục biểu tượng cảm xúc",
+	"emoji.reactions": "Phản ứng biểu tượng cảm xúc",
+	"emoji.expand_reactions": "Hiển thị tất cả biểu tượng cảm xúc",
+	"emoji.loading": "Đang tải bộ chọn biểu tượng cảm xúc …",
+	"emoji.loading_error": "Không thể tải bộ chọn biểu tượng cảm xúc.",
+	"emoji.retry_loading": "Thử tải lại",
+	"emoji.skinTone.neutral": "Màu da: trung tính",
+	"emoji.skinTone.light": "Màu da: sáng",
+	"emoji.skinTone.mediumLight": "Màu da: sáng trung bình",
+	"emoji.skinTone.medium": "Màu da: trung bình",
+	"emoji.skinTone.mediumDark": "Màu da: tối trung bình",
+	"emoji.skinTone.dark": "Màu da: tối",
+
+	"emoji.category.smileys_people": "người & cơ thể",
+	"emoji.category.animals_nature": "động vật & thiên nhiên",
+	"emoji.category.food_drink": "thức ăn & đồ uống",
+	"emoji.category.travel_places": "du lịch & địa điểm",
+	"emoji.category.activities": "hoạt động",
+	"emoji.category.objects": "đồ vật",
+	"emoji.category.symbols": "ký hiệu",
+	"emoji.category.flags": "cờ",
+	"emoji.category.suggested": "Frequently Used",
+	"emoji.category.custom": "Biểu tượng cảm xúc tùy chỉnh",
+	"emoji.category.suggested_recent": "Được sử dụng gần đây",
+	"emoji.category.preview_mood": "Tâm trạng của bạn thế nào?",
 
 	"home.eyebrow": "Người điều hành trò chơi",
 	"home.mainMenu": "Menu chính",
@@ -79,6 +125,9 @@ export const vietnameseGuiMessages = {
 	"loadGame.existingFile": "Tệp hiện có",
 	"loadGame.importedFile": "Tệp đã nhập",
 	"loadGame.overwriteExisting": "Ghi đè hiện có file",
+	"loadGame.renameToAvailableName": "Đổi tên thành tên chưa sử dụng",
+	"loadGame.duplicateToAvailableName":
+		"Tạo một bản sao với tên chưa được sử dụng",
 	"loadGame.players": {
 		plural: {
 			other: "Người chơi {count}",
@@ -104,8 +153,17 @@ export const vietnameseGuiMessages = {
 	"scenarios.create": "Tạo",
 	"scenarios.newRuleSet": "Bộ quy tắc mới",
 	"scenarios.invalidRuleSet": "Bộ quy tắc không hợp lệ",
-	"scenarios.ruleSetMetadata":
-		"Phiên bản {version} · Nhóm {teams} · {roles} vai trò",
+	"scenarios.ruleSetVersion": "Phiên bản {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "Nhóm {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} vai trò",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} ghế · {ruleSet}",
@@ -361,7 +419,7 @@ export const vietnameseGuiMessages = {
 	"game.seatAccessible": "Ghế {seat}{marker}",
 	"game.sourceAndTargetSuffix": ", nguồn và đích",
 	"game.sourceSuffix": ", nguồn",
-	"game.targetSuffix": ", target",
+	"game.targetSuffix": ", mục tiêu",
 	"game.deleteSeat": "Xóa ghế {seat}",
 	"game.addPlayerAfterSeat": "Thêm người chơi sau ghế {seat}",
 	"game.flow": "Luồng trò chơi",
@@ -411,7 +469,7 @@ export const vietnameseGuiMessages = {
 	"game.playerWithName": "Người chơi: {name}",
 	"game.deleteQuestion": "xóa?",
 	"game.newSeatAfter": "ghế mới sau",
-	"game.addQuestion": "add?",
+	"game.addQuestion": "thêm vào?",
 	"game.seatActionCancel": "Hủy",
 	"game.unsavedTitle": "Trò chơi chưa được lưu.",
 	"game.saveAndExit": "Lưu và thoát trò chơi",
@@ -624,7 +682,14 @@ export const vietnameseGuiMessages = {
 	"scenarioEditor.editDetails": "Chỉnh sửa chi tiết",
 	"scenarioEditor.closeDetails": "Đóng chế độ xem chi tiết",
 	"scenarioEditor.displayName": "Tên hiển thị ({language})",
+	"scenarioEditor.order": "thứ tự",
 	"scenarioEditor.teamOrder": "Thứ tự nhóm",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Thời lượng mặc định tính bằng đêm (0 = vô hạn)",
 	"scenarioEditor.team": "Nhóm",

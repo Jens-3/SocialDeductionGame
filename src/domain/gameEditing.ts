@@ -1,6 +1,7 @@
 import { sanitizeText } from "../shared/textSanitizer";
 import type { DomainServices } from "./domainServices";
 import type { GamePlayerDraft, GamePlayerStatusDraft } from "./gameDraft";
+import { replaceGameEntityIdReferences } from "./gameEntityIdReferences";
 import { createUniqueGameEntityIdFromName } from "./gameEntityIds";
 import type { GameState } from "./gameFactory";
 import {
@@ -9,7 +10,7 @@ import {
 	validateGameSeatOrder,
 } from "./gameValidation";
 import { normalizeLocalizedNameLanguageTag } from "./localizedNames";
-import { changePlayerRoleState, Player } from "./models";
+import { changePlayerRoleState, type Player } from "./models";
 import { EMPTY_PLAYER_ID } from "./reservedIds";
 import { replaceSeatOrder } from "./seatOrder";
 import { createUniqueId } from "./stringSanitizer";
@@ -161,17 +162,7 @@ function replacePlayerRoles(
 		...game,
 		playersById: {
 			...game.playersById,
-			[player.id]: new Player({
-				id: player.id,
-				name: player.name,
-				names: player.names,
-				color: player.color,
-				lifeState: player.lifeState,
-				roles,
-				statuses: player.statuses.map((status) => ({ ...status })),
-				note: player.note,
-				removed: player.removed ? { ...player.removed } : undefined,
-			}),
+			[player.id]: createPlayerFromDraft({ ...player, roles }),
 		},
 	};
 }
@@ -203,9 +194,10 @@ export function savePlayer(
 		game,
 		command.player.statuses,
 		command.originalPlayerId,
-		playerId,
 	);
 	const player = createPlayerFromDraft({
+		...originalPlayer,
+		...command.player,
 		id: playerId,
 		name,
 		names: sanitizeNames(command.player.names),
@@ -220,28 +212,36 @@ export function savePlayer(
 				}
 			: undefined,
 	});
-	const playersById = replacePlayerAndReferences(
-		game,
-		command.originalPlayerId,
-		playerId,
-		player,
+	const playersById = Object.fromEntries(
+		Object.entries(game.playersById)
+			.filter(([id]) => id !== command.originalPlayerId)
+			.map(([id, current]) => [id, createPlayerFromDraft(current)]),
 	);
+	playersById[playerId] = player;
+	const updatedGame = { ...game, playersById };
+	const renamedGame =
+		command.originalPlayerId === null
+			? updatedGame
+			: replaceGameEntityIdReferences(
+					updatedGame,
+					"player",
+					command.originalPlayerId,
+					playerId,
+				);
 	const seatOrder = applyPlayerSeat(
-		game.seatOrder,
-		command.originalPlayerId,
+		renamedGame.seatOrder,
 		playerId,
 		command.seatNumber,
 	);
 
 	validateGamePlayers(
-		playersById,
+		renamedGame.playersById,
 		game.ruleSetSnapshot,
 		game.statusDefinitionsById,
 	);
-	validateGameSeatOrder(seatOrder, playersById);
+	validateGameSeatOrder(seatOrder, renamedGame.playersById);
 	return {
-		...game,
-		playersById,
+		...renamedGame,
 		seatOrder,
 	};
 }
@@ -268,7 +268,6 @@ function normalizePlayerStatuses(
 	game: GameState,
 	drafts: GamePlayerStatusDraft[],
 	originalPlayerId: string | null,
-	newPlayerId: string,
 ): GamePlayerStatusDraft[] {
 	const usedIds = new Set(
 		Object.entries(game.playersById).flatMap(([playerId, player]) =>
@@ -295,67 +294,19 @@ function normalizePlayerStatuses(
 					? null
 					: fromNight + duration - 1
 				: draft.untilNight,
-			source: sanitizeStatusSource(draft.source, originalPlayerId, newPlayerId),
+			source: sanitizeStatusSource(draft.source),
 			note: sanitizeOptionalText(draft.note),
 		};
 	});
 }
 
-function replacePlayerAndReferences(
-	game: GameState,
-	originalPlayerId: string | null,
-	newPlayerId: string,
-	player: Player,
-): Record<string, Player> {
-	const playersById: Record<string, Player> = {};
-	for (const [playerId, current] of Object.entries(game.playersById)) {
-		if (playerId === originalPlayerId) continue;
-		playersById[playerId] = clonePlayerWithUpdatedSource(
-			current,
-			originalPlayerId,
-			newPlayerId,
-		);
-	}
-	playersById[newPlayerId] = player;
-	return playersById;
-}
-
-function clonePlayerWithUpdatedSource(
-	player: Player,
-	originalPlayerId: string | null,
-	newPlayerId: string,
-): Player {
-	return new Player({
-		id: player.id,
-		name: player.name,
-		names: player.names,
-		color: player.color,
-		lifeState: player.lifeState,
-		roles: { ...player.roles },
-		statuses: player.statuses.map((status) => ({
-			...status,
-			source:
-				status.source?.playerId === originalPlayerId
-					? { ...status.source, playerId: newPlayerId }
-					: status.source
-						? { ...status.source }
-						: undefined,
-		})),
-		note: player.note,
-		removed: player.removed ? { ...player.removed } : undefined,
-	});
-}
-
 function applyPlayerSeat(
 	currentSeatOrder: string[],
-	originalPlayerId: string | null,
-	newPlayerId: string,
+	playerId: string,
 	targetSeatNumber: number | null,
 ): string[] {
 	const seatOrder = [...currentSeatOrder];
-	const originalIndex =
-		originalPlayerId === null ? -1 : seatOrder.indexOf(originalPlayerId);
-	if (originalIndex >= 0) seatOrder[originalIndex] = newPlayerId;
+	const originalIndex = seatOrder.indexOf(playerId);
 	if (targetSeatNumber === null) {
 		if (originalIndex >= 0) seatOrder[originalIndex] = EMPTY_PLAYER_ID;
 		return seatOrder;
@@ -372,17 +323,17 @@ function applyPlayerSeat(
 		if (originalIndex === targetIndex) return seatOrder;
 		if (seatOrder[targetIndex] === EMPTY_PLAYER_ID) {
 			seatOrder[originalIndex] = EMPTY_PLAYER_ID;
-			seatOrder[targetIndex] = newPlayerId;
+			seatOrder[targetIndex] = playerId;
 		} else {
 			seatOrder.splice(originalIndex, 1);
-			seatOrder.splice(targetIndex, 0, newPlayerId);
+			seatOrder.splice(targetIndex, 0, playerId);
 		}
 		return seatOrder;
 	}
 
 	if (seatOrder[targetIndex] === EMPTY_PLAYER_ID)
-		seatOrder[targetIndex] = newPlayerId;
-	else seatOrder.splice(targetIndex, 0, newPlayerId);
+		seatOrder[targetIndex] = playerId;
+	else seatOrder.splice(targetIndex, 0, playerId);
 	return seatOrder;
 }
 
@@ -406,13 +357,10 @@ function cloneRoles(roles: GamePlayerDraft["roles"]): GamePlayerDraft["roles"] {
 
 function sanitizeStatusSource(
 	source: GamePlayerStatusDraft["source"],
-	originalPlayerId: string | null,
-	newPlayerId: string,
 ): GamePlayerStatusDraft["source"] {
 	if (!source) return undefined;
 	return {
-		playerId:
-			source.playerId === originalPlayerId ? newPlayerId : source.playerId,
+		playerId: source.playerId,
 		roleSourceType: source.roleSourceType,
 		roleIdAtTime: sanitizeOptionalText(source.roleIdAtTime),
 		roleNameAtTime: sanitizeOptionalText(source.roleNameAtTime),

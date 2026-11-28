@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const yiddishGuiMessages = {
+	"audio.title": "אַודיאָ",
+	"audio.description":
+		"מילד מוזיק בעשאַס טאָג און נאַכט, מיט קורץ סאָונדס ווען פייזאַז טוישן.",
+	"audio.music": "הינטער מוזיק",
+	"audio.effects": "סאָונד יפעקץ",
+	"audio.volume": "באנד",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "אָנהייב אַודיאָ",
+	"audio.unavailable": "אודיאָ איז נישט בארעכטיגט אויף דעם מיטל.",
 	"common.back": "צוריק",
+	"common.tutorial": "טוטאָריאַל",
 	"common.cancel": "באָטל מאַכן",
 	"common.close": "נאָענט",
 	"common.later": "שפּעטער",
@@ -33,6 +43,43 @@ export const yiddishGuiMessages = {
 	"common.retry": "פּרוּווט ווידער",
 	"common.yes": "יא",
 	"common.no": "ניין",
+	"emoji.search": "זוכן עמאָדזשיס",
+	"emoji.search_label": "עמאָדזשי זוכן",
+	"emoji.pick": "סעלעקטירן אַן עמאָדזשי",
+	"emoji.no_results": "קיין וואָס ריכטן עמאָדזשיס געפֿונען.",
+	"emoji.clear_search": "רייניקן זוך־פֿעלד",
+	"emoji.results": {
+		plural: {
+			one: "{count} זוך רעזולטאט",
+			other: "{count} זוך־רעזולטאַטן",
+		},
+	},
+	"emoji.category_navigation": "עמאָדזשי קאַטעגאָריעס",
+	"emoji.reactions": "עמאָדזשי ריאַקשאַנז",
+	"emoji.expand_reactions": "ווייַזן אַלע עמאָדזשיס",
+	"emoji.loading": "לאָודינג עמאָדזשי פּיקער …",
+	"emoji.loading_error": "די עמאָדזשי פּיקער קען נישט זיין לאָודיד.",
+	"emoji.retry_loading": "איבערלאָדן",
+	"emoji.skinTone.neutral": "הויט טאָן: נייטראַל",
+	"emoji.skinTone.light": "הויט טאָן: ליכט",
+	"emoji.skinTone.mediumLight": "הויט טאָן: מיטל ליכט",
+	"emoji.skinTone.medium": "הויט טאָן: מיטל",
+	"emoji.skinTone.mediumDark": "הויט טאָן: מיטל טונקל",
+	"emoji.skinTone.dark": "הויט טאָן: טונקל",
+
+	"emoji.category.smileys_people": "מענטשן און גוף",
+	"emoji.category.animals_nature": "אַנימאַלס & נאַטור",
+	"emoji.category.food_drink": "עסן & טרינקען",
+	"emoji.category.travel_places": "אַרומפאָרן & ערטער",
+	"emoji.category.activities": "אַקטיוויטעטן",
+	"emoji.category.objects": "אַבדזשעקץ",
+	"emoji.category.symbols": "סימבאָלס",
+	"emoji.category.flags": "פלאַגס",
+	"emoji.category.suggested": "אָפט געניצט",
+	"emoji.category.custom": "מנהג עמאָדזשיס",
+	"emoji.category.suggested_recent": "לעצטנס געוויינט",
+	"emoji.category.preview_mood": "וואָס איז דיין שטימונג?",
+
 	"home.eyebrow": "שפּיל מאָדעראַטאָר",
 	"home.mainMenu": "הויפּט מעניו",
 	"home.continueGame": "פאָרזעצן שפּיל",
@@ -77,6 +124,8 @@ export const yiddishGuiMessages = {
 	"loadGame.existingFile": "עקסיסטינג טעקע",
 	"loadGame.importedFile": "ימפּאָרטיד טעקע",
 	"loadGame.overwriteExisting": "אָווועררייט יגזיסטינג טעקע",
+	"loadGame.renameToAvailableName": "רענאַמע צו אַן בנימצא נאָמען",
+	"loadGame.duplicateToAvailableName": "מאַכן אַ קאָפּיע מיט אַן אַניוזד נאָמען",
 	"loadGame.players": {
 		plural: {
 			one: "{count} שפּילער",
@@ -102,8 +151,19 @@ export const yiddishGuiMessages = {
 	"scenarios.create": "שאַפֿן",
 	"scenarios.newRuleSet": "ניו הערשן שטעלן",
 	"scenarios.invalidRuleSet": "ניט גילטיק הערשן שטעלן",
-	"scenarios.ruleSetMetadata":
-		"ווערסיע {version} · {teams} טימז · {roles} ראָלעס",
+	"scenarios.ruleSetVersion": "ווערסיע {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} מאַנשאַפֿט",
+			other: "{count} טימז",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ראָלע",
+			other: "{count} ראָלעס",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} זיצפּלאַץ · {ruleSet}",
@@ -625,7 +685,14 @@ export const yiddishGuiMessages = {
 	"scenarioEditor.editDetails": "רעדאַגירן פּרטים",
 	"scenarioEditor.closeDetails": "נאָענט דעטאַל מיינונג",
 	"scenarioEditor.displayName": "ווייַז נאָמען ({language})",
+	"scenarioEditor.order": "סדר",
 	"scenarioEditor.teamOrder": "מאַנשאַפֿט סדר",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "פעליקייַט געדויער אין נעכט (0 = ינפאַנאַט)",
 	"scenarioEditor.team": "מאַנשאַפֿט",
 	"scenarioEditor.firstNightOrder": "סדר אויף דער ערשטער נאַכט",

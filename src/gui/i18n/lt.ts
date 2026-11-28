@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const lithuanianGuiMessages = {
+	"audio.title": "Garsas",
+	"audio.description":
+		"Švelni muzika dieną ir naktį, trumpi garsai, kai keičiasi fazės.",
+	"audio.music": "Foninė muzika",
+	"audio.effects": "Garso efektai",
+	"audio.volume": "Garso garsumas",
+	"audio.musicVolume": "Muzikos garsumas",
+	"audio.effectsVolume": "Garso efektų garsumas",
+	"audio.start": "Pradėti garsą",
+	"audio.unavailable": "Garsas nepasiekiamas šiame įrenginyje.",
 	"common.back": "Atgal",
+	"common.tutorial": "Mokomoji programa",
 	"common.cancel": "Atšaukti",
 	"common.close": "Uždaryti",
 	"common.later": "Vėliau",
@@ -32,6 +43,45 @@ export const lithuanianGuiMessages = {
 	"common.retry": "Bandyti dar kartą",
 	"common.yes": "Taip",
 	"common.no": "Ne",
+
+	"emoji.search": "Ieškoti jaustukų",
+	"emoji.search_label": "Jaustukų paieška",
+	"emoji.pick": "Pasirinkite jaustuką",
+	"emoji.no_results": "Atitinkamų jaustukų nerasta.",
+	"emoji.clear_search": "Išvalyti paieškos lauką",
+	"emoji.results": {
+		plural: {
+			one: "{count} paieškos rezultatas",
+			few: "{count} paieškos rezultatai",
+			many: "{count} paieškos rezultatų",
+			other: "{count} paieškos rezultatų",
+		},
+	},
+	"emoji.category_navigation": "Jaustukų kategorijos",
+	"emoji.reactions": "Jaustukų reakcijos",
+	"emoji.expand_reactions": "Rodyti visas jaustukus",
+	"emoji.loading": "Įkeliamas jaustukų rinkiklis…",
+	"emoji.loading_error": "Jaustukų rinkiklio įkelti nepavyko.",
+	"emoji.retry_loading": "Bandykite įkelti dar kartą",
+	"emoji.skinTone.neutral": "Odos tonas: neutralus",
+	"emoji.skinTone.light": "Odos atspalvis: šviesus",
+	"emoji.skinTone.mediumLight": "Odos atspalvis: vidutiniškai šviesus",
+	"emoji.skinTone.medium": "Odos atspalvis: vidutinis",
+	"emoji.skinTone.mediumDark": "Odos atspalvis: vidutiniškai tamsus",
+	"emoji.skinTone.dark": "Odos atspalvis: tamsus",
+
+	"emoji.category.smileys_people": "žmonės ir kūnas",
+	"emoji.category.animals_nature": "gyvūnai ir gamta",
+	"emoji.category.food_drink": "maistas ir gėrimai",
+	"emoji.category.travel_places": "kelionės ir vietos",
+	"emoji.category.activities": "veikla",
+	"emoji.category.objects": "objektai",
+	"emoji.category.symbols": "simboliai",
+	"emoji.category.flags": "vėliavos",
+	"emoji.category.suggested": "Dažnai naudojami",
+	"emoji.category.custom": "Pasirinktiniai emodžiai",
+	"emoji.category.suggested_recent": "Paskutinį kartą naudoti",
+	"emoji.category.preview_mood": "Kokia tavo nuotaika?",
 
 	"home.eyebrow": "Žaidimo vedėjas",
 	"home.mainMenu": "Pagrindinis meniu",
@@ -81,6 +131,9 @@ export const lithuanianGuiMessages = {
 	"loadGame.existingFile": "Esamas failas",
 	"loadGame.importedFile": "Importuotas failas",
 	"loadGame.overwriteExisting": "Perrašyti esamą failą",
+	"loadGame.renameToAvailableName": "Pervardyti į nenaudojamą pavadinimą",
+	"loadGame.duplicateToAvailableName":
+		"Padarykite kopiją nenaudojamu pavadinimu",
 	"loadGame.players": {
 		plural: {
 			one: "{count} žaidėjas",
@@ -109,8 +162,23 @@ export const lithuanianGuiMessages = {
 	"scenarios.create": "Kurti",
 	"scenarios.newRuleSet": "Naujas taisyklių rinkinys",
 	"scenarios.invalidRuleSet": "Netinkamas taisyklių rinkinys",
-	"scenarios.ruleSetMetadata":
-		"Versija {version} · {teams} komandos · {roles} vaidmenys",
+	"scenarios.ruleSetVersion": "Versija {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} komanda",
+			few: "{count} komandos",
+			many: "{count} komandos",
+			other: "{count} komandų",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} vaidmuo",
+			few: "{count} vaidmenys",
+			many: "{count} vaidmens",
+			other: "{count} vaidmenų",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} vieta · {ruleSet}",
@@ -658,7 +726,14 @@ export const lithuanianGuiMessages = {
 	"scenarioEditor.editDetails": "Redaguoti informaciją",
 	"scenarioEditor.closeDetails": "Uždaryti išsamų rodinį",
 	"scenarioEditor.displayName": "Rodomas pavadinimas ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Komandų tvarka",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Numatytoji trukmė naktimis (0 = neribota)",
 	"scenarioEditor.team": "Komanda",
 	"scenarioEditor.firstNightOrder": "Tvarka pirmąją naktį",

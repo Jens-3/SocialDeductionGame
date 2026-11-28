@@ -1,3 +1,4 @@
+import type { CancelledOperation } from "../shared/cancelledOperation";
 import { parseInternalDocumentFileName } from "./internalDocumentFileName";
 import {
 	ObjectStorageError,
@@ -15,20 +16,26 @@ export async function requireStorageOperationSuccess<T>(
 	operation: Promise<T | StorageOperationResult<T>>,
 	objectOperation: ObjectStorageOperation = "save",
 ): Promise<T> {
+	const result = await storageOperationOutcome(operation, objectOperation);
+	if (result.status === "cancelled")
+		throw new Error("Für diesen Speicherauftrag ist kein Abbruch vorgesehen.");
+	return result.value;
+}
+
+export async function storageOperationOutcome<T>(
+	operation: Promise<T | StorageOperationResult<T>>,
+	objectOperation: ObjectStorageOperation,
+): Promise<{ status: "success"; value: T } | CancelledOperation> {
 	const result = await operation;
-	if (!isStorageOperationResult(result)) return result;
+	if (!isStorageOperationResult(result))
+		return { status: "success", value: result };
 	if (result.status === "error") throw new StorageOperationError(result.error);
-	if (result.status === "cancelled") {
-		const error = new Error("Der Speichervorgang wurde abgebrochen.");
-		error.name = "AbortError";
-		throw error;
-	}
 	if (result.status === "conflict")
 		throw translateStorageConflict(
 			new StorageOperationConflictError(result),
 			objectOperation,
 		);
-	return result.value;
+	return result;
 }
 
 function isStorageOperationResult<T>(

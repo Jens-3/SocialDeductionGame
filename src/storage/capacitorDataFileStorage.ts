@@ -10,6 +10,7 @@ import type {
 	InternalDataFileReadPort,
 	InternalDataFileWritePort,
 	InternalStorageCommandPort,
+	PreparedInternalWritePort,
 	StoredByteDocument,
 	StoredFileMetadata,
 } from "../persistence/ports/dataFileStorage";
@@ -21,10 +22,12 @@ import type {
 } from "../persistence/ports/dataFileTypes";
 import { DATA_FILE_CATEGORIES } from "../persistence/ports/dataFileTypes";
 import type {
+	EnqueueInternalCommandOptions,
 	StorageCommandContinuation,
 	StorageCommandDecision,
 } from "../persistence/ports/storageCommand";
 import {
+	isStorageOperationError,
 	type StorageOperationResult,
 	storageFailure,
 	storageFailureCapabilities,
@@ -36,10 +39,7 @@ import type {
 	StorageRecoveryRequestResult,
 	StorageRecoveryResolution,
 } from "../persistence/ports/storageRecovery";
-import {
-	createStorageCommandId,
-	InternalStorageCommandQueue,
-} from "./internalStorageCommandQueue";
+import { createStorageCommandId } from "../shared/storageCommandId";
 import {
 	classifyStorageFailureReason,
 	externalErrorDiagnostic,
@@ -90,9 +90,11 @@ export class CapacitorDataFileStorage
 		ExternalDataFileReadPort,
 		ExternalDataFileWritePort,
 		StorageRecoveryPort,
-		InternalStorageCommandPort
+		InternalStorageCommandPort,
+		PreparedInternalWritePort
 {
-	readonly #commandQueue = new InternalStorageCommandQueue();
+	#fileAccess = Promise.resolve();
+	readonly #unverifiedWrites = new Map<string, string | undefined>();
 	readonly #pendingRecoveryRequests = new Map<
 		string,
 		{ recoveryKey: string; candidate: StorageRecoveryCandidate }
@@ -129,52 +131,58 @@ export class CapacitorDataFileStorage
 		await writeBytes(SEED_MARKER, new TextEncoder().encode("1\n"));
 	}
 
+	// Hold the lock only while accessing the filesystem. A paused Persistence
+	// command releases it so reads can continue while the user decides.
+	#withFileAccess<T>(access: () => Promise<T>): Promise<T> {
+		const result = this.#fileAccess.then(access);
+		this.#fileAccess = result.then(
+			() => {},
+			() => {},
+		);
+		return result;
+	}
+
 	async listInternalFileNames(
 		category: StandaloneDataFileCategory,
 	): Promise<string[]> {
-		return this.#commandQueue.enqueue({
-			key: `${category}:list-file-names`,
-			execute: async () =>
-				(await this.#listCategory(category))
-					.filter((file) => isAllowedFileName(file.name, category))
-					.map((file) => file.name)
-					.sort((left, right) => left.localeCompare(right)),
-		});
+		return this.#withFileAccess(async () =>
+			(await this.#listReadableCategory(category))
+				.filter((file) => isAllowedFileName(file.name, category))
+				.map((file) => file.name)
+				.sort((left, right) => left.localeCompare(right)),
+		);
 	}
 
 	async listInternalFiles(
 		category: DataFileCategory,
 	): Promise<StoredFileMetadata[]> {
-		return this.#commandQueue.enqueue({
-			key: `${category}:list-files`,
-			execute: async () =>
-				(await this.#listCategory(category))
-					.filter((file) => isNormalJsonFileName(file.name, category))
-					.map((file) => ({
-						category,
-						fileName: file.name,
-						modifiedAt: file.mtime,
-					})),
-		});
+		return this.#withFileAccess(async () =>
+			(await this.#listReadableCategory(category))
+				.filter((file) => isNormalJsonFileName(file.name, category))
+				.map((file) => ({
+					category,
+					fileName: file.name,
+					modifiedAt: file.mtime,
+				})),
+		);
 	}
 
 	async readAllInternal(
 		category: DataFileCategory,
 	): Promise<StoredByteDocument[]> {
-		return this.#commandQueue.enqueue({
-			key: `${category}:read-all`,
-			execute: async () => {
-				const fileNames = (await this.#listCategory(category))
-					.filter((file) => isNormalJsonFileName(file.name, category))
-					.map((file) => file.name);
-				return await Promise.all(
-					fileNames.map(async (fileName) => ({
-						category,
-						fileName,
-						bytes: await readBytes(pathFor({ category, fileName })),
-					})),
-				);
-			},
+		return this.#withFileAccess(async () => {
+			const files = (await this.#listReadableCategory(category)).filter(
+				(file) => isNormalJsonFileName(file.name, category),
+			);
+			return Promise.all(
+				files.map(async (file) => ({
+					category,
+					fileName: file.name,
+					bytes: await readBytes(
+						this.#readablePrimaryPath({ category, fileName: file.name }),
+					),
+				})),
+			);
 		});
 	}
 
@@ -183,38 +191,37 @@ export class CapacitorDataFileStorage
 		version: DataFileVersion = "primary",
 	): Promise<DataFileReadResult> {
 		const normalized = normalizeReference(file);
-		return this.#commandQueue.enqueue({
-			key: `${recoveryKey(normalized)}:read:${version}`,
-			execute: async () => {
-				try {
-					return {
-						status: "success" as const,
-						bytes: await readBytes(
-							version === "backup"
-								? backupPath(normalized)
-								: pathFor(normalized),
-						),
-					};
-				} catch (error) {
-					const diagnostic = externalErrorDiagnostic(error);
-					const reason = classifyStorageFailureReason(
-						error,
-						"storageUnavailable",
-					);
-					return {
-						status: "error" as const,
-						error: {
-							source: "storage" as const,
-							operation: "read" as const,
-							reason,
-							...storageFailureCapabilities(reason),
-							category: normalized.category,
-							file: normalized,
-							...(diagnostic ? { diagnostic } : {}),
-						},
-					};
-				}
-			},
+		return this.#withFileAccess(async () => {
+			try {
+				return {
+					status: "success" as const,
+					bytes: await readBytes(
+						version === "backup"
+							? backupPath(normalized)
+							: this.#readablePrimaryPath(normalized),
+					),
+				};
+			} catch (error) {
+				if (isStorageOperationError(error))
+					return { status: "error" as const, error: error.failure };
+				const diagnostic = externalErrorDiagnostic(error);
+				const reason = classifyStorageFailureReason(
+					error,
+					"storageUnavailable",
+				);
+				return {
+					status: "error" as const,
+					error: {
+						source: "storage" as const,
+						operation: "read" as const,
+						reason,
+						...storageFailureCapabilities(reason),
+						category: normalized.category,
+						file: normalized,
+						...(diagnostic ? { diagnostic } : {}),
+					},
+				};
+			}
 		});
 	}
 
@@ -223,6 +230,14 @@ export class CapacitorDataFileStorage
 		bytes: Uint8Array,
 		options: DataFileWriteOptions,
 	): Promise<void> {
+		return this.prepareInternalWrite(file, bytes, options).execute();
+	}
+
+	prepareInternalWrite(
+		file: DataFileReference,
+		bytes: Uint8Array,
+		options: DataFileWriteOptions,
+	): EnqueueInternalCommandOptions<void> {
 		const normalized = normalizeReference(file);
 		const state: PendingWriteState = {
 			file: normalized,
@@ -231,13 +246,15 @@ export class CapacitorDataFileStorage
 			overwriteExisting: false,
 			retryIncompleteNewFile: false,
 		};
-		return this.#commandQueue.enqueue({
+		return {
 			key: `${recoveryKey(normalized)}:write`,
 			recoveryKey: recoveryKey(normalized),
-			execute: () => this.#writeInternalRaw(state),
+			execute: () => this.#withFileAccess(() => this.#writeInternalRaw(state)),
 			recover: (decision, continuation) =>
-				this.#continueWriteRaw(state, decision, continuation),
-		});
+				this.#withFileAccess(() =>
+					this.#continueWriteRaw(state, decision, continuation),
+				),
+		};
 	}
 
 	async #writeInternalRaw(state: PendingWriteState): Promise<void> {
@@ -251,13 +268,22 @@ export class CapacitorDataFileStorage
 			);
 		const changesFile =
 			previousFile !== undefined && previousFile.fileName !== file.fileName;
+		if (changesFile && this.#unverifiedWrites.has(pathFor(previousFile)))
+			throw storageFailure("write", "unreadable", { file: previousFile });
+		const primary = pathFor(file);
+		const createOnly = changesFile ? true : options.createOnly;
+		const replaceIncompleteNewFile =
+			(!createOnly || state.overwriteExisting) &&
+			this.#unverifiedWrites.has(primary) &&
+			!this.#unverifiedWrites.get(primary);
 		try {
 			await writeBytesWithRecovery(bytes, {
 				file,
-				createOnly: changesFile ? true : options.createOnly,
+				createOnly,
 				backup: !changesFile && options.backup === true,
 				overwriteExisting: state.overwriteExisting,
-				retryIncompleteNewFile: state.retryIncompleteNewFile,
+				retryIncompleteNewFile:
+					state.retryIncompleteNewFile || replaceIncompleteNewFile,
 			});
 			if (changesFile)
 				await finishChangedFileWrite(
@@ -265,6 +291,7 @@ export class CapacitorDataFileStorage
 					file,
 					options.backup === true,
 				);
+			this.#unverifiedWrites.delete(primary);
 		} catch (error) {
 			if (error instanceof NativeTargetExistsError) {
 				state.failureKind = "targetExists";
@@ -276,6 +303,10 @@ export class CapacitorDataFileStorage
 				);
 			}
 			if (error instanceof NativeWriteRecoveryError) {
+				this.#unverifiedWrites.set(
+					primary,
+					error.kind === "overwrite" ? temporaryPath(file) : undefined,
+				);
 				state.failureKind = error.kind;
 				state.retryIncompleteNewFile = error.kind === "newFile";
 				const diagnostic = externalErrorDiagnostic(error.cause);
@@ -304,6 +335,7 @@ export class CapacitorDataFileStorage
 				await deleteIfExists(pathFor(state.file));
 			else if (state.failureKind === "overwrite")
 				await this.#cancelWriteRaw(state.file);
+			this.#unverifiedWrites.delete(pathFor(state.file));
 			return "complete";
 		}
 		if (decision === "overwrite") {
@@ -342,14 +374,12 @@ export class CapacitorDataFileStorage
 		options: { includeBackup?: boolean; includeRecovery?: boolean } = {},
 	): Promise<void> {
 		const normalized = normalizeReference(file);
-		return this.#commandQueue.enqueue({
-			key: `${recoveryKey(normalized)}:delete`,
-			execute: async () => {
-				await deleteIfExists(pathFor(normalized));
-				if (options.includeBackup) await deleteIfExists(backupPath(normalized));
-				if (options.includeRecovery)
-					await deleteIfExists(temporaryPath(normalized));
-			},
+		return this.#withFileAccess(async () => {
+			await deleteIfExists(pathFor(normalized));
+			this.#unverifiedWrites.delete(pathFor(normalized));
+			if (options.includeBackup) await deleteIfExists(backupPath(normalized));
+			if (options.includeRecovery)
+				await deleteIfExists(temporaryPath(normalized));
 		});
 	}
 
@@ -364,18 +394,18 @@ export class CapacitorDataFileStorage
 				"Dateien können nur innerhalb einer Kategorie umbenannt werden.",
 			);
 		if (source.fileName === target.fileName) return;
-		return this.#commandQueue.enqueue({
-			key: `${source.category}:rename:${source.fileName}:${target.fileName}`,
-			execute: async () => {
-				if (await pathExists(pathFor(target)))
-					return {
-						status: "conflict" as const,
-						reason: "targetExists" as const,
-						file: source,
-						targetFile: target,
-					};
-				await renamePath(pathFor(source), pathFor(target));
-			},
+		return this.#withFileAccess(async () => {
+			if (this.#unverifiedWrites.has(pathFor(source)))
+				throw storageFailure("rename", "unreadable", { file: source });
+			if (await pathExists(pathFor(target)))
+				return {
+					status: "conflict" as const,
+					reason: "targetExists" as const,
+					file: source,
+					targetFile: target,
+				};
+			await renamePath(pathFor(source), pathFor(target));
+			this.#unverifiedWrites.delete(pathFor(target));
 		});
 	}
 
@@ -420,9 +450,14 @@ export class CapacitorDataFileStorage
 			});
 			if (result.status === "cancelled") return result;
 		} catch (error) {
-			if (isAbortError(error)) return { status: "cancelled" };
-			const reason = classifyStorageFailureReason(error, "storageUnavailable");
 			const diagnostic = externalErrorDiagnostic(error);
+			// Capacitor Share rejects a dismissed Android chooser with this message.
+			if (
+				isAbortError(error) ||
+				(options.delivery === "share" && diagnostic === "Share canceled")
+			)
+				return { status: "cancelled" };
+			const reason = classifyStorageFailureReason(error, "storageUnavailable");
 			throw storageFailure("export", reason, {
 				...(diagnostic ? { diagnostic } : {}),
 			});
@@ -465,17 +500,15 @@ export class CapacitorDataFileStorage
 	async listRecoveries(
 		requestedCategory?: DataFileCategory,
 	): Promise<StorageRecoveryCandidate[]> {
-		return this.#commandQueue.enqueue({
-			key: `${requestedCategory ?? "all"}:list-recoveries`,
-			execute: () => this.#listRecoveriesRaw(requestedCategory),
-		});
+		return this.#withFileAccess(() =>
+			this.#listRecoveriesRaw(requestedCategory),
+		);
 	}
 
 	async requestRecovery(key: string): Promise<StorageRecoveryRequestResult> {
-		const candidate = await this.#commandQueue.enqueue({
-			key: `${key}:request-recovery`,
-			execute: () => this.#readRecoveryCandidateRaw(key),
-		});
+		const candidate = await this.#withFileAccess(() =>
+			this.#readRecoveryCandidateRaw(key),
+		);
 		if (!candidate) return { status: "discarded" };
 		const commandId = createStorageCommandId();
 		this.#pendingRecoveryRequests.set(commandId, {
@@ -488,31 +521,25 @@ export class CapacitorDataFileStorage
 	async continueInternalCommand(
 		commandId: string,
 		decision: StorageCommandDecision,
-		continuation?: StorageCommandContinuation,
 	): Promise<"completed" | "discarded"> {
-		if (await this.#commandQueue.continue(commandId, decision, continuation))
-			return "completed";
 		const request = this.#pendingRecoveryRequests.get(commandId);
 		if (!request) return "discarded";
-		this.#pendingRecoveryRequests.delete(commandId);
-		if (decision === "finishLater") return "completed";
-		if (
-			decision === "retry" ||
-			decision === "cancel" ||
-			decision === "overwrite"
-		)
-			return "discarded";
-		return this.#commandQueue.enqueue({
-			key: `${request.recoveryKey}:resolve-recovery`,
-			execute: async () => {
-				const current = await this.#readRecoveryCandidateRaw(
-					request.recoveryKey,
-				);
-				if (!current || !sameRecoveryCandidate(current, request.candidate))
-					return "discarded" as const;
-				await this.#resolveRecoveryRaw(request.recoveryKey, decision);
-				return "completed" as const;
-			},
+		if (decision === "cancel" || decision === "finishLater") {
+			this.#pendingRecoveryRequests.delete(commandId);
+			return "completed";
+		}
+		if (decision === "retry" || decision === "overwrite") return "discarded";
+		return this.#withFileAccess(async () => {
+			if (this.#pendingRecoveryRequests.get(commandId) !== request)
+				return "discarded" as const;
+			const current = await this.#readRecoveryCandidateRaw(request.recoveryKey);
+			if (!current || !sameRecoveryCandidate(current, request.candidate)) {
+				this.#pendingRecoveryRequests.delete(commandId);
+				return "discarded" as const;
+			}
+			await this.#resolveRecoveryRaw(request.recoveryKey, decision);
+			this.#pendingRecoveryRequests.delete(commandId);
+			return "completed" as const;
 		});
 	}
 
@@ -576,6 +603,31 @@ export class CapacitorDataFileStorage
 			source,
 			resolution === "keepBoth" ? await firstFreeRestoredPath(file) : undefined,
 		);
+		this.#unverifiedWrites.delete(pathFor(file));
+	}
+
+	#readablePrimaryPath(file: DataFileReference): string {
+		const primary = pathFor(file);
+		if (!this.#unverifiedWrites.has(primary)) return primary;
+		const verified = this.#unverifiedWrites.get(primary);
+		if (verified) return verified;
+		throw storageFailure("read", "unreadable", { file });
+	}
+
+	async #listReadableCategory(category: DataFileCategory) {
+		const files = await this.#listCategory(category);
+		const prefix = `${categoryDirectory(category)}/`;
+		const readable = files.filter(
+			(file) => !this.#unverifiedWrites.has(`${prefix}${file.name}`),
+		);
+		for (const [primary, verified] of this.#unverifiedWrites) {
+			if (!verified || !primary.startsWith(prefix)) continue;
+			const name = primary.slice(prefix.length);
+			if (name.includes("/")) continue;
+			const old = files.find((file) => `${prefix}${file.name}` === verified);
+			if (old) readable.push({ ...old, name });
+		}
+		return readable;
 	}
 
 	async #listCategory(category: DataFileCategory) {
@@ -680,9 +732,9 @@ async function writeBytesWithRecovery(
 		throw new NativeTargetExistsError(options.file.fileName);
 
 	if (
-		targetExists &&
 		!options.retryIncompleteNewFile &&
-		(!options.createOnly || options.overwriteExisting)
+		(!options.createOnly || options.overwriteExisting) &&
+		(targetExists || (await pathExists(temporaryPath(options.file))))
 	) {
 		await overwriteBytesWithRecovery(bytes, options.file, options.backup);
 		return;

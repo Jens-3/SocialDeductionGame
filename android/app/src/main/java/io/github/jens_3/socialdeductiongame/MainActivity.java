@@ -15,6 +15,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(NativeDataFilePlugin.class);
         registerPlugin(AppSystemBarsPlugin.class);
+        registerPlugin(AppAccessibilityPlugin.class);
         SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
     }

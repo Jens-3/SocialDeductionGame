@@ -161,10 +161,10 @@ export function repairOrphanedRoleTeamIds(game: GameState): number {
 }
 
 /**
- * Repariert Spielerrollen, die auf keine vorhandene Rolle verweisen. Die
- * Felder werden in ihrer Abhängigkeit actual -> shown -> night bearbeitet.
+ * Repariert verwaiste Spielerrollen und entfernt doppelte gezeigte Rollen.
+ * Die Felder werden in ihrer Abhängigkeit actual -> shown -> night bearbeitet.
  *
- * @returns Anzahl der geänderten Rollenreferenzen.
+ * @returns Anzahl der geänderten Rollenreferenzfelder.
  */
 export function repairOrphanedPlayerRoleIds(game: GameState): number {
 	const roleIds = new Set(game.ruleSetSnapshot.roles.map((role) => role.id));
@@ -179,9 +179,11 @@ export function repairOrphanedPlayerRoleIds(game: GameState): number {
 			changedCount++;
 		}
 
-		const repairedShownRoleIds = player.roles.shownRoleIds.filter((roleId) =>
-			roleIds.has(roleId),
-		);
+		const repairedShownRoleIds = [
+			...new Set(
+				player.roles.shownRoleIds.filter((roleId) => roleIds.has(roleId)),
+			),
+		];
 		if (repairedShownRoleIds.length !== player.roles.shownRoleIds.length) {
 			player.roles.shownRoleIds = repairedShownRoleIds;
 			changedCount++;

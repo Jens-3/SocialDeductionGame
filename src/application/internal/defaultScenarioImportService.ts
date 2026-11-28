@@ -11,6 +11,7 @@ import { isObjectSaveInterruptedError } from "../../persistence/objectSaveInterr
 import type { ObjectReadPort } from "../../persistence/ports/objectReadPort";
 import type { ObjectRecoveryPort } from "../../persistence/ports/objectRecoveryPort";
 import type { ObjectTransferPort } from "../../persistence/ports/objectTransferPort";
+import type { ImportDecisionAction } from "../applicationDecision";
 import { expectedApplicationError } from "../applicationError";
 import type {
 	ScenarioImportResult,
@@ -22,6 +23,7 @@ import { ApplicationObjectListError } from "../objectList";
 import { executeApplicationOperation } from "./applicationErrorMapping";
 import { createApplicationObjectListResult } from "./applicationObjectListMapper";
 import type { ApplicationObjectWriter } from "./applicationObjectWriter";
+import { ImportWriteRecovery } from "./importWriteRecovery";
 
 type PendingScenarioImport =
 	| {
@@ -38,14 +40,17 @@ type PendingScenarioImport =
 
 export class DefaultScenarioImportService implements ScenarioImportService {
 	readonly #pendingImports = new Map<string, PendingScenarioImport>();
+	readonly #writeRecovery: ImportWriteRecovery<ScenarioImportSuccess>;
 
 	constructor(
 		private readonly read: ObjectReadPort,
 		private readonly objectWriter: ApplicationObjectWriter,
 		private readonly transfer: ObjectTransferPort,
-		private readonly recovery: ObjectRecoveryPort,
+		recovery: ObjectRecoveryPort,
 		private readonly domainServices: DomainServices,
-	) {}
+	) {
+		this.#writeRecovery = new ImportWriteRecovery(recovery);
+	}
 
 	async importScenario(selection: unknown): Promise<ScenarioImportResult> {
 		const decoded = await executeApplicationOperation(
@@ -55,6 +60,7 @@ export class DefaultScenarioImportService implements ScenarioImportService {
 				}),
 			"import",
 		);
+		if ("status" in decoded && decoded.status === "cancelled") return decoded;
 		if ("status" in decoded)
 			return {
 				status: decoded.status,
@@ -77,17 +83,10 @@ export class DefaultScenarioImportService implements ScenarioImportService {
 			const current = (await this.#readLoadedSnapshot("ruleSet")).metadata.find(
 				(summary) => summary.id === ruleSet.id,
 			);
-			if (current && ruleSet.version < current.version) {
-				throw expectedApplicationError(
-					"import",
-					"ruleSet",
-					"decisionRequired",
-					`currentVersion=${current.version}; importedVersion=${ruleSet.version}`,
-				);
-			}
 			try {
 				await this.objectWriter.saveObject(ruleSet, {
 					conflictPolicy: "reject",
+					preserveNewerVersion: true,
 				});
 				return scenarioImportSuccess(ruleSet, "ruleSet");
 			} catch (error) {
@@ -187,8 +186,10 @@ export class DefaultScenarioImportService implements ScenarioImportService {
 
 	async resolveScenarioImport(
 		commandId: string,
-		resolution: "overwrite" | "keepBoth" | "repair" | "cancel",
-	): Promise<ScenarioImportResult | undefined> {
+		resolution: ImportDecisionAction,
+	): Promise<ScenarioImportResult> {
+		if (this.#writeRecovery.has(commandId))
+			return this.#writeRecovery.resolve(commandId, resolution);
 		const pending = this.#pendingImports.get(commandId);
 		if (!pending) {
 			if (resolution !== "repair" && resolution !== "cancel")
@@ -197,10 +198,10 @@ export class DefaultScenarioImportService implements ScenarioImportService {
 				() => this.transfer.resolveObjectImport(commandId, resolution),
 				"resolve",
 			);
-			if (!repaired) return undefined;
+			if ("status" in repaired) return repaired;
 			return this.#importPreparedScenario(repaired);
 		}
-		if (resolution === "repair")
+		if (resolution === "repair" || resolution === "retry")
 			throw expectedApplicationError(
 				"resolve",
 				pending.kind,
@@ -208,55 +209,48 @@ export class DefaultScenarioImportService implements ScenarioImportService {
 			);
 		if (resolution === "cancel") {
 			if (pending.kind === "template" && pending.storageCommandId)
-				await executeApplicationOperation(
-					() =>
-						this.recovery.continueObjectSave(
-							pending.storageCommandId ?? commandId,
-							"cancel",
-						),
-					"resolve",
+				await this.#writeRecovery.continueStorage(
+					pending.storageCommandId,
+					"cancel",
 				);
 			this.#pendingImports.delete(commandId);
-			return undefined;
+			return { status: "cancelled" };
 		}
 		if (resolution === "overwrite") {
 			if (pending.kind === "ruleSet") {
 				await this.objectWriter.saveObject(pending.object, {
 					conflictPolicy: "replace",
+					preserveNewerVersion: true,
 				});
 				this.#pendingImports.delete(commandId);
 				return scenarioImportSuccess(pending.object, "ruleSet");
 			}
-			if (pending.storageCommandId) {
-				await executeApplicationOperation(
-					() =>
-						this.recovery.continueObjectSave(
-							pending.storageCommandId ?? commandId,
-							"overwrite",
-						),
-					"resolve",
-				);
-				this.#pendingImports.delete(commandId);
-				return scenarioImportSuccess(pending.object, "template");
-			}
-			const result = await this.#storeImportedTemplate(
-				pending.object,
-				pending.name,
-				false,
-			);
+			const storageCommandId = pending.storageCommandId;
+			const result = storageCommandId
+				? await this.#writeRecovery.write(
+						scenarioImportSuccess(pending.object, "template"),
+						() =>
+							this.#writeRecovery.continueStorage(
+								storageCommandId,
+								"overwrite",
+							),
+						true,
+					)
+				: await this.#storeImportedTemplate(
+						pending.object,
+						pending.name,
+						false,
+						true,
+					);
 			this.#pendingImports.delete(commandId);
 			return result;
 		}
 
 		let retryablePending = pending;
 		if (pending.kind === "template" && pending.storageCommandId) {
-			await executeApplicationOperation(
-				() =>
-					this.recovery.continueObjectSave(
-						pending.storageCommandId ?? commandId,
-						"cancel",
-					),
-				"resolve",
+			await this.#writeRecovery.continueStorage(
+				pending.storageCommandId,
+				"cancel",
 			);
 			retryablePending = {
 				kind: "template",
@@ -297,6 +291,7 @@ export class DefaultScenarioImportService implements ScenarioImportService {
 			renamedTemplate,
 			renamedTemplate.name,
 			true,
+			true,
 		);
 		this.#pendingImports.delete(commandId);
 		return result;
@@ -306,20 +301,20 @@ export class DefaultScenarioImportService implements ScenarioImportService {
 		document: GameState,
 		name: string,
 		createOnly: boolean,
-	): Promise<ScenarioImportSuccess> {
+		recoverTargetConflict = false,
+	) {
 		const template = hydrateGameState(document);
 		if (!template.isTemplate)
 			throw expectedApplicationError("import", "template", "wrongObjectKind");
-		await this.objectWriter.saveObject(template, {
-			previousStorageKey: null,
-			conflictPolicy: createOnly ? "reject" : "replace",
-		});
-		return {
-			status: "imported",
-			kind: "template",
-			id: template.id,
-			name,
-		};
+		return this.#writeRecovery.write(
+			{ ...scenarioImportSuccess(template, "template"), name },
+			() =>
+				this.objectWriter.saveObject(template, {
+					previousStorageKey: null,
+					conflictPolicy: createOnly ? "reject" : "replace",
+				}),
+			recoverTargetConflict,
+		);
 	}
 
 	async #readObjectList<K extends "template" | "ruleSet">(

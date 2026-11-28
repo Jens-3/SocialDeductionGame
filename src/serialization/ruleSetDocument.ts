@@ -102,7 +102,9 @@ function decodeRole(value: unknown, index: number): RuleSetRoleDraft {
 			"unicodeEscaped",
 			"unicodeSymbol",
 			"kills_someone",
+			"killTargetCount",
 			"resurrect_someone",
+			"resurrectTargetCount",
 			"apply_status_effect",
 		],
 		label,
@@ -132,6 +134,13 @@ function decodeRole(value: unknown, index: number): RuleSetRoleDraft {
 			role.resurrect_someone,
 			`${label}.resurrect_someone`,
 		),
+		killTargetCount:
+			optionalNumber(role.killTargetCount, `${label}.killTargetCount`) ?? 1,
+		resurrectTargetCount:
+			optionalNumber(
+				role.resurrectTargetCount,
+				`${label}.resurrectTargetCount`,
+			) ?? 1,
 		apply_status_effect: optionalStringArray(
 			role.apply_status_effect,
 			`${label}.apply_status_effect`,
@@ -154,6 +163,7 @@ function decodeStatus(value: unknown, index: number): RuleSetStatusDraft {
 			"unicodeEscaped",
 			"unicodeSymbol",
 			"defaultDuration",
+			"targetCount",
 		],
 		label,
 	);
@@ -169,6 +179,8 @@ function decodeStatus(value: unknown, index: number): RuleSetStatusDraft {
 			status.unicodeSymbol,
 			`${label}.unicodeSymbol`,
 		),
+		targetCount:
+			optionalNumber(status.targetCount, `${label}.targetCount`) ?? 1,
 		defaultDuration: optionalNumber(
 			status.defaultDuration,
 			`${label}.defaultDuration`,

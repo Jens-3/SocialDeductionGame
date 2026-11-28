@@ -36,7 +36,9 @@
       "unicodeSymbol": "👁",
       "unicodeEscaped": "\\u{1F441}",
       "kills_someone": false,
+      "killTargetCount": 1,
       "resurrect_someone": true,
+      "resurrectTargetCount": 1,
       "apply_status_effect": [
         "d_poisoned"
       ]
@@ -46,7 +48,8 @@
     {
       "id": "d_poisoned",
       "name": "Poisoned",
-      "defaultDuration": 0
+      "defaultDuration": 0,
+      "targetCount": 1
     }
   ]
 }

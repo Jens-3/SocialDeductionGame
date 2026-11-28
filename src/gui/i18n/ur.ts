@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const urduGuiMessages = {
+	"audio.title": "آڈیو",
+	"audio.description":
+		"دن اور رات میں نرم موسیقی، جب مراحل بدلتے ہیں تو مختصر آواز کے ساتھ۔",
+	"audio.music": "پس منظر کی موسیقی",
+	"audio.effects": "صوتی اثرات",
+	"audio.volume": "آواز کا حجم",
+	"audio.musicVolume": "موسیقی کا حجم",
+	"audio.effectsVolume": "صوتی اثرات کا حجم",
+	"audio.start": "آڈیو شروع کریں",
+	"audio.unavailable": "آڈیو اس ڈیوائس پر دستیاب نہیں ہے۔",
 	"common.back": "واپس",
+	"common.tutorial": "ٹیوٹوریل",
 	"common.cancel": "منسوخ کریں",
 	"common.close": "بند کریں",
 	"common.later": "بعد میں",
@@ -32,6 +43,43 @@ export const urduGuiMessages = {
 	"common.retry": "دوبارہ کوشش کریں",
 	"common.yes": "ہاں",
 	"common.no": "نہیں",
+
+	"emoji.search": "ایموجیز تلاش کریں",
+	"emoji.search_label": "ایموجی تلاش",
+	"emoji.pick": "ایک ایموجی منتخب کریں",
+	"emoji.no_results": "کوئی مماثل ایموجیز نہیں ملا۔",
+	"emoji.clear_search": "تلاش کا میدان صاف کریں",
+	"emoji.results": {
+		plural: {
+			one: "{count} تلاش کا نتیجہ",
+			other: "{count} تلاش کے نتائج",
+		},
+	},
+	"emoji.category_navigation": "ایموجی زمرے",
+	"emoji.reactions": "ایموجی ردعمل",
+	"emoji.expand_reactions": "تمام ایموجیز دکھائیں",
+	"emoji.loading": "ایموجی چننے والا لوڈ ہو رہا ہے …",
+	"emoji.loading_error": "ایموجی چننے والے کو لوڈ نہیں کیا جا سکا۔",
+	"emoji.retry_loading": "دوبارہ لوڈ کرنے کی کوشش کریں",
+	"emoji.skinTone.neutral": "جلد کا رنگ: غیرجانبدار",
+	"emoji.skinTone.light": "جلد کا رنگ: ہلکا",
+	"emoji.skinTone.mediumLight": "جلد کا رنگ: درمیانی ہلکا",
+	"emoji.skinTone.medium": "جلد کا رنگ: درمیانہ",
+	"emoji.skinTone.mediumDark": "جلد کا رنگ: درمیانہ گہرا",
+	"emoji.skinTone.dark": "جلد کا رنگ: گہرا",
+
+	"emoji.category.smileys_people": "لوگ اور جسم",
+	"emoji.category.animals_nature": "جانور اور فطرت",
+	"emoji.category.food_drink": "کھانا اور پینا",
+	"emoji.category.travel_places": "سفر اور مقامات",
+	"emoji.category.activities": "سرگرمیاں",
+	"emoji.category.objects": "اشیاء",
+	"emoji.category.symbols": "علامتیں",
+	"emoji.category.flags": "جھنڈے",
+	"emoji.category.suggested": "اکثر استعمال کیا جاتا ہے",
+	"emoji.category.custom": "حسب ضرورت ایموجیز",
+	"emoji.category.suggested_recent": "حال ہی میں استعمال کیا گیا۔",
+	"emoji.category.preview_mood": "آپ کا کیا مزاج ہے؟",
 
 	"home.eyebrow": "گیم ماڈریٹر",
 	"home.mainMenu": "مین مینو",
@@ -79,6 +127,8 @@ export const urduGuiMessages = {
 	"loadGame.existingFile": "موجودہ فائل",
 	"loadGame.importedFile": "درآمد کی گئی فائل",
 	"loadGame.overwriteExisting": "موجودہ فائل اوور رائٹ کریں",
+	"loadGame.renameToAvailableName": "ایک دستیاب نام سے نام تبدیل کریں",
+	"loadGame.duplicateToAvailableName": "ایک دستیاب نام کے تحت نقل",
 	"loadGame.players": {
 		plural: {
 			one: "{count} کھلاڑی",
@@ -105,7 +155,19 @@ export const urduGuiMessages = {
 	"scenarios.create": "بنائیں",
 	"scenarios.newRuleSet": "قواعد کا نیا مجموعہ",
 	"scenarios.invalidRuleSet": "قواعد کا غلط مجموعہ",
-	"scenarios.ruleSetMetadata": "ورژن {version} · {teams} ٹیم · {roles} کردار",
+	"scenarios.ruleSetVersion": "ورژن {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ٹیم",
+			other: "{count} ٹیمیں",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} کردار",
+			other: "{count} کردار",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} نشست · {ruleSet}",
@@ -177,7 +239,7 @@ export const urduGuiMessages = {
 		"یہ نوٹس صرف ایک خلاصہ ہے اور لائسنس کے مکمل متن کو تبدیل نہیں کرتا ہے۔ صرف لائسنس کا مکمل متن مستند ہے۔",
 	"settings.viewLicense": "سافٹ ویئر لائسنس کھولیں۔",
 	"settings.copyrightHolder": "کاپی رائٹ ہولڈر",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "تاثرات",
 	"settings.softwareLicense": "سافٹ ویئر لائسنس",
 	"settings.openSourceLicenses": "اوپن سورس لائسنس",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -220,7 +282,7 @@ export const urduGuiMessages = {
 	"error.details.type": "خرابی کی قسم",
 	"error.details.message": "خرابی کا پیغام",
 	"error.details.cause": "وجہ",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "اسٹیک ٹریس",
 	"error.unexpected":
 		"ایپ میں غیر متوقع خرابی۔ براہ کرم اس خرابی کی اطلاع دیں۔",
 	"error.dataNotFound": "محفوظ شدہ ڈیٹا نہیں ملا۔",
@@ -509,7 +571,7 @@ export const urduGuiMessages = {
 	"recovery.backupFile": "بیک اپ فائل",
 	"recovery.temporaryFile": "عارضی بازیابی فائل",
 	"recovery.incompleteSave": "نامکمل محفوظ کرنے کی کارروائی",
-	"recovery.openCount": " ({count} کھلے)",
+	"recovery.openCount": " ({count} Ú©Ú¾Ù„Û’)",
 	"recovery.orphanedFile":
 		"ایک {recoveryFile} ملا، لیکن {kind} کی متعلقہ فائل موجود نہیں ہے۔",
 	"recovery.twoFiles":
@@ -628,7 +690,14 @@ export const urduGuiMessages = {
 	"scenarioEditor.editDetails": "تفصیلات میں ترمیم کریں",
 	"scenarioEditor.closeDetails": "تفصیلی منظر بند کریں",
 	"scenarioEditor.displayName": "نمایاں نام ({language})",
+	"scenarioEditor.order": "آرڈر",
 	"scenarioEditor.teamOrder": "ٹیم کی ترتیب",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "راتوں میں طے شدہ مدت (0 = لامحدود)",
 	"scenarioEditor.team": "ٹیم",
 	"scenarioEditor.firstNightOrder": "پہلی رات کی ترتیب",

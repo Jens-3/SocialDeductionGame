@@ -1,9 +1,19 @@
-// Machine-translated Norwegian Nynorsk localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const norwegianNynorskGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Tilbake",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Avbryt",
 	"common.close": "Lukk",
 	"common.later": "Senere",
@@ -33,6 +43,43 @@ export const norwegianNynorskGuiMessages = {
 	"common.retry": "Prøv igjen",
 	"common.yes": "Ja",
 	"common.no": "Nei",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} search result", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Show all emojis", // Not translated yet
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "food & drink", // Not translated yet
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Spelleiar",
 	"home.mainMenu": "Hovedmeny",
@@ -80,6 +127,8 @@ export const norwegianNynorskGuiMessages = {
 	"loadGame.existingFile": "Eksisterende fil",
 	"loadGame.importedFile": "Importert fil",
 	"loadGame.overwriteExisting": "Overskriv eksisterande fil",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} speler",
@@ -106,8 +155,19 @@ export const norwegianNynorskGuiMessages = {
 	"scenarios.create": "Opprett",
 	"scenarios.newRuleSet": "Nytt regelsett",
 	"scenarios.invalidRuleSet": "Ugyldig regelsett",
-	"scenarios.ruleSetMetadata":
-		"Versjon {version} · {teams} lag · {roles} roller",
+	"scenarios.ruleSetVersion": "Versjon {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} lag",
+			other: "{count} lag",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rolle",
+			other: "{count} roller",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} plass · {ruleSet}",
@@ -217,11 +277,11 @@ export const norwegianNynorskGuiMessages = {
 	"error.details.source": "Kilde",
 	"error.details.operation": "Operasjon",
 	"error.details.subject": "Emne",
-	"error.details.reason": "Årsak",
+	"error.details.reason": "Ã…rsak",
 	"error.details.diagnostic": "Diagnose",
 	"error.details.type": "Feiltype",
 	"error.details.message": "Feilmelding",
-	"error.details.cause": "Årsak",
+	"error.details.cause": "Ã…rsak",
 	"error.details.stack": "Stakkspor",
 	"error.unexpected": "Uventet programfeil. Rapporter denne feilen.",
 	"error.dataNotFound": "Dei lagra dataa kunne ikkje finnast.",
@@ -344,7 +404,7 @@ export const norwegianNynorskGuiMessages = {
 		},
 	},
 
-	"game.menu.open": "Åpne spelmenyen",
+	"game.menu.open": "Ã…pne spelmenyen",
 	"game.menu.title": "Spillmeny",
 	"game.menu.actions": "Spillhandlinger",
 	"game.menu.save": "Lagre spelet",
@@ -468,7 +528,7 @@ export const norwegianNynorskGuiMessages = {
 	"game.overview.role": "Rolle",
 	"game.sourceAndTarget": "Kilde/mål",
 	"game.source": "Kilde",
-	"game.target": "Mål",
+	"game.target": "MÃ¥l",
 	"game.overview.playerAccessible": "{name}, plass {seat}{marker}",
 	"game.overview.shownRole": "Vist: {role}",
 	"game.overview.nightRole": "Natt: {role}",
@@ -476,7 +536,7 @@ export const norwegianNynorskGuiMessages = {
 	"game.night.actionFor": "Handling for {player}",
 	"game.night.action": "Handling",
 	"game.night.on": "på",
-	"game.night.targetPlayer": "Målspiller",
+	"game.night.targetPlayer": "MÃ¥lspiller",
 	"game.night.noEffect": "Operasjonen hadde ingen effekt.",
 	"game.night.execute": "Utfør",
 	"game.night.kill": "Dreper",
@@ -632,7 +692,14 @@ export const norwegianNynorskGuiMessages = {
 	"scenarioEditor.editDetails": "Rediger detaljar",
 	"scenarioEditor.closeDetails": "Lukk *detaljevisning",
 	"scenarioEditor.displayName": "Visningsnamn ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Lagrekkefølge",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Standardvarighet i netter (0 = uendeleg)",
 	"scenarioEditor.team": "Lag",
 	"scenarioEditor.firstNightOrder": "Rekkefølge den første natta",

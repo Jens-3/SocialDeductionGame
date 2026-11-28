@@ -1,9 +1,18 @@
-// Machine-translated Lao localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const laoGuiMessages = {
+	"audio.title": "ສຽງ",
+	"audio.description": "ດົນຕີອ່ອນໆໃນລະຫວ່າງກາງເວັນ ແລະກາງຄືນ, ມີສຽງສັ້ນເມື່ອໄລຍະປ່ຽນ.",
+	"audio.music": "ເພງພື້ນຫຼັງ",
+	"audio.effects": "ເອັບເຟັກສຽງ",
+	"audio.volume": "ປະລິມານ",
+	"audio.musicVolume": "ລະດັບສຽງເພງ",
+	"audio.effectsVolume": "ລະດັບສຽງຂອງເອັບເຟັກສຽງ",
+	"audio.start": "ເລີ່ມສຽງ",
+	"audio.unavailable": "ສຽງບໍ່ສາມາດໃຊ້ໄດ້ໃນອຸປະກອນນີ້.",
 	"common.back": "ກັບຄືນໄປບ່ອນ",
+	"common.tutorial": "ບົດສອນ",
 	"common.cancel": "ຍົກເລີກ",
 	"common.close": "ປິດ",
 	"common.later": "ຕໍ່ມາ",
@@ -33,6 +42,42 @@ export const laoGuiMessages = {
 	"common.retry": "ລອງອີກຄັ້ງ",
 	"common.yes": "ແມ່ນແລ້ວ",
 	"common.no": "ບໍ່",
+
+	"emoji.search": "ຊອກຫາ emojis",
+	"emoji.search_label": "ຊອກຫາອີໂມຈິ",
+	"emoji.pick": "ເລືອກ emoji",
+	"emoji.no_results": "ບໍ່ພົບອີໂມຈິທີ່ກົງກັນ.",
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			other: "{count} ຜົນການຄົ້ນຫາ",
+		},
+	},
+	"emoji.category_navigation": "ໝວດໝູ່ອີໂມຈິ",
+	"emoji.reactions": "ປະຕິກິລິຍາອີໂມຈິ",
+	"emoji.expand_reactions": "ສະແດງອີໂມຈິທັງໝົດ",
+	"emoji.loading": "ກຳລັງໂຫຼດຕົວເລືອກອີໂມຈິ …",
+	"emoji.loading_error": "ບໍ່ສາມາດໂຫຼດຕົວເລືອກອີໂມຈິໄດ້.",
+	"emoji.retry_loading": "ລອງໂຫຼດໃໝ່",
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "ສີຜິວ: ແສງສະຫວ່າງ",
+	"emoji.skinTone.mediumLight": "ສີຜິວ: ແສງສະຫວ່າງປານກາງ",
+	"emoji.skinTone.medium": "ສີຜິວ: ປານກາງ",
+	"emoji.skinTone.mediumDark": "ສີຜິວ: ມືດປານກາງ",
+	"emoji.skinTone.dark": "ສີຜິວ: ມືດ",
+
+	"emoji.category.smileys_people": "ຄົນ ແລະ ຮ່າງກາຍ",
+	"emoji.category.animals_nature": "ສັດ & ທໍາມະຊາດ",
+	"emoji.category.food_drink": "ອາ​ຫານ​ແລະ​ເຄື່ອງ​ດື່ມ​",
+	"emoji.category.travel_places": "ການເດີນທາງ ແລະສະຖານທີ່",
+	"emoji.category.activities": "ກິດ​ຈະ​ກໍາ​",
+	"emoji.category.objects": "ວັດຖຸ",
+	"emoji.category.symbols": "ສັນຍາລັກ",
+	"emoji.category.flags": "ທຸງ",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "ອີໂມຈິແບບກຳນົດເອງ",
+	"emoji.category.suggested_recent": "ໃຊ້ບໍ່ດົນມານີ້",
+	"emoji.category.preview_mood": "ອາລົມຂອງເຈົ້າເປັນແນວໃດ?",
 
 	"home.eyebrow": "ຜູ້ຄວບຄຸມເກມ",
 	"home.mainMenu": "ເມນູຫຼັກ",
@@ -79,6 +124,8 @@ export const laoGuiMessages = {
 	"loadGame.existingFile": "ໄຟລ໌ທີ່ມີຢູ່ແລ້ວ",
 	"loadGame.importedFile": "ໄຟລ໌ທີ່ນໍາເຂົ້າ",
 	"loadGame.overwriteExisting": "ຂຽນທັບໄຟລ໌ທີ່ມີຢູ່ແລ້ວ",
+	"loadGame.renameToAvailableName": "ປ່ຽນຊື່ເປັນຊື່ທີ່ບໍ່ໄດ້ໃຊ້",
+	"loadGame.duplicateToAvailableName": "ເຮັດສຳເນົາດ້ວຍຊື່ທີ່ບໍ່ໄດ້ໃຊ້",
 	"loadGame.players": {
 		plural: {
 			other: "ຜູ້ນ {count}",
@@ -104,7 +151,17 @@ export const laoGuiMessages = {
 	"scenarios.create": "ສ້າງ",
 	"scenarios.newRuleSet": "ກົດລະບຽບໃຫມ່ກໍານົດ",
 	"scenarios.invalidRuleSet": "ກົດລະບຽບບໍ່ຖືກຕ້ອງ",
-	"scenarios.ruleSetMetadata": "ລຸ້ນ {version} · ທີມ {teams} · ບົດບາດ {roles}",
+	"scenarios.ruleSetVersion": "ລຸ້ນ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "ທີມ {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "ບົດບາດ {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "ບ່ອນນັ່ງ {count} · {ruleSet}",
@@ -584,7 +641,14 @@ export const laoGuiMessages = {
 	"scenarioEditor.editDetails": "ແກ້ໄຂລາຍລະອຽດ",
 	"scenarioEditor.closeDetails": "ປິດເບິ່ງລາຍລະອຽດ",
 	"scenarioEditor.displayName": "ຊື່ສະແດງ ({language})",
+	"scenarioEditor.order": "ຄໍາສັ່ງ",
 	"scenarioEditor.teamOrder": "ຄໍາ​ສັ່ງ​ຂອງ​ທີມ​ງານ​",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ໄລຍະເວລາເລີ່ມຕົ້ນເປັນຄືນ (0 = infinite)",
 	"scenarioEditor.team": "ທີມງານ",
 	"scenarioEditor.firstNightOrder": "ສັ່ງຄືນທຳອິດ",

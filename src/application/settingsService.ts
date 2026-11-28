@@ -62,17 +62,13 @@ export class SettingsService {
 	}
 
 	async save(value: AppSettings): Promise<AppSettings> {
-		return executeApplicationOperation(async () => {
-			const settings = normalizeAppSettings(value);
-			this.#applyLanguage(settings.language);
-			this.#appearanceService?.setThemePreference(settings.theme);
-			await this.#storage.save(settings);
-			this.#currentSettings = settings;
-			this.#lastSaveRequest = { ...settings };
-			this.#saveRequest = undefined;
-			this.#isInitialized = true;
-			return { ...settings };
-		}, "save");
+		const settings = normalizeAppSettings(value);
+		if (this.#activeLoad) await this.#activeLoad;
+		this.#currentSettings = settings;
+		this.#isInitialized = true;
+		this.#applyLanguage(settings.language);
+		this.#appearanceService?.setThemePreference(settings.theme);
+		return this.#requestSave();
 	}
 
 	beginEditing(): AppSettings {
@@ -114,14 +110,10 @@ export class SettingsService {
 		)
 			return { ...this.#currentSettings };
 
-		const request = { ...this.#currentSettings };
-		this.#lastSaveRequest = request;
-		this.#saveRequest = request;
-		return this.#saveRequestedSettings();
+		return this.#requestSave();
 	}
 
 	retrySaving(): Promise<AppSettings> {
-		if (this.#activeSave) return this.#activeSave;
 		return this.#saveRequestedSettings();
 	}
 
@@ -131,30 +123,40 @@ export class SettingsService {
 		return { ...this.#currentSettings };
 	}
 
+	#requestSave(): Promise<AppSettings> {
+		const request = { ...this.#currentSettings };
+		this.#lastSaveRequest = request;
+		this.#saveRequest = request;
+		return this.#saveRequestedSettings();
+	}
+
 	#saveRequestedSettings(): Promise<AppSettings> {
-		const save = this.#drainSaveRequests();
-		const trackedSave = save.finally(() => {
-			if (this.#activeSave === trackedSave) this.#activeSave = undefined;
-		});
-		this.#activeSave = trackedSave;
-		return trackedSave;
+		if (this.#activeSave) return this.#activeSave;
+		if (!this.#saveRequest)
+			return Promise.resolve({ ...this.#currentSettings });
+		this.#activeSave = this.#drainSaveRequests();
+		return this.#activeSave;
 	}
 
 	async #drainSaveRequests(): Promise<AppSettings> {
-		while (this.#saveRequest) {
-			const request = this.#saveRequest;
-			this.#saveRequest = undefined;
-			try {
-				await executeApplicationOperation(
-					() => this.#storage.save(request),
-					"save",
-				);
-			} catch (error) {
-				if (!this.#saveRequest) this.#saveRequest = request;
-				throw error;
+		try {
+			while (this.#saveRequest) {
+				const request = this.#saveRequest;
+				this.#saveRequest = undefined;
+				try {
+					await executeApplicationOperation(
+						() => this.#storage.save(request),
+						"save",
+					);
+				} catch (error) {
+					if (!this.#saveRequest) this.#saveRequest = request;
+					throw error;
+				}
 			}
+			return { ...this.#currentSettings };
+		} finally {
+			this.#activeSave = undefined;
 		}
-		return { ...this.#currentSettings };
 	}
 
 	#applyLanguage(preference: string): void {
@@ -165,6 +167,10 @@ export class SettingsService {
 function settingsAreEqual(left: AppSettings, right: AppSettings): boolean {
 	return (
 		left.language === right.language &&
+		left.musicEnabled === right.musicEnabled &&
+		left.effectsEnabled === right.effectsEnabled &&
+		left.musicVolume === right.musicVolume &&
+		left.effectsVolume === right.effectsVolume &&
 		left.theme === right.theme &&
 		left.textSize === right.textSize &&
 		left.reduceMotion === right.reduceMotion &&

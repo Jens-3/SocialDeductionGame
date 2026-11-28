@@ -4,6 +4,7 @@ import type {
 	StandaloneDataFileCategory,
 } from "./dataFileTypes";
 import type {
+	EnqueueInternalCommandOptions,
 	StorageCommandContinuation,
 	StorageCommandDecision,
 } from "./storageCommand";
@@ -27,6 +28,8 @@ export type StoredFileMetadata = DataFileReference & {
 export type DataFileWriteOptions = {
 	backup?: boolean;
 	createOnly?: boolean;
+	/** Der Aufrufer kann einen Zielkonflikt über die Auftrags-ID auflösen. */
+	resolveTargetConflict?: boolean;
 	/**
 	 * Bereits zugeordnete Datei, wenn sich der kanonische Dateiname beim
 	 * Speichern geändert hat. Storage behandelt sie erst nach erfolgreichem
@@ -104,6 +107,13 @@ export interface InternalDataFileWritePort {
 	): Promise<void | StorageOperationResult<void>>;
 }
 
+/** Ein nativer Dateizugriff kann für Wiederholungen lokalen Recovery-Zustand halten. */
+export interface PreparedInternalWritePort {
+	prepareInternalWrite(
+		...args: Parameters<InternalDataFileWritePort["writeInternal"]>
+	): EnqueueInternalCommandOptions<void>;
+}
+
 export interface InternalStorageCommandPort {
 	continueInternalCommand(
 		commandId: string,
@@ -118,6 +128,11 @@ export interface ExternalDataFileReadPort {
 	): Promise<Uint8Array | StorageOperationResult<Uint8Array>>;
 }
 
+export type ExternalDataFileWriteResult =
+	| void
+	| { status: "downloadRequested" }
+	| StorageOperationResult<void>;
+
 export interface ExternalDataFileWritePort {
 	writeExternal(
 		bytes: Uint8Array,
@@ -128,7 +143,7 @@ export interface ExternalDataFileWritePort {
 			targetPolicy?: "suggested" | "choose";
 			delivery?: "save" | "share";
 		},
-	): Promise<void | StorageOperationResult<void>>;
+	): Promise<ExternalDataFileWriteResult>;
 }
 
 type DataFileStorageCapabilities = InternalDataFileReadPort &

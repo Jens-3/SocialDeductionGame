@@ -1,0 +1,13 @@
+Ajouts :
+* Sélecteur d’emojis hors ligne, recherche allemand/anglais.
+* Musique et sons en option, volumes séparés, inactifs par défaut.
+* Un easter egg
+
+Améliorations :
+* Traductions, surtout les nombres d’équipes et de rôles.
+* Affichage sur petits écrans et mémoire au chargement.
+* Nouveaux noms de parties et joueurs : langue choisie à la création.
+
+Corrections :
+* Confirmation avant d’effacer tout le journal.
+* Attribution par équipe : alerte si des joueurs vont dans une équipe sans rôles.

@@ -9,6 +9,7 @@ import { capacitorBundleUrl } from "./capacitorDataFileStorage";
 const EXTENSIONS = ["png", "jpg", "jpeg", "webp"] as const;
 
 export class CapacitorImageResourceStorage implements ImageResourceStorage {
+	constructor(private readonly requestMethod: "GET" | "HEAD" = "HEAD") {}
 	async resolveImage(
 		request: ImageResourceRequest,
 	): Promise<StoredImageResource | undefined> {
@@ -18,7 +19,7 @@ export class CapacitorImageResourceStorage implements ImageResourceStorage {
 			const source = capacitorBundleUrl(
 				`assets/${request.category}/${request.imageId}.${extension}`,
 			);
-			const response = await fetch(source, { method: "HEAD" });
+			const response = await fetch(source, { method: this.requestMethod });
 			if (response.status === 404) continue;
 			if (!response.ok)
 				throw new Error(

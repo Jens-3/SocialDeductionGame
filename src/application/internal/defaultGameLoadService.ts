@@ -29,9 +29,10 @@ export class DefaultGameLoadService {
 	async createGameFromTemplate(
 		storageKey: string,
 		name?: string,
+		creationLanguage = language,
 	): Promise<LoadedGameDocument> {
 		return this.#operations.run(
-			`load:template-as-game:${storageKey}:${JSON.stringify(name)}`,
+			`load:template-as-game:${storageKey}:${JSON.stringify([name, creationLanguage])}`,
 			async () => {
 				const { document: template } = await executeApplicationOperation(
 					() =>
@@ -40,7 +41,7 @@ export class DefaultGameLoadService {
 						}),
 					"load",
 				);
-				const game = convertTemplateToGame(template);
+				const game = convertTemplateToGame(template, creationLanguage);
 				return this.#session.setPreparedGame(
 					name === undefined ? game : renameGame(game, name),
 				);
@@ -80,7 +81,7 @@ export class DefaultGameLoadService {
 					"field=name",
 				);
 
-			return this.#session.openLoadedGame({
+			const game = this.#session.openLoadedGame({
 				storageKey,
 				id: loaded.id,
 				name: document.name.trim(),
@@ -93,7 +94,13 @@ export class DefaultGameLoadService {
 					? { storageVariant: loaded.storageVariant }
 					: {}),
 			});
+			this.releaseGameLoadCache();
+			return game;
 		});
+	}
+
+	releaseGameLoadCache(): void {
+		this.#persistence.read.clearGameTextCache();
 	}
 }
 

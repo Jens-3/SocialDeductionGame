@@ -251,7 +251,7 @@ describe("Spielzustand und Persistenz", () => {
 
 		await expect(
 			services.persistence.resolveSavedGameImport(conflict.commandId, "cancel"),
-		).resolves.toBeUndefined();
+		).resolves.toEqual({ status: "cancelled" });
 		await expect(
 			services.persistence.resolveSavedGameImport(
 				conflict.commandId,
@@ -399,6 +399,7 @@ describe("Spielzustand und Persistenz", () => {
 		const recovered =
 			await services.persistence.retryLoadedGameSave("command-save");
 
+		if ("status" in recovered) throw new Error("Saved game expected");
 		expect(recovered.document.name).toBe("Neuer RAM-Stand");
 		expect(services.session.getLoadedGame()?.document.name).toBe(
 			"Neuer RAM-Stand",

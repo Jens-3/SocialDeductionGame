@@ -5,6 +5,7 @@ import {
 	type SupportedImageMimeType,
 	validateImageId,
 } from "../application/ports/imageResourceStorage";
+import { DevStorageInputError } from "./storageError";
 
 export type DevImageFile = {
 	bytes: Uint8Array;
@@ -21,7 +22,12 @@ export class DevImageResourceStorage {
 		isExternal: boolean,
 	): Promise<DevImageFile | undefined> {
 		if (isExternal) return undefined;
-		validateImageId(imageId);
+		try {
+			validateImageId(imageId);
+		} catch (error) {
+			if (!(error instanceof Error)) throw error;
+			throw new DevStorageInputError(error.message, { cause: error });
+		}
 		const directory = path.resolve(process.cwd(), "dev-data/assets", category);
 		for (const extension of IMAGE_EXTENSIONS) {
 			try {

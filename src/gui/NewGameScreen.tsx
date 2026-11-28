@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { GamePreparationService } from "../application/gamePreparationService";
 import type {
 	GamePersistenceService,
@@ -18,6 +18,7 @@ import {
 import { useBackHandler } from "./backNavigation";
 import { createGuiTranslator } from "./i18n/translate";
 import { RoleDistributionFlow } from "./RoleDistributionFlow";
+import { TutorialEntry } from "./TutorialScreen";
 
 export type NewGameScreenProps = {
 	onBack: () => void;
@@ -26,6 +27,7 @@ export type NewGameScreenProps = {
 	gamePersistenceService?: GamePersistenceService;
 	libraryBrowseService?: LibraryBrowseService;
 	initialSelection?: { type: "ruleSet" | "template"; id: string };
+	initialSelectionIsExplicit?: boolean;
 	onSelectionChange?: (selection: {
 		type: "ruleSet" | "template";
 		id: string;
@@ -43,6 +45,7 @@ export function NewGameScreen({
 	gamePersistenceService,
 	libraryBrowseService,
 	initialSelection,
+	initialSelectionIsExplicit = false,
 	onSelectionChange,
 	language = "de",
 }: NewGameScreenProps) {
@@ -57,19 +60,37 @@ export function NewGameScreen({
 	const [error, setError] = useState<string>();
 	const [ruleSets, setRuleSets] = useState<RuleSetSummary[]>([]);
 	const [templates, setTemplates] = useState<TemplateSummary[]>([]);
-	const [selectedRuleSetId, setSelectedRuleSetId] = useState(
-		initialSelection?.type === "ruleSet" ? initialSelection.id : "",
-	);
-	const [selectedTemplateId, setSelectedTemplateId] = useState(
-		initialSelection?.type === "template" ? initialSelection.id : "",
-	);
+	const [selectedRuleSetId, setSelectedRuleSetId] = useState("");
+	const [selectedTemplateKey, setSelectedTemplateKey] = useState("");
+	const [isInitialTemplateMissing, setIsInitialTemplateMissing] =
+		useState(false);
 	const [isLoadingSources, setIsLoadingSources] = useState(true);
 	const [initialSelectionAtMount] = useState(initialSelection);
 	const initialSelectionType = initialSelectionAtMount?.type;
 	const initialSelectionId = initialSelectionAtMount?.id;
+	const needsTemplateSelection =
+		startingPoint === "template" &&
+		isInitialTemplateMissing &&
+		!selectedTemplateKey;
+	const canPrepare =
+		!isLoadingSources &&
+		Boolean(
+			startingPoint === "ruleSet" ? selectedRuleSetId : selectedTemplateKey,
+		);
+	const prepareButtonRef = useRef<HTMLButtonElement>(null);
+	const restorePrepareFocusRef = useRef(false);
+	const backToDetails = () => {
+		restorePrepareFocusRef.current = true;
+		setStep("details");
+	};
+	useLayoutEffect(() => {
+		if (step !== "details" || !restorePrepareFocusRef.current) return;
+		restorePrepareFocusRef.current = false;
+		prepareButtonRef.current?.focus();
+	}, [step]);
 	useBackHandler(
 		() => {
-			if (step === "distribution") setStep("details");
+			if (step === "distribution") backToDetails();
 			else onBack();
 		},
 		true,
@@ -103,13 +124,15 @@ export function NewGameScreen({
 						(template) =>
 							(template.storageKey ?? template.id) === initialSelectionId,
 					);
+				const missingExplicitTemplate =
+					initialSelectionIsExplicit &&
+					initialSelectionType === "template" &&
+					!hasInitialTemplate;
 				const nextStartingPoint: StartingPoint =
-					hasInitialRuleSet ||
-					(initialSelectionType === "ruleSet" && nextRuleSets.length > 0)
+					initialSelectionType === "ruleSet" && nextRuleSets.length > 0
 						? "ruleSet"
-						: hasInitialTemplate ||
-								(initialSelectionType === "template" &&
-									nextTemplates.length > 0)
+						: initialSelectionType === "template" &&
+								(missingExplicitTemplate || nextTemplates.length > 0)
 							? "template"
 							: nextRuleSets.length > 0
 								? "ruleSet"
@@ -119,14 +142,17 @@ export function NewGameScreen({
 				const nextRuleSetId = hasInitialRuleSet
 					? (initialSelectionId ?? "")
 					: (nextRuleSets[0]?.id ?? "");
-				const nextTemplateId = hasInitialTemplate
+				const nextTemplateKey = hasInitialTemplate
 					? (initialSelectionId ?? "")
-					: (nextTemplates[0]?.storageKey ?? nextTemplates[0]?.id ?? "");
+					: missingExplicitTemplate
+						? ""
+						: (nextTemplates[0]?.storageKey ?? nextTemplates[0]?.id ?? "");
+				setIsInitialTemplateMissing(missingExplicitTemplate);
 				setStartingPoint(nextStartingPoint);
 				setSelectedRuleSetId(nextRuleSetId);
-				setSelectedTemplateId(nextTemplateId);
+				setSelectedTemplateKey(nextTemplateKey);
 				const nextSelectionId =
-					nextStartingPoint === "ruleSet" ? nextRuleSetId : nextTemplateId;
+					nextStartingPoint === "ruleSet" ? nextRuleSetId : nextTemplateKey;
 				if (nextSelectionId)
 					onSelectionChange?.({
 						type: nextStartingPoint,
@@ -146,6 +172,7 @@ export function NewGameScreen({
 	}, [
 		gamePersistenceService,
 		initialSelectionId,
+		initialSelectionIsExplicit,
 		initialSelectionType,
 		libraryBrowseService,
 		onSelectionChange,
@@ -153,11 +180,12 @@ export function NewGameScreen({
 	]);
 	const selectStartingPoint = (type: StartingPoint) => {
 		setStartingPoint(type);
-		const id = type === "ruleSet" ? selectedRuleSetId : selectedTemplateId;
+		const id = type === "ruleSet" ? selectedRuleSetId : selectedTemplateKey;
 		if (id) onSelectionChange?.({ type, id });
 	};
 
 	const prepareGame = async () => {
+		if (!canPrepare) return;
 		setError(undefined);
 		try {
 			let game: GameState;
@@ -172,13 +200,19 @@ export function NewGameScreen({
 					ruleSet: await libraryBrowseService.loadRuleSet(selectedRuleSetId),
 					playerCount,
 					name: gameName.trim() || undefined,
+					defaultNames: {
+						language,
+						playerLabel: t("game.player"),
+						playerCountLabel: t("loadGame.players", { count: playerCount }),
+					},
 				});
 			} else {
-				if (!gamePersistenceService || !selectedTemplateId)
+				if (!gamePersistenceService || !selectedTemplateKey)
 					throw new GuiDisplayError(t("newGame.noTemplateSelected"));
 				const loaded = await gamePersistenceService.createGameFromTemplate(
-					selectedTemplateId,
+					selectedTemplateKey,
 					gameName.trim() || undefined,
+					language,
 				);
 				game = loaded.document;
 			}
@@ -200,7 +234,7 @@ export function NewGameScreen({
 				game={preparedGame}
 				language={language}
 				title={t("newGame.prepare")}
-				onBack={() => setStep("details")}
+				onBack={backToDetails}
 				onManual={() => finish(preparedGame)}
 				onDistribute={(mode, counts) =>
 					finish(
@@ -266,15 +300,20 @@ export function NewGameScreen({
 							value={
 								startingPoint === "ruleSet"
 									? selectedRuleSetId
-									: selectedTemplateId
+									: selectedTemplateKey
 							}
 							onChange={(event) => {
 								const id = event.target.value;
 								if (startingPoint === "ruleSet") setSelectedRuleSetId(id);
-								else setSelectedTemplateId(id);
+								else setSelectedTemplateKey(id);
 								if (id) onSelectionChange?.({ type: startingPoint, id });
 							}}
 						>
+							{needsTemplateSelection && templates.length > 0 ? (
+								<option value="" disabled>
+									{t("newGame.noTemplateSelected")}
+								</option>
+							) : null}
 							{(startingPoint === "ruleSet" ? ruleSets : templates).map(
 								(entry) => {
 									const entryKey =
@@ -298,6 +337,11 @@ export function NewGameScreen({
 							) : null}
 						</select>
 					</label>
+					{needsTemplateSelection ? (
+						<p className="load-error" role="alert">
+							{t("error.entityNotFound")}
+						</p>
+					) : null}
 					{!isLoadingSources &&
 					(startingPoint === "ruleSet" ? ruleSets.length : templates.length) ===
 						0 ? (
@@ -323,6 +367,7 @@ export function NewGameScreen({
 					<label className="form-field">
 						<span>{t("newGame.gameName")}</span>
 						<input
+							dir="auto"
 							data-testid="new-game-name"
 							type="text"
 							placeholder={t("newGame.generatedName")}
@@ -335,27 +380,15 @@ export function NewGameScreen({
 					{error ? <p className="load-error">{error}</p> : null}
 					<button
 						data-testid="new-game-prepare"
+						ref={prepareButtonRef}
 						type="submit"
-						disabled={
-							isLoadingSources ||
-							(startingPoint === "ruleSet"
-								? !selectedRuleSetId
-								: !selectedTemplateId)
-						}
-						className={`primary-form-button${
-							isLoadingSources ||
-							(
-								startingPoint === "ruleSet"
-									? !selectedRuleSetId
-									: !selectedTemplateId
-							)
-								? " button-disabled"
-								: ""
-						}`}
+						disabled={!canPrepare}
+						className={`primary-form-button${canPrepare ? "" : " button-disabled"}`}
 					>
 						{t("newGame.prepare")}
 					</button>
 				</form>
+				<TutorialEntry language={language} />
 			</section>
 		</main>
 	);
@@ -407,10 +440,14 @@ function ScreenHeader({
 				className="icon-button"
 				onClick={onBack}
 			>
-				<span aria-hidden="true">‹</span>
+				<span className="navigation-back-icon" aria-hidden="true">
+					‹
+				</span>
 				<span className="visually-hidden">{backLabel}</span>
 			</button>
-			<h1 id={titleId}>{title}</h1>
+			<h1 id={titleId} tabIndex={-1}>
+				{title}
+			</h1>
 		</header>
 	);
 }

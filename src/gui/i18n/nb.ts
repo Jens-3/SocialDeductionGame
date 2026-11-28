@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const norwegianBokmalGuiMessages = {
+	"audio.title": "Lyd",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Bakgrunnsmusikk",
+	"audio.effects": "Lydeffekter",
+	"audio.volume": "Volum",
+	"audio.musicVolume": "Musikkvolum",
+	"audio.effectsVolume": "Lydeffektvolum",
+	"audio.start": "Start lyd",
+	"audio.unavailable": "Lyd er ikke tilgjengelig på denne enheten.",
 	"common.back": "Tilbake",
+	"common.tutorial": "Appopplæring",
 	"common.cancel": "Avbryt",
 	"common.close": "Lukk",
 	"common.later": "Senere",
@@ -32,6 +43,43 @@ export const norwegianBokmalGuiMessages = {
 	"common.retry": "Prøv igjen",
 	"common.yes": "Ja",
 	"common.no": "Nei",
+
+	"emoji.search": "Søk etter emojier",
+	"emoji.search_label": "Emoji-søk",
+	"emoji.pick": "Velg en emoji",
+	"emoji.no_results": "Ingen samsvarende emojier funnet.",
+	"emoji.clear_search": "Tøm søkefeltet",
+	"emoji.results": {
+		plural: {
+			one: "{count} søkeresultat",
+			other: "{count} søkeresultater",
+		},
+	},
+	"emoji.category_navigation": "Emoji-kategorier",
+	"emoji.reactions": "Emoji-reaksjoner",
+	"emoji.expand_reactions": "Vis alle emojier",
+	"emoji.loading": "Laster inn emojivelger …",
+	"emoji.loading_error": "Emoji-velgeren kunne ikke lastes inn.",
+	"emoji.retry_loading": "Prøv å laste inn på nytt",
+	"emoji.skinTone.neutral": "Hudtone: nøytral",
+	"emoji.skinTone.light": "Hudtone: lys",
+	"emoji.skinTone.mediumLight": "Hudtone: middels lys",
+	"emoji.skinTone.medium": "Hudtone: medium",
+	"emoji.skinTone.mediumDark": "Hudtone: middels mørk",
+	"emoji.skinTone.dark": "Hudtone: mørk",
+
+	"emoji.category.smileys_people": "mennesker og kropp",
+	"emoji.category.animals_nature": "dyr og natur",
+	"emoji.category.food_drink": "mat og drikke",
+	"emoji.category.travel_places": "reise og steder",
+	"emoji.category.activities": "aktiviteter",
+	"emoji.category.objects": "objekter",
+	"emoji.category.symbols": "symboler",
+	"emoji.category.flags": "flagg",
+	"emoji.category.suggested": "Ofte brukt",
+	"emoji.category.custom": "Egendefinerte emojier",
+	"emoji.category.suggested_recent": "Nylig brukt",
+	"emoji.category.preview_mood": "Hva er humøret ditt?",
 
 	"home.eyebrow": "Spillleder",
 	"home.mainMenu": "Hovedmeny",
@@ -79,6 +127,8 @@ export const norwegianBokmalGuiMessages = {
 	"loadGame.existingFile": "Eksisterende fil",
 	"loadGame.importedFile": "Importert fil",
 	"loadGame.overwriteExisting": "Overskriv eksisterende fil",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplikat under et tilgjengelig navn",
 	"loadGame.players": {
 		plural: {
 			one: "{count} spiller",
@@ -105,8 +155,19 @@ export const norwegianBokmalGuiMessages = {
 	"scenarios.create": "Opprett",
 	"scenarios.newRuleSet": "Nytt regelsett",
 	"scenarios.invalidRuleSet": "Ugyldig regelsett",
-	"scenarios.ruleSetMetadata":
-		"Versjon {version} · {teams} lag · {roles} roller",
+	"scenarios.ruleSetVersion": "Versjon {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} team",
+			other: "{count} lag",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rolle",
+			other: "{count} roller",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} plass · {ruleSet}",
@@ -634,7 +695,14 @@ export const norwegianBokmalGuiMessages = {
 	"scenarioEditor.editDetails": "Rediger detaljer",
 	"scenarioEditor.closeDetails": "Lukk detaljevisning",
 	"scenarioEditor.displayName": "Visningsnavn ({language})",
+	"scenarioEditor.order": "Bestille",
 	"scenarioEditor.teamOrder": "Lagrekkefølge",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Standardvarighet i netter (0 = uendelig)",
 	"scenarioEditor.team": "Lag",
 	"scenarioEditor.firstNightOrder": "Rekkefølge den første natten",

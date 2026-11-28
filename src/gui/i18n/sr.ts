@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const serbianGuiMessages = {
+	"audio.title": "Аудио",
+	"audio.description":
+		"Нежна музика дању и ноћу, са кратким звуцима при промени фаза.",
+	"audio.music": "Позадинска музика",
+	"audio.effects": "Звучни ефекти",
+	"audio.volume": "Јачина звука",
+	"audio.musicVolume": "Јачина музике",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Покрени аудио",
+	"audio.unavailable": "Звук није доступан на овом уређају.",
 	"common.back": "Назад",
+	"common.tutorial": "Водич",
 	"common.cancel": "Откажи",
 	"common.close": "Затвори",
 	"common.later": "Касније",
@@ -32,6 +43,44 @@ export const serbianGuiMessages = {
 	"common.retry": "Покушај поново",
 	"common.yes": "Да",
 	"common.no": "Не",
+
+	"emoji.search": "Тражи емоџије",
+	"emoji.search_label": "Претрага емоџија",
+	"emoji.pick": "Изаберите емоји",
+	"emoji.no_results": "Није пронађен ниједан одговарајући емојис.",
+	"emoji.clear_search": "Обриши поље за претрагу",
+	"emoji.results": {
+		plural: {
+			one: "{count} резултат претраге",
+			few: "{count} резултата претраге",
+			other: "{count} резултата претраге",
+		},
+	},
+	"emoji.category_navigation": "Категорије емоџија",
+	"emoji.reactions": "Емоџи реакције",
+	"emoji.expand_reactions": "Прикажи све емоџије",
+	"emoji.loading": "Учитавање бирача емоџија …",
+	"emoji.loading_error": "Бирач емоџија није могао да се учита.",
+	"emoji.retry_loading": "Понови учитавање",
+	"emoji.skinTone.neutral": "Боја коже: неутрална",
+	"emoji.skinTone.light": "Боја коже: светла",
+	"emoji.skinTone.mediumLight": "Боја коже: средње светла",
+	"emoji.skinTone.medium": "Боја коже: средња",
+	"emoji.skinTone.mediumDark": "Боја коже: средње тамна",
+	"emoji.skinTone.dark": "Боја коже: тамна",
+
+	"emoji.category.smileys_people": "људи и тело",
+	"emoji.category.animals_nature": "животиње и природа",
+	"emoji.category.food_drink": "храна и пиће",
+	"emoji.category.travel_places": "путовања и места",
+	"emoji.category.activities": "активности",
+	"emoji.category.objects": "објеката",
+	"emoji.category.symbols": "симболи",
+	"emoji.category.flags": "заставе",
+	"emoji.category.suggested": "Често се користи",
+	"emoji.category.custom": "Прилагођени емоџији",
+	"emoji.category.suggested_recent": "Недавно коришћено",
+	"emoji.category.preview_mood": "какво је твоје расположење?",
 
 	"home.eyebrow": "Модератор игре",
 	"home.mainMenu": "Главни мени",
@@ -80,6 +129,8 @@ export const serbianGuiMessages = {
 	"loadGame.existingFile": "Постојећи фајл",
 	"loadGame.importedFile": "Увезени фајл",
 	"loadGame.overwriteExisting": "Препиши постојећи фајл",
+	"loadGame.renameToAvailableName": "Преименујте у доступно име",
+	"loadGame.duplicateToAvailableName": "Дупликат под доступним именом",
 	"loadGame.players": {
 		plural: {
 			one: "{count} играч",
@@ -107,8 +158,21 @@ export const serbianGuiMessages = {
 	"scenarios.create": "Креирај",
 	"scenarios.newRuleSet": "Нови скуп правила",
 	"scenarios.invalidRuleSet": "Неважећи скуп правила",
-	"scenarios.ruleSetMetadata":
-		"Верзија {version} · {teams} тимова · {roles} улога",
+	"scenarios.ruleSetVersion": "Верзија {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} тим",
+			few: "{count} тима",
+			other: "{count} тимова",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} улога",
+			few: "{count} улоге",
+			other: "{count} улога",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} место · {ruleSet}",
@@ -644,7 +708,14 @@ export const serbianGuiMessages = {
 	"scenarioEditor.editDetails": "Измени детаље",
 	"scenarioEditor.closeDetails": "Затвори приказ детаља",
 	"scenarioEditor.displayName": "Назив за приказ ({language})",
+	"scenarioEditor.order": "Ред",
 	"scenarioEditor.teamOrder": "Редослед тимова",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Подразумевано трајање у ноћима (0 = бесконачно)",
 	"scenarioEditor.team": "Тим",

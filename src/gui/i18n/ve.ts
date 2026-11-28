@@ -1,9 +1,19 @@
-// Machine-translated Venda localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const vendaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Muzika wa vhulenda masiari na vhusiku, na mibvumo mipfufhi musi zwipiḓa zwi tshi shanduka.",
+	"audio.music": "Background music",
+	"audio.effects": "Mvelelo dza mubvumo",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Volumu ya mvelelo dza mubvumo",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Mubvumo a u wanali kha tshishumiswa itshi.",
 	"common.back": "murahu",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Khansela",
 	"common.close": "Valani",
 	"common.later": "Nga murahu .",
@@ -13,26 +23,63 @@ export const vendaGuiMessages = {
 	"common.rename": "Dzina ḽiswa",
 	"common.duplicate": "U dovholola",
 	"common.delete": "Phumula",
-	"common.deletePermanently": "Phumulani lwa tshoṱhe",
+	"common.deletePermanently": "Phumulani lwa tshoá¹±he",
 	"common.name": "Dzina",
 	"common.unknown": "a zwi ḓivhei",
 	"common.detailsParenthetical": "(Zwidodombedzwa)",
 	"common.schemaVersion": "Vhesheni ya tshikima",
 	"common.actionsFor": "Nyito dza .",
-	"common.moreActionsFor": "Zwiṅwe zwiito zwa {name}",
+	"common.moreActionsFor": "Zwiá¹…we zwiito zwa {name}",
 	"common.cancelImport": "Khantsela u dzhena",
 	"common.tryRepair": "Lingedzani u lugisa .",
-	"common.keepBoth": "Vhulungani zwoṱhe .",
+	"common.keepBoth": "Vhulungani zwoá¹±he .",
 	"common.restored": "Yo vhuyedzedzwa {index}",
 	"common.ok": "EE",
 	"common.next": "Zwi tevhelaho",
 	"common.save": "Vhulunga",
 	"common.saving": "U vhulunga ...",
 	"common.select": "Khethani ...",
-	"common.overwrite": "U ṅwala nga nṱha",
+	"common.overwrite": "U á¹…wala nga ná¹±ha",
 	"common.retry": "Lingedzani hafhu",
 	"common.yes": "Ee",
 	"common.no": "Hai",
+
+	"emoji.search": "Emoji dza u ṱoḓa",
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Khethani emoji",
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} mvelelo ya u ṱoḓa",
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Khethekanyo dza emoji",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Sumbedzani emoji dzothe",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Tshikhethi tsha emoji a tsho ngo kona u ḓadzwa.",
+	"emoji.retry_loading": "Lingedzani hafhu u ḓadza",
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Muvhala wa lukanda: tshedza",
+	"emoji.skinTone.mediumLight": "Muvhala wa lukanda: tshedza tsha vhukati",
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Muvhala wa lukanda: vhukati ha swiswi",
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "vhathu & muvhili",
+	"emoji.category.animals_nature": "zwipuka & mvelo",
+	"emoji.category.food_drink": "zwiḽiwa na zwinwiwa",
+	"emoji.category.travel_places": "nyendo & fhethu",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "zwithu",
+	"emoji.category.symbols": "zwiga",
+	"emoji.category.flags": "fulaga",
+	"emoji.category.suggested": "I Shumiswa Lunzhi",
+	"emoji.category.custom": "Emoji dzo khetheaho",
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Mulanguli wa mutambo",
 	"home.mainMenu": "Menyu muhulwane",
@@ -80,6 +127,9 @@ export const vendaGuiMessages = {
 	"loadGame.existingFile": "Faela ine ya vha hone",
 	"loadGame.importedFile": "Faela yo ḓiswaho nnḓa",
 	"loadGame.overwriteExisting": "Ṅwalani nṱha ha faila i re hone",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName":
+		"Itani khophi i re na dzina ḽi sa shumiswi",
 	"loadGame.players": {
 		plural: {
 			one: "mutambi wa {count}",
@@ -97,18 +147,29 @@ export const vendaGuiMessages = {
 
 	"scenarios.title": "U langa zwiimo .",
 	"scenarios.filter": "Zwiitea zwa u sefa",
-	"scenarios.filter.all": "Zwoṱhe",
+	"scenarios.filter.all": "Zwoá¹±he",
 	"scenarios.filter.ruleSets": "Milayo yo vhewaho .",
 	"scenarios.filter.templates": "Thempleithi",
 	"scenarios.ruleSet": "Mulayo wo vhewaho",
 	"scenarios.template": "Thempleithi",
 	"scenarios.reading": "U vhala zwiitea ...",
-	"scenarios.empty": "A hu na zwiṱori zwine zwa vha hone.",
+	"scenarios.empty": "A hu na zwiá¹±ori zwine zwa vha hone.",
 	"scenarios.create": "U sika .",
 	"scenarios.newRuleSet": "Mulayo muswa wo vhewaho .",
 	"scenarios.invalidRuleSet": "Mulayo u sa shumiho wo vhewaho",
-	"scenarios.ruleSetMetadata":
-		"Vhesheni {version} · Zwigwada zwa {teams} · Mishumo ya {roles}",
+	"scenarios.ruleSetVersion": "Vhesheni {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} thimu",
+			other: "{count} thimu",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "Mishumo ya {count}", // Fallback count wording remains under linguistic review.
+			other: "zwipiḓa zwa {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} tshidulo · {ruleSet}",
@@ -143,19 +204,19 @@ export const vendaGuiMessages = {
 	"scenarios.deleteQuestion": "Ngoho u phumula “{name}”?",
 
 	"settings.title": "Zwishumiswa",
-	"settings.general": "Zwoṱhe",
+	"settings.general": "Zwoá¹±he",
 	"settings.language": "Luambo .",
-	"settings.language.system": "Luambo lwa sisiṱeme .",
+	"settings.language.system": "Luambo lwa sisiá¹±eme .",
 	"settings.appearance": "Mbonalo .",
-	"settings.theme.system": "Sisiṱeme",
+	"settings.theme.system": "Sisiá¹±eme",
 	"settings.theme.light": "Tshedza",
 	"settings.theme.dark": "Swiswi",
 	"settings.duringGame": "Nga tshifhinga tsha mutambo .",
 	"settings.hideExpiredStatuses": "U dzumba zwiimo zwo fhelaho",
 	"settings.seatCircleNorthFirst":
-		"Vheani tshidulo tsha u thoma nṱha ha tshati ya zwidulo zwa tshitendeledzi.",
+		"Vheani tshidulo tsha u thoma ná¹±ha ha tshati ya zwidulo zwa tshitendeledzi.",
 	"settings.seatCircleNorthLast":
-		"Vheani tshidulo tsha u fhedzisela nṱha ha tshati ya zwidulo zwa tshitendeledzi.",
+		"Vheani tshidulo tsha u fhedzisela ná¹±ha ha tshati ya zwidulo zwa tshitendeledzi.",
 	"settings.seatCircleClockwise": "Nga thungo ya watshi",
 	"settings.seatCircleCounterClockwise":
 		"U dzudzanya zwidulo nga nḓila ine ya fhambana na tshifhinga u mona na tshiṱereke.",
@@ -163,8 +224,8 @@ export const vendaGuiMessages = {
 	"settings.hapticFeedback": "Vhupfiwa ha Haptic",
 	"settings.autoRotate": "U ḓi-rembulusa",
 	"settings.accessibility": "U swikelelea",
-	"settings.textSize": "Saizi ya maṅwalo",
-	"settings.textSize.small": "Muṱuku",
+	"settings.textSize": "Saizi ya maá¹…walo",
+	"settings.textSize.small": "Muá¹±uku",
 	"settings.textSize.standard": "Tshiimo",
 	"settings.textSize.large": "Khulwane",
 	"settings.reduceMotion": "U fhungudza u tshimbila .",
@@ -182,7 +243,7 @@ export const vendaGuiMessages = {
 	"settings.licenseSummaryDisclaimer":
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "Vhonani ḽaisentsi",
-	"settings.copyrightHolder": "Mufari wa pfanelo dza u ṅwala",
+	"settings.copyrightHolder": "Mufari wa pfanelo dza u á¹…wala",
 	"settings.feedback": "Feedback",
 	"settings.softwareLicense": "Laisentsi ya sofuthiwee",
 	"settings.openSourceLicenses": "Ḽaisentsi dza tshisima tsho vuleaho",
@@ -190,12 +251,12 @@ export const vendaGuiMessages = {
 	"settings.licenseNotice":
 		"Ahuna warranty yo ṋetshedzwaho. Ni nga shumisa, u shandula, na u phaḓaladza hafhu sofuthiwee iyi nga fhasi ha milayo ya AGPL-3.0-only.",
 	"settings.backupCreated": "Bekhaphu ya ḽaiburari yo sikwa.",
-	"settings.restoreComplete": "Laiburari yo vusuludzwa tshoṱhe.",
+	"settings.restoreComplete": "Laiburari yo vusuludzwa tshoá¹±he.",
 	"settings.restoreDiscarded": {
 		plural: {
-			one: "Laiburari yo vhuyedzedzwa. {count} mulayo u sa shumi wo laṱiwa.",
+			one: "Laiburari yo vhuyedzedzwa. {count} mulayo u sa shumi wo laá¹±iwa.",
 			other:
-				"Laiburari yo vhuyedzedzwa. {count} sethe dza milayo dzi sa shumi dzo laṱiwa.",
+				"Laiburari yo vhuyedzedzwa. {count} sethe dza milayo dzi sa shumi dzo laá¹±iwa.",
 		},
 	},
 	"settings.replaceQuestion": "U dzhiela vhudzulo ḽaiburari yoṱhe?",
@@ -205,13 +266,13 @@ export const vendaGuiMessages = {
 	"settings.importedStorageVersion": "Vhesheni ya vhudzulo yo ḓiswaho",
 	"settings.unknown": "a zwi ḓivhei",
 	"settings.validRuleSets": "Sethe dza milayo i shumaho",
-	"settings.discardedRuleSets": "Mulayo wo vhea u laṱa .",
+	"settings.discardedRuleSets": "Mulayo wo vhea u laá¹±a .",
 	"settings.invalidRuleSetsDiscarded":
 		"Sethe dza milayo dzi sa shumi dzi ḓo laṱiwa: {ids}",
 	"settings.importValidOnly":
 		"U dzhia zwithu zwi bvaho nnḓa zwi a shuma fhedzi",
 	"settings.tryRepair": "Lingedzani u lugisa .",
-	"settings.saveFailedTitle": "Zwiṱirathedzhi a zwo ngo kona u vhulungwa.",
+	"settings.saveFailedTitle": "Zwiá¹±irathedzhi a zwo ngo kona u vhulungwa.",
 	"settings.saveFailedQuestion": "Ni nga takalela u lingedza hafhu?",
 
 	"error.unknown": "Vhukhakhi vhu sa ḓivhei.",
@@ -223,11 +284,11 @@ export const vendaGuiMessages = {
 	"error.details.operation": "Mushumo",
 	"error.details.subject": "Thero",
 	"error.details.reason": "Muhumbulo",
-	"error.details.diagnostic": "U ṱola",
+	"error.details.diagnostic": "U á¹±ola",
 	"error.details.type": "Lushaka lwa vhukhakhi",
 	"error.details.message": "Mulaedza wa vhukhakhi",
 	"error.details.cause": "Tshiitisi",
-	"error.details.stack": "U tevhela tshiṱeki",
+	"error.details.stack": "U tevhela tshiá¹±eki",
 	"error.unexpected":
 		"Vhukhakhi ha u shumisa vhu songo lavhelelwaho. Kha vha vhige vhukhakhi uhu.",
 	"error.dataNotFound": "Datha yo vhulungwaho a i nga wanali.",
@@ -262,7 +323,7 @@ export const vendaGuiMessages = {
 		"Lushaka lwa faela lwo khethiwaho a lu tikedziwi.",
 	"error.invalidResourceSource": "Tshisima tsha tshifanyiso a tshi shumi.",
 	"error.unsafeResourceSource":
-		"Tshisima tsha tshifanyiso tsho hanedzwa nga ṅwambo wa tsireledzo.",
+		"Tshisima tsha tshifanyiso tsho hanedzwa nga á¹…wambo wa tsireledzo.",
 	"error.ruleSetInvalid":
 		"Sethe ya mulayo wo vhulungwaho a i na tshivhumbeo tshi shumaho.",
 	"error.fileNameInvalid": "Dzina ḽa faela a ḽi shumi.",
@@ -297,7 +358,7 @@ export const vendaGuiMessages = {
 	"error.ruleSetStoreInvalid":
 		"Vhengele ḽa sethe ya mulayo a ḽi na tshivhumbeo tshi shumaho.",
 	"errorBoundary.eyebrow": "Vhukhakhi ha khumbelo",
-	"errorBoundary.title": "Muṱangano a u koni u sumbedzwa.",
+	"errorBoundary.title": "Muá¹±angano a u koni u sumbedzwa.",
 	"errorBoundary.retry": "Lingedzani hafhu",
 
 	"success.imported.game": "Mutambo wo vhulungwaho “{name}” wo bvaho nnḓa.",
@@ -317,13 +378,13 @@ export const vendaGuiMessages = {
 	"repairReport.title": "Laiburari yo lugiswa .",
 	"repairReport.acceptedRuleSets": {
 		plural: {
-			one: "{count} mulayo wo vhewaho wo ṱanganedzwa.",
-			other: "{count} ya milayo yo ṱanganedzwa.",
+			one: "{count} mulayo wo vhewaho wo á¹±anganedzwa.",
+			other: "{count} ya milayo yo á¹±anganedzwa.",
 		},
 	},
 	"repairReport.removedRuleSets": "Ho bviswa zwigwada zwa milayo",
 	"repairReport.removed.notAnObject":
-		"Muṅwalo wa sethe ya mulayo wo vhulungwaho a si tshithu.",
+		"Muá¹…walo wa sethe ya mulayo wo vhulungwaho a si tshithu.",
 	"repairReport.removed.repairFailed":
 		"Mulayo wo vhewaho wo vha u sa koni u lugiswa.",
 	"repairReport.change.missingStatusDefinitionAdded":
@@ -347,13 +408,13 @@ export const vendaGuiMessages = {
 	"repairReport.change.addedClosingBraces": {
 		plural: {
 			one: "Ho engedzwa tshithu tshithihi tshi siho tsha u vala.",
-			other: "Ho engedzwa {count} zwiṱangu zwa u vala zwi siho.",
+			other: "Ho engedzwa {count} zwiá¹±angu zwa u vala zwi siho.",
 		},
 	},
 	"repairReport.change.addedOpeningBraces": {
 		plural: {
-			one: "Ho engedzwa tshiṱirathedzhi tshithihi tshi siho tsha u vula.",
-			other: "Ho engedzwa {count} zwiṱangadzime zwa u vula zwi siho.",
+			one: "Ho engedzwa tshiá¹±irathedzhi tshithihi tshi siho tsha u vula.",
+			other: "Ho engedzwa {count} zwiá¹±angadzime zwa u vula zwi siho.",
 		},
 	},
 
@@ -380,7 +441,7 @@ export const vendaGuiMessages = {
 	"game.zoomIn": "Zoom kha tshidimela tsha zwidulo",
 	"game.zoomLevel": "Tshiimo tsha u ṱanḓavhudza: phesenthe dza {percent}",
 	"game.showSeatCircle": "Sumbedzani tshidimela tsha zwidulo",
-	"game.showPlayerOverview": "Sumbedzani ṱhalutshedzo ya mutambi",
+	"game.showPlayerOverview": "Sumbedzani á¹±halutshedzo ya mutambi",
 	"game.seatAccessible": "Tshidulo {seat}{marker}",
 	"game.sourceAndTargetSuffix": ", tshisima na tshipikwa .",
 	"game.sourceSuffix": ", tshisima .",
@@ -429,14 +490,14 @@ export const vendaGuiMessages = {
 	"game.selectPlayer": "Khethani mutambi ...",
 	"game.addPlayer": "+ Mutambi",
 	"game.deleteEmptySeat": "Phumula tshidulo tshi si na tshithu",
-	"game.emptySeat": "This seat is empty.",
+	"game.emptySeat": "Tshidulo hetshi a tshi na muthu.",
 	"game.selectSeatPrompt": "Khethani tshidulo.",
 	"game.playerWithName": "Player: {name}",
 	"game.deleteQuestion": "u phumula?",
 	"game.newSeatAfter": "tshidulo tshiswa nga murahu ha .",
 	"game.addQuestion": "engedza?",
 	"game.seatActionCancel": "Khansela",
-	"game.unsavedTitle": "Game not saved yet.",
+	"game.unsavedTitle": "Game a i athu vhulungwa.",
 	"game.saveAndExit": "Save and exit game",
 	"game.exitWithoutSaving": "Exit game without saving",
 	"game.saveFailedTitle": "File could not be saved.",
@@ -526,7 +587,7 @@ export const vendaGuiMessages = {
 	"game.statusEditor.status": "Tshiimo",
 	"game.statusEditor.fromNight": "U bva vhusiku .",
 	"game.statusEditor.untilNight": "U swika vhusiku .",
-	"game.statusEditor.note": "Ṱhogomelani",
+	"game.statusEditor.note": "á¹°hogomelani",
 	"game.playerName": "Dzina ḽa mutambi",
 	"recovery.kind.game": "mutambo wo vhulungwaho",
 	"recovery.kind.template": "thempleithi",
@@ -541,7 +602,7 @@ export const vendaGuiMessages = {
 		"Ho wanala faela ya kale na ine ya nga vha ntswa ya {kind} “{id}”.",
 	"recovery.keepOld": "Vhulungani faila ya kale",
 	"recovery.keepNew": "Vhulungani faila ntswa",
-	"recovery.keepBothFiles": "Vhulungani faila dzoṱhe .",
+	"recovery.keepBothFiles": "Vhulungani faila dzoá¹±he .",
 	"recovery.exportBrokenFile": "Rumela nnḓa faila yo tshinyalaho",
 	"recovery.decideLater": "U dzhia tsheo nga murahu .",
 	"recovery.invalidObjectTitle":
@@ -562,7 +623,7 @@ export const vendaGuiMessages = {
 	"recovery.reason.invalidTemplate": "JSON a si thempleithi i shumaho.",
 	"recovery.reason.invalidGame": "JSON a si mutambo wo vhulungwaho u shumaho.",
 	"recovery.rememberDecision":
-		"Humbulani tsheo iyi nahone ni i shumise kha vhukhakhi hoṱhe ha lushaka luthihi .",
+		"Humbulani tsheo iyi nahone ni i shumise kha vhukhakhi hoá¹±he ha lushaka luthihi .",
 	"recovery.library.missing": "Laiburari a yo ngo wanala.",
 	"recovery.library.orphanedTemporary":
 		"Faela ya u vhuisa ya tshifhinganyana yo wanala, fhedzi ḽaiburari i tshimbilelanaho nayo a iho.",
@@ -580,7 +641,7 @@ export const vendaGuiMessages = {
 	"recovery.library.export": "Laiburari ya u rumela nnḓa",
 	"rolesForShowing.title": "Mishumo ine ya tea u sumbedzwa .",
 	"rolesForShowing.closePreview": "Vhala mbonalo",
-	"rolesForShowing.freeText": "Maṅwalo a mahala",
+	"rolesForShowing.freeText": "Maá¹…walo a mahala",
 	"rolesForShowing.roles": "Mishumo",
 	"rolesForShowing.removeRole": "Kha vha bvise {name}",
 	"rolesForShowing.empty": "A hu athu vha na mishumo yo khethiwaho.",
@@ -660,7 +721,14 @@ export const vendaGuiMessages = {
 	"scenarioEditor.editDetails": "Kha vha dzudzanye zwidodombedzwa",
 	"scenarioEditor.closeDetails": "U vhona zwidodombedzwa zwa tsini",
 	"scenarioEditor.displayName": "Dzina ḽa u sumbedza ({language})",
+	"scenarioEditor.order": "oda",
 	"scenarioEditor.teamOrder": "Oda ya thimu",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Tshifhinga tsho vhewaho nga vhusiku (0 = tshi sa fheli)",
 	"scenarioEditor.team": "Tshigwada",
@@ -671,7 +739,7 @@ export const vendaGuiMessages = {
 	"scenarioEditor.canKill": "I nga vhulaha .",
 	"scenarioEditor.canResurrect": "U nga vusa .",
 	"scenarioEditor.canApplyStatuses": "U nga shumisa zwiimo",
-	"scenarioEditor.noStatuses": "A hu athu ṱalutshedzwa zwiimo.",
+	"scenarioEditor.noStatuses": "A hu athu á¹±alutshedzwa zwiimo.",
 	"scenarioEditor.unicodeSymbol": "Tshiga tsha Yunikhoudu",
 	"scenarioEditor.unicodePreview": "Ṱhoḓisiso ya Unikhoudu",
 	"scenarioEditor.useColor": "Shumisani muvhala .",
@@ -686,8 +754,8 @@ export const vendaGuiMessages = {
 	"app.exited": "App yo bva.",
 	"app.restart": "Thomani hafhu app",
 	"appError.checkFiles": "Faele a dzi koni u sedzwa.",
-	"appError.settingsUpdate": "Zwiṱirathedzhi a zwo ngo kona u shandukiswa.",
-	"appError.settingsOpen": "Zwiṱirathedzhi a zwo ngo kona u vulwa.",
+	"appError.settingsUpdate": "Zwiá¹±irathedzhi a zwo ngo kona u shandukiswa.",
+	"appError.settingsOpen": "Zwiá¹±irathedzhi a zwo ngo kona u vulwa.",
 	"appError.continueLastGame":
 		"Mutambo wa u fhedzisela wo vha u sa koni u bvela phanḓa.",
 	"appError.continueGame": "Mutambo wo vha u sa koni u bvela phanḓa.",

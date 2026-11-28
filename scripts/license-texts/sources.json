@@ -1,7 +1,58 @@
 {
+	"0BSD": {
+		"file": "0BSD.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/0BSD.txt",
+		"sha256": "e3f18c71e10d673590eb9856c1d79dd3b4b0d65404efb5e8584dbede7edd608b"
+	},
 	"Apache-2.0": {
 		"file": "Apache-2.0.txt",
 		"source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-		"sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a"
+		"sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+		"normalization": "trimStart"
+	},
+	"BSD-1-Clause": {
+		"file": "BSD-1-Clause.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/BSD-1-Clause.txt",
+		"sha256": "244e17b6f02493de568a8ddfd7f4349996a6c332c0585d304ceaf5394becea52"
+	},
+	"BSD-2-Clause": {
+		"file": "BSD-2-Clause.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/BSD-2-Clause.txt",
+		"sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df"
+	},
+	"BSD-3-Clause": {
+		"file": "BSD-3-Clause.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/BSD-3-Clause.txt",
+		"sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d"
+	},
+	"BSD-4-Clause": {
+		"file": "BSD-4-Clause.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/BSD-4-Clause.txt",
+		"sha256": "c80d927f03db7212ba43a869a383e249c19b40859ff0d9e2e2f968e4fdcf005f"
+	},
+	"CC0-1.0": {
+		"file": "CC0-1.0.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/CC0-1.0.txt",
+		"sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+	},
+	"ISC": {
+		"file": "ISC.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/ISC.txt",
+		"sha256": "521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53"
+	},
+	"MIT": {
+		"file": "MIT.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/MIT.txt",
+		"sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5"
+	},
+	"MIT-0": {
+		"file": "MIT-0.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/MIT-0.txt",
+		"sha256": "59746d6285ffa44bfc7ecada352aa5d6a20dc8eab418a60ce091cc739012c135"
+	},
+	"Unlicense": {
+		"file": "Unlicense.txt",
+		"source": "https://raw.githubusercontent.com/spdx/license-list-data/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/Unlicense.txt",
+		"sha256": "0bdebfeda07d45dada625ae1317c6f833186e798b171d0db640bcf32e92a8240"
 	}
 }

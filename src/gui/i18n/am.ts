@@ -2,7 +2,17 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const amharicGuiMessages = {
+	"audio.title": "ኦዲዮ",
+	"audio.description": "በቀን እና በሌሊት ለስላሳ ሙዚቃ፣ ደረጃዎች ሲቀየሩ አጫጭር ድምፆች።.",
+	"audio.music": "የበስተጀርባ ሙዚቃ",
+	"audio.effects": "የድምፅ ውጤቶች",
+	"audio.volume": "የድምጽ መጠን",
+	"audio.musicVolume": "የሙዚቃ መጠን",
+	"audio.effectsVolume": "የድምጽ ተጽዕኖዎች መጠን",
+	"audio.start": "ኦዲዮ ጀምር",
+	"audio.unavailable": "ድምጽ በዚህ መሳሪያ ላይ አይገኝም።",
 	"common.back": "ተመለስ",
+	"common.tutorial": "የመተግበሪያ አጋዥ ስልጠና",
 	"common.cancel": "ሰርዝ",
 	"common.close": "ዝጋ",
 	"common.later": "በኋላ",
@@ -32,6 +42,43 @@ export const amharicGuiMessages = {
 	"common.retry": "እንደገና ሞክር",
 	"common.yes": "አዎ",
 	"common.no": "አይ",
+
+	"emoji.search": "ስሜት ገላጭ ምስሎችን ይፈልጉ",
+	"emoji.search_label": "ስሜት ገላጭ ምስል ፍለጋ",
+	"emoji.pick": "ስሜት ገላጭ ምስል ይምረጡ",
+	"emoji.no_results": "ምንም ተዛማጅ ስሜት ገላጭ ምስሎች አልተገኙም።",
+	"emoji.clear_search": "የፍለጋ መስክ አጽዳ",
+	"emoji.results": {
+		plural: {
+			one: "{count} የፍለጋ ውጤት",
+			other: "{count} የፍለጋ ውጤቶች",
+		},
+	},
+	"emoji.category_navigation": "ኢሞጂ ምድቦች",
+	"emoji.reactions": "የኢሞጂ ምላሾች",
+	"emoji.expand_reactions": "ሁሉንም ስሜት ገላጭ ምስሎች አሳይ",
+	"emoji.loading": "ስሜት ገላጭ ምስል መራጭን በመጫን ላይ…",
+	"emoji.loading_error": "ስሜት ገላጭ ምስል መራጭ ሊጫን አልቻለም።",
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "የቆዳ ቀለም፡ ገለልተኛ",
+	"emoji.skinTone.light": "የቆዳ ቀለም፡ ብርሃን",
+	"emoji.skinTone.mediumLight": "የቆዳ ቀለም፡ መሃከለኛ ብርሃን",
+	"emoji.skinTone.medium": "የቆዳ ቀለም: መካከለኛ",
+	"emoji.skinTone.mediumDark": "የቆዳ ቀለም፡ መሃከለኛ ጨለማ",
+	"emoji.skinTone.dark": "የቆዳ ቀለም፡ ጨለማ",
+
+	"emoji.category.smileys_people": "ሰዎች እና አካል",
+	"emoji.category.animals_nature": "እንስሳት እና ተፈጥሮ",
+	"emoji.category.food_drink": "ምግብ እና መጠጥ",
+	"emoji.category.travel_places": "ጉዞ እና ቦታዎች",
+	"emoji.category.activities": "እንቅስቃሴዎች",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "ምልክቶች",
+	"emoji.category.flags": "ባንዲራዎች",
+	"emoji.category.suggested": "በተደጋጋሚ ጥቅም ላይ የዋለ",
+	"emoji.category.custom": "ብጁ ኢሞጂዎች",
+	"emoji.category.suggested_recent": "በቅርብ ጊዜ ጥቅም ላይ የዋለ",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "የጨዋታ አስተዳዳሪ",
 	"home.mainMenu": "ዋና ምናሌ",
@@ -79,6 +126,8 @@ export const amharicGuiMessages = {
 	"loadGame.existingFile": "ያለ ፋይል",
 	"loadGame.importedFile": "የገባ ፋይል",
 	"loadGame.overwriteExisting": "በነባሩ ፋይል ላይ ጻፍ",
+	"loadGame.renameToAvailableName": "ላልተጠቀመ ስም እንደገና ይሰይሙ",
+	"loadGame.duplicateToAvailableName": "ያልተጠቀመ ስም ያለው ቅጂ ይፍጠሩ",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ተጫዋች",
@@ -105,7 +154,19 @@ export const amharicGuiMessages = {
 	"scenarios.create": "ፍጠር",
 	"scenarios.newRuleSet": "አዲስ የሕጎች ስብስብ",
 	"scenarios.invalidRuleSet": "የማይሰራ የሕጎች ስብስብ",
-	"scenarios.ruleSetMetadata": "ስሪት {version} · {teams} ቡድኖች · {roles} ሚናዎች",
+	"scenarios.ruleSetVersion": "ስሪት {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ቡድን",
+			other: "{count} ቡድኖች",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ሚና",
+			other: "{count} ሚናዎች",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} መቀመጫ · {ruleSet}",
@@ -594,7 +655,14 @@ export const amharicGuiMessages = {
 	"scenarioEditor.editDetails": "ዝርዝሮችን አርትዕ",
 	"scenarioEditor.closeDetails": "የዝርዝር እይታን ዝጋ",
 	"scenarioEditor.displayName": "የማሳያ ስም ({language})",
+	"scenarioEditor.order": "ትዕዛዝ",
 	"scenarioEditor.teamOrder": "የቡድን ቅደም ተከተል",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ነባሪ ቆይታ በሌሊት (0 = ያልተገደበ)",
 	"scenarioEditor.team": "ቡድን",
 	"scenarioEditor.firstNightOrder": "የመጀመሪያው ሌሊት ቅደም ተከተል",

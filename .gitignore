@@ -4,7 +4,22 @@ coverage/
 release-artifacts/
 archive/
 __pycache__/
+/android/.kotlin/
+desktop.ini
 
 # Temporäre Dateien der Entwicklungs-Speicherung
 dev-data/*.tmp.json
 dev-data/games/*.tmp.json
+
+dist-site/
+
+# Erzeugter Status des Android-Messhelfers
+scripts/helpers/state.json
+scripts/helpers/state.tmp
+
+.npmrc
+.fdroid-export-manifest.json
+/.gitignore
+build-release-android.ps1
+dev-start-android.ps1
+test-release-android.ps1

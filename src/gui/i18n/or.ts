@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const odiaGuiMessages = {
+	"audio.title": "ଅଡିଓ",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "ପୃଷ୍ଠଭୂମି ସଙ୍ଗୀତ",
+	"audio.effects": "ଧ୍ୱନି ପ୍ରଭାବ",
+	"audio.volume": "ଭଲ୍ୟୁମ୍",
+	"audio.musicVolume": "ସଙ୍ଗୀତ ପରିମାଣ",
+	"audio.effectsVolume": "ଧ୍ୱନି ପ୍ରଭାବ ପରିମାଣ",
+	"audio.start": "ଅଡିଓ ଆରମ୍ଭ କରନ୍ତୁ",
+	"audio.unavailable": "ଏହି ଉପକରଣରେ ଅଡିଓ ଉପଲବ୍ଧ ନାହିଁ |",
 	"common.back": "|\nପଛକୁ",
+	"common.tutorial": "ଟ୍ୟୁଟୋରିଆଲ୍",
 	"common.cancel": "|\nବାତିଲ୍ କରନ୍ତୁ |",
 	"common.close": "ବନ୍ଦ",
 	"common.later": "|\nପରେ",
@@ -33,6 +43,43 @@ export const odiaGuiMessages = {
 	"common.retry": "|\nପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |",
 	"common.yes": "ହଁ",
 	"common.no": "ନା",
+	"emoji.search": "ଇମୋଜି ଖୋଜ",
+	"emoji.search_label": "ଇମୋଜି ସନ୍ଧାନ",
+	"emoji.pick": "ଏକ ଇମୋଜି ଚୟନ କରନ୍ତୁ",
+	"emoji.no_results": "କ match ଣସି ମେଳକ ଇମୋଜି ମିଳିଲା ନାହିଁ |",
+	"emoji.clear_search": "ସନ୍ଧାନ କ୍ଷେତ୍ର ସଫା କରନ୍ତୁ",
+	"emoji.results": {
+		plural: {
+			one: "{count} ସନ୍ଧାନ ଫଳାଫଳ",
+			other: "{count} search results", // #Not translated yet
+		},
+	},
+	"emoji.category_navigation": "ଇମୋଜି ବର୍ଗ",
+	"emoji.reactions": "ଇମୋଜି ପ୍ରତିକ୍ରିୟା",
+	"emoji.expand_reactions": "ସମସ୍ତ ଇମୋଜି ଦେଖାନ୍ତୁ",
+	"emoji.loading": "ଇମୋଜି ପିକର୍ ଲୋଡ୍ କରୁଛି…",
+	"emoji.loading_error": "ଇମୋଜି ପିକର୍ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ |",
+	"emoji.retry_loading": "ଲୋଡିଂ ପୁନ ry ଚେଷ୍ଟା କରନ୍ତୁ",
+	"emoji.skinTone.neutral": "ଚର୍ମର ସ୍ୱର: ନିରପେକ୍ଷ",
+	"emoji.skinTone.light": "ଚର୍ମର ସ୍ୱର: ହାଲୁକା",
+	"emoji.skinTone.mediumLight": "ଚର୍ମର ସ୍ୱର: ମଧ୍ୟମ ଆଲୋକ",
+	"emoji.skinTone.medium": "ଚର୍ମର ସ୍ୱର: ମଧ୍ୟମ",
+	"emoji.skinTone.mediumDark": "ଚର୍ମର ସ୍ୱର: ମଧ୍ୟମ ଅନ୍ଧକାର",
+	"emoji.skinTone.dark": "ଚର୍ମର ସ୍ୱର: ଗା dark",
+
+	"emoji.category.smileys_people": "ଲୋକ ଏବଂ ଶରୀର",
+	"emoji.category.animals_nature": "ପଶୁ ଏବଂ ପ୍ରକୃତି |",
+	"emoji.category.food_drink": "ଖାଦ୍ୟ ଏବଂ ପାନୀୟ",
+	"emoji.category.travel_places": "ଭ୍ରମଣ ଏବଂ ସ୍ଥାନଗୁଡିକ |",
+	"emoji.category.activities": "କାର୍ଯ୍ୟକଳାପ",
+	"emoji.category.objects": "ବସ୍ତୁଗୁଡ଼ିକ",
+	"emoji.category.symbols": "ପ୍ରତୀକ",
+	"emoji.category.flags": "ପତାକା",
+	"emoji.category.suggested": "ବାରମ୍ବାର ବ୍ୟବହୃତ ହୁଏ |",
+	"emoji.category.custom": "କଷ୍ଟମ୍ ଇମୋଜିସ୍ |",
+	"emoji.category.suggested_recent": "ସମ୍ପ୍ରତି ବ୍ୟବହୃତ |",
+	"emoji.category.preview_mood": "ତୁମର ମନୋବଳ କ’ଣ?",
+
 	"home.eyebrow": "ଖେଳ ମୋଡରେଟର୍",
 	"home.mainMenu": "|\nମୁଖ୍ୟ ମେନୁ |",
 	"home.continueGame": "|\nଖେଳ ଜାରି ରଖ |",
@@ -77,6 +124,8 @@ export const odiaGuiMessages = {
 	"loadGame.existingFile": "|\nବିଦ୍ୟମାନ ଫାଇଲ୍ |",
 	"loadGame.importedFile": "|\nଆମଦାନୀ ହୋଇଥିବା ଫାଇଲ୍ |",
 	"loadGame.overwriteExisting": "|\nବିଦ୍ୟମାନ ଫାଇଲ୍ କୁ ଓଭର୍ ରାଇଟ୍ କରନ୍ତୁ |",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "ଏକ ଉପଲବ୍ଧ ନାମରେ ନକଲ",
 	"loadGame.players": {
 		plural: {
 			one: "|\n{count} ପ୍ଲେୟାର |",
@@ -102,7 +151,19 @@ export const odiaGuiMessages = {
 	"scenarios.create": "|\nସୃଷ୍ଟି କରନ୍ତୁ |",
 	"scenarios.newRuleSet": "ନୂତନ ନିୟମ ସେଟ୍ |",
 	"scenarios.invalidRuleSet": "ଅବ val ଧ ନିୟମ ସେଟ୍ |",
-	"scenarios.ruleSetMetadata": "|\nସଂସ୍କରଣ {version} · {teams} ଦଳ · {roles} ଭୂମିକା",
+	"scenarios.ruleSetVersion": "|\nସଂସ୍କରଣ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count}ଟି ଦଳ",
+			other: "{count}ଟି ଦଳ",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count}ଟି ଭୂମିକା",
+			other: "{count}ଟି ଭୂମିକା",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ଆସନ · {ruleSet}",
@@ -595,7 +656,14 @@ export const odiaGuiMessages = {
 	"scenarioEditor.editDetails": "ବିବରଣୀ ସଂପାଦନ କରନ୍ତୁ |",
 	"scenarioEditor.closeDetails": "ସବିଶେଷ ଦୃଶ୍ୟ ବନ୍ଦ କରନ୍ତୁ |",
 	"scenarioEditor.displayName": "ପ୍ରଦର୍ଶନ ନାମ ({language})",
+	"scenarioEditor.order": "କ୍ରମ",
 	"scenarioEditor.teamOrder": "|\nଦଳ କ୍ରମ |",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ରାତିରେ ଡିଫଲ୍ଟ ଅବଧି (0 = ଅସୀମ)",
 	"scenarioEditor.team": "|\nଦଳ",
 	"scenarioEditor.firstNightOrder": "|\nପ୍ରଥମ ରାତିରେ ଅର୍ଡର କରନ୍ତୁ |",

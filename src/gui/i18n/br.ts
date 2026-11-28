@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const bretonGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Sonerezh dous e-pad an deiz hag an noz, gant sonioù berr pa cheñch ar fazioù.",
+	"audio.music": "Sonerezh a-dreñv",
+	"audio.effects": "Efedoù son",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Efedoù volum",
+	"audio.start": "Start audio",
+	"audio.unavailable": "N'eo ket hegerz ar son war an dafariad-mañ.",
 	"common.back": "En-dro",
+	"common.tutorial": "Tutorial arload",
 	"common.cancel": "Nullañ",
 	"common.close": "Serriñ",
 	"common.later": "Diwezhatoc'h",
@@ -33,6 +43,46 @@ export const bretonGuiMessages = {
 	"common.retry": "Klaskit en-dro",
 	"common.yes": "Ya",
 	"common.no": "Nann",
+	"emoji.search": "Klask emojioù",
+	"emoji.search_label": "Klask emojioù",
+	"emoji.pick": "Dibabit un emoji",
+	"emoji.no_results": "Emoji klotañ ebet kavet.",
+	"emoji.clear_search": "Gwalc'hiñ ar vaezienn glask",
+	"emoji.results": {
+		plural: {
+			one: "{count} disoc'h klask",
+			two: "{count} disoc'h klask",
+			few: "{count} disoc'h klask",
+			many: "{count} disoc'h klask",
+			other: "{count} disoc'h klask",
+		},
+	},
+	"emoji.category_navigation": "Rummadoù emoji",
+	"emoji.reactions": "Reaktadennoù emoji",
+	"emoji.expand_reactions": "Diskouez an holl emojioù",
+	"emoji.loading": "O kargañ ar c'hemenner emojioù …",
+	"emoji.loading_error": "N'haller ket kargañ an dibaber emojioù.",
+	"emoji.retry_loading": "Klask kargañ en-dro",
+	"emoji.skinTone.neutral": "Liv ar c'hroc'hen : neptu",
+	"emoji.skinTone.light": "Liv ar c'hroc'hen : sklaer",
+	"emoji.skinTone.mediumLight": "Liv ar c'hroc'hen : sklaer etre",
+	"emoji.skinTone.medium": "Liv ar c'hroc'hen : etre",
+	"emoji.skinTone.mediumDark": "Liv ar c'hroc'hen : teñval etre",
+	"emoji.skinTone.dark": "Liv ar c'hroc'hen : teñval",
+
+	"emoji.category.smileys_people": "tud & korf",
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "boued & evaj",
+	"emoji.category.travel_places": "beajoù ha lec'hioù",
+	"emoji.category.activities": "obererezhioù",
+	"emoji.category.objects": "traezoù",
+	"emoji.category.symbols": "arouezioù",
+	"emoji.category.flags": "bannieloù",
+	"emoji.category.suggested": "Implijet alies",
+	"emoji.category.custom": "Emojioù personelaet",
+	"emoji.category.suggested_recent": "Implijet nevez zo",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
+
 	"home.eyebrow": "Merour ar c'hoari",
 	"home.mainMenu": "Menù pennañ",
 	"home.continueGame": "Kenderc'hel gant ar c'hoari",
@@ -80,6 +130,9 @@ export const bretonGuiMessages = {
 	"loadGame.existingFile": "Restr zo anezhañ",
 	"loadGame.importedFile": "Restr enporzhiet",
 	"loadGame.overwriteExisting": "Adskrivañ ar restr zo anezhañ dija",
+	"loadGame.renameToAvailableName": "Adanvit d'un anv hegerz",
+	"loadGame.duplicateToAvailableName":
+		"Sevel un eiladenn gant un anv dizimplij",
 	"loadGame.players": {
 		plural: {
 			one: "{count}",
@@ -108,8 +161,25 @@ export const bretonGuiMessages = {
 	"scenarios.create": "Krouiñ",
 	"scenarios.newRuleSet": "Lakaet reolennoù nevez",
 	"scenarios.invalidRuleSet": "Reolennoù direizh",
-	"scenarios.ruleSetMetadata":
-		"Stumm {version} · Skipailhoù {teams} · Rolloù {roles}",
+	"scenarios.ruleSetVersion": "Stumm {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} skipailh", // Proposed count wording; full counting paradigm remains unverified.
+			two: "{count} skipailh", // Proposed count wording; full counting paradigm remains unverified.
+			few: "{count} skipailh", // Proposed count wording; full counting paradigm remains unverified.
+			many: "{count} skipailh", // Proposed count wording; full counting paradigm remains unverified.
+			other: "{count} skipailh", // Proposed count wording; full counting paradigm remains unverified.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} roll", // Proposed count wording; full counting paradigm remains unverified.
+			two: "{count} roll", // Proposed count wording; full counting paradigm remains unverified.
+			few: "{count} roll", // Proposed count wording; full counting paradigm remains unverified.
+			many: "{count} roll", // Proposed count wording; full counting paradigm remains unverified.
+			other: "{count} roll", // Proposed count wording; full counting paradigm remains unverified.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} seat · {ruleSet}",
@@ -671,7 +741,14 @@ export const bretonGuiMessages = {
 	"scenarioEditor.editDetails": "Kemmañ ar munudoù",
 	"scenarioEditor.closeDetails": "Serriñ ar gwel munudoù",
 	"scenarioEditor.displayName": "Anv diskouez ({language})",
+	"scenarioEditor.order": "Urzhiañ",
 	"scenarioEditor.teamOrder": "Urzh ar skipailh",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Padelezh dre ziouer e nozvezhioù (0 = didermen)",
 	"scenarioEditor.team": "Skipailh",

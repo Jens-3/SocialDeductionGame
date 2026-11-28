@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const icelandicGuiMessages = {
+	"audio.title": "Hljóð",
+	"audio.description":
+		"Mjúk tónlist dag og nótt, með stuttum hljóðum þegar fasar breytast.",
+	"audio.music": "Bakgrunnstónlist",
+	"audio.effects": "Hljóðbrellur",
+	"audio.volume": "Hljóðstyrkur",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Hljóðáhrifastyrkur",
+	"audio.start": "Ræsa hljóð",
+	"audio.unavailable": "Hljóð er ekki tiltækt í þessu tæki.",
 	"common.back": "Til baka",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Hætta við",
 	"common.close": "Loka",
 	"common.later": "Seinna",
@@ -32,6 +43,43 @@ export const icelandicGuiMessages = {
 	"common.retry": "Reyna aftur",
 	"common.yes": "Já",
 	"common.no": "Nei",
+
+	"emoji.search": "Leita að emojis",
+	"emoji.search_label": "Emoji leit",
+	"emoji.pick": "Veldu emoji",
+	"emoji.no_results": "Engin samsvarandi emojis fundust.",
+	"emoji.clear_search": "Hreinsa leitarreit",
+	"emoji.results": {
+		plural: {
+			one: "{count} leitarniðurstaða",
+			other: "{count} leitarniðurstöður",
+		},
+	},
+	"emoji.category_navigation": "Emoji flokkar",
+	"emoji.reactions": "Emoji viðbrögð",
+	"emoji.expand_reactions": "Sýna öll emojis",
+	"emoji.loading": "Hleður emoji veljara …",
+	"emoji.loading_error": "Ekki var hægt að hlaða emoji veljarann.",
+	"emoji.retry_loading": "Reyndu að hlaða aftur",
+	"emoji.skinTone.neutral": "Húðlitur: hlutlaus",
+	"emoji.skinTone.light": "Húðlitur: ljós",
+	"emoji.skinTone.mediumLight": "Húðlitur: meðalljós",
+	"emoji.skinTone.medium": "Húðlitur: miðlungs",
+	"emoji.skinTone.mediumDark": "Húðlitur: meðaldökkur",
+	"emoji.skinTone.dark": "Húðlitur: dökkur",
+
+	"emoji.category.smileys_people": "fólk & líkami",
+	"emoji.category.animals_nature": "dýr og náttúra",
+	"emoji.category.food_drink": "matur & drykkur",
+	"emoji.category.travel_places": "ferðalög og staðir",
+	"emoji.category.activities": "starfsemi",
+	"emoji.category.objects": "hlutir",
+	"emoji.category.symbols": "tákn",
+	"emoji.category.flags": "fánar",
+	"emoji.category.suggested": "Oft notað",
+	"emoji.category.custom": "Sérsniðin Emoji",
+	"emoji.category.suggested_recent": "Nýlega notað",
+	"emoji.category.preview_mood": "Hvernig er skapið þitt?",
 
 	"home.eyebrow": "Leikstjórnandi",
 	"home.mainMenu": "Aðalvalmynd",
@@ -79,6 +127,8 @@ export const icelandicGuiMessages = {
 	"loadGame.existingFile": "Núverandi skrá",
 	"loadGame.importedFile": "Innflutt skrá",
 	"loadGame.overwriteExisting": "Skrifa yfir núverandi skrá",
+	"loadGame.renameToAvailableName": "Endurnefna í tiltækt nafn",
+	"loadGame.duplicateToAvailableName": "Búðu til afrit með ónotuðu nafni",
 	"loadGame.players": {
 		plural: {
 			one: "{count} leikmaður",
@@ -105,8 +155,19 @@ export const icelandicGuiMessages = {
 	"scenarios.create": "Búa til",
 	"scenarios.newRuleSet": "Nýtt reglusett",
 	"scenarios.invalidRuleSet": "Ógilt reglusett",
-	"scenarios.ruleSetMetadata":
-		"Útgáfa {version} · {teams} lið · {roles} hlutverk",
+	"scenarios.ruleSetVersion": "Útgáfa {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} lið",
+			other: "{count} lið",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} hlutverk",
+			other: "{count} hlutverk",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} sæti · {ruleSet}",
@@ -179,7 +240,7 @@ export const icelandicGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "Skoða leyfi",
 	"settings.copyrightHolder": "Höfundaréttarhafi",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Endurgjöf",
 	"settings.softwareLicense": "Hugbúnaðarleyfi",
 	"settings.openSourceLicenses": "Leyfi opins hugbúnaðar",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -625,7 +686,14 @@ export const icelandicGuiMessages = {
 	"scenarioEditor.editDetails": "Breyta upplýsingum",
 	"scenarioEditor.closeDetails": "Loka upplýsingayfirliti",
 	"scenarioEditor.displayName": "Birtingarheiti ({language})",
+	"scenarioEditor.order": "Panta",
 	"scenarioEditor.teamOrder": "Röð liða",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Sjálfgefin lengd í nóttum (0 = ótakmarkað)",
 	"scenarioEditor.team": "Lið",

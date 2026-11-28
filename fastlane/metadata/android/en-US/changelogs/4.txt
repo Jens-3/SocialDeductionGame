@@ -1,0 +1,13 @@
+Added:
+* Offline emoji picker with German and English search.
+* Optional music and sound effects with separate volume controls, off by default.
+* An easter egg
+
+Improved:
+* Translations, especially team and role count labels.
+* Layouts on small screens and memory usage when loading games.
+* New game and player names use the language selected at creation.
+
+Fixed:
+* Clearing the game log now requires confirmation.
+* Team-based role assignment warns when assigning players to teams without roles.

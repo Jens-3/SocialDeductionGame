@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const lingalaGuiMessages = {
-	"common.back": "Kozonga sima",
+	"audio.title": "Audio",
+	"audio.description":
+		"Miziki ya malembe na moi mpe na butu, na makelele ya mikuse tango bileko bizali kobongwana.",
+	"audio.music": "Miziki ya nsima",
+	"audio.effects": "Makelele ya bilembo",
+	"audio.volume": "Volume ya mongongo",
+	"audio.musicVolume": "Volume ya miziki",
+	"audio.effectsVolume": "Volume ya ba effets",
+	"audio.start": "Banda mongongo",
+	"audio.unavailable": "Mongongo ezali te na aparɛyi oyo.",
+	"common.back": "Zonga sima",
+	"common.tutorial": "Malako",
 	"common.cancel": "Kolongolama",
 	"common.close": "Bokanga",
 	"common.later": "Na sima",
@@ -32,6 +43,43 @@ export const lingalaGuiMessages = {
 	"common.retry": "Meka lisusu",
 	"common.yes": "Ee",
 	"common.no": "Te",
+
+	"emoji.search": "Boluka ba emojis",
+	"emoji.search_label": "Boluki ya emoji",
+	"emoji.pick": "Pona emoji moko",
+	"emoji.no_results": "Emoji oyo ekokani emonani te.",
+	"emoji.clear_search": "Pɛtɔla esika ya koluka",
+	"emoji.results": {
+		plural: {
+			one: "Emonani {count}",
+			other: "Emonani {count} ba résultats ya boluki",
+		},
+	},
+	"emoji.category_navigation": "Ba catégories ya emoji",
+	"emoji.reactions": "Ba réactions ya emoji",
+	"emoji.expand_reactions": "Lakisa ba emojis nionso",
+	"emoji.loading": "Kotía esika ya kopona ba emoji …",
+	"emoji.loading_error": "Esika ya kopona ba emoji efungwami te.",
+	"emoji.retry_loading": "Meka lisusu kofungola",
+	"emoji.skinTone.neutral": "Tone ya loposo: neutre",
+	"emoji.skinTone.light": "Tone ya loposo: peto",
+	"emoji.skinTone.mediumLight": "Tone ya loposo: pole ya moyenne",
+	"emoji.skinTone.medium": "Tone ya loposo: moyen",
+	"emoji.skinTone.mediumDark": "Tone ya loposo: moyen molili",
+	"emoji.skinTone.dark": "Tone ya loposo: molili",
+
+	"emoji.category.smileys_people": "bato & nzoto",
+	"emoji.category.animals_nature": "banyama & bozalisi",
+	"emoji.category.food_drink": "bilei & masanga",
+	"emoji.category.travel_places": "mobembo & bisika",
+	"emoji.category.activities": "misala",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "ba drapeaux",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Mokambi ya lisano",
 	"home.mainMenu": "Menu ya monene",
@@ -79,6 +127,9 @@ export const lingalaGuiMessages = {
 	"loadGame.existingFile": "Fisyé oyo ezali",
 	"loadGame.importedFile": "Fisyé oyo ekɔtisami",
 	"loadGame.overwriteExisting": "Kokoma likolo ya fisyé oyo ezali",
+	"loadGame.renameToAvailableName":
+		"Bobongola nkombo na nkombo oyo esalelami te",
+	"loadGame.duplicateToAvailableName": "Sala kopi na kombo oyo esalelami te",
 	"loadGame.players": {
 		plural: {
 			one: "{count} mosani",
@@ -105,8 +156,19 @@ export const lingalaGuiMessages = {
 	"scenarios.create": "Kosala",
 	"scenarios.newRuleSet": "liboke ya mibeko ya sika",
 	"scenarios.invalidRuleSet": "liboke ya mibeko ya mabe",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} ba ekipi · {roles} mikumba",
+	"scenarios.ruleSetVersion": "Version {version}.",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "ekipi {count}",
+			other: "baekipi {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "rôle {count}",
+			other: "ba-role {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} kiti · {ruleSet}",
@@ -149,7 +211,7 @@ export const lingalaGuiMessages = {
 	"settings.theme.dark": "Molili",
 	"settings.duringGame": "Na tango ya lisano",
 	"settings.hideExpiredStatuses": "Bomba ba ezalela oyo esili",
-	"settings.seatCircleNorthFirst": "Orient first seat at the top.", // This value isn't accurate translated, yet.
+	"settings.seatCircleNorthFirst": "Tya liboso esika ya liboso na likolo.",
 	"settings.seatCircleNorthLast":
 		"Tyá kiti ya nsuka na likoló ya etanda ya bisika ya kofanda oyo ezali na sɛrklɛ.",
 	"settings.seatCircleClockwise": "Na ngámbo ya montre",
@@ -179,7 +241,7 @@ export const lingalaGuiMessages = {
 		"Liyebisi oyo ezali kaka bokuse mpe ezali kozwa esika ya makomi mobimba ya ndingisa te. Kaka makomi mobimba ya licence nde ezali na bokonzi.",
 	"settings.viewLicense": "Fungola licence ya logiciel",
 	"settings.copyrightHolder": "Moto oyo azali na lotomo ya kosala mikanda",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Komantere",
 	"settings.softwareLicense": "Licence ya logiciel",
 	"settings.openSourceLicenses": "Mikanda ya ndingisa ya liziba ya polele",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -602,7 +664,7 @@ export const lingalaGuiMessages = {
 	"roleDistribution.distribute": "Kokabola mikumba",
 	"roleDistribution.error.teamHasNoRoles": {
 		plural: {
-			one: "Role distribution failed: {count} player was requested for team “{teamName}”, but the team has no roles.",
+			one: "Kokabola misala elongi te: basɛngaki mosani {count} mpo na ekipi “{teamName}”, kasi ekipi yango ezali na misala te.",
 			other:
 				"Bokabolami ya mikumba elongaki te : {count} basani basengamaki mpo na ekipi “{teamName}”, kasi ekipi ezali na mikumba te.",
 		},
@@ -642,7 +704,14 @@ export const lingalaGuiMessages = {
 	"scenarioEditor.editDetails": "Bobongisi makambo ya mikemike",
 	"scenarioEditor.closeDetails": "Bokanga botali ya bozindo",
 	"scenarioEditor.displayName": "Nkombo ya kolakisa ({language})",
+	"scenarioEditor.order": "ordre",
 	"scenarioEditor.teamOrder": "Mobeko ya ekipi",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Bolai ya liboso na butu (0 = ezanga nsuka)",
 	"scenarioEditor.team": "Ekipi ya bato",

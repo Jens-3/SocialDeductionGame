@@ -1,6 +1,7 @@
 import type { GameState } from "../../domain/gameFactory";
 import type {
 	ObjectDecodingOptions,
+	ObjectExportCompletion,
 	ObjectReadProblem,
 	ObjectRecoveryKind,
 	ObjectRecoveryResolution,
@@ -16,7 +17,7 @@ import type {
 export interface ObjectRecoveryPort {
 	prepareWriteRecoveries(
 		kinds: ObjectRecoveryKind[],
-		options: ObjectDecodingOptions,
+		options: ObjectDecodingOptions & { pendingOnly?: boolean },
 	): Promise<PreparedWriteRecovery[]>;
 	resolveWriteRecovery(
 		commandId: string,
@@ -28,7 +29,7 @@ export interface ObjectRecoveryPort {
 		decision: ObjectSaveContinuationDecision,
 		continuationObject?: GameState,
 	): Promise<ObjectSaveContinuationResult>;
-	exportFailedWrite(recoveryKey: string): Promise<void>;
+	exportFailedWrite(recoveryKey: string): Promise<ObjectExportCompletion>;
 	inspectObjectStoreRecovery(
 		kind: PersistedObjectKind,
 		options: ObjectDecodingOptions,
@@ -45,12 +46,16 @@ export interface ObjectRecoveryPort {
 		kind: PersistedObjectKind,
 		mode: "stored" | "temporary",
 	): Promise<void>;
-	exportUnreadableObjectStore(kind: PersistedObjectKind): Promise<void>;
+	exportUnreadableObjectStore(
+		kind: PersistedObjectKind,
+	): Promise<ObjectExportCompletion>;
 	deleteObjectReadProblem(
 		problem: ObjectReadProblem,
 		options: ObjectDecodingOptions,
 	): Promise<void>;
-	exportObjectReadProblem(problem: ObjectReadProblem): Promise<void>;
+	exportObjectReadProblem(
+		problem: ObjectReadProblem,
+	): Promise<ObjectExportCompletion>;
 	repairObjectReadProblem(
 		problem: ObjectReadProblem,
 		options: ObjectDecodingOptions,

@@ -1,9 +1,19 @@
-// Machine-translated Albanian localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const albanianGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Muzikë e butë gjatë ditës dhe natës, me tinguj të shkurtër kur ndryshojnë fazat.",
+	"audio.music": "Muzikë në sfond",
+	"audio.effects": "Efektet zanore",
+	"audio.volume": "Vëllimi",
+	"audio.musicVolume": "Vëllimi i muzikës",
+	"audio.effectsVolume": "Vëllimi i efekteve",
+	"audio.start": "Nis audio",
+	"audio.unavailable": "Audioja nuk ofrohet në këtë pajisje.",
 	"common.back": "Mbrapa",
+	"common.tutorial": "Udhëzues aplikimi",
 	"common.cancel": "Anulo",
 	"common.close": "Mbylle",
 	"common.later": "Më vonë",
@@ -33,6 +43,43 @@ export const albanianGuiMessages = {
 	"common.retry": "Provo sërish",
 	"common.yes": "po",
 	"common.no": "Nr",
+
+	"emoji.search": "Kërko emoji",
+	"emoji.search_label": "Kërkimi me emoji",
+	"emoji.pick": "Zgjidh një emoji",
+	"emoji.no_results": "Nuk u gjet asnjë emoji që përputhet.",
+	"emoji.clear_search": "Pastro fushën e kërkimit",
+	"emoji.results": {
+		plural: {
+			one: "{count} rezultat kërkimi",
+			other: "{count} rezultate kërkimi",
+		},
+	},
+	"emoji.category_navigation": "Kategoritë e emoji-ve",
+	"emoji.reactions": "Reagimet e emoji",
+	"emoji.expand_reactions": "Shfaq të gjitha emoji-të",
+	"emoji.loading": "Po ngarkohet zgjedhësi i emoji…",
+	"emoji.loading_error": "Zgjedhësi i emoji nuk mund të ngarkohej.",
+	"emoji.retry_loading": "Rikarkoni zgjedhësin e emoji-ve.",
+	"emoji.skinTone.neutral": "Ton i lëkurës: neutral",
+	"emoji.skinTone.light": "Toni i lëkurës: i lehtë",
+	"emoji.skinTone.mediumLight": "Toni i lëkurës: mesatarisht i lehtë",
+	"emoji.skinTone.medium": "Toni i lëkurës: mesatar",
+	"emoji.skinTone.mediumDark": "Toni i lëkurës: mesatar i errët",
+	"emoji.skinTone.dark": "Toni i lëkurës: i errët",
+
+	"emoji.category.smileys_people": "njerëzit dhe trupi",
+	"emoji.category.animals_nature": "kafshët dhe natyra",
+	"emoji.category.food_drink": "ushqim dhe pije",
+	"emoji.category.travel_places": "udhëtime dhe vende",
+	"emoji.category.activities": "aktivitetet",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "simbolet",
+	"emoji.category.flags": "flamuj",
+	"emoji.category.suggested": "Përdoret shpesh",
+	"emoji.category.custom": "Emoji të personalizuara",
+	"emoji.category.suggested_recent": "Kohët e fundit të përdorura",
+	"emoji.category.preview_mood": "Cili është disponimi juaj?",
 
 	"home.eyebrow": "Moderatori i lojës",
 	"home.mainMenu": "Menuja kryesore",
@@ -80,6 +127,8 @@ export const albanianGuiMessages = {
 	"loadGame.existingFile": "Skedari ekzistues",
 	"loadGame.importedFile": "Skedari i importuar",
 	"loadGame.overwriteExisting": "Mbishkruani skedarin ekzistues",
+	"loadGame.renameToAvailableName": "Riemërto në një emër të disponueshëm",
+	"loadGame.duplicateToAvailableName": "Dublikoni nën një emër të disponueshëm",
 	"loadGame.players": {
 		plural: {
 			one: "lojtar {count}",
@@ -106,8 +155,19 @@ export const albanianGuiMessages = {
 	"scenarios.create": "Krijo",
 	"scenarios.newRuleSet": "Set rregullash të reja",
 	"scenarios.invalidRuleSet": "Grup rregullash i pavlefshëm",
-	"scenarios.ruleSetMetadata":
-		"Versioni {version} · Ekipet {teams} · rolet {roles}",
+	"scenarios.ruleSetVersion": "Versioni {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ekip",
+			other: "{count} ekipe",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			other: "{count} role",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "sedilja {count} · {ruleSet}",
@@ -654,7 +714,14 @@ export const albanianGuiMessages = {
 	"scenarioEditor.editDetails": "Redakto detajet",
 	"scenarioEditor.closeDetails": "Mbyll pamjen e detajeve",
 	"scenarioEditor.displayName": "Emri i shfaqur ({language})",
+	"scenarioEditor.order": "Rendit",
 	"scenarioEditor.teamOrder": "Rendi i ekipit",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Kohëzgjatja e parazgjedhur në netë (0 = pafund)",
 	"scenarioEditor.team": "Ekipi",

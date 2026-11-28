@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const zuluGuiMessages = {
+	"audio.title": "Umsindo",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Umculo ongemuva",
+	"audio.effects": "Imiphumela yomsindo",
+	"audio.volume": "Ivolumu",
+	"audio.musicVolume": "Ivolumu yomculo",
+	"audio.effectsVolume": "Ivolumu yemiphumela yomsindo",
+	"audio.start": "Qala umsindo",
+	"audio.unavailable": "Umsindo awutholakali kule divayisi.",
 	"common.back": "Emuva",
+	"common.tutorial": "Isifundo sohlelo lokusebenza",
 	"common.cancel": "Khansela",
 	"common.close": "Vala",
 	"common.later": "Kamuva",
@@ -32,6 +43,43 @@ export const zuluGuiMessages = {
 	"common.retry": "Zama futhi",
 	"common.yes": "Yebo",
 	"common.no": "Cha",
+
+	"emoji.search": "Sesha ama-emoji",
+	"emoji.search_label": "Sesha i-Emoji",
+	"emoji.pick": "Khetha i-emoji",
+	"emoji.no_results": "Awekho ama-emojis afanayo atholakele.",
+	"emoji.clear_search": "Sula inkambu yokusesha",
+	"emoji.results": {
+		plural: {
+			one: "{count} umphumela wosesho",
+			other: "{count} imiphumela yosesho",
+		},
+	},
+	"emoji.category_navigation": "Izigaba ze-Emoji",
+	"emoji.reactions": "Ukusabela kwe-Emoji",
+	"emoji.expand_reactions": "Bonisa wonke ama-emoji",
+	"emoji.loading": "Ilayisha isikhethi se-emoji …",
+	"emoji.loading_error": "Isikhethi se-emoji asikwazanga ukulayishwa.",
+	"emoji.retry_loading": "Zama ukulayisha futhi",
+	"emoji.skinTone.neutral": "Ithoni yesikhumba: ingathathi hlangothi",
+	"emoji.skinTone.light": "Ithoni yesikhumba: ukukhanya",
+	"emoji.skinTone.mediumLight": "Ibala lesikhumba: ukukhanya okumaphakathi",
+	"emoji.skinTone.medium": "Ibala lesikhumba: okuphakathi",
+	"emoji.skinTone.mediumDark": "Ibala lesikhumba: mnyama okumaphakathi",
+	"emoji.skinTone.dark": "Ithoni yesikhumba: mnyama",
+
+	"emoji.category.smileys_people": "abantu nomzimba",
+	"emoji.category.animals_nature": "izilwane & nemvelo",
+	"emoji.category.food_drink": "ukudla nesiphuzo",
+	"emoji.category.travel_places": "ukuhamba nezindawo",
+	"emoji.category.activities": "imisebenzi",
+	"emoji.category.objects": "izinto",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "amafulege",
+	"emoji.category.suggested": "Okusetshenziswa Kaningi",
+	"emoji.category.custom": "Ama-Emojis ngokwezifiso",
+	"emoji.category.suggested_recent": "Okusanda Kusetshenziswa",
+	"emoji.category.preview_mood": "Unjani umoya wakho?",
 
 	"home.eyebrow": "Umlawuli womdlalo",
 	"home.mainMenu": "Imenyu eyinhloko",
@@ -79,6 +127,9 @@ export const zuluGuiMessages = {
 	"loadGame.existingFile": "Ifayela elikhona",
 	"loadGame.importedFile": "Ifayela elingenisiwe",
 	"loadGame.overwriteExisting": "Bhala ifayela elikhona",
+	"loadGame.renameToAvailableName": "Qamba kabusha egameni elitholakalayo",
+	"loadGame.duplicateToAvailableName":
+		"Yenza ikhophi ngegama elingasetshenzisiwe",
 	"loadGame.players": {
 		plural: {
 			one: "{count} umdlali",
@@ -105,8 +156,29 @@ export const zuluGuiMessages = {
 	"scenarios.create": "Dala",
 	"scenarios.newRuleSet": "Isethi entsha yemithetho",
 	"scenarios.invalidRuleSet": "Isethi yemithetho engavumelekile",
-	"scenarios.ruleSetMetadata":
-		"Inguqulo {version} · amaqembu {teams} · izindima {roles}",
+	"scenarios.ruleSetVersion": "Inguqulo {version}",
+	"scenarios.ruleSetTeams": {
+		// Conflicting category constructions remain under linguistic review.
+		integerRanges: [
+			{ min: 2, max: 5, template: "amaqembu ama-{count}" },
+			{ min: 6, max: 9007199254740991, template: "amaqembu angu-{count}" },
+		],
+		plural: {
+			one: "iqembu eli-{count}",
+			other: "amaqembu {count}", // Fallback count wording remains under linguistic review.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		// Conflicting category constructions remain under linguistic review.
+		integerRanges: [
+			{ min: 2, max: 5, template: "izindima ezi-{count}" },
+			{ min: 6, max: 9007199254740991, template: "izindima ezingu-{count}" },
+		],
+		plural: {
+			one: "indima e-{count}",
+			other: "{count} izindima", // Fallback count wording remains under linguistic review.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} isihlalo · {ruleSet}",
@@ -644,7 +716,14 @@ export const zuluGuiMessages = {
 	"scenarioEditor.editDetails": "Hlela imininingwane",
 	"scenarioEditor.closeDetails": "Vala ukubuka imininingwane",
 	"scenarioEditor.displayName": "Igama lokubonisa ({language})",
+	"scenarioEditor.order": "Oda",
 	"scenarioEditor.teamOrder": "I-oda leqembu",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Ubude obuzenzakalelayo ngobusuku (0 = obungenamkhawulo)",
 	"scenarioEditor.team": "Ithimba",

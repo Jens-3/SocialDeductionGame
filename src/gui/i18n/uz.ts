@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const uzbekGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Kecha va kunduzda yumshoq musiqa, fazalar oʻzgarganda qisqa tovushlar.",
+	"audio.music": "Fon musiqasi",
+	"audio.effects": "Ovoz effektlari",
+	"audio.volume": "Ovoz balandligi",
+	"audio.musicVolume": "Musiqa hajmi",
+	"audio.effectsVolume": "Ovoz effektlari hajmi",
+	"audio.start": "Ovozni boshlash",
+	"audio.unavailable": "Audio bu qurilmada mavjud emas.",
 	"common.back": "Orqaga",
+	"common.tutorial": "Ilova boʻyicha qoʻllanma",
 	"common.cancel": "Bekor qilish",
 	"common.close": "Yopish",
 	"common.later": "Keyinroq",
@@ -32,6 +43,43 @@ export const uzbekGuiMessages = {
 	"common.retry": "Qayta urinish",
 	"common.yes": "Ha",
 	"common.no": "Yo‘q",
+
+	"emoji.search": "Emojilarni qidirish",
+	"emoji.search_label": "Emoji qidirish",
+	"emoji.pick": "Emoji tanlang",
+	"emoji.no_results": "Mos emojilar topilmadi.",
+	"emoji.clear_search": "Qidiruv maydonini tozalash",
+	"emoji.results": {
+		plural: {
+			one: "{count} ta qidiruv natijasi",
+			other: "{count} ta qidiruv natijalari",
+		},
+	},
+	"emoji.category_navigation": "Emoji toifalari",
+	"emoji.reactions": "Emoji reaktsiyalari",
+	"emoji.expand_reactions": "Barcha kulgichlarni ko‘rsatish",
+	"emoji.loading": "Emoji tanlagich yuklanmoqda…",
+	"emoji.loading_error": "Emoji tanlagichni yuklab boʻlmadi.",
+	"emoji.retry_loading": "Yuklashni qayta urinish",
+	"emoji.skinTone.neutral": "Teri rangi: neytral",
+	"emoji.skinTone.light": "Teri rangi: ochiq",
+	"emoji.skinTone.mediumLight": "Teri rangi: oʻrtacha och",
+	"emoji.skinTone.medium": "Teri rangi: oʻrtacha",
+	"emoji.skinTone.mediumDark": "Teri rangi: oʻrtacha toʻq",
+	"emoji.skinTone.dark": "Teri rangi: toʻq",
+
+	"emoji.category.smileys_people": "odamlar va tana",
+	"emoji.category.animals_nature": "hayvonlar va tabiat",
+	"emoji.category.food_drink": "oziq-ovqat va ichimlik",
+	"emoji.category.travel_places": "sayohat va joylar",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "ob'ektlar",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "bayroqlar",
+	"emoji.category.suggested": "Tez-tez ishlatiladi",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Yaqinda ishlatilgan",
+	"emoji.category.preview_mood": "Kayfiyatingiz qanday?",
 
 	"home.eyebrow": "O‘yin boshqaruvchisi",
 	"home.mainMenu": "Asosiy menyu",
@@ -79,6 +127,9 @@ export const uzbekGuiMessages = {
 	"loadGame.existingFile": "Mavjud fayl",
 	"loadGame.importedFile": "Import qilingan fayl",
 	"loadGame.overwriteExisting": "Mavjud fayl ustidan yozish",
+	"loadGame.renameToAvailableName": "Ishlatilmagan nomga o'zgartirish",
+	"loadGame.duplicateToAvailableName":
+		"Foydalanilmayotgan nom bilan nusxa oling",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ta o‘yinchi",
@@ -105,8 +156,19 @@ export const uzbekGuiMessages = {
 	"scenarios.create": "Yaratish",
 	"scenarios.newRuleSet": "Yangi qoidalar to‘plami",
 	"scenarios.invalidRuleSet": "Yaroqsiz qoidalar to‘plami",
-	"scenarios.ruleSetMetadata":
-		"{version}-versiya · {teams} ta jamoa · {roles} ta rol",
+	"scenarios.ruleSetVersion": "{version}-versiya",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} jamoa",
+			other: "{count} jamoa",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			other: "{count} rollar",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ta o‘rin · {ruleSet}",
@@ -223,7 +285,7 @@ export const uzbekGuiMessages = {
 	"error.details.type": "Xato turi",
 	"error.details.message": "Xato xabari",
 	"error.details.cause": "Sabab",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "Stack izi",
 	"error.unexpected":
 		"Ilovada kutilmagan xato yuz berdi. Iltimos, bu xato haqida xabar bering.",
 	"error.dataNotFound": "Saqlangan ma’lumotlar topilmadi.",
@@ -639,7 +701,14 @@ export const uzbekGuiMessages = {
 	"scenarioEditor.editDetails": "Tafsilotlarni tahrirlash",
 	"scenarioEditor.closeDetails": "Tafsilotlar ko‘rinishini yopish",
 	"scenarioEditor.displayName": "Ko‘rsatiladigan nom ({language})",
+	"scenarioEditor.order": "tartibi",
 	"scenarioEditor.teamOrder": "Jamoalar tartibi",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Standart davomiylik, tunlarda (0 = cheksiz)",
 	"scenarioEditor.team": "Jamoa",

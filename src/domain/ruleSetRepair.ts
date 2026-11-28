@@ -1,3 +1,4 @@
+import { repairAbilityTargetCount } from "./abilityTargetCount";
 import { repairHexColor } from "./color";
 import { domainFailure, isDomainOperationError } from "./domainFailure";
 import { normalizeLocalizedNameLanguageTag } from "./localizedNames";
@@ -65,7 +66,9 @@ const ROLE_KEYS = new Set([
 	"unicodeEscaped",
 	"unicodeSymbol",
 	"kills_someone",
+	"killTargetCount",
 	"resurrect_someone",
+	"resurrectTargetCount",
 	"apply_status_effect",
 ]);
 const STATUS_KEYS = new Set([
@@ -75,6 +78,7 @@ const STATUS_KEYS = new Set([
 	"unicodeEscaped",
 	"unicodeSymbol",
 	"defaultDuration",
+	"targetCount",
 ]);
 
 /** Repariert ein vollständiges RuleSet unabhängig von seinem Container. */
@@ -231,6 +235,7 @@ function repairRoleStatusReferences(
 					unicodeEscaped: undefined,
 					unicodeSymbol: undefined,
 					defaultDuration: 1,
+					targetCount: 1,
 				};
 				statuses.push(definition);
 				registerMapping(mappings.statuses, statusText, id);
@@ -381,6 +386,8 @@ function repairRole(
 			typeof source.resurrect_someone === "boolean"
 				? source.resurrect_someone
 				: undefined,
+		killTargetCount: repairAbilityTargetCount(source.killTargetCount),
+		resurrectTargetCount: repairAbilityTargetCount(source.resurrectTargetCount),
 		apply_status_effect: stringArray(source.apply_status_effect),
 	};
 }
@@ -414,6 +421,7 @@ function repairStatus(
 		unicodeEscaped: asciiText(source.unicodeEscaped),
 		unicodeSymbol: text(source.unicodeSymbol),
 		defaultDuration: repairedDefaultDuration(source),
+		targetCount: repairAbilityTargetCount(source.targetCount),
 	};
 }
 

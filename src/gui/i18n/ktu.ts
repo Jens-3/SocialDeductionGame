@@ -1,9 +1,19 @@
-// Machine-translated Kituba localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const kitubaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Nima",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Kuyambula",
 	"common.close": "Kukanga",
 	"common.later": "Na nima",
@@ -33,6 +43,43 @@ export const kitubaGuiMessages = {
 	"common.retry": "Meka diaka",
 	"common.yes": "Ee",
 	"common.no": "Ve",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Kusosa Emoji",
+	"emoji.pick": "Pona emoji mosi",
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} search result", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Monisa ba emoji yonso",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "bantu & nitu",
+	"emoji.category.animals_nature": "bibulu & lugangu",
+	"emoji.category.food_drink": "madia & malafu",
+	"emoji.category.travel_places": "voyage & bisika",
+	"emoji.category.activities": "bisalu",
+	"emoji.category.objects": "bima",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "ba drapo",
+	"emoji.category.suggested": "Bo Ke Sadilaka Yo Mbala Mingi",
+	"emoji.category.custom": "Emoji ya bo me yidika",
+	"emoji.category.suggested_recent": "Bo Me Sadila Ntama Ve",
+	"emoji.category.preview_mood": "Nge ke na humeur ya nki mutindu?",
 
 	"home.eyebrow": "Ntwadisi ya nsaka",
 	"home.mainMenu": "Menu ya nene",
@@ -80,6 +127,9 @@ export const kitubaGuiMessages = {
 	"loadGame.existingFile": "Dosie ya kele",
 	"loadGame.importedFile": "Fichier ya bo me kotisa",
 	"loadGame.overwriteExisting": "Sonika na zulu ya fichier ya kele dezia",
+	"loadGame.renameToAvailableName": "Soba zina na zina yina bo me sadila ve",
+	"loadGame.duplicateToAvailableName":
+		"Sala kopi ti zina yina bo me sadila ve .",
 	"loadGame.players": {
 		plural: {
 			one: "Joueur {count}",
@@ -106,8 +156,19 @@ export const kitubaGuiMessages = {
 	"scenarios.create": "Kuganga",
 	"scenarios.newRuleSet": "Nsiku ya mpa",
 	"scenarios.invalidRuleSet": "Nsiku ya mbi",
-	"scenarios.ruleSetMetadata":
-		"Versio {version} · · {teams} ekipi · {roles} mikumba",
+	"scenarios.ruleSetVersion": "Versio {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "ekipi {count}",
+			other: "baekipi {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} mikumba", // Fallback count wording remains under linguistic review.
+			other: "{count} mikumba", // Fallback count wording remains under linguistic review.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "Kiti {count} · {ruleSet}",
@@ -640,7 +701,14 @@ export const kitubaGuiMessages = {
 	"scenarioEditor.editDetails": "Soba mambu ya fioti-fioti",
 	"scenarioEditor.closeDetails": "Kumona mambu ya fioti-fioti",
 	"scenarioEditor.displayName": "Kumonisa zina ({language})",
+	"scenarioEditor.order": "Ntuma",
 	"scenarioEditor.teamOrder": "Ordre ya ekipi",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Ntangu ya luyantiku na bampimpa (0 = kukonda ndilu)",
 	"scenarioEditor.team": "Ekipe",

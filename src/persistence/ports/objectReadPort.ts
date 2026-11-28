@@ -10,6 +10,7 @@ import type {
 
 /** Lesen intern persistierter Domainobjekte und ihrer Anzeigedaten. */
 export interface ObjectReadPort {
+	clearGameTextCache(): void;
 	loadObject(
 		kind: PersistedGameObjectKind,
 		id: string,

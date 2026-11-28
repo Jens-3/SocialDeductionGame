@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const mongolianGuiMessages = {
+	"audio.title": "Аудио",
+	"audio.description":
+		"Өдөр шөнөгүй намуухан хөгжим, үе шат өөрчлөгдөхөд богино дуу чимээтэй.",
+	"audio.music": "Background music",
+	"audio.effects": "Дууны эффект",
+	"audio.volume": "Дууны хэмжээ",
+	"audio.musicVolume": "Хөгжмийн хэмжээ",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Аудио эхлүүлэх",
+	"audio.unavailable": "Аудио энэ төхөөрөмж дээр боломжгүй.",
 	"common.back": "Буцах",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Цуцлах",
 	"common.close": "Хаах",
 	"common.later": "Дараа",
@@ -32,6 +43,43 @@ export const mongolianGuiMessages = {
 	"common.retry": "Дахин оролдох",
 	"common.yes": "Тийм",
 	"common.no": "Үгүй",
+
+	"emoji.search": "Эможи хайх",
+	"emoji.search_label": "Эможи хайх",
+	"emoji.pick": "Эможи сонгох",
+	"emoji.no_results": "Тохирох эможи олдсонгүй.",
+	"emoji.clear_search": "Хайлтын талбарыг цэвэрлэх",
+	"emoji.results": {
+		plural: {
+			one: "{count} хайлтын үр дүн",
+			other: "{count} хайлтын үр дүн",
+		},
+	},
+	"emoji.category_navigation": "Эможи ангилал",
+	"emoji.reactions": "Эможи хариу үйлдэл",
+	"emoji.expand_reactions": "Бүх эможи харуулах",
+	"emoji.loading": "Эможи сонгогчийг ачаалж байна …",
+	"emoji.loading_error": "Эможи сонгогчийг ачаалж чадсангүй.",
+	"emoji.retry_loading": "Дахин ачаалан оролдох",
+	"emoji.skinTone.neutral": "Арьсны өнгө: төвийг сахисан",
+	"emoji.skinTone.light": "Арьсны өнгө: цайвар",
+	"emoji.skinTone.mediumLight": "Арьсны өнгө: дунд зэргийн цайвар",
+	"emoji.skinTone.medium": "Арьсны өнгө: дунд",
+	"emoji.skinTone.mediumDark": "Арьсны өнгө: дунд бараан",
+	"emoji.skinTone.dark": "Арьсны өнгө: бараан",
+
+	"emoji.category.smileys_people": "хүмүүс ба бие",
+	"emoji.category.animals_nature": "амьтан ба байгаль",
+	"emoji.category.food_drink": "хоол унд",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "үйл ажиллагаа",
+	"emoji.category.objects": "объектууд",
+	"emoji.category.symbols": "тэмдэг",
+	"emoji.category.flags": "тугнууд",
+	"emoji.category.suggested": "Байнга Ашигласан",
+	"emoji.category.custom": "Захиалгат эможи",
+	"emoji.category.suggested_recent": "Саяхан ашигласан",
+	"emoji.category.preview_mood": "Таны сэтгэл санаа ямар байна?",
 
 	"home.eyebrow": "Тоглоомын хөтлөгч",
 	"home.mainMenu": "Үндсэн цэс",
@@ -79,6 +127,8 @@ export const mongolianGuiMessages = {
 	"loadGame.existingFile": "Одоо байгаа файл",
 	"loadGame.importedFile": "Импортолсон файл",
 	"loadGame.overwriteExisting": "Одоо байгаа файлын дээрээс бичих",
+	"loadGame.renameToAvailableName": "Боломжтой нэрээр нэрийг нь өөрчлөх",
+	"loadGame.duplicateToAvailableName": "Боломжтой нэрээр хуулбарлах",
 	"loadGame.players": {
 		plural: {
 			one: "{count} тоглогч",
@@ -105,7 +155,19 @@ export const mongolianGuiMessages = {
 	"scenarios.create": "Үүсгэх",
 	"scenarios.newRuleSet": "Шинэ дүрмийн багц",
 	"scenarios.invalidRuleSet": "Хүчингүй дүрмийн багц",
-	"scenarios.ruleSetMetadata": "Хувилбар {version} · {teams} баг · {roles} дүр",
+	"scenarios.ruleSetVersion": "Хувилбар {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} баг",
+			other: "{count} баг",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} дүр",
+			other: "{count} дүр",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} суудал · {ruleSet}",
@@ -219,7 +281,7 @@ export const mongolianGuiMessages = {
 	"error.details.type": "Алдааны төрөл",
 	"error.details.message": "Алдааны мессеж",
 	"error.details.cause": "Шалтгаан",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "Стекийн ул мөр",
 	"error.unexpected":
 		"Аппликейшнд гэнэтийн алдаа гарлаа. Энэ алдааг мэдээлнэ үү.",
 	"error.dataNotFound": "Хадгалсан өгөгдөл олдсонгүй.",
@@ -639,7 +701,14 @@ export const mongolianGuiMessages = {
 	"scenarioEditor.editDetails": "Дэлгэрэнгүйг засах",
 	"scenarioEditor.closeDetails": "Дэлгэрэнгүй харагдацыг хаах",
 	"scenarioEditor.displayName": "Харуулах нэр ({language})",
+	"scenarioEditor.order": "Захиалга",
 	"scenarioEditor.teamOrder": "Багийн дараалал",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Шөнөөр хэмжих үндсэн хугацаа (0 = хязгааргүй)",
 	"scenarioEditor.team": "Баг",

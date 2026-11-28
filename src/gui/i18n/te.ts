@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const teluguGuiMessages = {
+	"audio.title": "ఆడియో",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "నేపథ్య సంగీతం",
+	"audio.effects": "సౌండ్ ఎఫెక్ట్స్",
+	"audio.volume": "వాల్యూమ్",
+	"audio.musicVolume": "సంగీతం వాల్యూమ్",
+	"audio.effectsVolume": "ఎఫెక్ట్స్ వాల్యూమ్",
+	"audio.start": "ఆడియోను ప్రారంభించు",
+	"audio.unavailable": "ఈ పరికరంలో ఆడియో అందుబాటులో లేదు.",
 	"common.back": "వెనుకకు",
+	"common.tutorial": "ట్యుటోరియల్",
 	"common.cancel": "రద్దు చేయి",
 	"common.close": "మూసివేయి",
 	"common.later": "తరువాత",
@@ -33,6 +43,43 @@ export const teluguGuiMessages = {
 	"common.retry": "మళ్లీ ప్రయత్నించండి",
 	"common.yes": "అవును",
 	"common.no": "నం",
+	"emoji.search": "ఎమోజీలను శోధించండి",
+	"emoji.search_label": "ఎమోజి శోధన",
+	"emoji.pick": "ఎమోజిని ఎంచుకోండి",
+	"emoji.no_results": "సరిపోయే ఎమోజీలు ఏవీ కనుగొనబడలేదు.",
+	"emoji.clear_search": "శోధన ఫీల్డ్‌ను క్లియర్ చేయండి",
+	"emoji.results": {
+		plural: {
+			one: "{count} శోధన ఫలితం",
+			other: "{count} శోధన ఫలితాలు",
+		},
+	},
+	"emoji.category_navigation": "ఎమోజి వర్గాలు",
+	"emoji.reactions": "ఎమోజి ప్రతిచర్యలు",
+	"emoji.expand_reactions": "అన్ని ఎమోజీలను చూపు",
+	"emoji.loading": "ఎమోజి పికర్ లోడ్ అవుతోంది …",
+	"emoji.loading_error": "ఎమోజి పికర్‌ని లోడ్ చేయడం సాధ్యపడలేదు.",
+	"emoji.retry_loading": "లోడింగ్ చేయడానికి మళ్లీ ప్రయత్నించండి",
+	"emoji.skinTone.neutral": "స్కిన్ టోన్: న్యూట్రల్",
+	"emoji.skinTone.light": "స్కిన్ టోన్: లేత",
+	"emoji.skinTone.mediumLight": "స్కిన్ టోన్: మధ్యస్థ కాంతి",
+	"emoji.skinTone.medium": "స్కిన్ టోన్: మధ్యస్థం",
+	"emoji.skinTone.mediumDark": "స్కిన్ టోన్: మధ్యస్థ ముదురు",
+	"emoji.skinTone.dark": "చర్మపు రంగు: ముదురు",
+
+	"emoji.category.smileys_people": "వ్యక్తులు & శరీరం",
+	"emoji.category.animals_nature": "జంతువులు & ప్రకృతి",
+	"emoji.category.food_drink": "ఆహారం & పానీయం",
+	"emoji.category.travel_places": "ప్రయాణం & ప్రదేశాలు",
+	"emoji.category.activities": "కార్యకలాపాలు",
+	"emoji.category.objects": "వస్తువులు",
+	"emoji.category.symbols": "చిహ్నాలు",
+	"emoji.category.flags": "జెండాలు",
+	"emoji.category.suggested": "తరచుగా ఉపయోగించబడుతుంది",
+	"emoji.category.custom": "అనుకూల ఎమోజీలు",
+	"emoji.category.suggested_recent": "ఇటీవల ఉపయోగించబడింది",
+	"emoji.category.preview_mood": "మీ మానసిక స్థితి ఏమిటి?",
+
 	"home.eyebrow": "గేమ్ మోడరేటర్",
 	"home.mainMenu": "ప్రధాన మెను",
 	"home.continueGame": "ఆట కొనసాగించు",
@@ -77,6 +124,8 @@ export const teluguGuiMessages = {
 	"loadGame.existingFile": "ఇప్పటికే ఉన్న ఫైల్",
 	"loadGame.importedFile": "దిగుమతి చేయబడిన ఫైల్",
 	"loadGame.overwriteExisting": "ఇప్పటికే ఉన్న ఫైల్‌ని ఓవర్‌రైట్ చేయండి",
+	"loadGame.renameToAvailableName": "ఉపయోగించని పేరుగా పేరు మార్చండి",
+	"loadGame.duplicateToAvailableName": "అందుబాటులో ఉన్న పేరుతో నకిలీ",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ప్లేయర్",
@@ -102,7 +151,19 @@ export const teluguGuiMessages = {
 	"scenarios.create": "సృష్టించు",
 	"scenarios.newRuleSet": "కొత్త రూల్ సెట్ చేయబడింది",
 	"scenarios.invalidRuleSet": "చెల్లని నియమం సెట్ చేయబడింది",
-	"scenarios.ruleSetMetadata": "వెర్షన్ {version} · {teams} జట్లు · {roles} పాత్రలు",
+	"scenarios.ruleSetVersion": "వెర్షన్ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} జట్టు",
+			other: "{count} జట్లు",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} పాత్ర",
+			other: "{count} పాత్రలు",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} సీటు · {ruleSet}",
@@ -592,7 +653,14 @@ export const teluguGuiMessages = {
 	"scenarioEditor.editDetails": "వివరాలను సవరించండి",
 	"scenarioEditor.closeDetails": "వివరాల వీక్షణను మూసివేయండి",
 	"scenarioEditor.displayName": "ప్రదర్శన పేరు ({language})",
+	"scenarioEditor.order": "ఆర్డర్",
 	"scenarioEditor.teamOrder": "జట్టు ఆర్డర్",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "రాత్రులలో డిఫాల్ట్ వ్యవధి (0 = అనంతం)",
 	"scenarioEditor.team": "జట్టు",
 	"scenarioEditor.firstNightOrder": "మొదటి రాత్రికి ఆర్డర్ చేయండి",

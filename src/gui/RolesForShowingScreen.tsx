@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type {
 	RolesForShowingDraft,
 	RolesForShowingEditorModel,
@@ -31,6 +31,17 @@ export function RolesForShowingScreen({
 	const [isRoleSelectionOpen, setIsRoleSelectionOpen] = useState(false);
 	const [presentation, setPresentation] =
 		useState<RolesForShowingPresentation>();
+	const titleRef = useRef<HTMLHeadingElement>(null);
+	const previewRef = useRef<HTMLButtonElement>(null);
+	const showPreviewRef = useRef<HTMLButtonElement>(null);
+	const restorePreviewFocusRef = useRef(false);
+	useLayoutEffect(() => {
+		if (presentation) previewRef.current?.focus();
+		else if (restorePreviewFocusRef.current) {
+			restorePreviewFocusRef.current = false;
+			showPreviewRef.current?.focus();
+		} else titleRef.current?.focus();
+	}, [presentation]);
 	useBackHandler(
 		() => (presentation ? setPresentation(undefined) : onCancel()),
 		true,
@@ -61,7 +72,10 @@ export function RolesForShowingScreen({
 			? `${presentation.notice}:\n${rolesText}`
 			: rolesText;
 		return (
-			<main className="role-reveal-screen roles-for-showing-preview">
+			<main
+				className="role-reveal-screen roles-for-showing-preview"
+				aria-label={t("rolesForShowing.title")}
+			>
 				<header className="roles-for-showing-preview__header">
 					<button
 						type="button"
@@ -69,16 +83,24 @@ export function RolesForShowingScreen({
 						onClick={() => setPresentation(undefined)}
 						aria-label={t("common.back")}
 					>
-						‹
+						<span className="navigation-back-icon" aria-hidden="true">
+							‹
+						</span>
 					</button>
 				</header>
 				<button
+					ref={previewRef}
 					type="button"
 					className="role-reveal-content"
 					onClick={() => setPresentation(undefined)}
 					aria-label={t("rolesForShowing.closePreview")}
+					aria-describedby={
+						presentationText ? "roles-for-showing-preview-text" : undefined
+					}
 				>
-					<p className="role-reveal-value">{presentationText}</p>
+					<p id="roles-for-showing-preview-text" className="role-reveal-value">
+						{presentationText}
+					</p>
 				</button>
 			</main>
 		);
@@ -97,13 +119,18 @@ export function RolesForShowingScreen({
 						onClick={onCancel}
 						aria-label={t("common.back")}
 					>
-						‹
+						<span className="navigation-back-icon" aria-hidden="true">
+							‹
+						</span>
 					</button>
-					<h1 id="roles-for-showing-title">{t("rolesForShowing.title")}</h1>
+					<h1 id="roles-for-showing-title" ref={titleRef} tabIndex={-1}>
+						{t("rolesForShowing.title")}
+					</h1>
 				</header>
 				<label className="form-field">
 					<span>{t("rolesForShowing.freeText")}</span>
 					<textarea
+						dir="auto"
 						value={notice}
 						onChange={(event) => setNotice(sanitizeText(event.target.value))}
 					/>
@@ -176,8 +203,12 @@ export function RolesForShowingScreen({
 					</div>
 					<button
 						type="button"
+						ref={showPreviewRef}
 						className="primary-form-button"
-						onClick={() => setPresentation(onCreatePresentation(draft()))}
+						onClick={() => {
+							restorePreviewFocusRef.current = true;
+							setPresentation(onCreatePresentation(draft()));
+						}}
 					>
 						{t("rolesForShowing.preview")}
 					</button>

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const swahiliGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Muziki mpole wakati wa mchana na usiku, wenye sauti fupi wakati awamu zinabadilika.",
+	"audio.music": "Muziki wa usuli",
+	"audio.effects": "Madoido ya sauti",
+	"audio.volume": "Juzuu",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Kiasi cha athari za sauti",
+	"audio.start": "Anzisha sauti",
+	"audio.unavailable": "Sauti haipatikani kwenye kifaa hiki.",
 	"common.back": "Rudi",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Ghairi",
 	"common.close": "Funga",
 	"common.later": "Baadaye",
@@ -32,6 +43,43 @@ export const swahiliGuiMessages = {
 	"common.retry": "Jaribu tena",
 	"common.yes": "Ndiyo",
 	"common.no": "Hapana",
+
+	"emoji.search": "Tafuta emoji",
+	"emoji.search_label": "Utafutaji wa emoji",
+	"emoji.pick": "Chagua emoji",
+	"emoji.no_results": "Hakuna emoji zinazolingana zilizopatikana.",
+	"emoji.clear_search": "Safisha sehemu ya utafutaji",
+	"emoji.results": {
+		plural: {
+			one: "Tokeo {count} la utafutaji",
+			other: "{count} matokeo ya utafutaji",
+		},
+	},
+	"emoji.category_navigation": "Aina za Emoji",
+	"emoji.reactions": "Majibu ya emoji",
+	"emoji.expand_reactions": "Onyesha emoji zote",
+	"emoji.loading": "Inapakia kiteua emoji ...",
+	"emoji.loading_error": "Kiteua emoji hakikuweza kupakiwa.",
+	"emoji.retry_loading": "Jaribu kupakia tena",
+	"emoji.skinTone.neutral": "Toni ya ngozi: neutral",
+	"emoji.skinTone.light": "Toni ya ngozi: mwanga",
+	"emoji.skinTone.mediumLight": "Toni ya ngozi: mwanga wa wastani",
+	"emoji.skinTone.medium": "Toni ya ngozi: wastani",
+	"emoji.skinTone.mediumDark": "Ngozi ya ngozi: giza wastani",
+	"emoji.skinTone.dark": "Toni ya ngozi: giza",
+
+	"emoji.category.smileys_people": "watu na mwili",
+	"emoji.category.animals_nature": "wanyama na asili",
+	"emoji.category.food_drink": "chakula na vinywaji",
+	"emoji.category.travel_places": "kusafiri & maeneo",
+	"emoji.category.activities": "shughuli",
+	"emoji.category.objects": "vitu",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "bendera",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Iliyotumika Hivi Karibuni",
+	"emoji.category.preview_mood": "Nini mood yako?",
 
 	"home.eyebrow": "Msimamizi wa mchezo",
 	"home.mainMenu": "Menyu kuu",
@@ -79,6 +127,8 @@ export const swahiliGuiMessages = {
 	"loadGame.existingFile": "Faili iliyopo",
 	"loadGame.importedFile": "Faili iliyoingizwa",
 	"loadGame.overwriteExisting": "Andika juu ya faili iliyopo",
+	"loadGame.renameToAvailableName": "Badilisha jina hadi jina linalopatikana",
+	"loadGame.duplicateToAvailableName": "Tunga nakala kwa jina lisilotumika",
 	"loadGame.players": {
 		plural: {
 			one: "Mchezaji {count}",
@@ -106,8 +156,19 @@ export const swahiliGuiMessages = {
 	"scenarios.create": "Unda",
 	"scenarios.newRuleSet": "Mkusanyiko mpya wa sheria",
 	"scenarios.invalidRuleSet": "Mkusanyiko wa sheria usio sahihi",
-	"scenarios.ruleSetMetadata":
-		"Toleo {version} · timu {teams} · majukumu {roles}",
+	"scenarios.ruleSetVersion": "Toleo {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "timu {count}",
+			other: "timu {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "jukumu {count}",
+			other: "majukumu {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "Kiti {count} · {ruleSet}",
@@ -643,7 +704,14 @@ export const swahiliGuiMessages = {
 	"scenarioEditor.editDetails": "Hariri maelezo",
 	"scenarioEditor.closeDetails": "Funga mwonekano wa maelezo",
 	"scenarioEditor.displayName": "Jina la kuonyesha ({language})",
+	"scenarioEditor.order": "Agizo",
 	"scenarioEditor.teamOrder": "Mpangilio wa timu",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Muda chaguo-msingi kwa usiku (0 = bila kikomo)",
 	"scenarioEditor.team": "Timu",

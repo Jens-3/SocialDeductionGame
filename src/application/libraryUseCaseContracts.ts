@@ -16,11 +16,19 @@ import type {
 	ObjectRecoverySource,
 	ObjectStoreImportResolution,
 } from "../persistence/objectPersistenceTypes";
+import type { CancelledOperation } from "../shared/cancelledOperation";
 import type {
 	ApplicationDecisionRequired,
 	ApplicationProblemReference,
+	ImportDecisionAction,
+	ImportWriteRecoveryDecision,
+	SaveContinuationResult,
 } from "./applicationDecision";
-import type { ApplicationExportResult, ExportDecision } from "./exportTypes";
+import type {
+	ApplicationExportResult,
+	ExportCompletion,
+	ExportDecision,
+} from "./exportTypes";
 import type { LoadProblemAction } from "./loadProblemQueue";
 import type {
 	ApplicationObjectListResult,
@@ -61,8 +69,10 @@ export type ScenarioImportConflict = ApplicationDecisionRequired<
 >;
 
 export type ScenarioImportResult =
+	| CancelledOperation
 	| ScenarioImportSuccess
 	| ScenarioImportConflict
+	| ImportWriteRecoveryDecision
 	| ApplicationDecisionRequired<
 			"serializationRepair",
 			"repair" | "cancel",
@@ -120,8 +130,8 @@ export interface ScenarioImportService {
 	importScenario(selection: unknown): Promise<ScenarioImportResult>;
 	resolveScenarioImport(
 		commandId: string,
-		resolution: "overwrite" | "keepBoth" | "repair" | "cancel",
-	): Promise<ScenarioImportResult | undefined>;
+		resolution: ImportDecisionAction,
+	): Promise<ScenarioImportResult>;
 }
 
 export type RenameScenarioRequest =
@@ -139,8 +149,15 @@ export type RenameScenarioRequest =
 	  };
 
 export interface ScenarioManagementService {
-	saveRuleSet(ruleSet: RuleSet): Promise<void>;
+	saveRuleSet(
+		ruleSet: RuleSet,
+		options?: { callerHandlesRecovery?: boolean },
+	): Promise<void>;
 	saveTemplate(document: GameState): Promise<void>;
+	continueScenarioSave(
+		commandId: string,
+		decision: "retry" | "cancel",
+	): Promise<SaveContinuationResult>;
 	exportTemplate(
 		document: GameState,
 		decision?: Exclude<ExportDecision, "cancel">,
@@ -155,14 +172,16 @@ export interface LibraryBackupService {
 		decision?: Exclude<ExportDecision, "cancel">,
 	): Promise<ApplicationExportResult>;
 	shareLibraryBackup(): Promise<ApplicationExportResult>;
-	restoreLibraryBackup(selection: unknown): Promise<LibraryRestoreSuccess>;
+	restoreLibraryBackup(
+		selection: unknown,
+	): Promise<LibraryRestoreSuccess | CancelledOperation>;
 	prepareLibraryBackupRestore(
 		selection: unknown,
-	): Promise<LibraryRestorePreview>;
+	): Promise<LibraryRestorePreview | CancelledOperation>;
 	resolveLibraryBackupRestore(
 		commandId: string,
 		resolution: ObjectStoreImportResolution,
-	): Promise<LibraryRestoreSuccess | undefined>;
+	): Promise<LibraryRestoreSuccess | CancelledOperation>;
 }
 
 export interface LibraryRecoveryService {
@@ -171,14 +190,16 @@ export interface LibraryRecoveryService {
 	repairInternalLibrary(): Promise<LibraryRepairSuccess>;
 	createAndStoreEmptyLibrary(): Promise<void>;
 	useEmptyLibraryInMemory(): Promise<void>;
-	exportInternalLibraryRaw(): Promise<void>;
-	listWriteRecoveries(): Promise<StorageRecoverySummary[]>;
+	exportInternalLibraryRaw(): Promise<ExportCompletion>;
+	listWriteRecoveries(options?: {
+		pendingOnly?: boolean;
+	}): Promise<StorageRecoverySummary[]>;
 	resolveWriteRecovery(
 		commandId: string,
 		resolution: ObjectRecoveryResolution,
 	): Promise<ObjectRecoverySuccess>;
 	finishInternalStorageCommand(commandId: string): Promise<void>;
-	exportFailedWrite(recoveryKey: string): Promise<void>;
+	exportFailedWrite(recoveryKey: string): Promise<ExportCompletion>;
 }
 
 export type LibraryUseCases = {

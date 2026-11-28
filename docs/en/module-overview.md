@@ -28,7 +28,7 @@ from their responsible modules. Architecture boundaries are checked by
 
 ### 1.1 Function Dependencies
 
-The diagram from `graph_SDG_functions.mmd` shows cross-layer function calls.
+The diagram shows cross-layer function calls.
 `.` represents modules directly under `src/`.
 
 ```mermaid
@@ -78,7 +78,7 @@ flowchart LR
 
 ### 1.2 Import Dependencies
 
-The diagram from `graph_SDG_imports.mmd` shows static imports between the
+The diagram shows static imports between the
 directories. An arrow `A → B` means that modules in `A` import modules from
 `B`.
 
@@ -252,6 +252,19 @@ Persistence, Storage, and Platform remain hidden behind Application contracts.
   `TechnicalErrorDetails.tsx`, and `ApplicationErrorBoundary.tsx` are reusable
   or cross-cutting UI components.
 - `backNavigation.tsx` centralizes back navigation.
+- `gameAudio.ts` generates day and night background music, phase-transition
+  sounds, and button-click effects locally through the Web Audio API. The
+  `GameAudio` class manages separate music and effects volumes, the playback
+  statuses `off`, `playing`, `blocked`, and `unavailable`, and the audio context,
+  voices, and timers. When the channels are disabled or fully muted, it closes
+  the audio context; all sounds work without external audio files.
+- `useGameAudio.ts` connects `GameAudio` to React, passes settings and the game
+  phase, and handles user interactions to unlock playback, button clicks, and
+  document visibility. On unmount, the hook closes the audio context and removes
+  its event listeners. `useAppEnvironment.tsx` supplies the app's foreground
+  status and limits background music to the game screen; button-click effects
+  also apply in menus. `GameScreen.tsx` displays "Start audio" or an audio
+  availability message when needed.
 - `applicationFailurePresentation.ts`, `applicationSuccessPresentation.ts`,
   `libraryRepairPresentation.ts`, and `playerActionWarningPresentation.ts`
   translate Application results into visible text and dialog content.
@@ -352,16 +365,30 @@ Storage contains concrete adapters. Data-file adapters implement ports from
 `persistence/ports`; image and settings adapters implement application-level
 ports from `application/ports`.
 
-- `browserDataFileStorage.ts`, `browserImageResourceStorage.ts`, and
-  `browserSettingsStorage.ts` provide the browser and development-server
-  implementations.
-- `capacitorDataFileStorage.ts`, `capacitorImageResourceStorage.ts`, and
-  `capacitorSettingsStorage.ts` encapsulate native Android/Capacitor storage.
+- `indexedDbDataFileStorage.ts` stores saved games, templates, and the library
+  of the published web app/PWA locally in IndexedDB. On first startup, the
+  adapter initializes the library from the bundled data. It delegates external
+  file imports and exports to `browserDataFileStorage.ts`.
+- Persistence queues internal PWA writes. A target conflict in the save dialog
+  pauses the command for a decision while reads continue. IndexedDB checks the
+  selected target again in the write transaction when the command resumes.
+- `browserDataFileStorage.ts` connects internal file operations to the local
+  development server's API during development and provides external file imports
+  and exports in the browser.
+- `browserImageResourceStorage.ts` resolves images through the local development
+  server's API. `browserSettingsStorage.ts` stores settings in `localStorage`
+  both during development and in the published web app/PWA.
+- `capacitorDataFileStorage.ts` and `capacitorSettingsStorage.ts` encapsulate
+  native Android/Capacitor storage. `capacitorImageResourceStorage.ts` resolves
+  bundled image resources and is also used by the published web app/PWA.
 - `dataFileStorage.dev.ts`, `fileByteStorage.dev.ts`, and
   `imageResourceStorage.dev.ts` support local development and the file-based
   test environment.
-- `internalStorageCommandQueue.ts` serializes concurrent internal Storage
-  commands.
+- Android and the PWA use `persistence/queuedDataFileStorage.ts` for internal
+  writes. The Android adapter synchronizes file access during physical writes
+  and recovery. Reads can proceed while the queue waits for a decision.
+- The development server receives its queue from
+  `persistence/internalStorageCommandQueue.ts`.
 - `storageError.ts` contains adapter-specific errors and their classification.
 
 ## 10. Central Contracts and Data Flows
@@ -414,6 +441,31 @@ Writing follows the reverse data flow. External exports and internal working
 files use separate operations even when they serialize the same document
 types. Interrupted write operations remain identifiable as recovery cases; a
 failed write operation must not be reported as successful.
+
+When saving a game is interrupted, the GUI passes the storage command ID and
+the user's decision back to `GamePersistenceService.continueGameSave`. This
+entry point covers saving, saving under a new name, and creating a template.
+Application forwards the decision through Persistence to Storage even when
+additional context is unavailable. When present, that context helps choose a
+name for “Keep both” and update the loaded session afterward. Storage checks
+whether the ID belongs to a pending command. The existing specialized save
+continuation methods delegate to this shared entry point.
+
+The loaded session tracks a version for its file association. Each save
+snapshot records that version alongside the document revision. The session
+increments the version when a successful save changes the file association or
+game identity. Only completions for the current association version can update
+the active file association and dirty state. Queued storage commands keep the
+targets they were given when queued. The association version exists only in
+memory.
+
+The GUI sets both `lang` and `dir` on the HTML document at startup and after
+loading the selected language. `getGuiDirection` accounts for the script,
+such as Latin or Arabic. Logical CSS properties adapt alignment and spacing to
+the reading direction. Technical license texts and error details use
+left-to-right layout. Names in mixed-direction text are isolated with `bdi`,
+and text fields determine direction from their content. The seating order
+determines seat positions independently of the reading direction.
 
 ### 10.4 Document Formats
 

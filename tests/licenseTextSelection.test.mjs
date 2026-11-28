@@ -8,7 +8,7 @@ import {
 	normalizeLegalTextForComparison,
 	renderNormalizedLegalText,
 	selectApache20LicenseFiles,
-} from "../scripts/license_text_selection.mjs";
+} from "../scripts/helpers/license_text_selection.mjs";
 
 const canonicalText = readFileSync(
 	path.join(process.cwd(), "scripts", "license-texts", "Apache-2.0.txt"),

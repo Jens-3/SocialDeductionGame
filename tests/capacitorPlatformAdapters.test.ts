@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const nativePlatform = vi.hoisted(() => vi.fn(() => false));
+const getPlatform = vi.hoisted(() => vi.fn(() => "web"));
+const accessibility = vi.hoisted(() => ({
+	waitForWindow: vi.fn(() => Promise.resolve({ ready: true })),
+}));
 const capacitorApp = vi.hoisted(() => ({
 	exitApp: vi.fn(() => Promise.resolve()),
 	addListener: vi.fn(),
@@ -21,7 +25,8 @@ const keepAwake = vi.hoisted(() => ({
 }));
 
 vi.mock("@capacitor/core", () => ({
-	Capacitor: { isNativePlatform: nativePlatform },
+	Capacitor: { isNativePlatform: nativePlatform, getPlatform },
+	registerPlugin: () => accessibility,
 }));
 vi.mock("@capacitor/app", () => ({ App: capacitorApp }));
 vi.mock("@capacitor/haptics", () => ({
@@ -42,6 +47,7 @@ import { CapacitorScreenWakeLockAdapter } from "../src/platform/capacitorScreenW
 beforeEach(() => {
 	vi.clearAllMocks();
 	nativePlatform.mockReturnValue(false);
+	getPlatform.mockReturnValue("web");
 	keepAwake.isSupported.mockResolvedValue({ isSupported: true });
 	screenOrientation.orientation.mockResolvedValue({
 		type: "portrait-primary",
@@ -49,6 +55,31 @@ beforeEach(() => {
 });
 
 describe("CapacitorApplicationLifecycleAdapter", () => {
+	it("prüft die Rückkehr für den Accessibility-Fokus im Android-WebView", async () => {
+		const adapter = new CapacitorApplicationLifecycleAdapter();
+		await expect(adapter.waitForAccessibilityWindow()).resolves.toBe(false);
+		expect(accessibility.waitForWindow).not.toHaveBeenCalled();
+		getPlatform.mockReturnValue("android");
+		await expect(adapter.waitForAccessibilityWindow()).resolves.toBe(true);
+		expect(accessibility.waitForWindow).toHaveBeenCalledOnce();
+	});
+
+	it("meldet native Vordergrundwechsel und entfernt den Listener", async () => {
+		nativePlatform.mockReturnValue(true);
+		const removeListener = vi.fn(() => Promise.resolve());
+		capacitorApp.addListener.mockResolvedValue({ remove: removeListener });
+		const handler = vi.fn();
+		const adapter = new CapacitorApplicationLifecycleAdapter();
+		const remove = await adapter.addAppStateListener(handler);
+		const listener = capacitorApp.addListener.mock.calls[0][1] as (state: {
+			isActive: boolean;
+		}) => void;
+		listener({ isActive: false });
+		listener({ isActive: true });
+		expect(handler.mock.calls).toEqual([[false], [true]]);
+		remove();
+		expect(removeListener).toHaveBeenCalledOnce();
+	});
 	it("führt Browser-Lifecycle-Aktionen als No-op aus", async () => {
 		const adapter = new CapacitorApplicationLifecycleAdapter();
 

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const lowGermanGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Zurück",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Afbreken",
 	"common.close": "Schließen",
 	"common.later": "Später",
@@ -32,6 +43,43 @@ export const lowGermanGuiMessages = {
 	"common.retry": "Nochmaal versöken",
 	"common.yes": "Jo",
 	"common.no": "Nee",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} search result", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Show all emojis", // Not translated yet
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "food & drink", // Not translated yet
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Spielleitung",
 	"home.mainMenu": "Hauptmenü",
@@ -79,6 +127,8 @@ export const lowGermanGuiMessages = {
 	"loadGame.existingFile": "Bisherige Datei",
 	"loadGame.importedFile": "Importierte Datei",
 	"loadGame.overwriteExisting": "Bisherige Datei überschreiben",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} Speler",
@@ -105,8 +155,19 @@ export const lowGermanGuiMessages = {
 	"scenarios.create": "Erstellen",
 	"scenarios.newRuleSet": "Neues Regelwark",
 	"scenarios.invalidRuleSet": "Ungültiges Regelwark",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} Teams · {roles} Rullen",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} Team",
+			other: "{count} Teams",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} Rull",
+			other: "{count} Rullen",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} Platz · {ruleSet}",
@@ -641,7 +702,14 @@ export const lowGermanGuiMessages = {
 	"scenarioEditor.editDetails": "Details bearbeiten",
 	"scenarioEditor.closeDetails": "Detailansicht schließen",
 	"scenarioEditor.displayName": "DisplayName ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Team-Reihenfolge",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Standarddauer in Nächten (0 = unendlich)",
 	"scenarioEditor.team": "Team",
 	"scenarioEditor.firstNightOrder": "Reihenfolge in 1. Nacht",

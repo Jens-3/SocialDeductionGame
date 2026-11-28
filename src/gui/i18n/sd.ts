@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const sindhiGuiMessages = {
+	"audio.title": "آڊيو",
+	"audio.description":
+		"ڏينهن ۽ رات جي وقت ۾ نرم موسيقي، مختصر آوازن سان جڏهن مرحلو تبديل ٿئي ٿو.",
+	"audio.music": "پس منظر موسيقي",
+	"audio.effects": "صوتي اثرات",
+	"audio.volume": "جلد",
+	"audio.musicVolume": "موسيقي جو مقدار",
+	"audio.effectsVolume": "اثر حجم",
+	"audio.start": "آڊيو شروع ڪريو",
+	"audio.unavailable": "آڊيو هن ڊوائيس تي دستياب ناهي.",
 	"common.back": "پوئتي",
+	"common.tutorial": "ايپليڪيشن ٽيوٽوريل",
 	"common.cancel": "منسوخ ڪريو",
 	"common.close": "بند",
 	"common.later": "بعد ۾",
@@ -33,6 +43,43 @@ export const sindhiGuiMessages = {
 	"common.retry": "ٻيهر ڪوشش ڪريو",
 	"common.yes": "ها",
 	"common.no": "نه",
+	"emoji.search": "ايمجسي ڳوليو",
+	"emoji.search_label": "ايموجي ڳولها",
+	"emoji.pick": "هڪ ايموجي چونڊيو",
+	"emoji.no_results": "ڪو به ملندڙ emojis نه مليو.",
+	"emoji.clear_search": "ڳولا جو ميدان صاف ڪريو",
+	"emoji.results": {
+		plural: {
+			one: "{count} ڳولا جو نتيجو",
+			other: "{count} ڳولا جا نتيجا",
+		},
+	},
+	"emoji.category_navigation": "ايموجي زمرا",
+	"emoji.reactions": "ايموجي ردعمل",
+	"emoji.expand_reactions": "سڀ ايموجي ڏيکاريو",
+	"emoji.loading": "لوڊ ٿي رهيو آهي ايموجي چونڊيندڙ ...",
+	"emoji.loading_error": "ايموجي چونڊيندڙ لوڊ نه ٿي سگهيو.",
+	"emoji.retry_loading": "ٻيهر لوڊ ڪرڻ جي ڪوشش ڪريو",
+	"emoji.skinTone.neutral": "جلد جو رنگ: غير جانبدار",
+	"emoji.skinTone.light": "جلد جو رنگ: هلڪو",
+	"emoji.skinTone.mediumLight": "جلد جو رنگ: وچولي روشني",
+	"emoji.skinTone.medium": "جلد جو رنگ: وچولو",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "جانور ۽ فطرت",
+	"emoji.category.food_drink": "کاڌو ۽ پيئڻ",
+	"emoji.category.travel_places": "سفر ۽ جايون",
+	"emoji.category.activities": "سرگرميون",
+	"emoji.category.objects": "شيون",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "جھنڊو",
+	"emoji.category.suggested": "اڪثر استعمال ٿيل",
+	"emoji.category.custom": "ڪسٽم Emojis",
+	"emoji.category.suggested_recent": "تازو استعمال ٿيل",
+	"emoji.category.preview_mood": "توهان جو مزاج ڇا آهي؟",
+
 	"home.eyebrow": "راند جو منتظم",
 	"home.mainMenu": "مکيه مينيو",
 	"home.continueGame": "راند جاري رکو",
@@ -77,6 +124,8 @@ export const sindhiGuiMessages = {
 	"loadGame.existingFile": "موجوده فائل",
 	"loadGame.importedFile": "درآمد ٿيل فائل",
 	"loadGame.overwriteExisting": "موجوده فائل کي ختم ڪريو",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "غير استعمال ٿيل نالي سان ڪاپي ٺاهيو",
 	"loadGame.players": {
 		plural: {
 			one: "{count} پليئر",
@@ -102,7 +151,19 @@ export const sindhiGuiMessages = {
 	"scenarios.create": "ٺاهيو",
 	"scenarios.newRuleSet": "نئون ضابطو مقرر",
 	"scenarios.invalidRuleSet": "غلط اصول مقرر",
-	"scenarios.ruleSetMetadata": "نسخو {version} · {teams} ٽيمون · {roles} ڪردار",
+	"scenarios.ruleSetVersion": "نسخو {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ٽيم",
+			other: "{count} ٽيمون",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ڪردار", // Machine translation not verified; existing wording retained.
+			other: "{count} ڪردار", // Machine translation not verified; existing wording retained.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} سيٽ · {ruleSet}",
@@ -602,7 +663,14 @@ export const sindhiGuiMessages = {
 	"scenarioEditor.editDetails": "تفصيلات ۾ ترميم ڪريو",
 	"scenarioEditor.closeDetails": "تفصيلي ڏيک بند ڪريو",
 	"scenarioEditor.displayName": "ڊسپلي جو نالو ({language})",
+	"scenarioEditor.order": "آرڊر",
 	"scenarioEditor.teamOrder": "ٽيم آرڊر",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "راتين ۾ ڊفالٽ مدت (0 = لامحدود)",
 	"scenarioEditor.team": "ٽيم",
 	"scenarioEditor.firstNightOrder": "پهرين رات تي آرڊر",

@@ -1,9 +1,19 @@
-// Machine-translated Maori localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const maoriGuiMessages = {
+	"audio.title": "Ororongo",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Puoro papamuri",
+	"audio.effects": "Panga oro",
+	"audio.volume": "Rōrahi",
+	"audio.musicVolume": "Rōrahi puoro",
+	"audio.effectsVolume": "Rōrahi pānga oro",
+	"audio.start": "Tīmata ororongo",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Hoki",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Whakakore",
 	"common.close": "Katia",
 	"common.later": "I muri mai",
@@ -33,6 +43,44 @@ export const maoriGuiMessages = {
 	"common.retry": "Ngana ano",
 	"common.yes": "Ae",
 	"common.no": "Kao",
+
+	"emoji.search": "Rapu emojis",
+	"emoji.search_label": "Rapu Emoji",
+	"emoji.pick": "Tīpakohia he emoji",
+	"emoji.no_results": "Karekau he emojis i kitea.",
+	"emoji.clear_search": "Ūkuia te āpure rapu",
+	"emoji.results": {
+		plural: {
+			one: "{count} hua rapu",
+			two: "{count} hua rapu",
+			other: "{count} hua rapu",
+		},
+	},
+	"emoji.category_navigation": "Nga kāwai Emoji",
+	"emoji.reactions": "Tauhohenga Emoji",
+	"emoji.expand_reactions": "Whakaatuhia nga emojis katoa",
+	"emoji.loading": "Uta ana te kaikokoti emoji …",
+	"emoji.loading_error": "Kaore i taea te tango emoji te uta.",
+	"emoji.retry_loading": "Ngana ano ki te uta",
+	"emoji.skinTone.neutral": "Taenehi kiri: kōwhai taunoa",
+	"emoji.skinTone.light": "Te kiri kiri: marama",
+	"emoji.skinTone.mediumLight": "Tao kiri: marama waenga",
+	"emoji.skinTone.medium": "Taenehi kiri waenga",
+	"emoji.skinTone.mediumDark": "Tao kiri: pouri waenga",
+	"emoji.skinTone.dark": "Te kiri kiri: pouri",
+
+	"emoji.category.smileys_people": "tangata & tinana",
+	"emoji.category.animals_nature": "kararehe & natura",
+	"emoji.category.food_drink": "kai me te inu",
+	"emoji.category.travel_places": "haere & waahi",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "tohu",
+	"emoji.category.flags": "haki",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Emojis Ritenga",
+	"emoji.category.suggested_recent": "I whakamahia tata nei",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Kaiwhakahaere keemu",
 	"home.mainMenu": "Tahua matua",
@@ -82,6 +130,10 @@ export const maoriGuiMessages = {
 	"loadGame.existingFile": "Kōnae tīariari",
 	"loadGame.importedFile": "Kōnae kawemai",
 	"loadGame.overwriteExisting": "Tuhirua i te konae o mua",
+	"loadGame.renameToAvailableName":
+		"Whakaingoa ano ki tetahi ingoa e waatea ana",
+	"loadGame.duplicateToAvailableName":
+		"Tuhia he kape me te ingoa kore i whakamahia",
 	"loadGame.players": {
 		plural: {
 			one: "{count} kaitākaro",
@@ -109,8 +161,25 @@ export const maoriGuiMessages = {
 	"scenarios.create": "Waihanga",
 	"scenarios.newRuleSet": "Kua whakaritea he ture hou",
 	"scenarios.invalidRuleSet": "Tautuhi ture muhu",
-	"scenarios.ruleSetMetadata":
-		"Putanga {version} · {teams} kapa · {roles} tūranga",
+	"scenarios.ruleSetVersion": "Putanga {version}",
+	"scenarios.ruleSetTeams": {
+		// Reviewed integer ranges; other counts use the plural table below.
+		integerRanges: [{ min: 1, max: 1, template: "{count} te kapa" }],
+		plural: {
+			one: "{count} ngā kapa",
+			two: "{count} ngā kapa",
+			other: "{count} ngā kapa",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		// Reviewed integer ranges; other counts use the plural table below.
+		integerRanges: [{ min: 1, max: 1, template: "{count} te tūranga" }],
+		plural: {
+			one: "{count} ngā tūranga",
+			two: "{count} ngā tūranga",
+			other: "{count} ngā tūranga",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} nohoanga · {ruleSet}",
@@ -658,7 +727,14 @@ export const maoriGuiMessages = {
 	"scenarioEditor.editDetails": "Whakatikahia nga korero",
 	"scenarioEditor.closeDetails": "Katia te tirohanga taipitopito",
 	"scenarioEditor.displayName": "Ingoa Whakaatu ({language})",
+	"scenarioEditor.order": "Ota",
 	"scenarioEditor.teamOrder": "Ota roopu",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Roa taunoa i nga po (0 = mutunga kore)",
 	"scenarioEditor.team": "Kapa",
 	"scenarioEditor.firstNightOrder": "Ota i te po tuatahi",

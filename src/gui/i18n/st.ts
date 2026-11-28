@@ -1,9 +1,19 @@
-// Machine-translated Sesotho localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const sesothoGuiMessages = {
+	"audio.title": "Molumo",
+	"audio.description":
+		"'Mino o bonolo motšehare le bosiu, o nang le melumo e mekhutšoanyane ha mekhahlelo e fetoha.",
+	"audio.music": "Mmino wa bokamorao",
+	"audio.effects": "Liphello tsa molumo",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Bolumo ea 'mino",
+	"audio.effectsVolume": "Bolumo ea litlamorao tsa molumo",
+	"audio.start": "Qala molumo",
+	"audio.unavailable": "Molumo ha o fumanehe sesebelisoa sena.",
 	"common.back": "Khutlela",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Hlakola",
 	"common.close": "Koala",
 	"common.later": "Hamorao",
@@ -32,7 +42,44 @@ export const sesothoGuiMessages = {
 	"common.overwrite": "Ngola",
 	"common.retry": "Leka hape",
 	"common.yes": "Ho joalo",
-	"common.no": "No",
+	"common.no": "Che",
+
+	"emoji.search": "Batla emojis",
+	"emoji.search_label": "Patlo ea emoji",
+	"emoji.pick": "Khetha emoji",
+	"emoji.no_results": "Ha ho li-emojis tse nyallanang tse fumanoeng.",
+	"emoji.clear_search": "Hlakola lebokose la patlo",
+	"emoji.results": {
+		plural: {
+			one: "{count} sephetho sa lipatlisiso",
+			other: "{count} liphetho tsa lipatlisiso",
+		},
+	},
+	"emoji.category_navigation": "Dihlopha tsa emoji",
+	"emoji.reactions": "Karabelo tsa emoji",
+	"emoji.expand_reactions": "Bontša li-emojis kaofela",
+	"emoji.loading": "E ntse e kenya kgethi ya emoji …",
+	"emoji.loading_error": "Sekhetho sa emoji ha se khone ho kengoa.",
+	"emoji.retry_loading": "Leka ho laela hape",
+	"emoji.skinTone.neutral": "Letlalo: ho se nke lehlakore",
+	"emoji.skinTone.light": "Letlalo: leseli",
+	"emoji.skinTone.mediumLight": "Letlalo: leseli le mahareng",
+	"emoji.skinTone.medium": "Letlalo: mahareng",
+	"emoji.skinTone.mediumDark": "Letlalo: lefifi le bohareng",
+	"emoji.skinTone.dark": "Letlalo: lefifi",
+
+	"emoji.category.smileys_people": "batho & mmele",
+	"emoji.category.animals_nature": "liphoofolo & tlhaho",
+	"emoji.category.food_drink": "lijo le seno",
+	"emoji.category.travel_places": "maeto & libaka",
+	"emoji.category.activities": "mesebetsi",
+	"emoji.category.objects": "dintho",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "lifolakha",
+	"emoji.category.suggested": "E Sebelisoang Khafetsa",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "E sa tsoa sebelisoa",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Mookameli oa lipapali",
 	"home.mainMenu": "Lenane la mantlha",
@@ -80,6 +127,8 @@ export const sesothoGuiMessages = {
 	"loadGame.existingFile": "Faele e teng",
 	"loadGame.importedFile": "Faele e tsoang kantle ho naha",
 	"loadGame.overwriteExisting": "Ngola faele e teng",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Etsa kopi ka lebitso le sa sebelisoeng",
 	"loadGame.players": {
 		plural: {
 			one: "{count} sebapali",
@@ -107,8 +156,19 @@ export const sesothoGuiMessages = {
 	"scenarios.create": "Theha",
 	"scenarios.newRuleSet": "Molao o mocha o behiloeng",
 	"scenarios.invalidRuleSet": "Molao o sa sebetseng o behiloeng",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} lihlopha · {roles} likarolo",
+	"scenarios.ruleSetVersion": "Mofuta {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "sehlopha se le {count}",
+			other: "lihlopha tse {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "karolo e {count}", // Fallback count wording remains under linguistic review.
+			other: "likarolo tse {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} setulo · {ruleSet}",
@@ -652,7 +712,14 @@ export const sesothoGuiMessages = {
 	"scenarioEditor.editDetails": "Hlophisa lintlha",
 	"scenarioEditor.closeDetails": "Sheba lintlha tse koalang",
 	"scenarioEditor.displayName": "Lebitso la pontšo ({language})",
+	"scenarioEditor.order": "taelo",
 	"scenarioEditor.teamOrder": "Taelo ea sehlopha",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Nako e ka sehloohong ea masiu (0 = e sa feleng)",
 	"scenarioEditor.team": "Sehlopha",

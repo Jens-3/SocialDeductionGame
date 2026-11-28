@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const welshGuiMessages = {
+	"audio.title": "Sain",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Cerddoriaeth gefndir",
+	"audio.effects": "Effeithiau sain",
+	"audio.volume": "Cyfrol",
+	"audio.musicVolume": "Cyfrol gerddoriaeth",
+	"audio.effectsVolume": "Cyfrol effeithiau",
+	"audio.start": "Cychwyn sain",
+	"audio.unavailable": "Nid yw sain ar gael ar y ddyfais hon.",
 	"common.back": "Yn ol",
+	"common.tutorial": "Tiwtorial",
 	"common.cancel": "Canslo",
 	"common.close": "Cau",
 	"common.later": "Yn ddiweddarach",
@@ -33,6 +43,47 @@ export const welshGuiMessages = {
 	"common.retry": "Ceisiwch eto",
 	"common.yes": "Oes",
 	"common.no": "Nac ydw",
+	"emoji.search": "Emomau chwilio",
+	"emoji.search_label": "Chwiliad Emoji",
+	"emoji.pick": "Dewiswch emoji",
+	"emoji.no_results": "Ni chanfuwyd emojis cyfatebol.",
+	"emoji.clear_search": "Clirio maes chwilio",
+	"emoji.results": {
+		plural: {
+			zero: "{count} canlyniad chwilio",
+			one: "{count} canlyniad chwiliad",
+			two: "{count} canlyniad chwilio",
+			few: "{count} canlyniad chwilio",
+			many: "{count} canlyniad chwilio",
+			other: "{count} canlyniad chwilio",
+		},
+	},
+	"emoji.category_navigation": "Categorïau Emoji",
+	"emoji.reactions": "Ymatebion emoji",
+	"emoji.expand_reactions": "Dangos pob emojis",
+	"emoji.loading": "Yn llwytho codwr emoji…",
+	"emoji.loading_error": "Nid oedd modd llwytho'r codwr emoji.",
+	"emoji.retry_loading": "Ceisio llwytho eto",
+	"emoji.skinTone.neutral": "Tôn croen: niwtral",
+	"emoji.skinTone.light": "Tôn croen: golau",
+	"emoji.skinTone.mediumLight": "Tôn croen: golau canolig",
+	"emoji.skinTone.medium": "Tôn croen: canolig",
+	"emoji.skinTone.mediumDark": "Tôn croen: tywyll canolig",
+	"emoji.skinTone.dark": "Tôn croen: tywyll",
+
+	"emoji.category.smileys_people": "pobl a chorff",
+	"emoji.category.animals_nature": "anifeiliaid a natur",
+	"emoji.category.food_drink": "bwyd a diod",
+	"emoji.category.travel_places": "teithio a lleoedd",
+	"emoji.category.activities": "gweithgareddau",
+	"emoji.category.objects": "gwrthrychau",
+	"emoji.category.symbols": "symbolau",
+	"emoji.category.flags": "baneri",
+	"emoji.category.suggested": "Defnyddir yn Aml",
+	"emoji.category.custom": "Emojis Personol",
+	"emoji.category.suggested_recent": "Wedi'i Ddefnyddio'n Ddiweddar",
+	"emoji.category.preview_mood": "Beth yw eich hwyliau?",
+
 	"home.eyebrow": "Cymedrolwr gêm",
 	"home.mainMenu": "Prif ddewislen",
 	"home.continueGame": "Parhewch â'r gêm",
@@ -81,6 +132,8 @@ export const welshGuiMessages = {
 	"loadGame.existingFile": "Ffeil presennol",
 	"loadGame.importedFile": "Ffeil wedi'i mewnforio",
 	"loadGame.overwriteExisting": "Trosysgrifo ffeil sy'n bodoli eisoes",
+	"loadGame.renameToAvailableName": "Ailenwi enw i enw sydd ar gael",
+	"loadGame.duplicateToAvailableName": "Dyblyg o dan enw sydd ar gael",
 	"loadGame.players": {
 		plural: {
 			zero: "{count} chwaraewyr",
@@ -110,8 +163,27 @@ export const welshGuiMessages = {
 	"scenarios.create": "Creu",
 	"scenarios.newRuleSet": "Set rheolau newydd",
 	"scenarios.invalidRuleSet": "Set rheolau annilys",
-	"scenarios.ruleSetMetadata":
-		"Fersiwn {version} · Timau {teams} · Rolau {roles}",
+	"scenarios.ruleSetVersion": "Fersiwn {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			zero: "{count} o dimau",
+			one: "{count} tîm",
+			two: "{count} dîm",
+			few: "{count} thîm",
+			many: "{count} thîm",
+			other: "{count} o dimau",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			zero: "{count} o rolau",
+			one: "{count} rôl",
+			two: "{count} rôl",
+			few: "{count} rôl",
+			many: "{count} rôl",
+			other: "{count} o rolau",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			zero: "{count} · {ruleSet}",
@@ -682,7 +754,14 @@ export const welshGuiMessages = {
 	"scenarioEditor.editDetails": "Golygu manylion",
 	"scenarioEditor.closeDetails": "Golwg fanwl agos",
 	"scenarioEditor.displayName": "Enw arddangos ({language})",
+	"scenarioEditor.order": "Gorchymyn",
 	"scenarioEditor.teamOrder": "Gorchymyn tîm",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Hyd rhagosodedig mewn nosweithiau (0 = anfeidrol)",
 	"scenarioEditor.team": "Tîm",

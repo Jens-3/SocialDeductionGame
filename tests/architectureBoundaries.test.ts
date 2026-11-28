@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 const sourceRoot = path.resolve("src");
@@ -129,7 +130,9 @@ describe("harte Architekturgrenzen", () => {
 	});
 
 	it("hält Shared vollständig abhängigkeitsfrei", () => {
-		expect(readdirSync(path.join(sourceRoot, "shared"))).toEqual([
+		expect(readdirSync(path.join(sourceRoot, "shared")).sort()).toEqual([
+			"cancelledOperation.ts",
+			"storageCommandId.ts",
 			"textSanitizer.ts",
 		]);
 		expect(
@@ -483,9 +486,6 @@ describe("harte Architekturgrenzen", () => {
 			),
 			"utf8",
 		);
-		const writeGame = management.slice(
-			management.indexOf("private async writeGameDocument("),
-		);
 		const exportGame = management.slice(
 			management.indexOf("async exportSavedGame("),
 			management.indexOf(
@@ -498,11 +498,27 @@ describe("harte Architekturgrenzen", () => {
 			"utf8",
 		);
 
-		expect(writeGame).toContain("this.#writer.saveObject(document, options)");
+		expect(management).toContain(
+			"this.#pendingSave.saveNewDocument(renamedDocument",
+		);
 		expect(save).toContain("this.writer.saveObject(snapshot.game.document");
-		expect(save).toContain("this.writer.saveObject(renamedDocument");
-		expect(template).toContain("this.writer.saveObject(result.template");
-		const applicationSaving = [management, save, template].join("\n");
+		expect(save).toMatch(
+			/this\.pendingSave\.saveNewDocument\(\s*renamedDocument/u,
+		);
+		expect(template).toContain(
+			"this.pendingSave.saveNewDocument(result.template",
+		);
+		const workflow = readFileSync(
+			path.join(
+				sourceRoot,
+				"application",
+				"internal",
+				"pendingGameSaveWorkflow.ts",
+			),
+			"utf8",
+		);
+		expect(workflow).toContain("this.writer.saveObject(document");
+		const applicationSaving = [management, save, template, workflow].join("\n");
 		expect(applicationSaving).not.toContain("prepareGameSave");
 		expect(applicationSaving).not.toContain("savePreparedGame");
 		expect(applicationSaving).not.toContain("saveGameAt");
@@ -780,7 +796,10 @@ describe("harte Architekturgrenzen", () => {
 				file === "application/internal/defaultGameManagementService.ts",
 		)?.text;
 		expect(management).toBeDefined();
-		expect(management).toContain("document: GameState,");
+		const saveWorkflow = sources.find(
+			({ file }) => file === "application/internal/pendingGameSaveWorkflow.ts",
+		)?.text;
+		expect(saveWorkflow).toContain("document: GameState,");
 		expect(management).not.toMatch(
 			/#writeGameDocument\(\s*id: string,\s*document: unknown|#writeDocument\(\s*id: string,\s*document: unknown/u,
 		);
@@ -915,7 +934,9 @@ describe("harte Architekturgrenzen", () => {
 			'this.#persistence.read.loadObject("template"',
 		);
 		expect(createGameFromTemplate).toContain("executeApplicationOperation(");
-		expect(createGameFromTemplate).toContain("convertTemplateToGame(template)");
+		expect(createGameFromTemplate).toContain(
+			"convertTemplateToGame(template, creationLanguage)",
+		);
 		expect(createGameFromTemplate).not.toContain("#readStoredDocument");
 		expect(createGameFromTemplate).not.toContain("decodeCurrentGameDocument");
 	});
@@ -1430,6 +1451,7 @@ describe("harte Architekturgrenzen", () => {
 			(entry) =>
 				entry.file.startsWith("gui/") &&
 				((entry.specifier.startsWith("../") &&
+					!resolveRelativeSourceImport(entry)?.startsWith("gui/") &&
 					!entry.specifier.startsWith("../application/") &&
 					!entry.specifier.startsWith("../shared/") &&
 					entry.specifier !== "../../LICENSE?raw" &&
@@ -1614,10 +1636,6 @@ describe("harte Architekturgrenzen", () => {
 		);
 		const deleteSavedGame = gameManagement.slice(
 			gameManagement.indexOf("async deleteSavedGame("),
-			gameManagement.indexOf(
-				"\n\tprivate async writeGameDocument(",
-				gameManagement.indexOf("async deleteSavedGame("),
-			),
 		);
 		const objectProblemService = readFileSync(
 			path.join(
@@ -1655,7 +1673,7 @@ describe("harte Architekturgrenzen", () => {
 		expect(gamePersistence).toMatch(
 			/fileName: `\$\{problem\.storageKey\}\.json`/u,
 		);
-		expect(ruleSetPersistence).toContain("cache.ruleSetsById.delete(id)");
+		expect(ruleSetPersistence).toContain("ruleSetsById.delete(id)");
 		expect(objectProblemService).toContain(
 			"this.persistence.deleteObjectReadProblem(problem, {",
 		);
@@ -1797,9 +1815,10 @@ describe("harte Architekturgrenzen", () => {
 			["read", "ObjectReadPort"],
 			["objectWriter", "ApplicationObjectWriter"],
 			["transfer", "ObjectTransferPort"],
-			["recovery", "ObjectRecoveryPort"],
 		])
 			expect(scenarioImport).toContain(`private readonly ${field}: ${port}`);
+		expect(scenarioImport).toContain("recovery: ObjectRecoveryPort");
+		expect(scenarioImport).toContain("new ImportWriteRecovery(recovery)");
 		expect(scenarioImport).toContain("readonly #pendingImports");
 		expect(scenarioImport).not.toContain("LibraryServiceCore");
 		expect(
@@ -1845,10 +1864,13 @@ describe("harte Architekturgrenzen", () => {
 				),
 			)
 			.join("\n");
-		for (const capability of ["read", "write", "transfer", "recovery"])
+		for (const capability of ["read", "write", "transfer"])
 			expect(gameApplicationServices).toContain(
 				`this.#persistence.${capability}.`,
 			);
+		expect(gameApplicationServices).toContain(
+			"new ImportWriteRecovery(persistence.recovery)",
+		);
 		const aggregateConsumers = readImports().filter(
 			(entry) =>
 				resolveRelativeSourceImport(entry) ===
@@ -2514,7 +2536,6 @@ describe("harte Architekturgrenzen", () => {
 			"application/internal/createGameUseCases.ts -> ./loadedGameSession",
 			"application/internal/defaultGameLoadService.ts -> ./loadedGameSession",
 			"application/internal/defaultGameManagementService.ts -> ./loadedGameSession",
-			"application/internal/defaultGameRecoveryService.ts -> ./loadedGameSession",
 			"application/internal/defaultGameSaveService.ts -> ./loadedGameSession",
 			"application/internal/defaultGameSessionService.ts -> ./loadedGameSession",
 			"application/internal/defaultGameTemplateService.ts -> ./loadedGameSession",
@@ -2571,7 +2592,7 @@ describe("harte Architekturgrenzen", () => {
 
 		expect(catalog).toContain("export class GameCatalog");
 		expect(catalog).toContain("#browseCacheGeneration = 0");
-		expect(catalog).toContain("async getStoredDocumentIds()");
+		expect(catalog).toContain("async getStoredDocumentIds(");
 		expect(catalog).toContain("cacheObjectIds(");
 		expect(catalog).not.toContain("CachedBrowseDocument");
 		expect(catalog).not.toContain("#browseDocuments");
@@ -2662,7 +2683,7 @@ describe("harte Architekturgrenzen", () => {
 		expect(gameSave).toContain("async saveLoadedGameAs(name: string)");
 		expect(gameTemplate).toContain("createTemplateFromGame({");
 		expect(gameTemplate).toContain("async saveLoadedGameAsTemplate(");
-		expect(pendingSave).toContain("readonly #pendingCreatedDocuments");
+		expect(pendingSave).toContain("readonly #pendingSaves");
 		expect(pendingSave).toContain("async continuePendingCreatedDocument(");
 		expect(useCases).toContain("...bindMethods(loadService, loadMethods)");
 		expect(useCases).toContain("...bindMethods(saveService, saveMethods)");
@@ -2777,28 +2798,108 @@ describe("harte Architekturgrenzen", () => {
 		expect(template).not.toContain("currentGame:");
 	});
 
-	it("stellt die lokalen Storage-Endpunkte auch in der Produktionsvorschau bereit", () => {
+	it("beschränkt die lokalen Storage-Endpunkte auf die Entwicklungsumgebung", () => {
 		const viteConfig = readFileSync(path.resolve("vite.config.mts"), "utf8");
-		expect(viteConfig).toContain(
+		const source = ts.createSourceFile(
+			"vite.config.mts",
+			viteConfig,
+			ts.ScriptTarget.Latest,
+		);
+		const storagePlugin = source.statements.find(
+			(statement) =>
+				ts.isFunctionDeclaration(statement) &&
+				statement.name?.text === "devGameFilesPlugin",
+		);
+		expect(storagePlugin).toBeDefined();
+		const storagePluginSource = storagePlugin?.getText(source) ?? "";
+		expect(storagePluginSource).toContain(
 			"configureServer: (server) => installMiddleware(server, true)",
 		);
-		expect(viteConfig).toContain(
-			"configurePreviewServer: (server) => installMiddleware(server, false)",
-		);
+		expect(storagePluginSource).not.toMatch(/\bconfigurePreviewServer\b/u);
 	});
 });
 
 type SourceImport = { file: string; specifier: string };
 
-function readImports(): SourceImport[] {
-	return listSourceFiles(sourceRoot).flatMap((absoluteFile) => {
-		const source = readFileSync(absoluteFile, "utf8");
-		const file = normalizePath(path.relative(sourceRoot, absoluteFile));
-		return [...source.matchAll(/\bfrom\s+["']([^"']+)["']/gu)].map((match) => ({
-			file,
-			specifier: match[1],
-		}));
+describe("Importerkennung der Architekturprüfung", () => {
+	it.each([
+		'import { App } from "../gui/App";',
+		'import type { App } from "../gui/App";',
+		'import "../gui/App";',
+		'export { App } from "../gui/App";',
+		'export * from "../gui/App";',
+		'async function load() { return import("../gui/App"); }',
+		"const load = () => import(`../gui/App`);",
+		'type App = import("../gui/App").App;',
+		'import App = require("../gui/App");',
+	])("erkennt die Schichtabhängigkeit in %s", (source) => {
+		const imports = parseSourceImports("domain/example.ts", source);
+		expect(imports).toEqual([
+			{ file: "domain/example.ts", specifier: "../gui/App" },
+		]);
+		expect(
+			imports.filter((entry) => isSourceLayerImport(entry, ["gui"])),
+		).toHaveLength(1);
 	});
+
+	it("ignoriert Importtext in Kommentaren, Strings und JSX-Text", () => {
+		expect(
+			parseSourceImports(
+				"gui/example.tsx",
+				`
+			// import "../domain/comment";
+			/* export * from "../domain/comment"; */
+			const text = 'from "../domain/string"';
+			const view = <div>from "../domain/jsx"</div>;
+		`,
+			),
+		).toEqual([]);
+	});
+});
+
+let cachedSourceImports: SourceImport[] | undefined;
+
+function readImports(): SourceImport[] {
+	cachedSourceImports ??= listSourceFiles(sourceRoot).flatMap(
+		(absoluteFile) => {
+			const source = readFileSync(absoluteFile, "utf8");
+			const file = normalizePath(path.relative(sourceRoot, absoluteFile));
+			return parseSourceImports(file, source);
+		},
+	);
+	return cachedSourceImports;
+}
+
+function parseSourceImports(file: string, source: string): SourceImport[] {
+	const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
+	const imports: SourceImport[] = [];
+	function visit(node: ts.Node): void {
+		let specifier: ts.Node | undefined;
+		if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
+			specifier = node.moduleSpecifier;
+		} else if (
+			ts.isCallExpression(node) &&
+			node.expression.kind === ts.SyntaxKind.ImportKeyword
+		) {
+			specifier = node.arguments[0];
+		} else if (
+			ts.isImportTypeNode(node) &&
+			ts.isLiteralTypeNode(node.argument)
+		) {
+			specifier = node.argument.literal;
+		} else if (
+			ts.isImportEqualsDeclaration(node) &&
+			ts.isExternalModuleReference(node.moduleReference)
+		) {
+			specifier = node.moduleReference.expression;
+		}
+		if (specifier && ts.isStringLiteralLike(specifier)) {
+			imports.push({ file, specifier: specifier.text });
+		}
+		ts.forEachChild(node, visit);
+	}
+	visit(ast);
+	return imports;
 }
 
 function listSourceFiles(directory: string): string[] {

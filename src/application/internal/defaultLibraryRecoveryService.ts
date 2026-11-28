@@ -7,6 +7,7 @@ import type {
 import type { ObjectReadPort } from "../../persistence/ports/objectReadPort";
 import type { ObjectRecoveryPort } from "../../persistence/ports/objectRecoveryPort";
 import { ApplicationInvariantError } from "../applicationError";
+import type { ExportCompletion } from "../exportTypes";
 import type {
 	LibraryLoadProblem,
 	LibraryRecoveryService,
@@ -134,18 +135,21 @@ export class DefaultLibraryRecoveryService implements LibraryRecoveryService {
 		);
 	}
 
-	async exportInternalLibraryRaw(): Promise<void> {
-		await executeApplicationOperation(
+	async exportInternalLibraryRaw(): Promise<ExportCompletion> {
+		return executeApplicationOperation(
 			() => this.recovery.exportUnreadableObjectStore("ruleSet"),
 			"export",
 		);
 	}
 
-	async listWriteRecoveries(): Promise<StorageRecoverySummary[]> {
+	async listWriteRecoveries(options?: {
+		pendingOnly?: boolean;
+	}): Promise<StorageRecoverySummary[]> {
 		return executeApplicationOperation(
 			() =>
 				this.writeRecovery.listWriteRecoveries({
 					kinds: ["ruleSet"],
+					pendingOnly: options?.pendingOnly,
 					id: () => "ruleSet",
 				}),
 			"recover",
@@ -170,8 +174,8 @@ export class DefaultLibraryRecoveryService implements LibraryRecoveryService {
 		);
 	}
 
-	async exportFailedWrite(recoveryKey: string): Promise<void> {
-		await executeApplicationOperation(
+	async exportFailedWrite(recoveryKey: string): Promise<ExportCompletion> {
+		return executeApplicationOperation(
 			() => this.writeRecovery.exportFailedWrite(recoveryKey),
 			"export",
 		);

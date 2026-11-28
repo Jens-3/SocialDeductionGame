@@ -1,9 +1,19 @@
-// Machine-translated Aymara localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const aymaraGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Efectos de sonido",
+	"audio.volume": "Sonido volumen",
+	"audio.musicVolume": "Music volúmenes",
+	"audio.effectsVolume": "Sonido efectos volúmenes",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio ukax janiw aka dispositivonx utjkiti.",
 	"common.back": "Kutt’aña",
+	"common.tutorial": "Aplicación yatichawi",
 	"common.cancel": "Cancelar",
 	"common.close": "Jist’antaña",
 	"common.later": "Qhipa",
@@ -24,7 +34,7 @@ export const aymaraGuiMessages = {
 	"common.tryRepair": "Askichañ yant’aña",
 	"common.keepBoth": "Pani",
 	"common.restored": "Kutt’ayata {index}",
-	"common.ok": "OK",
+	"common.ok": "WALIKI",
 	"common.next": "Jichha",
 	"common.save": "Qhispiyaña",
 	"common.saving": "Qhispiyaña ...",
@@ -33,6 +43,42 @@ export const aymaraGuiMessages = {
 	"common.retry": "Mayamp yant’aña",
 	"common.yes": "Jïsa",
 	"common.no": "Janiwa",
+
+	"emoji.search": "Emojis ukanaka thaqhaña",
+	"emoji.search_label": "Emoji thaqhaña",
+	"emoji.pick": "Mä emoji ajlliñamawa",
+	"emoji.no_results": "Janiw mä emojis ukanakax jikxataskiti.",
+	"emoji.clear_search": "Q’uma thakhi thaqhaña",
+	"emoji.results": {
+		plural: {
+			other: "{count} thaqhañ jikxatawi",
+		},
+	},
+	"emoji.category_navigation": "Emojina kastanakapa",
+	"emoji.reactions": "Emoji amuyt'awinaka",
+	"emoji.expand_reactions": "Taqi emojis uñacht'ayaña",
+	"emoji.loading": "Emoji ajlliri apkataskiwa …",
+	"emoji.loading_error": "Emoji ajllirix janiw q'ipkatasiñjamäkänti.",
+	"emoji.retry_loading": "Mayamp yant’añaw cargaña",
+	"emoji.skinTone.neutral": "Janchin samipa: Q'illu",
+	"emoji.skinTone.light": "Janchin samipa: Qhana",
+	"emoji.skinTone.mediumLight": "Janchin samipa: Chika qhana",
+	"emoji.skinTone.medium": "Janchin samipa: Chika",
+	"emoji.skinTone.mediumDark": "Janchin samipa: Chika ch'amaka",
+	"emoji.skinTone.dark": "Janchin samipa: Ch'amaka",
+
+	"emoji.category.smileys_people": "jaqinaka & janchi",
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "manq’añanaka & umañanaka",
+	"emoji.category.travel_places": "viajes & lugares ukanaka",
+	"emoji.category.activities": "lurawinaka",
+	"emoji.category.objects": "yänaka",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "banderanaka",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Anatañ Moderador",
 	"home.mainMenu": "Jach’a Menú",
@@ -80,6 +126,8 @@ export const aymaraGuiMessages = {
 	"loadGame.existingFile": "Uñt’ayata qillqa",
 	"loadGame.importedFile": "Apata qillqata",
 	"loadGame.overwriteExisting": "Uñt’ayata qillqaña",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			other: "{count} anatirinaka",
@@ -102,11 +150,20 @@ export const aymaraGuiMessages = {
 	"scenarios.template": "Plantilla",
 	"scenarios.reading": "Escenarios uñakipaña ...",
 	"scenarios.empty": "No scenarios available.",
-	"scenarios.create": "Create",
+	"scenarios.create": "Uñstayaña",
 	"scenarios.newRuleSet": "New rule set",
 	"scenarios.invalidRuleSet": "Invalid rule set",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} equipos · {roles} lurawinaka",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} equipos",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} lurawinaka",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} qunuñanaka · {ruleSet}",
@@ -178,7 +235,7 @@ export const aymaraGuiMessages = {
 		"Aka yatiyawix mä jisk’a arukiwa ukatx janiw licencia phuqhat qillqat lantikiti. Licencian taqpach qillqatapakiw autoridadaxa.",
 	"settings.viewLicense": "Software ukan licenciap jist’arañamawa",
 	"settings.copyrightHolder": "Ukax derechos de autor ukan dueñopawa",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Arunaka",
 	"settings.softwareLicense": "Software ukan licenciapa",
 	"settings.openSourceLicenses": "Licencias de Fuente Abierta",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -425,7 +482,7 @@ export const aymaraGuiMessages = {
 	"game.playerWithName": "Anatañ: {name}",
 	"game.deleteQuestion": "chhaqtayaña?",
 	"game.newSeatAfter": "machaq qunt’asiñ qhipatxa",
-	"game.addQuestion": "add?",
+	"game.addQuestion": "yapxataña?",
 	"game.seatActionCancel": "Cancelar",
 	"game.unsavedTitle": "Anatañax janiw jichhakamax qhispiyatäkiti.",
 	"game.saveAndExit": "Anatañ qhispiyaña ukat mistuña",
@@ -641,7 +698,14 @@ export const aymaraGuiMessages = {
 	"scenarioEditor.editDetails": "Detalles chiqañchaña",
 	"scenarioEditor.closeDetails": "Jist’antaña detalles uñakipaña",
 	"scenarioEditor.displayName": "Uñacht’ayaña suti ({language})",
+	"scenarioEditor.order": "orden",
 	"scenarioEditor.teamOrder": "Equipo ukan ordenapa",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Arumanakan pachapa (0 = jan tukuskir)",
 	"scenarioEditor.team": "Equipos",
 	"scenarioEditor.firstNightOrder": "Nayrïr arumax orden",
@@ -662,7 +726,7 @@ export const aymaraGuiMessages = {
 	"scenarioEditor.apply": "Aplicar",
 	"scenarioEditor.deleteQuestion": "Chiqpachans chhaqtayaña? “{name}”?",
 	"scenarioEditor.workingCopy": "Irnaqir copia",
-	"app.closeError": "Close error message",
+	"app.closeError": "Jist’antaña pantjasiwi yatiyawi",
 	"app.exited": "The application has closed.",
 	"app.restart": "Restart application",
 	"appError.checkFiles": "Could not check files.",

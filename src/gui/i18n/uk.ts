@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const ukrainianGuiMessages = {
+	"audio.title": "Аудіо",
+	"audio.description":
+		"Ніжна музика вдень і вночі, з короткими звуками під час зміни фаз.",
+	"audio.music": "Фонова музика",
+	"audio.effects": "Звукові ефекти",
+	"audio.volume": "Обсяг",
+	"audio.musicVolume": "Гучність музики",
+	"audio.effectsVolume": "Гучність звукових ефектів",
+	"audio.start": "Запустити аудіо",
+	"audio.unavailable": "Аудіо недоступне на цьому пристрої.",
 	"common.back": "Назад",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Скасувати",
 	"common.close": "Закрити",
 	"common.later": "Пізніше",
@@ -32,6 +43,45 @@ export const ukrainianGuiMessages = {
 	"common.retry": "Повторити",
 	"common.yes": "Так",
 	"common.no": "Ні",
+
+	"emoji.search": "Пошук емодзі",
+	"emoji.search_label": "Пошук емодзі",
+	"emoji.pick": "Виберіть смайлик",
+	"emoji.no_results": "Відповідних емодзі не знайдено.",
+	"emoji.clear_search": "Очистити поле пошуку",
+	"emoji.results": {
+		plural: {
+			one: "{count} результат пошуку",
+			few: "{count} результати пошуку",
+			many: "{count} результатів пошуку",
+			other: "{count} результатів пошуку",
+		},
+	},
+	"emoji.category_navigation": "Категорії емодзі",
+	"emoji.reactions": "Реакція Emoji",
+	"emoji.expand_reactions": "Показати всі емодзі",
+	"emoji.loading": "Завантаження засобу вибору емодзі...",
+	"emoji.loading_error": "Не вдалося завантажити засіб вибору емодзі.",
+	"emoji.retry_loading": "Повторити завантаження",
+	"emoji.skinTone.neutral": "Тон шкіри: нейтральний",
+	"emoji.skinTone.light": "Тон шкіри: світлий",
+	"emoji.skinTone.mediumLight": "Відтінок шкіри: середньо-світлий",
+	"emoji.skinTone.medium": "Тон шкіри: середній",
+	"emoji.skinTone.mediumDark": "Відтінок шкіри: середньо-темний",
+	"emoji.skinTone.dark": "Відтінок шкіри: темний",
+
+	"emoji.category.smileys_people": "люди та тіло",
+	"emoji.category.animals_nature": "тварини та природа",
+	"emoji.category.food_drink": "їжа та напої",
+	"emoji.category.travel_places": "подорожі та місця",
+	"emoji.category.activities": "активність",
+	"emoji.category.objects": "об'єкти",
+	"emoji.category.symbols": "cимволи",
+	"emoji.category.flags": "прапори",
+	"emoji.category.suggested": "Часто використовувані",
+	"emoji.category.custom": "Власні емодзі",
+	"emoji.category.suggested_recent": "Нещодавно використані",
+	"emoji.category.preview_mood": "Який у вас настрій?",
 
 	"home.eyebrow": "Ведучий гри",
 	"home.mainMenu": "Головне меню",
@@ -81,6 +131,8 @@ export const ukrainianGuiMessages = {
 	"loadGame.existingFile": "Наявний файл",
 	"loadGame.importedFile": "Імпортований файл",
 	"loadGame.overwriteExisting": "Перезаписати наявний файл",
+	"loadGame.renameToAvailableName": "Перейменувати на доступне ім'я",
+	"loadGame.duplicateToAvailableName": "Дублікат під доступною назвою",
 	"loadGame.players": {
 		plural: {
 			one: "{count} гравець",
@@ -109,8 +161,23 @@ export const ukrainianGuiMessages = {
 	"scenarios.create": "Створити",
 	"scenarios.newRuleSet": "Новий набір правил",
 	"scenarios.invalidRuleSet": "Недійсний набір правил",
-	"scenarios.ruleSetMetadata":
-		"Версія {version} · {teams} команд · {roles} ролей",
+	"scenarios.ruleSetVersion": "Версія {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} команда",
+			few: "{count} команди",
+			many: "{count} команд",
+			other: "{count} команди",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} роль",
+			few: "{count} ролі",
+			many: "{count} ролей",
+			other: "{count} ролі",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} місце · {ruleSet}",
@@ -185,7 +252,7 @@ export const ukrainianGuiMessages = {
 		"Це лише короткий виклад, який не замінює повний текст ліцензії. Повний текст ліцензії регулює.",
 	"settings.viewLicense": "Переглянути ліцензію",
 	"settings.copyrightHolder": "Власник авторських прав",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Зворотній зв'язок",
 	"settings.softwareLicense": "Ліцензія на програмне забезпечення",
 	"settings.openSourceLicenses": "Ліцензії сторонніх розробників",
 	"settings.thirdPartyLicensesDescription": "Ліцензії використаних бібліотек",
@@ -648,7 +715,14 @@ export const ukrainianGuiMessages = {
 	"scenarioEditor.editDetails": "Змінити подробиці",
 	"scenarioEditor.closeDetails": "Закрити детальний вигляд",
 	"scenarioEditor.displayName": "Відображувана назва ({language})",
+	"scenarioEditor.order": "Порядок",
 	"scenarioEditor.teamOrder": "Порядок команд",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Тривалість за замовчуванням у ночах (0 = без обмеження)",
 	"scenarioEditor.team": "Команда",

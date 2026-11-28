@@ -165,14 +165,9 @@ describe("Persistence- und Application-Ausgabe für technische Reasons", () => {
 			storage,
 			fixedDomainServices,
 		);
-		const error = await persistence.transfer
-			.importObject({}, decoding)
-			.catch((caught: unknown) => caught);
-
-		expect(error).toBeInstanceOf(Error);
-		expect(error).toMatchObject({ name: "AbortError" });
-		expect(error).not.toBeInstanceOf(ObjectStorageError);
-		expect(createDefaultApplicationOperationError(error)).toBe(error);
+		await expect(
+			persistence.transfer.importObject({}, decoding),
+		).resolves.toEqual({ status: "cancelled" });
 	});
 
 	it("übersetzt einen Zielkonflikt getrennt von StorageFailure", async () => {

@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const malayalamGuiMessages = {
+	"audio.title": "ഓഡിയോ",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "പശ്ചാത്തല സംഗീതം",
+	"audio.effects": "ശബ്‌ദ ഇഫക്‌റ്റുകൾ",
+	"audio.volume": "വോളിയം",
+	"audio.musicVolume": "സംഗീത വോളിയം",
+	"audio.effectsVolume": "ശബ്‌ദ ഇഫക്‌റ്റ് വോളിയം",
+	"audio.start": "ഓഡിയോ ആരംഭിക്കുക",
+	"audio.unavailable": "ഈ ഉപകരണത്തിൽ ഓഡിയോ ലഭ്യമല്ല.",
 	"common.back": "തിരികെ",
+	"common.tutorial": "ട്യൂട്ടോറിയൽ",
 	"common.cancel": "റദ്ദാക്കുക",
 	"common.close": "അടയ്ക്കുക",
 	"common.later": "പിന്നീട്",
@@ -33,6 +43,43 @@ export const malayalamGuiMessages = {
 	"common.retry": "വീണ്ടും ശ്രമിക്കുക",
 	"common.yes": "അതെ",
 	"common.no": "ഇല്ല",
+	"emoji.search": "ഇമോജികൾ തിരയുക",
+	"emoji.search_label": "ഇമോജി തിരയൽ",
+	"emoji.pick": "ഒരു ഇമോജി തിരഞ്ഞെടുക്കുക",
+	"emoji.no_results": "പൊരുത്തമുള്ള ഇമോജികളൊന്നും കണ്ടെത്തിയില്ല.",
+	"emoji.clear_search": "തിരയൽ ഫീൽഡ് മായ്‌ക്കുക",
+	"emoji.results": {
+		plural: {
+			one: "{count} തിരയൽ ഫലം",
+			other: "{count} തിരയൽ ഫലങ്ങൾ",
+		},
+	},
+	"emoji.category_navigation": "ഇമോജി വിഭാഗങ്ങൾ",
+	"emoji.reactions": "ഇമോജി പ്രതികരണങ്ങൾ",
+	"emoji.expand_reactions": "എല്ലാ ഇമോജികളും കാണിക്കുക",
+	"emoji.loading": "ഇമോജി പിക്കർ ലോഡുചെയ്യുന്നു …",
+	"emoji.loading_error": "ഇമോജി പിക്കർ ലോഡുചെയ്യാനായില്ല.",
+	"emoji.retry_loading": "ലോഡ് ചെയ്യാൻ വീണ്ടും ശ്രമിക്കുക",
+	"emoji.skinTone.neutral": "സ്കിൻ ടോൺ: ന്യൂട്രൽ",
+	"emoji.skinTone.light": "സ്കിൻ ടോൺ: പ്രകാശം",
+	"emoji.skinTone.mediumLight": "സ്കിൻ ടോൺ: ഇടത്തരം വെളിച്ചം",
+	"emoji.skinTone.medium": "സ്കിൻ ടോൺ: ഇടത്തരം",
+	"emoji.skinTone.mediumDark": "ചർമ്മ നിറം: ഇടത്തരം ഇരുണ്ട",
+	"emoji.skinTone.dark": "സ്കിൻ ടോൺ: ഇരുണ്ട്",
+
+	"emoji.category.smileys_people": "ആളുകളും ശരീരവും",
+	"emoji.category.animals_nature": "മൃഗങ്ങളും പ്രകൃതിയും",
+	"emoji.category.food_drink": "ഭക്ഷണവും പാനീയവും",
+	"emoji.category.travel_places": "യാത്രയും സ്ഥലങ്ങളും",
+	"emoji.category.activities": "പ്രവർത്തനങ്ങൾ",
+	"emoji.category.objects": "വസ്തുക്കൾ",
+	"emoji.category.symbols": "ചിഹ്നങ്ങൾ",
+	"emoji.category.flags": "പതാകകൾ",
+	"emoji.category.suggested": "പതിവായി ഉപയോഗിക്കുന്നത്",
+	"emoji.category.custom": "ഇഷ്ടാനുസൃത ഇമോജികൾ",
+	"emoji.category.suggested_recent": "അടുത്തിടെ ഉപയോഗിച്ചത്",
+	"emoji.category.preview_mood": "നിങ്ങളുടെ മാനസികാവസ്ഥ എന്താണ്?",
+
 	"home.eyebrow": "ഗെയിം മോഡറേറ്റർ",
 	"home.mainMenu": "പ്രധാന മെനു",
 	"home.continueGame": "കളി തുടരുക",
@@ -77,6 +124,8 @@ export const malayalamGuiMessages = {
 	"loadGame.existingFile": "നിലവിലുള്ള ഫയൽ",
 	"loadGame.importedFile": "ഇറക്കുമതി ചെയ്ത ഫയൽ",
 	"loadGame.overwriteExisting": "നിലവിലുള്ള ഫയൽ തിരുത്തിയെഴുതുക",
+	"loadGame.renameToAvailableName": "ലഭ്യമായ പേരിലേക്ക് പേരുമാറ്റുക",
+	"loadGame.duplicateToAvailableName": "ലഭ്യമായ പേരിൽ ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്യുക",
 	"loadGame.players": {
 		plural: {
 			one: "{count} പ്ലെയർ",
@@ -102,8 +151,19 @@ export const malayalamGuiMessages = {
 	"scenarios.create": "സൃഷ്ടിക്കുക",
 	"scenarios.newRuleSet": "പുതിയ നിയമം സജ്ജമാക്കി",
 	"scenarios.invalidRuleSet": "അസാധുവായ റൂൾ സെറ്റ്",
-	"scenarios.ruleSetMetadata":
-		"പതിപ്പ് {version} · {teams} ടീമുകൾ · {roles} റോളുകൾ",
+	"scenarios.ruleSetVersion": "പതിപ്പ് {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ടീം",
+			other: "{count} ടീമുകൾ",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} വേഷം",
+			other: "{count} വേഷങ്ങൾ",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} സീറ്റ് · {ruleSet}",
@@ -602,7 +662,14 @@ export const malayalamGuiMessages = {
 	"scenarioEditor.editDetails": "വിശദാംശങ്ങൾ എഡിറ്റ് ചെയ്യുക",
 	"scenarioEditor.closeDetails": "വിശദമായ കാഴ്ച അടയ്ക്കുക",
 	"scenarioEditor.displayName": "പ്രദർശന നാമം ({language})",
+	"scenarioEditor.order": "ഓർഡർ",
 	"scenarioEditor.teamOrder": "ടീം ഓർഡർ",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "രാത്രികളിലെ ഡിഫോൾട്ട് ദൈർഘ്യം (0 = അനന്തം)",
 	"scenarioEditor.team": "ടീം",
 	"scenarioEditor.firstNightOrder": "ആദ്യരാത്രിയിൽ ഓർഡർ ചെയ്യുക",

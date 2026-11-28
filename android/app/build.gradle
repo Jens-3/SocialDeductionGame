@@ -1,130 +1,144 @@
+import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
 apply plugin: 'com.android.application'
 
 def packageMetadata = new JsonSlurper().parse(file('../../package.json'))
-def fdroidBuild = providers.gradleProperty('fdroidBuild')
-    .map { value -> value.toBoolean() }
-    .orElse(false)
-    .get()
+def signedRelease = providers.gradleProperty('signedRelease')
+	.map { value -> value.toBoolean() }
+	.orElse(true)
+	.get()
 def releaseSigningPropertyNames = [
-    'socialDeductionUploadStoreFile',
-    'socialDeductionUploadStorePassword',
-    'socialDeductionUploadKeyAlias',
-    'socialDeductionUploadKeyPassword',
+	'socialDeductionUploadStoreFile',
+	'socialDeductionUploadStorePassword',
+	'socialDeductionUploadKeyAlias',
+	'socialDeductionUploadKeyPassword',
 ]
 def releaseSigningProperties = releaseSigningPropertyNames.collectEntries { propertyName ->
-    [(propertyName): providers.gradleProperty(propertyName).orNull]
+	[(propertyName): providers.gradleProperty(propertyName).orNull]
 }
 def missingReleaseSigningProperties = releaseSigningPropertyNames.findAll { propertyName ->
-    !releaseSigningProperties[propertyName]?.trim()
+	!releaseSigningProperties[propertyName]?.trim()
 }
-def releaseSigningConfigured = !fdroidBuild && missingReleaseSigningProperties.isEmpty()
+def releaseSigningConfigured = signedRelease && missingReleaseSigningProperties.isEmpty()
 def releaseStoreFile = releaseSigningConfigured
-    ? file(releaseSigningProperties.socialDeductionUploadStoreFile)
-    : null
+	? file(releaseSigningProperties.socialDeductionUploadStoreFile)
+	: null
 
 android {
-    namespace = "io.github.jens_3.socialdeductiongame"
-    compileSdk = rootProject.ext.compileSdkVersion
-    dependenciesInfo {
-        includeInApk = false
-        includeInBundle = false
-    }
-    testBuildType = "releaseSmoke"
-    signingConfigs {
-        if (releaseSigningConfigured) {
-            release {
-                storeFile releaseStoreFile
-                storePassword releaseSigningProperties.socialDeductionUploadStorePassword
-                keyAlias releaseSigningProperties.socialDeductionUploadKeyAlias
-                keyPassword releaseSigningProperties.socialDeductionUploadKeyPassword
-                enableV1Signing = false
-                enableV2Signing = true
-                enableV3Signing = true
-            }
-        }
-    }
-    defaultConfig {
-        applicationId "io.github.jens_3.socialdeductiongame"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
+	namespace = "io.github.jens_3.socialdeductiongame"
+	compileSdk = rootProject.ext.compileSdkVersion
+	dependenciesInfo {
+		includeInApk = false
+		includeInBundle = false
+	}
+	testBuildType = "releaseSmoke"
+	signingConfigs {
+		if (releaseSigningConfigured) {
+			release {
+				storeFile releaseStoreFile
+				storePassword releaseSigningProperties.socialDeductionUploadStorePassword
+				keyAlias releaseSigningProperties.socialDeductionUploadKeyAlias
+				keyPassword releaseSigningProperties.socialDeductionUploadKeyPassword
+				enableV1Signing = false
+				enableV2Signing = true
+				enableV3Signing = true
+			}
+		}
+	}
+	defaultConfig {
+		applicationId "io.github.jens_3.socialdeductiongame"
+		minSdkVersion rootProject.ext.minSdkVersion
+		targetSdkVersion rootProject.ext.targetSdkVersion
+		versionCode 4
 		versionName packageMetadata.version
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        aaptOptions {
-             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
-            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
-        }
-    }
-    buildTypes {
-        debug {
-            minifyEnabled false
-        }
-        release {
-            minifyEnabled true
-            shrinkResources = true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            testProguardFiles 'proguard-test-rules.pro'
-            if (releaseSigningConfigured) {
-                signingConfig = signingConfigs.release
-            }
-        }
-        releaseSmoke {
-            initWith release
-            matchingFallbacks = ['release']
-            proguardFiles 'proguard-smoke-rules.pro'
-        }
-    }
+		testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+		aaptOptions {
+			 // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+			 // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+			ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+		}
+	}
+	buildTypes {
+		debug {
+			minifyEnabled false
+		}
+		release {
+			minifyEnabled true
+			shrinkResources = true
+			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+			testProguardFiles 'proguard-test-rules.pro'
+			if (releaseSigningConfigured) {
+				signingConfig = signingConfigs.release
+			}
+		}
+		releaseSmoke {
+			initWith release
+			// Instrumentation must also be installable when signedRelease=false.
+			signingConfig = signingConfigs.debug
+			matchingFallbacks = ['release']
+			proguardFiles 'proguard-smoke-rules.pro'
+		}
+	}
 }
 
 def validateReleaseSigning = tasks.register('validateReleaseSigning') {
-    group = 'verification'
-    description = 'Fails release packaging when the upload signing configuration is unavailable.'
-    doLast {
-        if (!releaseSigningConfigured) {
-            throw new GradleException(
-                "Missing release-signing properties in the user Gradle configuration: ${missingReleaseSigningProperties.join(', ')}"
-            )
-        }
-        if (!releaseStoreFile.isFile()) {
-            throw new GradleException("Release keystore does not exist: ${releaseStoreFile}")
-        }
-    }
+	group = 'verification'
+	description = 'Fails release packaging when the upload signing configuration is unavailable.'
+	doLast {
+		if (!releaseSigningConfigured) {
+			throw new GradleException(
+				"Missing release-signing properties in the user Gradle configuration: ${missingReleaseSigningProperties.join(', ')}"
+			)
+		}
+		if (!releaseStoreFile.isFile()) {
+			throw new GradleException("Release keystore does not exist: ${releaseStoreFile}")
+		}
+	}
+}
+
+tasks.register('releaseSigningStatus') {
+	group = 'help'
+	description = 'Reports the effective release-signing requirement without exposing credentials.'
+	if (signedRelease) {
+		dependsOn validateReleaseSigning
+	}
+	doLast {
+		println('RELEASE_SIGNING_STATUS ' + JsonOutput.toJson([signedRelease: signedRelease]))
+	}
 }
 
 // Guard the artifact-producing tasks themselves, including direct invocations.
-// Debug keeps AGP's debug key; F-Droid releases deliberately remain unsigned.
+// Debug keeps AGP's debug key; signedRelease controls release signing.
 def signedReleaseTaskNames = [
-    'packageRelease',
-    'packageReleaseBundle',
-    'signReleaseBundle',
-    'assembleRelease',
-    'bundleRelease',
+	'packageRelease',
+	'packageReleaseBundle',
+	'signReleaseBundle',
+	'assembleRelease',
+	'bundleRelease',
 ] as Set
 tasks.matching { task ->
-    !fdroidBuild && task.name in signedReleaseTaskNames
+	signedRelease && task.name in signedReleaseTaskNames
 }.configureEach {
-    dependsOn validateReleaseSigning
+	dependsOn validateReleaseSigning
 }
 
 repositories {
-    flatDir{
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
-    }
+	flatDir{
+		dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+	}
 }
 
 dependencies {
-    implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
-    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
-    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
-    implementation project(':capacitor-android')
-    testImplementation "junit:junit:$junitVersion"
-    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
-    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
-    implementation project(':capacitor-cordova-android-plugins')
+	implementation fileTree(include: ['*.jar'], dir: 'libs')
+	implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+	implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+	implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+	implementation project(':capacitor-android')
+	testImplementation "junit:junit:$junitVersion"
+	androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+	androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+	implementation project(':capacitor-cordova-android-plugins')
 }
 
 apply from: 'capacitor.build.gradle'

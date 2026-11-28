@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { createGameSeatEditorModel } from "../src/application/gameScreenPresentation";
+import { toHexColor } from "../src/domain/color";
 import {
 	changeShownRole,
 	deleteEmptySeat,
@@ -8,7 +10,9 @@ import {
 	savePlayer as savePlayerInDomain,
 } from "../src/domain/gameEditing";
 import type { GameState } from "../src/domain/gameFactory";
+import { applyStatusToPlayer } from "../src/domain/playerActions";
 import { EMPTY_PLAYER_ID } from "../src/domain/reservedIds";
+import { createTemplateFromGame } from "../src/domain/templateFactory";
 import { fixedDomainServices } from "./fixedClock";
 import { createTestGame } from "./fixtures";
 
@@ -22,6 +26,46 @@ const savePlayer = (
 };
 
 describe("gameEditing", () => {
+	it("erhält die Spielerfarbe beim Bearbeiten einer Notiz über das Editormodell", () => {
+		const game = createEditorGame();
+		const original = game.playersById.p_player3;
+		original.color = toHexColor("123456", "player.color");
+		const model = createGameSeatEditorModel(game, 4, "de");
+		if (!model) throw new Error("Editormodell fehlt.");
+		expect(model.player.color).toBe("123456");
+		model.player.note = "Neue Notiz";
+		const changed = savePlayerInDomain(game, {
+			originalPlayerId: model.originalPlayerId,
+			player: model.player,
+			seatNumber: 4,
+		});
+		const saved = changed.playersById[changed.seatOrder[3]];
+		expect(saved.color).toBe("123456");
+		expect(saved.note).toBe("Neue Notiz");
+		expect(saved).not.toBe(original);
+		expect(saved.roles).not.toBe(original.roles);
+		expect(saved.statuses).not.toBe(original.statuses);
+		expect(original.note).toBeUndefined();
+		expect(original.color).toBe("123456");
+	});
+
+	it("bewahrt eine nicht übergebene Farbe und erlaubt explizites Ändern oder Entfernen", () => {
+		const game = createEditorGame();
+		game.playersById.p_player3.color = toHexColor("123456", "player.color");
+		const player = draftOf(game, "p_player3");
+		const save = (draft: PlayerDraft) =>
+			savePlayerInDomain(game, {
+				originalPlayerId: "p_player3",
+				player: draft,
+				seatNumber: 4,
+			}).playersById.p_player_3;
+		expect(save(player).color).toBe("123456");
+		expect(save({ ...player, color: "ABCDEF" }).color).toBe("ABCDEF");
+		expect(save({ ...player, color: undefined }).color).toBeUndefined();
+		expect(() => save({ ...player, color: "ungültig" })).toThrow("color");
+		expect(game.playersById.p_player3.color).toBe("123456");
+	});
+
 	it("verschiebt einen Sitzeintrag exakt auf eine höhere oder niedrigere Position", () => {
 		const game = createEditorGame();
 		const movedDown = moveSeat(
@@ -224,6 +268,54 @@ describe("gameEditing", () => {
 		expect(renamed.playersById.p_diese_id_wird_ignoriert).toBeUndefined();
 		expect(renamed.playersById.p_player1?.statuses[0]?.source?.playerId).toBe(
 			"p_anne_test",
+		);
+	});
+
+	it("aktualisiert beim Umbenennen Sitzordnung und Setup-Logreferenzen", () => {
+		const game = createEditorGame();
+		game.time = { currentNight: 0, phase: "setup" };
+		const { logEntry } = applyStatusToPlayer(
+			game,
+			fixedDomainServices,
+			"p_player2",
+			"d_poisoned",
+			"p_player2",
+		);
+		const player = draftOf(game, "p_player2");
+		player.name = "Anne";
+		player.statuses[0].fromNight = 1;
+		const renamed = savePlayerInDomain(game, {
+			originalPlayerId: "p_player2",
+			player,
+			seatNumber: 3,
+		});
+
+		expect(renamed.seatOrder).toEqual([
+			EMPTY_PLAYER_ID,
+			"p_player1",
+			"p_anne",
+			"p_player3",
+		]);
+		expect(game.seatOrder).toEqual([
+			EMPTY_PLAYER_ID,
+			"p_player1",
+			"p_player2",
+			"p_player3",
+		]);
+		expect(logEntry?.payload?.playerId).toBe("p_player2");
+		expect(renamed.log[0]?.payload).toMatchObject({
+			playerId: "p_anne",
+			status: { source: { playerId: "p_anne" } },
+		});
+		expect(renamed.playersById.p_anne?.statuses[0]?.source?.playerId).toBe(
+			"p_anne",
+		);
+		const { template } = createTemplateFromGame({
+			game: renamed,
+			services: fixedDomainServices,
+		});
+		expect(template.playersById[template.seatOrder[2]]?.statuses).toMatchObject(
+			[{ statusId: "d_poisoned", fromNight: 0 }],
 		);
 	});
 

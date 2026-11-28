@@ -1,9 +1,19 @@
-// Machine-translated Macedonian localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const macedonianGuiMessages = {
+	"audio.title": "Аудио",
+	"audio.description":
+		"Нежна музика во текот на денот и ноќта, со кратки звуци кога се менуваат фазите.",
+	"audio.music": "Музика во заднина",
+	"audio.effects": "Звучни ефекти",
+	"audio.volume": "Волумен",
+	"audio.musicVolume": "Зафатнина на музика",
+	"audio.effectsVolume": "Волумен на ефекти",
+	"audio.start": "Старт аудио",
+	"audio.unavailable": "Аудиото не е достапно на овој уред.",
 	"common.back": "Назад",
+	"common.tutorial": "Упатство",
 	"common.cancel": "Одбивање",
 	"common.close": "Затвори",
 	"common.later": "Подоцна",
@@ -33,6 +43,43 @@ export const macedonianGuiMessages = {
 	"common.retry": "Обидете се повторно",
 	"common.yes": "Да",
 	"common.no": "бр",
+
+	"emoji.search": "Пребарај емотикони",
+	"emoji.search_label": "Пребарување емотикони",
+	"emoji.pick": "Изберете емоџи",
+	"emoji.no_results": "Не се пронајдени емотикони што се совпаѓаат.",
+	"emoji.clear_search": "Исчисти поле за пребарување",
+	"emoji.results": {
+		plural: {
+			one: "{count} резултат од пребарувањето",
+			other: "{count} резултати од пребарување",
+		},
+	},
+	"emoji.category_navigation": "Категории на емоџи",
+	"emoji.reactions": "Реакции на емоџи",
+	"emoji.expand_reactions": "Прикажи ги сите емотикони",
+	"emoji.loading": "Се вчитува избирачот на емотикони…",
+	"emoji.loading_error": "Бирачот на емотикони не може да се вчита.",
+	"emoji.retry_loading": "Обидете се повторно со вчитување",
+	"emoji.skinTone.neutral": "Тен на кожа: неутрален",
+	"emoji.skinTone.light": "Тон на кожа: светол",
+	"emoji.skinTone.mediumLight": "Тен на кожа: средно светол",
+	"emoji.skinTone.medium": "Тен на кожа: среден",
+	"emoji.skinTone.mediumDark": "Тен на кожа: средно темен",
+	"emoji.skinTone.dark": "Тен на кожа: темен",
+
+	"emoji.category.smileys_people": "луѓе и тело",
+	"emoji.category.animals_nature": "животните и природата",
+	"emoji.category.food_drink": "храна и пијалок",
+	"emoji.category.travel_places": "патување и места",
+	"emoji.category.activities": "активности",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "симболи",
+	"emoji.category.flags": "знамиња",
+	"emoji.category.suggested": "Често се користи",
+	"emoji.category.custom": "Прилагодени емотикони",
+	"emoji.category.suggested_recent": "Неодамна користен",
+	"emoji.category.preview_mood": "Какво е вашето расположение?",
 
 	"home.eyebrow": "Модератор на играта",
 	"home.mainMenu": "Главно мени",
@@ -80,6 +127,8 @@ export const macedonianGuiMessages = {
 	"loadGame.existingFile": "Постоечка датотека",
 	"loadGame.importedFile": "Увезена датотека",
 	"loadGame.overwriteExisting": "Презапишете ја постоечката датотека",
+	"loadGame.renameToAvailableName": "Преименувај во неискористено име",
+	"loadGame.duplicateToAvailableName": "Дупликат под достапно име",
 	"loadGame.players": {
 		plural: {
 			one: "{count} плеер",
@@ -106,8 +155,19 @@ export const macedonianGuiMessages = {
 	"scenarios.create": "Креирај",
 	"scenarios.newRuleSet": "Нов сет на правила",
 	"scenarios.invalidRuleSet": "Неважечки правила",
-	"scenarios.ruleSetMetadata":
-		"Верзија {version} · Тим {teams} · Улоги на {roles}",
+	"scenarios.ruleSetVersion": "Верзија {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} тим",
+			other: "{count} тимови",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} улога",
+			other: "{count} улоги",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} место · {ruleSet}",
@@ -646,7 +706,14 @@ export const macedonianGuiMessages = {
 	"scenarioEditor.editDetails": "Уредете ги деталите",
 	"scenarioEditor.closeDetails": "Затворете го деталниот приказ",
 	"scenarioEditor.displayName": "Приказно име ({language})",
+	"scenarioEditor.order": "Нарачајте",
 	"scenarioEditor.teamOrder": "Редоследот на тимовите",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Стандардно времетраење во ноќи (0 = бесконечно)",
 	"scenarioEditor.team": "Тим",

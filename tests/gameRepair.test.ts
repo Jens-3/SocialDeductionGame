@@ -44,6 +44,58 @@ describe("Game-/Template-Reparatur in Domain", () => {
 		);
 	});
 
+	it.each([0, 2])(
+		"repariert doppelte Spieler-IDs neben einem früheren Hilfsschlüssel an Position %i",
+		(position) => {
+			const document = createGameExportDocument(createTestGame());
+			const [first, duplicate, other] = document.players;
+			first.id = "p_a";
+			duplicate.id = "p_a";
+			other.id = position === 0 ? "p_a_duplicate_3" : "p_a_duplicate_2";
+			document.players =
+				position === 0 ? [other, first, duplicate] : [first, duplicate, other];
+			document.seatOrder = ["p_a", other.id];
+
+			const { document: repaired } = repairGameDocument(document);
+
+			expect(Object.keys(repaired.playersById)).toHaveLength(3);
+			expect(repaired.playersById.p_a?.name).toBe(first.name);
+			expect(repaired.playersById.p_a_1?.name).toBe(duplicate.name);
+			expect(repaired.playersById[other.id]?.name).toBe(other.name);
+			expect(repaired.seatOrder).toEqual(["p_a", other.id]);
+			expect(duplicate.id).toBe("p_a");
+		},
+	);
+
+	it("reserviert gültige IDs und ordnet mehrdeutige Referenzen dem ersten Spieler zu", () => {
+		const document = createGameExportDocument(createTestGame());
+		const [first, duplicate, other] = document.players;
+		first.id = "Alice!";
+		duplicate.id = first.id;
+		other.id = "p_alice";
+		document.seatOrder = [first.id, "p_empty", other.id];
+		document.ruleSetSnapshot.statuses = [{ id: "d_marked", name: "Marked" }];
+		other.statuses = [
+			{
+				id: "s_marked_1",
+				statusId: "d_marked",
+				fromNight: 0,
+				untilNight: null,
+				source: { playerId: first.id },
+			},
+		];
+
+		const { document: repaired } = repairGameDocument(document);
+
+		expect(repaired.playersById.p_alice?.name).toBe(other.name);
+		expect(repaired.playersById.p_alice_1?.name).toBe(first.name);
+		expect(repaired.playersById.p_alice_2?.name).toBe(duplicate.name);
+		expect(repaired.seatOrder).toEqual(["p_alice_1", "p_empty", "p_alice"]);
+		expect(repaired.playersById.p_alice?.statuses[0]?.source?.playerId).toBe(
+			"p_alice_1",
+		);
+	});
+
 	it("repariert einen hydrierten Arbeitsstand idempotent", () => {
 		const game = createTestGame();
 		const role = game.ruleSetSnapshot.roles[0];
@@ -80,6 +132,26 @@ describe("Game-/Template-Reparatur in Domain", () => {
 			"r_seer",
 			"r_seer",
 		]);
+	});
+
+	it("entfernt doppelte gezeigte Spielerrollen nach der ID-Normalisierung", () => {
+		const draft = createGameExportDocument(createTestGame());
+		const [player] = draft.players;
+		player.roles.shownRoleIds = [
+			"r_seer",
+			"r_wolf",
+			"Seer",
+			"r_villager",
+			"r_wolf",
+		];
+		player.roles.nightRoleId = "r_seer";
+
+		const { document } = repairGameDocument(draft);
+		expect(document.playersById[player.id]?.roles).toMatchObject({
+			shownRoleIds: ["r_seer", "r_wolf", "r_villager"],
+			nightRoleId: "r_seer",
+		});
+		expect(repairGameState(document).report.changeCount).toBe(0);
 	});
 
 	it("repariert Spielerfarben durch Großschreibung oder Entfernen", () => {

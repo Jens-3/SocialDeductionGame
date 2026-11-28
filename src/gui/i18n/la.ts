@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const latinGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Redi",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Abroga",
 	"common.close": "Claude",
 	"common.later": "Postea",
@@ -32,6 +43,43 @@ export const latinGuiMessages = {
 	"common.retry": "Iterum conare",
 	"common.yes": "Ita",
 	"common.no": "Non",
+
+	"emoji.search": "Emojis quaere",
+	"emoji.search_label": "Quaestio Emojorum",
+	"emoji.pick": "Elige emoticonem",
+	"emoji.no_results": "Nullae emoticones congruentes repertae.",
+	"emoji.clear_search": "Campum quaerendi vacuare",
+	"emoji.results": {
+		plural: {
+			one: "{count} exitus quaesitionis",
+			other: "{count} exitus quaerendi",
+		},
+	},
+	"emoji.category_navigation": "Categoriae Emoji",
+	"emoji.reactions": "Reactiones Emoji",
+	"emoji.expand_reactions": "Ostende omnia emojis",
+	"emoji.loading": "Eligendi pictogrammata oneratio…",
+	"emoji.loading_error": "Selectorium emoticonicorum onerari non potuit.",
+	"emoji.retry_loading": "Onerare iterum",
+	"emoji.skinTone.neutral": "Color cutis: neutralis",
+	"emoji.skinTone.light": "Color cutis: clarus",
+	"emoji.skinTone.mediumLight": "Color cutis: mediocriter clarus",
+	"emoji.skinTone.medium": "Color cutis: medius",
+	"emoji.skinTone.mediumDark": "Color cutis: mediocriter obscurus",
+	"emoji.skinTone.dark": "Color cutis: obscurus",
+
+	"emoji.category.smileys_people": "populus & corpus",
+	"emoji.category.animals_nature": "animalia & natura",
+	"emoji.category.food_drink": "cibum & potum",
+	"emoji.category.travel_places": "itinerantur & locis",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "obiecti",
+	"emoji.category.symbols": "symbola",
+	"emoji.category.flags": "vexilla",
+	"emoji.category.suggested": "Saepe Used",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "Quid modus tuus?",
 
 	"home.eyebrow": "Moderator ludi",
 	"home.mainMenu": "Tabula principalis",
@@ -79,6 +127,8 @@ export const latinGuiMessages = {
 	"loadGame.existingFile": "Fasciculus exsistens",
 	"loadGame.importedFile": "Fasciculus importatus",
 	"loadGame.overwriteExisting": "Fasciculum exsistentem superinscribe",
+	"loadGame.renameToAvailableName": "Rename ad insueta nominis",
+	"loadGame.duplicateToAvailableName": "Effingo sub nomine praesto",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ludio",
@@ -105,8 +155,19 @@ export const latinGuiMessages = {
 	"scenarios.create": "Crea",
 	"scenarios.newRuleSet": "Nova collectio regularum",
 	"scenarios.invalidRuleSet": "Collectio regularum invalida",
-	"scenarios.ruleSetMetadata":
-		"Versio {version} · {teams} turmae · {roles} munera",
+	"scenarios.ruleSetVersion": "Versio {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} factio",
+			other: "{count} factiones",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} persona",
+			other: "{count} personae",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} sedile · {ruleSet}",
@@ -593,18 +654,18 @@ export const latinGuiMessages = {
 	"roleDistribution.distribute": "Munera distribue",
 	"roleDistribution.error.teamHasNoRoles": {
 		plural: {
-			one: "Role distribution failed: {count} player was requested for team “{teamName}”, but the team has no roles.",
+			one: "Distributio munerum defecit: {count} lusor pro turma “{teamName}” requisitus est, sed turma nulla munera habet.",
 			other:
-				"Role distribution failed: {count} players were requested for team “{teamName}”, but the team has no roles.",
+				"Distributio munerum defecit: {count} lusores pro turma “{teamName}” postulati sunt, sed turma nullis muneribus instructa est.",
 		},
-	}, // This value isn't accurate translated, yet.
+	},
 	"roleDistribution.error.insufficientDistinctRoles": {
 		plural: {
-			one: 'Team "{teamName}" postulavit histriones {requestedCount}, sed solum {count} munus distinctum praesto est et nullae partes iterari possunt, ergo partes distributio defecit.',
+			one: "Team “{teamName}” postulavit histriones {requestedCount}, sed solum {count} munus distinctum praesto est et nullae partes iterari possunt, ergo partes distributio defecit.",
 			other:
-				"Role distribution failed: {requestedCount} players were requested for team “{teamName}”, but there are only {count} distinct roles and no repeatable role.",
+				"Distributio munerum defecit: {requestedCount} lusores pro turma “{teamName}” postulati sunt, sed {count} tantum munera distincta et nullum munus repetibile sunt.",
 		},
-	}, // This value isn't accurate translated, yet.
+	},
 	"scenarioEditor.objectType": "Genus obiecti",
 	"scenarioEditor.teams": "Turmae",
 	"scenarioEditor.roles": "Munera",
@@ -626,14 +687,21 @@ export const latinGuiMessages = {
 	"scenarioEditor.unsavedChanges": "Mutationes nondum servatae sunt.",
 	"scenarioEditor.unsavedRuleSet": "Collectio regularum nondum servata est.",
 	"scenarioEditor.unsavedTemplate": "Exemplar nondum servatum est.",
-	"scenarioEditor.saveAndContinue": "Save & continue", // This value isn't accurate translated, yet.
-	"scenarioEditor.continueWithoutSaving": "Continue without saving", // This value isn't accurate translated, yet.
+	"scenarioEditor.saveAndContinue": "Serva et perge",
+	"scenarioEditor.continueWithoutSaving": "Perge sine servando",
 	"scenarioEditor.saveAndExit": "Serva et exi",
 	"scenarioEditor.exitWithoutSaving": "Sine servando exi",
 	"scenarioEditor.editDetails": "Singula emenda",
 	"scenarioEditor.closeDetails": "Aspectum singulorum claude",
 	"scenarioEditor.displayName": "Nomen ostensum ({language})",
+	"scenarioEditor.order": "ordo",
 	"scenarioEditor.teamOrder": "Ordo turmarum",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Duratio praedefinita noctibus (0 = infinita)",
 	"scenarioEditor.team": "Turma",

@@ -1,16 +1,31 @@
+import { execFile } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { dirname, relative, resolve } from "node:path";
+import { promisify } from "node:util";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
 import { isImageAssetCategory } from "./src/application/ports/imageResourceStorage";
+import { InternalStorageCommandQueue } from "./src/persistence/internalStorageCommandQueue";
 import type { DataFileCategory } from "./src/persistence/ports/dataFileStorage";
 import { isRecoverableStorageWriteError } from "./src/persistence/ports/dataFileStorage";
 import { DevDataFileStorage } from "./src/storage/dataFileStorage.dev";
 import { initializeDevDataFromBundle } from "./src/storage/devSeed";
 import { DevImageResourceStorage } from "./src/storage/imageResourceStorage.dev";
+import { DevStorageInputError } from "./src/storage/storageError";
 
-export default defineConfig({
-	plugins: [react(), devGameFilesPlugin()],
+export default defineConfig(({ command, isPreview, mode }) => ({
+	appType: "mpa",
+	base: mode === "android" ? "/" : process.env.SDG_PWA_BASE_PATH || "/",
+	plugins: [
+		react(),
+		devGameFilesPlugin(),
+		notFoundPlugin(),
+		pwaPlugin(mode === "android"),
+	],
 	define: {
-		__DEV__: "import.meta.env.DEV",
+		__DEV__: JSON.stringify(command === "serve" && !isPreview),
 	},
 	server: {
 		host: "127.0.0.1",
@@ -21,10 +36,77 @@ export default defineConfig({
 	build: {
 		chunkSizeWarningLimit: 4096,
 	},
-});
+}));
+
+const devStorageCommandQueue = new InternalStorageCommandQueue();
+
+function notFoundPlugin(): Plugin {
+	const template = readFileSync(
+		new URL("./website/404.html", import.meta.url),
+		"utf8",
+	);
+	let page = template;
+	const install = (
+		server: {
+			middlewares: {
+				use: (
+					handler: (
+						request: IncomingMessage,
+						response: ServerResponse,
+						next: () => void,
+					) => void,
+				) => void;
+			};
+		},
+		root: string,
+	) => {
+		server.middlewares.use((request, response, next) => {
+			let pathname: string;
+			try {
+				pathname = decodeURIComponent(
+					new URL(request.url ?? "/", "http://localhost").pathname,
+				);
+			} catch {
+				return sendJson(response, 400, { error: "Ungültige Anfrage-URL." });
+			}
+			if (pathname === "/api" || pathname.startsWith("/api/"))
+				return sendJson(response, 404, {
+					error: "API-Endpunkt nicht gefunden.",
+				});
+			const filePath = resolve(root, `.${pathname}`);
+			const withinRoot = relative(root, filePath);
+			if (
+				(request.method === "GET" || request.method === "HEAD") &&
+				pathname.endsWith(".html") &&
+				!withinRoot.startsWith("..") &&
+				existsSync(filePath)
+			)
+				return next();
+			response.statusCode = 404;
+			response.setHeader("Content-Type", "text/html; charset=utf-8");
+			response.setHeader("Cache-Control", "no-store");
+			response.end(request.method === "HEAD" ? undefined : page);
+		});
+	};
+	return {
+		name: "not-found",
+		configResolved(config) {
+			page = template.replaceAll(
+				"%BASE_URL%",
+				config.base.replaceAll("&", "&amp;").replaceAll('"', "&quot;"),
+			);
+		},
+		configureServer: (server) => () => install(server, server.config.root),
+		configurePreviewServer: (server) => () =>
+			install(server, resolve(server.config.root, server.config.build.outDir)),
+		generateBundle() {
+			this.emitFile({ type: "asset", fileName: "404.html", source: page });
+		},
+	};
+}
 
 function devGameFilesPlugin(): Plugin {
-	const storage = new DevDataFileStorage();
+	const storage = new DevDataFileStorage(devStorageCommandQueue);
 	const imageStorage = new DevImageResourceStorage();
 	const installMiddleware = async (
 		server: {
@@ -55,7 +137,6 @@ function devGameFilesPlugin(): Plugin {
 	return {
 		name: "dev-game-files",
 		configureServer: (server) => installMiddleware(server, true),
-		configurePreviewServer: (server) => installMiddleware(server, false),
 	};
 }
 
@@ -66,7 +147,12 @@ async function handleDevGameRequest(
 	storage: DevDataFileStorage,
 	imageStorage: DevImageResourceStorage,
 ): Promise<void> {
-	const requestUrl = new URL(request.url ?? "/", "http://localhost");
+	let requestUrl: URL;
+	try {
+		requestUrl = new URL(request.url ?? "/", "http://localhost");
+	} catch {
+		return sendJson(response, 400, { error: "Ungültige Anfrage-URL." });
+	}
 	const isExternalImageRequest =
 		requestUrl.searchParams.get("external") === "1";
 
@@ -87,14 +173,16 @@ async function handleDevGameRequest(
 					decision !== "cancel" &&
 					decision !== "overwrite")
 			)
-				throw new Error("Ungültige Entscheidung für den Storage-Befehl.");
+				throw new DevStorageInputError(
+					"Ungültige Entscheidung für den Storage-Befehl.",
+				);
 			const continuation =
 				requestUrl.searchParams.get("continuation") === "1"
 					? {
 							file:
 								dataFileReferenceFromUrl(requestUrl) ??
 								(() => {
-									throw new Error("Fortsetzungsdatei fehlt.");
+									throw new DevStorageInputError("Fortsetzungsdatei fehlt.");
 								})(),
 							bytes: await readRequestBytes(request),
 						}
@@ -140,7 +228,8 @@ async function handleDevGameRequest(
 			}
 			if (request.method === "POST") {
 				const recoveryKey = requestUrl.searchParams.get("recoveryKey");
-				if (!recoveryKey) throw new Error("Recovery-Schlüssel fehlt.");
+				if (!recoveryKey)
+					throw new DevStorageInputError("Recovery-Schlüssel fehlt.");
 				const result = await storage.requestRecovery(recoveryKey);
 				return sendJson(
 					response,
@@ -160,8 +249,14 @@ async function handleDevGameRequest(
 			/^\/api\/dev\/assets\/([^/]+)\/([^/]+)$/,
 		);
 		if (imageMatch && (request.method === "HEAD" || request.method === "GET")) {
-			const category = decodeURIComponent(imageMatch[1] ?? "");
-			const imageId = decodeURIComponent(imageMatch[2] ?? "");
+			let category: string;
+			let imageId: string;
+			try {
+				category = decodeURIComponent(imageMatch[1] ?? "");
+				imageId = decodeURIComponent(imageMatch[2] ?? "");
+			} catch {
+				return sendJson(response, 400, { error: "Ungültige Anfrage-URL." });
+			}
 			if (!isImageAssetCategory(category))
 				return sendJson(response, 404, {
 					error: "Asset-Kategorie nicht gefunden.",
@@ -181,13 +276,19 @@ async function handleDevGameRequest(
 			else response.end(image.bytes);
 			return;
 		}
-		if (requestUrl.pathname !== "/api/dev/data-files") return next();
+		if (
+			requestUrl.pathname !== "/api/dev/data-files" ||
+			!["GET", "PUT", "DELETE", "PATCH"].includes(request.method ?? "")
+		)
+			return next();
 		const file = dataFileReferenceFromUrl(requestUrl);
 		if (request.method === "GET" && !file) {
 			const category = dataFileCategoryFromUrl(requestUrl);
 			if (requestUrl.searchParams.get("names") === "1") {
 				if (category === "library")
-					throw new Error("Für die Library gibt es keine Dateinamenliste.");
+					throw new DevStorageInputError(
+						"Für die Library gibt es keine Dateinamenliste.",
+					);
 				return sendJson(
 					response,
 					200,
@@ -212,7 +313,7 @@ async function handleDevGameRequest(
 				),
 			);
 		}
-		if (!file) throw new Error("Dateiname fehlt.");
+		if (!file) throw new DevStorageInputError("Dateiname fehlt.");
 		if (request.method === "GET") {
 			const requestedVersion = requestUrl.searchParams.get("version");
 			if (
@@ -220,7 +321,7 @@ async function handleDevGameRequest(
 				requestedVersion !== "primary" &&
 				requestedVersion !== "backup"
 			)
-				throw new Error("Ungültige Datei-Version.");
+				throw new DevStorageInputError("Ungültige Datei-Version.");
 			const result = await storage.readInternal(
 				file,
 				requestedVersion ?? "primary",
@@ -245,7 +346,7 @@ async function handleDevGameRequest(
 				previousCategory !== "template" &&
 				previousCategory !== "library"
 			)
-				throw new Error("Ungültige vorherige Datei-Kategorie.");
+				throw new DevStorageInputError("Ungültige vorherige Datei-Kategorie.");
 			await storage.writeInternal(file, await readRequestBytes(request), {
 				createOnly: requestUrl.searchParams.get("createOnly") === "1",
 				backup: requestUrl.searchParams.get("backup") === "1",
@@ -270,19 +371,30 @@ async function handleDevGameRequest(
 		if (request.method === "PATCH") {
 			const newFileName = requestUrl.searchParams.get("newFileName");
 			const newCategory = requestUrl.searchParams.get("newCategory");
-			if (!newFileName) throw new Error("Neuer Dateiname fehlt.");
+			if (!newFileName)
+				throw new DevStorageInputError("Neuer Dateiname fehlt.");
 			if (newCategory !== "game" && newCategory !== "template")
-				throw new Error("Ungültige neue Datei-Kategorie.");
-			await storage.renameInternal(file, {
+				throw new DevStorageInputError("Ungültige neue Datei-Kategorie.");
+			const result = await storage.renameInternal(file, {
 				category: newCategory,
 				fileName: newFileName,
 			});
+			if (result?.status === "conflict") return sendJson(response, 409, result);
 			return sendJson(response, 200, { ok: true });
 		}
 		return next();
 	} catch (error) {
 		const recoverable = isRecoverableStorageWriteError(error);
-		return sendJson(response, recoverable ? 409 : 404, {
+		let status = 500;
+		if (recoverable) status = 409;
+		else if (error instanceof DevStorageInputError) status = 400;
+		else if (
+			error instanceof Error &&
+			"code" in error &&
+			(error.code === "ENOENT" || error.code === "ENOTDIR")
+		)
+			status = 404;
+		return sendJson(response, status, {
 			error: error instanceof Error ? error.message : String(error),
 			...(recoverable
 				? {
@@ -320,7 +432,7 @@ function encodeRecoveryCandidate(candidate: {
 function dataFileCategoryFromUrl(requestUrl: URL): DataFileCategory {
 	const category = requestUrl.searchParams.get("category");
 	if (category !== "library" && category !== "template" && category !== "game")
-		throw new Error("Ungültige Datei-Kategorie.");
+		throw new DevStorageInputError("Ungültige Datei-Kategorie.");
 	return category;
 }
 
@@ -354,7 +466,7 @@ async function readRequestBytes(
 		const value: unknown = chunk;
 		if (typeof value === "string") chunks.push(Buffer.from(value));
 		else if (value instanceof Uint8Array) chunks.push(value);
-		else throw new Error("Ungültige Schreibdaten empfangen.");
+		else throw new DevStorageInputError("Ungültige Schreibdaten empfangen.");
 	}
 	return Buffer.concat(chunks);
 }
@@ -376,4 +488,59 @@ function sendJson(
 	response.statusCode = statusCode;
 	response.setHeader("Content-Type", "application/json; charset=utf-8");
 	response.end(JSON.stringify(value));
+}
+
+/** Copy seed assets before Workbox scans the finished build. */
+function pwaPlugin(disabled: boolean) {
+	return VitePWA({
+		disable: disabled,
+		registerType: "prompt",
+		injectRegister: "script-defer",
+		manifest: {
+			name: "Social Deduction Game",
+			short_name: "Social Deduction",
+			lang: "de",
+			start_url: "./",
+			scope: "./",
+			display: "standalone",
+			background_color: "#18202b",
+			theme_color: "#18202b",
+			icons: [
+				{
+					src: "icons/icon-192.png",
+					sizes: "192x192",
+					type: "image/png",
+					purpose: "any",
+				},
+				{
+					src: "icons/icon-512.png",
+					sizes: "512x512",
+					type: "image/png",
+					purpose: "any",
+				},
+			],
+		},
+		workbox: {
+			navigateFallbackAllowlist: [
+				new RegExp(
+					`^${(process.env.SDG_PWA_BASE_PATH || "/").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:index\\.html)?(?:\\?.*)?$`,
+				),
+			],
+			globPatterns: [
+				"**/*.{js,css,html,json,png,jpg,jpeg,webp,svg,woff,woff2,txt}",
+			],
+			maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+			navigateFallbackDenylist: [/^\/api\//, /\/native-seed\//],
+			cleanupOutdatedCaches: true,
+		},
+		integration: {
+			beforeBuildServiceWorker: async ({ swDest }) => {
+				await promisify(execFile)(
+					process.execPath,
+					["scripts/copy-capacitor-seed.mjs", dirname(swDest)],
+					{ cwd: import.meta.dirname },
+				);
+			},
+		},
+	});
 }

@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import pkg from "./package.json";
 
 export default defineConfig({
@@ -7,6 +7,7 @@ export default defineConfig({
 		__APP_VERSION__: JSON.stringify(pkg.version),
 	},
 	test: {
+		exclude: [...configDefaults.exclude, "archive/**"],
 		coverage: {
 			provider: "v8",
 			include: ["src/**/*.{ts,tsx}"],

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const malayGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Muzik lembut pada waktu siang dan malam, dengan bunyi pendek apabila fasa berubah.",
+	"audio.music": "Muzik latar belakang",
+	"audio.effects": "Kesan bunyi",
+	"audio.volume": "Kelantangan bunyi",
+	"audio.musicVolume": "Kelantangan muzik",
+	"audio.effectsVolume": "Kelantangan kesan bunyi",
+	"audio.start": "Mulakan audio",
+	"audio.unavailable": "Audio tidak tersedia pada peranti ini.",
 	"common.back": "Kembali",
+	"common.tutorial": "Tutorial aplikasi",
 	"common.cancel": "Batal",
 	"common.close": "Tutup",
 	"common.later": "Kemudian",
@@ -32,6 +43,42 @@ export const malayGuiMessages = {
 	"common.retry": "Cuba lagi",
 	"common.yes": "Ya",
 	"common.no": "Tidak",
+
+	"emoji.search": "Cari emoji",
+	"emoji.search_label": "Carian emoji",
+	"emoji.pick": "Pilih emoji",
+	"emoji.no_results": "Tiada emoji sepadan ditemui.",
+	"emoji.clear_search": "Kosongkan medan carian",
+	"emoji.results": {
+		plural: {
+			other: "{count} hasil carian",
+		},
+	},
+	"emoji.category_navigation": "Kategori emoji",
+	"emoji.reactions": "Reaksi emoji",
+	"emoji.expand_reactions": "Tunjukkan semua emoji",
+	"emoji.loading": "Memuatkan pemilih emoji …",
+	"emoji.loading_error": "Pemilih emoji tidak dapat dimuatkan.",
+	"emoji.retry_loading": "Cuba semula memuatkan",
+	"emoji.skinTone.neutral": "Tona kulit: neutral",
+	"emoji.skinTone.light": "Tona kulit: cerah",
+	"emoji.skinTone.mediumLight": "Tona kulit: cerah sederhana",
+	"emoji.skinTone.medium": "Tona kulit: sederhana",
+	"emoji.skinTone.mediumDark": "Tona kulit: sederhana gelap",
+	"emoji.skinTone.dark": "Tona kulit: gelap",
+
+	"emoji.category.smileys_people": "orang & badan",
+	"emoji.category.animals_nature": "haiwan & alam semula jadi",
+	"emoji.category.food_drink": "makanan & minuman",
+	"emoji.category.travel_places": "perjalanan & tempat",
+	"emoji.category.activities": "aktiviti",
+	"emoji.category.objects": "objek",
+	"emoji.category.symbols": "simbol",
+	"emoji.category.flags": "bendera",
+	"emoji.category.suggested": "Kerap Digunakan",
+	"emoji.category.custom": "Emoji Tersuai",
+	"emoji.category.suggested_recent": "Baru Digunakan",
+	"emoji.category.preview_mood": "Apakah perasaan anda?",
 
 	"home.eyebrow": "Moderator permainan",
 	"home.mainMenu": "Menu utama",
@@ -79,6 +126,8 @@ export const malayGuiMessages = {
 	"loadGame.existingFile": "Fail sedia ada",
 	"loadGame.importedFile": "Fail yang diimport",
 	"loadGame.overwriteExisting": "Tulis ganti fail sedia ada",
+	"loadGame.renameToAvailableName": "Namakan semula kepada nama yang tersedia",
+	"loadGame.duplicateToAvailableName": "Pendua di bawah nama yang tersedia",
 	"loadGame.players": {
 		plural: {
 			other: "{count} pemain",
@@ -104,8 +153,17 @@ export const malayGuiMessages = {
 	"scenarios.create": "Cipta",
 	"scenarios.newRuleSet": "Set peraturan baharu",
 	"scenarios.invalidRuleSet": "Set peraturan tidak sah",
-	"scenarios.ruleSetMetadata":
-		"Versi {version} · {teams} pasukan · {roles} peranan",
+	"scenarios.ruleSetVersion": "Versi {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} pasukan",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} peranan",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} tempat duduk · {ruleSet}",
@@ -628,7 +686,14 @@ export const malayGuiMessages = {
 	"scenarioEditor.editDetails": "Edit butiran",
 	"scenarioEditor.closeDetails": "Tutup paparan butiran",
 	"scenarioEditor.displayName": "Nama paparan ({language})",
+	"scenarioEditor.order": "Pesanan",
 	"scenarioEditor.teamOrder": "Susunan pasukan",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Tempoh lalai dalam malam (0 = tanpa had)",
 	"scenarioEditor.team": "Pasukan",
 	"scenarioEditor.firstNightOrder": "Susunan pada malam pertama",

@@ -1,9 +1,19 @@
-// Machine-translated Marshallese localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const marshalleseGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Sound effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Liklok",
+	"common.tutorial": "Application tutorial",
 	"common.cancel": "Jolok",
 	"common.close": "Kiili",
 	"common.later": "Tokelik",
@@ -33,6 +43,46 @@ export const marshalleseGuiMessages = {
 	"common.retry": "Bar kajjioñ",
 	"common.yes": "Aet",
 	"common.no": "Jab",
+
+	"emoji.search": "Pukot emoji ko",
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Kālet juon emoji",
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Kōrreo jikin pukōt eo",
+	"emoji.results": {
+		plural: {
+			one: "{count} tōprak in pukōt",
+			two: "{count} tōprak in pukōt ko",
+			few: "{count} tōprak in pukōt ko",
+			many: "{count} tōprak in pukōt ko",
+			other: "{count} tōprak in pukōt ko",
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Kwalok aolep emoji ko",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Emoji picker eo ear jab maroñ in load.",
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Tōne in kilin: neutral",
+	"emoji.skinTone.light": "Tōne in kilin: meram",
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Tōne in kilin: medium",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Kilin: marok",
+
+	"emoji.category.smileys_people": "armij & enbwin",
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "mõñā im idaak",
+	"emoji.category.travel_places": "ito-itak im jikin ko",
+	"emoji.category.activities": "makūtkūt ko",
+	"emoji.category.objects": "men ko",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flag ko",
+	"emoji.category.suggested": "Ekkā an kōjerbale",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Rikōmman ikkure",
 	"home.mainMenu": "Menu eo elaptata",
@@ -83,6 +133,10 @@ export const marshalleseGuiMessages = {
 	"loadGame.existingFile": "Fail eo ej bed",
 	"loadGame.importedFile": "Fail eo kar bōktok",
 	"loadGame.overwriteExisting": "Kōjepel file eo ej bed",
+	"loadGame.renameToAvailableName":
+		"Ukōt etan ñan juon etan eo ejjab kōjerbale",
+	"loadGame.duplicateToAvailableName":
+		"Kōmmane juon copy ippāñ juon etan eo ejjab kōjerbale",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ri ikkure",
@@ -112,8 +166,25 @@ export const marshalleseGuiMessages = {
 	"scenarios.create": "Kōmmane",
 	"scenarios.newRuleSet": "Kien eo ekãl",
 	"scenarios.invalidRuleSet": "Kien ko rejjab jimwe",
-	"scenarios.ruleSetMetadata":
-		"Mōttan {version} · {teams} tiim ko · {roles} jerbal ko",
+	"scenarios.ruleSetVersion": "Mōttan {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} tiim",
+			two: "{count} tiim",
+			few: "{count} tiim",
+			many: "{count} tiim",
+			other: "{count} tiim",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} role",
+			two: "{count} jerbal ko", // Machine translation not verified; existing wording retained.
+			few: "{count} jerbal ko", // Machine translation not verified; existing wording retained.
+			many: "{count} jerbal ko", // Machine translation not verified; existing wording retained.
+			other: "{count} jerbal ko", // Machine translation not verified; existing wording retained.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} jikin jijet · {ruleSet}",
@@ -190,7 +261,7 @@ export const marshalleseGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "Lale laijen",
 	"settings.copyrightHolder": "Ri-kōmman copyright eo",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Melele ko emōj loi",
 	"settings.softwareLicense": "Laijen in software",
 	"settings.openSourceLicenses": "Open-source license ko",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -679,7 +750,14 @@ export const marshalleseGuiMessages = {
 	"scenarioEditor.editDetails": "Ukok melele ko",
 	"scenarioEditor.closeDetails": "Kōjemlok melele ko",
 	"scenarioEditor.displayName": "Kwalok etan ({language})",
+	"scenarioEditor.order": "Kakien",
 	"scenarioEditor.teamOrder": "Team order",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Iien eo ekkar ilo boñ (0 = ejelok jemlokin)",
 	"scenarioEditor.team": "Kumi",

@@ -4,14 +4,261 @@ import {
 	convertTemplateToGame,
 	hydrateGameState,
 } from "../src/domain/gameValidation";
-import { Role, Team } from "../src/domain/models";
+import { type PlayerStatus, Role, Team } from "../src/domain/models";
+import { applyStatusToPlayer } from "../src/domain/playerActions";
+import { deleteStatusDefinition } from "../src/domain/statusDefinitions";
 import { createTemplateFromGame } from "../src/domain/templateFactory";
 import { decodeCurrentGameDocument } from "../src/serialization/gameDocumentFormat";
 import { createGameExportDocument } from "../src/serialization/gameExport";
 import { createFixedDomainServices, fixedDomainServices } from "./fixedClock";
 import { createTestGame } from "./fixtures";
 
+describe("Historische Setup-Statusdaten", () => {
+	const validStatus: PlayerStatus = {
+		id: "s_valid",
+		statusId: "d_marked",
+		fromNight: 0,
+		untilNight: null,
+		note: "Gültig",
+	};
+	function gameWithHistoricalPayload(
+		payload: Record<string, unknown> | undefined,
+	) {
+		const game = createTestGame(1);
+		const definition = { id: "d_marked", name: "Marked" };
+		game.ruleSetSnapshot.statuses = [definition];
+		game.statusDefinitionsById = { d_marked: definition };
+		game.log = [
+			{
+				id: "log_valid",
+				night: 0,
+				phase: "setup",
+				createdAt: "2026-01-02T03:04:05.000Z",
+				type: "status_added",
+				text: "Gültig",
+				payload: { playerId: "p_player1", status: validStatus },
+			},
+			{
+				id: "log_historical",
+				night: 0,
+				phase: "setup",
+				createdAt: "2026-01-02T03:04:05.000Z",
+				type: "status_added",
+				text: "Historisch",
+				payload,
+			},
+		];
+		return game;
+	}
+
+	it.each([
+		[undefined],
+		[{}],
+		[{ playerId: 42, status: validStatus }],
+		[{ playerId: "p_player1", status: {} }],
+		...[
+			{ id: 42 },
+			{ statusId: 42 },
+			{ fromNight: 0.5 },
+			{ untilNight: "forever" },
+			{ note: 42 },
+			{ source: { playerId: 42 } },
+			{ source: { playerId: "p_player1", roleSourceType: "invalid" } },
+			{ source: { playerId: "p_player1", roleIdAtTime: 42 } },
+			{ source: { playerId: "p_player1", roleNameAtTime: 42 } },
+		].map((invalid): [Record<string, unknown>] => [
+			{
+				playerId: "p_player1",
+				status: { ...validStatus, id: "s_invalid", ...invalid },
+			},
+		]),
+	])(
+		"ignoriert unvollständige oder ungültige historische Payloads (%j) ohne gültige Zustände zu verlieren",
+		(payload) => {
+			const game = gameWithHistoricalPayload(payload);
+			const before = structuredClone(game);
+			const { template } = createTemplateFromGame({
+				game,
+				services: fixedDomainServices,
+			});
+			expect(template.playersById.p_player1?.statuses).toEqual([validStatus]);
+			expect(template.time).toEqual({ currentNight: 0, phase: "setup" });
+			expect(game).toEqual(before);
+		},
+	);
+
+	it("ignoriert Zustände für unbekannte Spieler und meldet den betroffenen Logeintrag", () => {
+		const game = gameWithHistoricalPayload({
+			playerId: "p_missing",
+			status: { ...validStatus, id: "s_missing" },
+		});
+		const { template, warnings } = createTemplateFromGame({
+			game,
+			services: fixedDomainServices,
+		});
+		expect(template.playersById.p_player1?.statuses).toEqual([validStatus]);
+		expect(template.playersById.p_missing).toBeUndefined();
+		expect(
+			warnings.find(({ code }) => code === "SETUP_STATUS_LOG_PLAYER_MISSING")
+				?.message,
+		).toContain("log_historical");
+	});
+
+	it("stellt gelöschte Zustandsdefinitionen aus dem Setup-Log nicht wieder her", () => {
+		const game = gameWithHistoricalPayload(undefined);
+		const definition = { id: "d_removed", name: "Removed" };
+		game.ruleSetSnapshot.statuses?.push(definition);
+		game.statusDefinitionsById[definition.id] = definition;
+		const { logEntry } = applyStatusToPlayer(
+			game,
+			fixedDomainServices,
+			"p_player1",
+			definition.id,
+		);
+		const edited = deleteStatusDefinition(game, definition.id).game;
+		expect(logEntry).not.toBeNull();
+		expect(edited.log).toContain(logEntry);
+
+		const { template } = createTemplateFromGame({
+			game: edited,
+			services: fixedDomainServices,
+		});
+		const hydrated = hydrateGameState(template);
+		expect(hydrated.playersById.p_player1?.statuses).toEqual([validStatus]);
+		expect(hydrated.statusDefinitionsById[definition.id]).toBeUndefined();
+		expect(hydrated.log).toEqual([]);
+	});
+
+	it("übernimmt einen flachen historischen Zustand mit Standardzeiten und verwirft ungültige optionale Felder", () => {
+		const game = gameWithHistoricalPayload({
+			playerId: "p_player1",
+			id: "s_flat",
+			statusId: "d_marked",
+			fromNight: "unknown",
+			untilNight: "unknown",
+			source: { playerId: 42 },
+			note: 42,
+		});
+		const { template } = createTemplateFromGame({
+			game,
+			services: fixedDomainServices,
+		});
+		expect(template.playersById.p_player1?.statuses).toEqual([
+			validStatus,
+			{
+				id: "s_flat",
+				statusId: "d_marked",
+				fromNight: 0,
+				untilNight: 0,
+				source: undefined,
+				note: undefined,
+			},
+		]);
+	});
+});
+
 describe("Vorlagen mit freien Sitzplätzen", () => {
+	it.each(["status", "playerStatus", "flat"])(
+		"stellt Setup-Zustände aus dem Logformat %s wieder her und anonymisiert die Quelle",
+		(format) => {
+			const game = createTestGame(2);
+			const definition = { id: "d_marked", name: "Marked" };
+			game.ruleSetSnapshot.statuses = [definition];
+			game.statusDefinitionsById = { d_marked: definition };
+			game.seatOrder = ["p_player2", "p_player1"];
+			const status: PlayerStatus = {
+				id: "s_setup",
+				statusId: "d_marked",
+				fromNight: 2,
+				untilNight: 3,
+				source: {
+					playerId: "p_player2",
+					roleSourceType: "actual",
+					roleIdAtTime: "r_seer",
+					roleNameAtTime: "Seer",
+				},
+				note: "Setup-Vorgabe",
+			};
+			game.log = [
+				{
+					id: "log_setup",
+					night: 0,
+					phase: "setup",
+					createdAt: "2026-01-02T03:04:05.000Z",
+					type: "status_added",
+					text: "Setup-Zustand",
+					payload: {
+						playerId: "p_player1",
+						...(format === "flat"
+							? { ...status, statusInstanceId: status.id }
+							: { [format]: status }),
+					},
+				},
+			];
+			const before = structuredClone(game);
+			const { template } = createTemplateFromGame({
+				game,
+				services: fixedDomainServices,
+			});
+			expect(template.playersById.p_player2?.statuses).toEqual([
+				{
+					...status,
+					fromNight: 0,
+					source: { ...status.source, playerId: "p_player1" },
+				},
+			]);
+			expect(template.playersById.p_player1?.statuses).toEqual([]);
+			expect(template.log).toEqual([]);
+			expect(game).toEqual(before);
+		},
+	);
+
+	it("behält aktuelle Setup-Zustände einmalig und ignoriert spätere Logzustände", () => {
+		const game = createTestGame(1);
+		const definition = { id: "d_marked", name: "Marked" };
+		game.ruleSetSnapshot.statuses = [definition];
+		game.statusDefinitionsById = { d_marked: definition };
+		const status: PlayerStatus = {
+			id: "s_setup",
+			statusId: "d_marked",
+			fromNight: 0,
+			untilNight: null,
+			note: "Aktuell",
+		};
+		game.playersById.p_player1.statuses = [status];
+		game.log = [
+			{
+				id: "log_setup",
+				night: 0,
+				phase: "setup",
+				createdAt: "2026-01-02T03:04:05.000Z",
+				type: "status_added",
+				text: "Setup",
+				payload: {
+					playerId: "p_player1",
+					status: { ...status, note: "Historisch" },
+				},
+			},
+			{
+				id: "log_later",
+				night: 1,
+				phase: "night",
+				createdAt: "2026-01-02T03:04:05.000Z",
+				type: "status_added",
+				text: "Später",
+				payload: {
+					playerId: "p_player1",
+					status: { ...status, id: "s_later", fromNight: 1 },
+				},
+			},
+		];
+		const { template } = createTemplateFromGame({
+			game,
+			services: fixedDomainServices,
+		});
+		expect(template.playersById.p_player1?.statuses).toEqual([status]);
+	});
+
 	it("anonymisiert ein Savegame zum fachlich neutralen Template", () => {
 		const game = createTestGame(2);
 		const firstPlayer = game.playersById.p_player1;

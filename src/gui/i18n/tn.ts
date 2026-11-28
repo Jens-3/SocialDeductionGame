@@ -1,9 +1,19 @@
-// Machine-translated Tswana localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tswanaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Ditlamorago tsa modumo",
+	"audio.volume": "Bolumo",
+	"audio.musicVolume": "Bolumu ya mmino",
+	"audio.effectsVolume": "Bolumu ya ditlamorago tsa modumo",
+	"audio.start": "Simolola modumo",
+	"audio.unavailable": "Modumo ga o yo mo sedirisweng seno.",
 	"common.back": "Morago",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Phimola",
 	"common.close": "Tswala",
 	"common.later": "Kgantele",
@@ -33,6 +43,43 @@ export const tswanaGuiMessages = {
 	"common.retry": "Leka gape",
 	"common.yes": "ee",
 	"common.no": "nnyaa",
+
+	"emoji.search": "Batla di-emoji",
+	"emoji.search_label": "Patlo ya di-emoji",
+	"emoji.pick": "Tlhopha emoji",
+	"emoji.no_results": "Ga go na di-emoji tse di tsamaelanang tse di bonweng.",
+	"emoji.clear_search": "Phepafatsa lebala la patlo",
+	"emoji.results": {
+		plural: {
+			one: "Maduo a patlo a le {count}",
+			other: "Maduo a patlo a le {count}",
+		},
+	},
+	"emoji.category_navigation": "Mefuta ya di-emoji",
+	"emoji.reactions": "Ditsibogo tsa di-emoji",
+	"emoji.expand_reactions": "Bontsha di-emoji tsotlhe",
+	"emoji.loading": "Go laisa setlhophi sa emoji ...",
+	"emoji.loading_error": "Setlhophi sa emoji ga se a kgona go laisiwa.",
+	"emoji.retry_loading": "Leka gape go laisa",
+	"emoji.skinTone.neutral": "Mmala wa letlalo: o o sa jeleng paate",
+	"emoji.skinTone.light": "Mmala wa letlalo: o o botshe",
+	"emoji.skinTone.mediumLight": "Mmala wa letlalo: lesedi le le magareng",
+	"emoji.skinTone.medium": "Mmala wa letlalo: o o fa gare",
+	"emoji.skinTone.mediumDark": "Mmala wa letlalo: o o fa gare o o tseneletseng",
+	"emoji.skinTone.dark": "Mmala wa letlalo: o o tseneletseng",
+
+	"emoji.category.smileys_people": "batho & mmele",
+	"emoji.category.animals_nature": "diphologolo le tlhago",
+	"emoji.category.food_drink": "dijo le dino",
+	"emoji.category.travel_places": "mesepele le mafelo",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "dilo",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "difolaga",
+	"emoji.category.suggested": "E Dirisiwa Kgapetsakgapetsa",
+	"emoji.category.custom": "Di-Emoji tse di itebagantseng",
+	"emoji.category.suggested_recent": "E dirisitswe bosheng",
+	"emoji.category.preview_mood": "Maikutlo a gago a ntse jang?",
 
 	"home.eyebrow": "Motsamaisi wa motshameko",
 	"home.mainMenu": "Menyu o mogolo",
@@ -80,6 +127,8 @@ export const tswanaGuiMessages = {
 	"loadGame.existingFile": "Faele e e leng teng",
 	"loadGame.importedFile": "Faele e e rometswengteng",
 	"loadGame.overwriteExisting": "Kwala godimo ga faele e e leng teng",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} motshameki",
@@ -107,8 +156,19 @@ export const tswanaGuiMessages = {
 	"scenarios.create": "Bopa",
 	"scenarios.newRuleSet": "Molao o mošwa",
 	"scenarios.invalidRuleSet": "Sete ya melao e e sa direng",
-	"scenarios.ruleSetMetadata":
-		"Thanolo {version} · · {teams} ditlhopha · {roles} diabe",
+	"scenarios.ruleSetVersion": "Thanolo {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "setlhopha se le {count}",
+			other: "ditlhopha di le {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "seabe se le {count}",
+			other: "diabe di le {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} bodulo · {ruleSet}",
@@ -665,7 +725,14 @@ export const tswanaGuiMessages = {
 	"scenarioEditor.editDetails": "Tseleganya dintlha",
 	"scenarioEditor.closeDetails": "Tswala pono ya dintlha",
 	"scenarioEditor.displayName": "Leina la pontsho ({language})",
+	"scenarioEditor.order": "Taelo",
 	"scenarioEditor.teamOrder": "Otara ya setlhopha",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Nako ya thulaganyetsoruri ka masigo (0 = e e sa feleng)",
 	"scenarioEditor.team": "Setlhopha",

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const burmeseGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "နောက်ခံတေးဂီတ",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "အသံသက်ရောက်မှု ပမာဏ",
+	"audio.start": "အသံစတင်ပါ",
+	"audio.unavailable": "ဤစက်ပစ္စည်းပေါ်တွင် အသံမရနိုင်ပါ။",
 	"common.back": "နောက်သို့",
+	"common.tutorial": "ကျူတိုရီရယ်",
 	"common.cancel": "ပယ်ဖျက်ရန်",
 	"common.close": "ပိတ်ရန်",
 	"common.later": "နောက်မှ",
@@ -32,6 +43,42 @@ export const burmeseGuiMessages = {
 	"common.retry": "ထပ်မံကြိုးစားရန်",
 	"common.yes": "ဟုတ်ကဲ့",
 	"common.no": "မဟုတ်ပါ",
+
+	"emoji.search": "အီမိုဂျီများ ရှာဖွေခြင်း",
+	"emoji.search_label": "အီမိုဂျီ ရှာဖွေမှု",
+	"emoji.pick": "အီမိုဂျီကို ရွေးပါ",
+	"emoji.no_results": "ကိုက်ညီသော အီမိုဂျီများ မတွေ့ပါ။",
+	"emoji.clear_search": "ရှာဖွေရေးအကွက်ကို ရှင်းပါ",
+	"emoji.results": {
+		plural: {
+			other: "ရှာဖွေမှုရလဒ် {count} ခု",
+		},
+	},
+	"emoji.category_navigation": "အီမိုဂျီ အမျိုးအစားများ",
+	"emoji.reactions": "အီမိုဂျီတုံ့ပြန်မှုများ",
+	"emoji.expand_reactions": "အီမိုဂျီအားလုံးကို ပြပါ",
+	"emoji.loading": "အီမိုဂျီရွေးစက် တင်နေပါသည်…",
+	"emoji.loading_error": "အီမိုဂျီရွေးစက်ကို မတင်နိုင်ခဲ့ပါ။",
+	"emoji.retry_loading": "ပြန်တင်ရန်",
+	"emoji.skinTone.neutral": "အသားရောင်- ကြားနေ",
+	"emoji.skinTone.light": "အသားအရေအရောင်- အလင်း",
+	"emoji.skinTone.mediumLight": "အသားအရေအရောင်- အလင်းလတ်",
+	"emoji.skinTone.medium": "အသားအရေအရောင်- အလယ်အလတ်",
+	"emoji.skinTone.mediumDark": "အသားအရေအရောင်- အလယ်အလတ် မှောင်",
+	"emoji.skinTone.dark": "အသားရောင်- နက်",
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "တိရစ္ဆာန်များနှင့်သဘာဝ",
+	"emoji.category.food_drink": "food & drink", // Not translated yet
+	"emoji.category.travel_places": "ခရီးနှင့်နေရာများ",
+	"emoji.category.activities": "လှုပ်ရှားမှုများ",
+	"emoji.category.objects": "အရာဝတ္ထုများ",
+	"emoji.category.symbols": "သင်္ကေတများ",
+	"emoji.category.flags": "အလံများ",
+	"emoji.category.suggested": "မကြာခဏအသုံးပြုသည်။",
+	"emoji.category.custom": "စိတ်ကြိုက် အီမိုဂျီများ",
+	"emoji.category.suggested_recent": "မကြာသေးမီက အသုံးပြုခဲ့သည်။",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "ဂိမ်းကြီးကြပ်သူ",
 	"home.mainMenu": "ပင်မမီနူး",
@@ -78,6 +125,8 @@ export const burmeseGuiMessages = {
 	"loadGame.existingFile": "ရှိပြီးသားဖိုင်",
 	"loadGame.importedFile": "တင်သွင်းထားသောဖိုင်",
 	"loadGame.overwriteExisting": "ရှိပြီးသားဖိုင်ကို အစားထိုးရေးသားရန်",
+	"loadGame.renameToAvailableName": "ရနိုင်သောအမည်သို့ အမည်ပြောင်းပါ",
+	"loadGame.duplicateToAvailableName": "ရနိုင်သောအမည်တစ်ခုအောက်တွင် ပွားပါ",
 	"loadGame.players": {
 		plural: {
 			other: "ကစားသမား {count} ယောက်",
@@ -103,8 +152,17 @@ export const burmeseGuiMessages = {
 	"scenarios.create": "ဖန်တီးရန်",
 	"scenarios.newRuleSet": "စည်းမျဉ်းအစုအသစ်",
 	"scenarios.invalidRuleSet": "မမှန်ကန်သော စည်းမျဉ်းအစု",
-	"scenarios.ruleSetMetadata":
-		"ဗားရှင်း {version} · အဖွဲ့ {teams} ဖွဲ့ · အခန်းကဏ္ဍ {roles} ခု",
+	"scenarios.ruleSetVersion": "ဗားရှင်း {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "အဖွဲ့ {count} ဖွဲ့",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "အခန်းကဏ္ဍ {count} ခု",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "ထိုင်ခုံ {count} ခု · {ruleSet}",
@@ -175,7 +233,7 @@ export const burmeseGuiMessages = {
 		"ဤသည်မှာ အကျဉ်းချုပ်မျှသာဖြစ်ပြီး လိုင်စင်စာသားအပြည့်အစုံကို အစားထိုးခြင်းမဟုတ်ပါ။ လိုင်စင်စာသားအပြည့်အစုံသည် အုပ်ချုပ်သည်။",
 	"settings.viewLicense": "လိုင်စင်ကိုကြည့်ပါ။",
 	"settings.copyrightHolder": "မူပိုင်ခွင့်ကိုင်ဆောင်ထားသူ",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "တုံ့ပြန်ချက်",
 	"settings.softwareLicense": "ဆော့ဖ်ဝဲလိုင်စင်",
 	"settings.openSourceLicenses": "Open-source လိုင်စင်များ",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -599,7 +657,14 @@ export const burmeseGuiMessages = {
 	"scenarioEditor.editDetails": "အသေးစိတ် ပြင်ရန်",
 	"scenarioEditor.closeDetails": "အသေးစိတ်မြင်ကွင်း ပိတ်ရန်",
 	"scenarioEditor.displayName": "ပြသမည့်အမည် ({language})",
+	"scenarioEditor.order": "အမှာစာ",
 	"scenarioEditor.teamOrder": "အဖွဲ့အစီအစဉ်",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "မူလကြာချိန်ကို ညအရေအတွက်ဖြင့် (0 = အကန့်အသတ်မရှိ)",
 	"scenarioEditor.team": "အဖွဲ့",
 	"scenarioEditor.firstNightOrder": "ပထမည အစီအစဉ်",

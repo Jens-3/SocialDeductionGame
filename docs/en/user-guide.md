@@ -18,6 +18,36 @@ In particular, the app can be used to:
 - process night actions in their intended order;
 - back up and transfer saved games, templates, and rule sets.
 
+### 1.1 Native Android App and Web App/PWA
+
+The app is available as a native Android app and as a web app. The web app can
+run directly in a browser or as an installed Progressive Web App (PWA), including
+on Android. Both versions use the same interface and game logic. Their stored
+data is not synchronized automatically; use export and import to transfer it.
+
+### 1.2 Opening and Installing the Web App
+
+The [installation website](https://jens-3.github.io/SocialDeductionGame/) provides
+an "Open web app" button and installation instructions. The
+[web app](https://jens-3.github.io/SocialDeductionGame/app/) can also be opened
+directly. An internet connection is required on the first visit. Let the app
+finish loading so that its files can be cached for offline use.
+
+Install from the open app page:
+
+- **iPhone and iPad:** In Safari, use "Share → Add to Home Screen." If offered,
+  enable "Open as Web App" and confirm with "Add."
+- **Android:** In Chrome, open the three-dot menu and choose the option to
+  install the web app or add it to the home screen. Confirm the installation.
+- **Computer:** In a supported browser, such as Chrome or Edge, use the
+  installation icon in the address bar or the corresponding menu option.
+
+Menu labels depend on the browser and operating system. Current instructions
+are available from [Apple](https://support.apple.com/en-us/guide/iphone/iphea86e5236/ios)
+and [Google Chrome](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DAndroid).
+After installation, the PWA can be launched from its app icon. The app can also
+be used in the browser without installation.
+
 ## 2. Basic Terms
 
 - **Rule set:** Contains the teams, roles, statuses, and rules for a game.
@@ -190,6 +220,10 @@ actions.
 Simply navigating away from the game view does not remove the current game from
 memory. It can be reopened through "Continue game."
 
+Save the game explicitly before closing a browser tab or PWA window. "Continue
+game" applies only to the current app session; after reloading, use "Load game"
+to open the last saved state.
+
 Recovered copies cannot overwrite the original directly through "Save game."
 They must first be stored as a regular copy through "Save game as."
 
@@ -210,6 +244,10 @@ Two central actions are available under "Settings → Data":
   `library_backup.json`.
 - **Restore library:** Checks a selected backup file and displays a preview
   before replacing the library.
+
+The library backup contains rule sets. Saved games and templates are backed up
+separately through their own export actions. Exported JSON files can be imported
+on another device or in the other app version.
 
 Invalid individual rule sets are listed in the preview. The internal library
 is replaced only after confirmation. An error before or during validation does
@@ -233,6 +271,7 @@ The settings include:
 
 - app language or system language;
 - system, light, or dark color scheme;
+- background music and sound effects with separate volume controls;
 - small, standard, or large text;
 - reduced motion;
 - hiding expired statuses;
@@ -248,26 +287,103 @@ Changes are initially applied as a preview. They are saved when you return to
 the main menu. If saving fails, it can be retried or canceled for the time
 being.
 
+The settings for haptic feedback, keeping the screen awake, and automatic screen
+rotation currently control only the native Android app. These switches have no
+effect in the web app/PWA. There, orientation and screen sleep follow the browser
+and device settings.
+
+### 10.1 Audio
+
+Under "Settings → Audio," "Background music" and "Sound effects" can be
+enabled independently. Both are off by default. Each channel has its own volume
+control from 0 to 100 percent, with a default of 50 percent. When a channel is
+disabled, its volume control is disabled too. A volume of 0 percent mutes that
+channel.
+
+Background music plays on the game screen during day and night, with different
+melodies for each phase. It stays off during setup and outside the game screen.
+Sound effects include short sounds when moving to day or night and a click when
+activating buttons, including in menus.
+
+If automatic audio playback is blocked, "Start audio" appears on the game
+screen. A touch or keyboard input can also unlock playback. If the device does
+not support audio playback, a corresponding message appears. Audio is available
+in both the Android app and the web app/PWA; all sounds are generated locally
+and work offline.
+
+Audio pauses when the app is in the background or the browser tab is hidden.
+When you return, playback follows the current settings and game phase; it may
+need to be unlocked again.
+
 ## 11. Import, Export, and Sharing
 
-Rule sets, templates, saved games, and library backups can be exported as
-files. On Android, the system sharing function is also available. Exports do
-not change internal data.
+Rule sets, templates, saved games, and library backups can be exported as JSON
+files. In the native Android app, the system sharing function is also available.
+Exports do not change internal data.
 
 During import, the file name and storage location are determined by the Android
 or browser file dialog. The app does not display absolute local browser file
 paths.
 
+Depending on the browser, the web app/PWA uses a save dialog or starts a download.
+Safari can also deliver exports as downloads. When starting a download, the app
+cannot confirm that the file was ultimately saved. Check the browser's downloads
+or the Files app afterward to confirm that the JSON file is present. To pass it
+on, share the saved file using the browser's or operating system's features.
+
 ## 12. Privacy and Offline Use
 
-The app is designed for completely offline use. Internal saved games,
-templates, rule sets, and settings are stored in the app's private storage.
-External files are created only through an explicitly selected import, export,
-backup, or sharing action.
+### 12.1 Local Data and Privacy
+
+Game content and settings are stored locally and are not automatically
+transmitted to the developer. The native Android app uses its private app
+storage. In the published web app/PWA, saved games, templates, and the library
+are stored in the browser's IndexedDB database; settings use local browser
+storage.
+
+Web app data belongs to the website (protocol, domain, and port) and browser
+profile being used.
+Other browsers, devices, and the native Android app do not receive it
+automatically. Switching may therefore show a different or initially empty data
+collection. Export important content before switching and import it in the
+desired environment.
+
+When opened online, the browser downloads app files from the hosting provider.
+This is separate from the local storage of game content. The
+[privacy policy](../../public/legal/en/privacy-policy.md) provides details,
+including the processing of connection data when visiting the website.
+
+### 12.2 Starting Offline
+
+The native Android app works offline after installation. The web app/PWA needs
+internet access on the first visit until app files, language files, and seed data
+have been fully cached. It can then be opened offline from its app icon or its
+previous browser address.
+
+Before a game without internet access, let the app finish loading while online
+and then try starting it offline. If the offline start fails, open it again with
+an internet connection. A different domain or browser profile uses
+separate storage and may not have downloaded the files yet.
+
+### 12.3 New PWA Versions
+
+While online, the browser may download a new version in the background. A running
+game is not automatically reloaded for an update. Before switching, save the
+game, close all tabs and windows of this web app/PWA, and reopen the app to
+activate a waiting version.
+
+### 12.4 Deleting and Backing Up Data
 
 Resetting the app data through Android deletes all internal saved games,
-templates, rule sets, and settings. Externally exported backups are not
-affected.
+templates, rule sets, and settings of the native app. For the web app/PWA,
+clearing website data in the browser removes these contents and the offline
+cache. Removing the PWA icon alone does not guarantee that website data is
+deleted.
+
+Browsers may remove local data as part of storage management; in private browsing
+windows, data may be available only during the session. Use a regular browser
+profile for saved games you need to retain, and export JSON backups regularly.
+Exports saved outside the app remain when app or website data is deleted.
 
 ---
 

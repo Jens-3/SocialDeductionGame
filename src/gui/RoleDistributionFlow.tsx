@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { type Ref, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import {
 	createRoleDistributionModel,
@@ -41,6 +41,18 @@ export function RoleDistributionFlow({
 	const [step, setStep] = useState<"distribution" | RoleDistributionMode>(
 		"distribution",
 	);
+	const previousStepRef = useRef(step);
+	const teamsButtonRef = useRef<HTMLButtonElement>(null);
+	const rolesButtonRef = useRef<HTMLButtonElement>(null);
+	useLayoutEffect(() => {
+		const previous = previousStepRef.current;
+		previousStepRef.current = step;
+		const trigger =
+			step === "distribution" && previous !== "distribution"
+				? (previous === "teams" ? teamsButtonRef : rolesButtonRef).current
+				: null;
+		(trigger ?? document.getElementById("preparation-title"))?.focus();
+	}, [step]);
 	const [teamCounts, setTeamCounts] = useState<Record<string, number>>(() =>
 		initializeFromAssignments ? model.currentTeamCounts : {},
 	);
@@ -57,6 +69,7 @@ export function RoleDistributionFlow({
 	);
 	const distribute = (mode: RoleDistributionMode) => {
 		if (confirmOverwrite && model.hasAssignedRoles) {
+			setError(undefined);
 			setPendingDistribution(mode);
 			return;
 		}
@@ -64,9 +77,9 @@ export function RoleDistributionFlow({
 	};
 	const performDistribution = (mode: RoleDistributionMode) => {
 		setError(undefined);
+		setPendingDistribution(undefined);
 		try {
 			onDistribute(mode, mode === "teams" ? teamCounts : roleCounts);
-			setPendingDistribution(undefined);
 		} catch (cause) {
 			setError(guiErrorText(cause, t));
 		}
@@ -81,7 +94,17 @@ export function RoleDistributionFlow({
 				playerCount={model.playerCount}
 				counts={teamCounts}
 				error={error}
-				items={model.teams}
+				items={model.teams.map((team) => ({
+					id: team.id,
+					name: team.name,
+					warning:
+						!team.hasRoles && (teamCounts[team.id] ?? 0) > 0
+							? t("roleDistribution.error.teamHasNoRoles", {
+									teamName: team.name,
+									count: teamCounts[team.id] ?? 0,
+								})
+							: undefined,
+				}))}
 				onChange={setTeamCounts}
 				onDistribute={() => distribute("teams")}
 				confirmation={renderConfirmation()}
@@ -102,7 +125,10 @@ export function RoleDistributionFlow({
 					id: role.id,
 					name: `${role.unicodeSymbol ?? "◆"} ${role.name}`,
 					group: role.group,
-					warn: role.isUnique && (roleCounts[role.id] ?? 0) > 1,
+					warning:
+						role.isUnique && (roleCounts[role.id] ?? 0) > 1
+							? t("roleDistribution.uniqueRoleMultiple")
+							: undefined,
 				}))}
 				onChange={setRoleCounts}
 				onDistribute={() => distribute("roles")}
@@ -118,11 +144,13 @@ export function RoleDistributionFlow({
 				aria-label={t("roleDistribution.type")}
 			>
 				<PreparationOption
+					buttonRef={teamsButtonRef}
 					title={t("roleDistribution.random.title")}
 					detail={t("roleDistribution.random.detail")}
 					onClick={() => setStep("teams")}
 				/>
 				<PreparationOption
+					buttonRef={rolesButtonRef}
 					title={t("roleDistribution.selected.title")}
 					detail={t("roleDistribution.selected.detail")}
 					onClick={() => setStep("roles")}
@@ -190,7 +218,7 @@ function CountSelectionScreen({
 	onBack: () => void;
 	playerCount: number;
 	counts: Record<string, number>;
-	items: Array<{ id: string; name: string; group?: string; warn?: boolean }>;
+	items: Array<{ id: string; name: string; group?: string; warning?: string }>;
 	error?: string;
 	onChange: (counts: Record<string, number>) => void;
 	onDistribute: () => void;
@@ -210,10 +238,11 @@ function CountSelectionScreen({
 						<div className="count-selection-row">
 							<span>
 								{item.name}{" "}
-								{item.warn ? (
+								{item.warning ? (
 									<span
 										role="img"
-										aria-label={t("roleDistribution.uniqueRoleMultiple")}
+										aria-label={item.warning}
+										title={item.warning}
 									>
 										⚠
 									</span>
@@ -263,7 +292,11 @@ function CountSelectionScreen({
 			>
 				{t("roleDistribution.freePlayers")}: <strong>{free}</strong>
 			</p>
-			{error ? <p className="load-error">{error}</p> : null}
+			{error ? (
+				<p className="load-error" role="alert">
+					{error}
+				</p>
+			) : null}
 			<button
 				type="button"
 				className={`primary-form-button${free !== 0 ? " button-disabled" : ""}`}
@@ -293,10 +326,14 @@ function PreparationShell({
 			<section className="form-screen">
 				<header className="screen-header settings-header">
 					<button type="button" className="icon-button" onClick={onBack}>
-						<span aria-hidden="true">‹</span>
+						<span className="navigation-back-icon" aria-hidden="true">
+							‹
+						</span>
 						<span className="visually-hidden">{t("common.back")}</span>
 					</button>
-					<h1 id="preparation-title">{title}</h1>
+					<h1 id="preparation-title" tabIndex={-1}>
+						{title}
+					</h1>
 				</header>
 				{children}
 			</section>
@@ -305,11 +342,13 @@ function PreparationShell({
 }
 
 function PreparationOption({
+	buttonRef,
 	testId,
 	title,
 	detail,
 	onClick,
 }: {
+	buttonRef?: Ref<HTMLButtonElement>;
 	testId?: string;
 	title: string;
 	detail: string;
@@ -317,6 +356,7 @@ function PreparationOption({
 }) {
 	return (
 		<button
+			ref={buttonRef}
 			data-testid={testId}
 			type="button"
 			className="choice-card preparation-option interactive-surface"

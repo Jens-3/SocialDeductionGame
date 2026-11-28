@@ -95,9 +95,10 @@ export async function writeBytesDev(
 		throw new FileTargetExistsError(options.targetPath);
 
 	if (
-		targetExists &&
 		!options.retryIncompleteNewFile &&
-		(!options.createOnly || options.overwriteExisting)
+		(!options.createOnly || options.overwriteExisting) &&
+		(targetExists ||
+			(options.recoveryPath && (await pathExists(options.recoveryPath))))
 	) {
 		if (!options.recoveryPath)
 			throw new Error(

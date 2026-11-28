@@ -1,0 +1,215 @@
+{
+  "id": "game_audio_memory_reference_v1",
+  "name": "Audio Memory Reference v1",
+  "isTemplate": false,
+  "createdAt": "2026-10-14T00:00:00.000Z",
+  "ruleSetSnapshot": {
+    "id": "ruleset_test_rules",
+    "name": "Test Rules",
+    "version": 1,
+    "teams": [
+      {
+        "id": "t_good",
+        "name": "Good",
+        "teamOrder": 10
+      },
+      {
+        "id": "t_evil",
+        "name": "Evil",
+        "teamOrder": 20
+      },
+      {
+        "id": "t_unknown",
+        "name": "Unknown",
+        "teamOrder": 999,
+        "isSystem": true
+      }
+    ],
+    "roles": [
+      {
+        "id": "r_seer",
+        "name": "Seer",
+        "teamId": "t_good",
+        "expectsVisual": false,
+        "isUnique": true
+      },
+      {
+        "id": "r_villager",
+        "name": "Villager",
+        "teamId": "t_good",
+        "expectsVisual": false,
+        "isUnique": false
+      },
+      {
+        "id": "r_wolf",
+        "name": "Wolf",
+        "teamId": "t_evil",
+        "expectsVisual": false,
+        "isUnique": true
+      }
+    ]
+  },
+  "players": [
+    {
+      "id": "p_bench_01",
+      "name": "Player 01",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_02",
+      "name": "Player 02",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": null,
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_03",
+      "name": "Player 03",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_04",
+      "name": "Player 04",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_05",
+      "name": "Player 05",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_06",
+      "name": "Player 06",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_07",
+      "name": "Player 07",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_08",
+      "name": "Player 08",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_09",
+      "name": "Player 09",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_10",
+      "name": "Player 10",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_11",
+      "name": "Player 11",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_villager",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    },
+    {
+      "id": "p_bench_12",
+      "name": "Player 12",
+      "lifeState": "alive",
+      "roles": {
+        "actualRoleId": "r_wolf",
+        "shownRoleIds": [],
+        "nightRoleId": null
+      },
+      "statuses": []
+    }
+  ],
+  "seatOrder": [
+    "p_bench_01",
+    "p_bench_02",
+    "p_bench_03",
+    "p_bench_04",
+    "p_bench_05",
+    "p_bench_06",
+    "p_bench_07",
+    "p_bench_08",
+    "p_bench_09",
+    "p_bench_10",
+    "p_bench_11",
+    "p_bench_12"
+  ],
+  "time": {
+    "currentNight": 0,
+    "phase": "setup"
+  },
+  "log": [],
+  "rolesForShowing": {
+    "roles": [
+      "r_seer",
+      "r_villager",
+      "r_wolf"
+    ],
+    "showRoleSymbols": false
+  },
+  "fileType": "social-deduction-game",
+  "schemaVersion": 1
+}

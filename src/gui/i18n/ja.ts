@@ -2,7 +2,17 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const japaneseGuiMessages = {
+	"audio.title": "オーディオ",
+	"audio.description": "昼も夜も優しい音楽、位相が変わると短い音。",
+	"audio.music": "BGM",
+	"audio.effects": "効果音",
+	"audio.volume": "ボリューム",
+	"audio.musicVolume": "音楽ボリューム",
+	"audio.effectsVolume": "効果音の音量",
+	"audio.start": "オーディオの開始",
+	"audio.unavailable": "このデバイスでは音声を利用できません。",
 	"common.back": "戻る",
+	"common.tutorial": "チュートリアル",
 	"common.cancel": "キャンセル",
 	"common.close": "閉じる",
 	"common.later": "後で",
@@ -32,6 +42,42 @@ export const japaneseGuiMessages = {
 	"common.retry": "再試行",
 	"common.yes": "はい",
 	"common.no": "いいえ",
+
+	"emoji.search": "絵文字を検索",
+	"emoji.search_label": "絵文字検索",
+	"emoji.pick": "絵文字を選択してください",
+	"emoji.no_results": "一致する絵文字が見つかりません。",
+	"emoji.clear_search": "検索フィールドをクリア",
+	"emoji.results": {
+		plural: {
+			other: "{count} 件の検索結果",
+		},
+	},
+	"emoji.category_navigation": "絵文字カテゴリー",
+	"emoji.reactions": "絵文字リアクション",
+	"emoji.expand_reactions": "すべての絵文字を表示",
+	"emoji.loading": "絵文字ピッカーを読み込み中…",
+	"emoji.loading_error": "絵文字ピッカーをロードできませんでした。",
+	"emoji.retry_loading": "読み込みを再試行",
+	"emoji.skinTone.neutral": "肌の色: ニュートラル",
+	"emoji.skinTone.light": "肌の色: 明るい",
+	"emoji.skinTone.mediumLight": "肌の色:中程度の明るさ",
+	"emoji.skinTone.medium": "肌の色：中",
+	"emoji.skinTone.mediumDark": "肌の色：ミディアムダーク",
+	"emoji.skinTone.dark": "肌色：濃いめ",
+
+	"emoji.category.smileys_people": "人と体",
+	"emoji.category.animals_nature": "動物と自然",
+	"emoji.category.food_drink": "飲み物・食べ物",
+	"emoji.category.travel_places": "旅行・場所",
+	"emoji.category.activities": "アクティビティ",
+	"emoji.category.objects": "物",
+	"emoji.category.symbols": "記号",
+	"emoji.category.flags": "旗",
+	"emoji.category.suggested": "よく使う",
+	"emoji.category.custom": "カスタム絵文字",
+	"emoji.category.suggested_recent": "最近使用した",
+	"emoji.category.preview_mood": "気分はどう？",
 
 	"home.eyebrow": "ゲーム進行役",
 	"home.mainMenu": "メインメニュー",
@@ -78,6 +124,8 @@ export const japaneseGuiMessages = {
 	"loadGame.existingFile": "既存のファイル",
 	"loadGame.importedFile": "インポートしたファイル",
 	"loadGame.overwriteExisting": "既存のファイルを上書き",
+	"loadGame.renameToAvailableName": "名前を利用可能な名前に変更します",
+	"loadGame.duplicateToAvailableName": "利用可能な名前で複製",
 	"loadGame.players": {
 		plural: {
 			other: "{count} 人のプレイヤー",
@@ -103,8 +151,17 @@ export const japaneseGuiMessages = {
 	"scenarios.create": "作成",
 	"scenarios.newRuleSet": "新しいルールセット",
 	"scenarios.invalidRuleSet": "無効なルールセット",
-	"scenarios.ruleSetMetadata":
-		"バージョン {version} · {teams} チーム · {roles} 役割",
+	"scenarios.ruleSetVersion": "バージョン {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} チーム",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} 役割",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} 席 · {ruleSet}",
@@ -621,7 +678,14 @@ export const japaneseGuiMessages = {
 	"scenarioEditor.editDetails": "詳細を編集",
 	"scenarioEditor.closeDetails": "詳細表示を閉じる",
 	"scenarioEditor.displayName": "表示名（{language}）",
+	"scenarioEditor.order": "順序",
 	"scenarioEditor.teamOrder": "チーム順",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "既定の期間（夜数、0 = 無期限）",
 	"scenarioEditor.team": "チーム",
 	"scenarioEditor.firstNightOrder": "最初の夜の順番",

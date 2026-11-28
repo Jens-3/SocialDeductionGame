@@ -1,9 +1,19 @@
-// Machine-translated Belarusian localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const belarusianGuiMessages = {
+	"audio.title": "Аўдыя",
+	"audio.description":
+		"Пяшчотная музыка днём і ноччу з кароткімі гукамі пры змене фаз.",
+	"audio.music": "Фонавая музыка",
+	"audio.effects": "Гукавыя эфекты",
+	"audio.volume": "Гучнасць гуку",
+	"audio.musicVolume": "Гучнасць музыкі",
+	"audio.effectsVolume": "Гучнасць гукавых эфектаў",
+	"audio.start": "Пачаць гук",
+	"audio.unavailable": "Аўдыя недаступнае на гэтай прыладзе.",
 	"common.back": "Назад",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Адмена",
 	"common.close": "Закрыць",
 	"common.later": "Пазней",
@@ -33,6 +43,45 @@ export const belarusianGuiMessages = {
 	"common.retry": "Паўтарыць",
 	"common.yes": "Так",
 	"common.no": "Не",
+
+	"emoji.search": "Пошук эмодзі",
+	"emoji.search_label": "Пошук Emoji",
+	"emoji.pick": "Выберыце эмодзі",
+	"emoji.no_results": "Не знойдзена адпаведных эмодзі.",
+	"emoji.clear_search": "Ачысціць поле пошуку",
+	"emoji.results": {
+		plural: {
+			one: "{count} вынік пошуку",
+			few: "{count} вынікі пошуку",
+			many: "{count} вынікаў пошуку",
+			other: "{count} вынікі пошуку",
+		},
+	},
+	"emoji.category_navigation": "Катэгорыі эмодзі",
+	"emoji.reactions": "Рэакцыі Emoji",
+	"emoji.expand_reactions": "Паказаць усе эмодзі",
+	"emoji.loading": "Загрузка выбаральніка эмодзі...",
+	"emoji.loading_error": "Не ўдалося загрузіць сродак выбару эмодзі.",
+	"emoji.retry_loading": "Паўторная загрузка",
+	"emoji.skinTone.neutral": "Тон скуры: нейтральны",
+	"emoji.skinTone.light": "Тон скуры: светлы",
+	"emoji.skinTone.mediumLight": "Тон скуры: сярэднясветлы",
+	"emoji.skinTone.medium": "Тон скуры: сярэдні",
+	"emoji.skinTone.mediumDark": "Тон скуры: сярэдняцёмны",
+	"emoji.skinTone.dark": "Тон скуры: цёмны",
+
+	"emoji.category.smileys_people": "людзі і цела",
+	"emoji.category.animals_nature": "жывёлы і прырода",
+	"emoji.category.food_drink": "ежа і напоі",
+	"emoji.category.travel_places": "падарожжа і месцы",
+	"emoji.category.activities": "дзейнасці",
+	"emoji.category.objects": "аб'ектаў",
+	"emoji.category.symbols": "сімвалы",
+	"emoji.category.flags": "сцягі",
+	"emoji.category.suggested": "Часта выкарыстоўваецца",
+	"emoji.category.custom": "Карыстальніцкія эмодзі",
+	"emoji.category.suggested_recent": "Нядаўна выкарыстаны",
+	"emoji.category.preview_mood": "Які ў вас настрой?",
 
 	"home.eyebrow": "Вядучы гульні",
 	"home.mainMenu": "Галоўнае меню",
@@ -82,6 +131,8 @@ export const belarusianGuiMessages = {
 	"loadGame.existingFile": "Існуючы файл",
 	"loadGame.importedFile": "Імпартаваны файл",
 	"loadGame.overwriteExisting": "Перазапісаць існуючы файл",
+	"loadGame.renameToAvailableName": "Перайменаваць у даступнае імя",
+	"loadGame.duplicateToAvailableName": "Дублікат пад даступным імем",
 	"loadGame.players": {
 		plural: {
 			one: "{count} гулец",
@@ -110,8 +161,23 @@ export const belarusianGuiMessages = {
 	"scenarios.create": "Стварыць",
 	"scenarios.newRuleSet": "Новы набор правілаў",
 	"scenarios.invalidRuleSet": "Недапушчальны набор правілаў",
-	"scenarios.ruleSetMetadata":
-		"Версія {version} · {teams} каманд · {roles} роляў",
+	"scenarios.ruleSetVersion": "Версія {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} каманда",
+			few: "{count} каманды",
+			many: "{count} каманд",
+			other: "{count} каманды",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} роля",
+			few: "{count} ролі",
+			many: "{count} роляў",
+			other: "{count} ролі",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} месца · {ruleSet}",
@@ -186,7 +252,7 @@ export const belarusianGuiMessages = {
 		"Гэта паведамленне з'яўляецца толькі кароткім выкладам і не замяняе поўны тэкст ліцэнзіі. Аўтарытэтным з'яўляецца толькі поўны тэкст ліцэнзіі.",
 	"settings.viewLicense": "Паглядзець ліцэнзію",
 	"settings.copyrightHolder": "Уладальнік аўтарскіх правоў",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Зваротная сувязь",
 	"settings.softwareLicense": "Ліцэнзія на праграмнае забеспячэнне",
 	"settings.openSourceLicenses": "Ліцэнзіі трэціх бакоў",
 	"settings.thirdPartyLicensesDescription": "Ліцэнзіі выкарыстаных бібліятэк",
@@ -659,7 +725,14 @@ export const belarusianGuiMessages = {
 	"scenarioEditor.editDetails": "Змяніць падрабязнасці",
 	"scenarioEditor.closeDetails": "Закрыць падрабязны выгляд",
 	"scenarioEditor.displayName": "Адлюстроўванае імя ({language})",
+	"scenarioEditor.order": "Парадак",
 	"scenarioEditor.teamOrder": "Парадак каманд",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Працягласць па змаўчанні ў начах (0 = без абмежавання)",
 	"scenarioEditor.team": "Каманда",

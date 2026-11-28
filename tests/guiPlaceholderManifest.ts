@@ -13,6 +13,8 @@ type GuiPlaceholderExpectation = Readonly<{
 export const expectedGuiPlaceholders: Partial<
 	Record<GuiTranslationKey, GuiPlaceholderExpectation>
 > = {
+	"game.night.targetNumber": { plain: { number: 1 } },
+	"emoji.results": { plural: { other: { count: 1 } } },
 	"common.moreActionsFor": { plain: { name: 1 } },
 	"common.restored": { plain: { index: 1 } },
 	"home.activeWrites": {
@@ -26,8 +28,12 @@ export const expectedGuiPlaceholders: Partial<
 	"loadGame.deleteQuestion": { plain: { name: 1 } },
 	"loadGame.night": { plain: { number: 1 } },
 	"loadGame.day": { plain: { number: 1 } },
-	"scenarios.ruleSetMetadata": {
-		plain: { version: 1, teams: 1, roles: 1 },
+	"scenarios.ruleSetVersion": { plain: { version: 1 } },
+	"scenarios.ruleSetTeams": {
+		plural: { one: { count: 1 }, other: { count: 1 } },
+	},
+	"scenarios.ruleSetRoles": {
+		plural: { one: { count: 1 }, other: { count: 1 } },
 	},
 	"scenarios.templateMetadata": {
 		plural: {

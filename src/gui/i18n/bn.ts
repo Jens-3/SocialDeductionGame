@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const bengaliGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "শব্দ প্রভাব",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "অডিও শুরু করুন",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "ফিরে যান",
+	"common.tutorial": "টিউটোরিয়াল",
 	"common.cancel": "বাতিল",
 	"common.close": "বন্ধ করুন",
 	"common.later": "পরে",
@@ -32,6 +43,43 @@ export const bengaliGuiMessages = {
 	"common.retry": "আবার চেষ্টা করুন",
 	"common.yes": "হ্যাঁ",
 	"common.no": "না",
+
+	"emoji.search": "ইমোজি অনুসন্ধান করুন",
+	"emoji.search_label": "ইমোজি অনুসন্ধান",
+	"emoji.pick": "একটি ইমোজি নির্বাচন করুন",
+	"emoji.no_results": "কোনও মিলে যাওয়া ইমোজি পাওয়া যায়নি।",
+	"emoji.clear_search": "অনুসন্ধান ক্ষেত্র পরিষ্কার করুন",
+	"emoji.results": {
+		plural: {
+			one: "{count}টি অনুসন্ধান ফলাফল",
+			other: "{count}টি অনুসন্ধান ফলাফল",
+		},
+	},
+	"emoji.category_navigation": "ইমোজি বিভাগগুলি",
+	"emoji.reactions": "ইমোজি প্রতিক্রিয়া",
+	"emoji.expand_reactions": "সমস্ত ইমোজি দেখান",
+	"emoji.loading": "ইমোজি পিকার লোড হচ্ছে ...",
+	"emoji.loading_error": "ইমোজি পিকার লোড করা যাবে না।",
+	"emoji.retry_loading": "পুনরায় লোড করার চেষ্টা করুন",
+	"emoji.skinTone.neutral": "ত্বকের স্বর: নিরপেক্ষ",
+	"emoji.skinTone.light": "ত্বকের স্বর: হালকা",
+	"emoji.skinTone.mediumLight": "ত্বকের স্বর: মাঝারি আলো",
+	"emoji.skinTone.medium": "ত্বকের স্বর: মাঝারি",
+	"emoji.skinTone.mediumDark": "ত্বকের স্বর: মাঝারি গাঢ়",
+	"emoji.skinTone.dark": "ত্বকের স্বর: গাঢ়",
+
+	"emoji.category.smileys_people": "মানুষ এবং শরীর",
+	"emoji.category.animals_nature": "প্রাণী এবং প্রকৃতি",
+	"emoji.category.food_drink": "খাদ্য ও পানীয়",
+	"emoji.category.travel_places": "ভ্রমণ এবং স্থান",
+	"emoji.category.activities": "কার্যক্রম",
+	"emoji.category.objects": "বস্তু",
+	"emoji.category.symbols": "প্রতীক",
+	"emoji.category.flags": "পতাকা",
+	"emoji.category.suggested": "প্রায়শই ব্যবহৃত",
+	"emoji.category.custom": "কাস্টম ইমোজি",
+	"emoji.category.suggested_recent": "সম্প্রতি ব্যবহৃত",
+	"emoji.category.preview_mood": "আপনার মেজাজ কেমন?",
 
 	"home.eyebrow": "গেম মডারেটর",
 	"home.mainMenu": "প্রধান মেনু",
@@ -79,6 +127,8 @@ export const bengaliGuiMessages = {
 	"loadGame.existingFile": "বিদ্যমান ফাইল",
 	"loadGame.importedFile": "আমদানি করা ফাইল",
 	"loadGame.overwriteExisting": "বিদ্যমান ফাইল ওভাররাইট করুন",
+	"loadGame.renameToAvailableName": "একটি উপলব্ধ নামে পুনঃনামকরণ করুন",
+	"loadGame.duplicateToAvailableName": "একটি অব্যবহৃত নাম দিয়ে একটি কপি তৈরি করুন",
 	"loadGame.players": {
 		plural: {
 			one: "{count} জন খেলোয়াড়",
@@ -105,8 +155,19 @@ export const bengaliGuiMessages = {
 	"scenarios.create": "তৈরি করুন",
 	"scenarios.newRuleSet": "নতুন নিয়মসেট",
 	"scenarios.invalidRuleSet": "অবৈধ নিয়মসেট",
-	"scenarios.ruleSetMetadata":
-		"সংস্করণ {version} · {teams}টি দল · {roles}টি ভূমিকা",
+	"scenarios.ruleSetVersion": "সংস্করণ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count}টি দল",
+			other: "{count}টি দল",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count}টি ভূমিকা",
+			other: "{count}টি ভূমিকা",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count}টি আসন · {ruleSet}",
@@ -608,7 +669,14 @@ export const bengaliGuiMessages = {
 	"scenarioEditor.editDetails": "বিস্তারিত সম্পাদনা করুন",
 	"scenarioEditor.closeDetails": "বিস্তারিত দৃশ্য বন্ধ করুন",
 	"scenarioEditor.displayName": "প্রদর্শিত নাম ({language})",
+	"scenarioEditor.order": "অর্ডার",
 	"scenarioEditor.teamOrder": "দলের ক্রম",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "রাতে ডিফল্ট সময়কাল (0 = অসীম)",
 	"scenarioEditor.team": "দল",
 	"scenarioEditor.firstNightOrder": "প্রথম রাতের ক্রম",

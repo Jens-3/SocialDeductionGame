@@ -1,9 +1,19 @@
-// Machine-translated Malagasy localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const malagasyGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Mozika malefaka mandritra ny andro sy alina, misy feo fohy rehefa miova ny dingana.",
+	"audio.music": "Mozika lafika",
+	"audio.effects": "Effet feo",
+	"audio.volume": "Habem-peo",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Habetsan'ny vokatry ny feo",
+	"audio.start": "Manomboha feo",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Miverina",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Manafoana",
 	"common.close": "Akatona",
 	"common.later": "Taty aoriana",
@@ -33,6 +43,43 @@ export const malagasyGuiMessages = {
 	"common.retry": "Andramo indray",
 	"common.yes": "Eny",
 	"common.no": "No",
+
+	"emoji.search": "Karoka emojis",
+	"emoji.search_label": "Karoka Emoji",
+	"emoji.pick": "Misafidiana emoji",
+	"emoji.no_results": "Tsy misy emoji mifanandrify hita.",
+	"emoji.clear_search": "Fafao ny saha fikarohana",
+	"emoji.results": {
+		plural: {
+			one: "Vokatra fikarohana {count}",
+			other: "{count} valin'ny fikarohana",
+		},
+	},
+	"emoji.category_navigation": "sokajy Emoji",
+	"emoji.reactions": "Fihetsika emoji",
+	"emoji.expand_reactions": "Asehoy ny emojis rehetra",
+	"emoji.loading": "Mampiditra ny mpifidy emoji …",
+	"emoji.loading_error": "Tsy tafiditra ny mpifidy emoji.",
+	"emoji.retry_loading": "Andramo ampidirina indray",
+	"emoji.skinTone.neutral": "Tonon-koditra: tsy miandany",
+	"emoji.skinTone.light": "Tonon-koditra: maivana",
+	"emoji.skinTone.mediumLight": "Tonon-koditra: hazavana antonony",
+	"emoji.skinTone.medium": "Tonon-koditra: antonony",
+	"emoji.skinTone.mediumDark": "Tonon-koditra: maizina antonony",
+	"emoji.skinTone.dark": "Tonon-koditra: maizina",
+
+	"emoji.category.smileys_people": "olona & vatana",
+	"emoji.category.animals_nature": "biby & zavaboary",
+	"emoji.category.food_drink": "sakafo & zava-pisotro",
+	"emoji.category.travel_places": "fitsangatsanganana & toerana",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Ampiasaina matetika",
+	"emoji.category.custom": "Emojis manokana",
+	"emoji.category.suggested_recent": "Nampiasaina vao haingana",
+	"emoji.category.preview_mood": "Ahoana ny fihetseham-ponao?",
 
 	"home.eyebrow": "Mpandrindra lalao",
 	"home.mainMenu": "Main menu",
@@ -80,6 +127,8 @@ export const malagasyGuiMessages = {
 	"loadGame.existingFile": "rakitra efa misy",
 	"loadGame.importedFile": "rakitra nafarana",
 	"loadGame.overwriteExisting": "Soraty ny rakitra efa misy",
+	"loadGame.renameToAvailableName": "Anova anarana ho anarana tsy ampiasaina",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} mpilalao",
@@ -106,8 +155,19 @@ export const malagasyGuiMessages = {
 	"scenarios.create": "Mamorona",
 	"scenarios.newRuleSet": "Fitsipika vaovao napetraka",
 	"scenarios.invalidRuleSet": "Fitsipika tsy mety",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} ekipa · {roles} anjara",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "ekipa {count}",
+			other: "ekipa {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "anjara {count}",
+			other: "anjara {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} seza · {ruleSet}",
@@ -146,7 +206,7 @@ export const malagasyGuiMessages = {
 	"settings.language": "Fiteny",
 	"settings.language.system": "Fiteny rafitra",
 	"settings.appearance": "Fisehoana",
-	"settings.theme.system": "System",
+	"settings.theme.system": "RAFITRA",
 	"settings.theme.light": "Fahazavana",
 	"settings.theme.dark": "Maizina",
 	"settings.duringGame": "Nandritra ny lalao",
@@ -389,7 +449,7 @@ export const malagasyGuiMessages = {
 	"game.showRoles": "Asehoy ny andraikitra",
 	"game.nightList": "Lisitry ny alina",
 	"game.seat": "Seza {seat}",
-	"game.details": "Details",
+	"game.details": "tsipiriany",
 	"game.actionsForSeat": "Hetsika ho an'ny seza {seat}",
 	"game.deleteSelectedSeat": "Fafao ny seza voafantina {seat}",
 	"game.addPlayerAfterSelectedSeat":
@@ -417,7 +477,7 @@ export const malagasyGuiMessages = {
 	"game.role.night": "anjara alina",
 	"game.role.claimed": "Nangataka anjara",
 	"game.statuses": "Statuses",
-	"game.status": "Status",
+	"game.status": "sata",
 	"game.statusDuration": "alina {from}–{until}",
 	"game.openEnded": "misokatra",
 	"game.newStatus": "Sata vaovao",
@@ -516,7 +576,7 @@ export const malagasyGuiMessages = {
 	"game.warning.statusNotAllowed":
 		'Ny andraikitra "{roleName}" dia mety tsy mihatra amin\'ny sata "{statusId}".',
 	"game.statusEditor.title": "Ahitsio sata",
-	"game.statusEditor.status": "Status",
+	"game.statusEditor.status": "sata",
 	"game.statusEditor.fromNight": "Avy amin'ny alina",
 	"game.statusEditor.untilNight": "Hatramin'ny alina",
 	"game.statusEditor.note": "Fanamarihana",
@@ -539,7 +599,7 @@ export const malagasyGuiMessages = {
 	"recovery.decideLater": "Manapaha hevitra avy eo",
 	"recovery.invalidObjectTitle": "Zavatra voatahiry tsy mety hita",
 	"recovery.affectedObject": 'Zavatra voakasika ({kind}): "{reference}"',
-	"recovery.file": "File",
+	"recovery.file": "rakitra",
 	"recovery.suggestedFileName": "Anaran-drakitra soso-kevitra",
 	"recovery.repairObject": "Repair object",
 	"recovery.repairFileName": "Amboary ny anaran-drakitra",
@@ -614,7 +674,7 @@ export const malagasyGuiMessages = {
 	},
 	"roleDistribution.error.insufficientDistinctRoles": {
 		plural: {
-			one: "Role distribution failed: {requestedCount} players were requested for team “{teamName}”, but there is only {count} distinct role and no repeatable role.",
+			one: "Tsy nahomby ny fitsinjarana andraikitra: mpilalao {requestedCount} no nangatahana ho an'ny ekipa “{teamName}”, nefa andraikitra {count} miavaka ihany no misy ary tsy misy andraikitra azo averina.",
 			other:
 				"Tsy nahomby ny fanendrena ny andraikitry ny lalao ho an'ny ekipa “{teamName}”: {requestedCount} mpilalao no nangatahana, saingy {count} anjara lalao samy hafa ihany no azo. Ny andraikitry ny lalao mitovy dia tsy azo omena ny mpilalao maro.",
 		},
@@ -649,7 +709,14 @@ export const malagasyGuiMessages = {
 	"scenarioEditor.editDetails": "Hanova ny antsipiriany",
 	"scenarioEditor.closeDetails": "Akatona ny antsipiriany",
 	"scenarioEditor.displayName": "Anarana aseho ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Filaharana ekipa",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Faharetan'ny default amin'ny alina (0 = tsy manam-petra)",
 	"scenarioEditor.team": "Ekipa",

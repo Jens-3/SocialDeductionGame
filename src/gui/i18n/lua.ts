@@ -1,9 +1,19 @@
-// Machine-translated Tshiluba localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tshilubaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Kunyima",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Kulekela",
 	"common.close": "Kukanga",
 	"common.later": "Pashishe",
@@ -33,6 +43,43 @@ export const tshilubaGuiMessages = {
 	"common.retry": "Teta kabidi",
 	"common.yes": "Eyowa",
 	"common.no": "Tòo",
+
+	"emoji.search": "Keba emoji",
+	"emoji.search_label": "Dikeba dia emoji",
+	"emoji.pick": "Sungula emoji",
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} tshipeta tshia dikeba",
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Leja emoji yonso",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Teta kabidi kuela bintu",
+	"emoji.skinTone.neutral": "Mubidi wa dikoba: udi kauyi ne bualu",
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Mubidi wa lukoba: wa pankatshi",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "bantu ne mubidi",
+	"emoji.category.animals_nature": "nyama ne bufuki",
+	"emoji.category.food_drink": "biakudia ne bia kunua",
+	"emoji.category.travel_places": "ngendu ne miaba",
+	"emoji.category.activities": "midimu",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "mabendele",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Emojis ya pa buayi",
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Mulombodi wa manaya",
 	"home.mainMenu": "Menu munene",
@@ -81,6 +128,8 @@ export const tshilubaGuiMessages = {
 	"loadGame.existingFile": "Mukanda udiku",
 	"loadGame.importedFile": "Mukanda mubueja",
 	"loadGame.overwriteExisting": "Kufunda mukanda udiku",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} muena manaya",
@@ -107,8 +156,19 @@ export const tshilubaGuiMessages = {
 	"scenarios.create": "Fuka",
 	"scenarios.newRuleSet": "Mikenji mipiamipia",
 	"scenarios.invalidRuleSet": "Mikenji mibi",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} teams · {roles} roles",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "tshisumbu {count}",
+			other: "bisumbu {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} roles", // Fallback count wording remains under linguistic review.
+			other: "{count} roles", // Fallback count wording remains under linguistic review.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} nkuasa · {ruleSet}",
@@ -388,7 +448,7 @@ export const tshilubaGuiMessages = {
 	"game.showPlayerOverview": "Leja tshikoso tshia muena manaya",
 	"game.seatAccessible": "Nkuasa {seat}{marker}",
 	"game.sourceAndTargetSuffix": ", tshibangidilu ne tshipatshila",
-	"game.sourceSuffix": ", source",
+	"game.sourceSuffix": ", mbangilu",
 	"game.targetSuffix": ", tshipatshila",
 	"game.deleteSeat": "Supula nkuasa {seat}",
 	"game.addPlayerAfterSeat": "Weja muena manaya kunyima kua nkuasa {seat}",
@@ -454,7 +514,7 @@ export const tshilubaGuiMessages = {
 	"game.nightNumber": "Butuku {number}",
 	"game.dayNumber": "Dituku {number}",
 	"game.backToGame": "Kupingana ku manaya",
-	"game.log.title": "Log",
+	"game.log.title": "Kufunda dina",
 	"game.log.empty": "Kakuena difunda dia malu to.",
 	"game.log.timeAdvanced": "Dîba dipita: {oldTime} → {newTime}.",
 	"game.log.timeRewound": "Tshikondo tshia kupingaja: {oldTime} → {newTime}.",
@@ -664,7 +724,14 @@ export const tshilubaGuiMessages = {
 	"scenarioEditor.editDetails": "Shintulula malu",
 	"scenarioEditor.closeDetails": "Kujika malu onso",
 	"scenarioEditor.displayName": "Display name ({language})",
+	"scenarioEditor.order": "Kuludika",
 	"scenarioEditor.teamOrder": "Bulongolodi bua tshisumbu",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Bule bua matuku butuku (0 = kabuyi ne ndekelu)",
 	"scenarioEditor.team": "Tshisumbu",

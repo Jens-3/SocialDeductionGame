@@ -1,9 +1,19 @@
-// Machine-translated Swati localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const swatiGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Umculo lomnene emini nebusuku, ngemisindvo lemifishane uma tigaba tishintja.",
+	"audio.music": "Umculo wangemuva",
+	"audio.effects": "Imiphumela yemsindvo",
+	"audio.volume": "Ivolumu",
+	"audio.musicVolume": "Ivolumu yemculo",
+	"audio.effectsVolume": "Ivolumu yemiphumela yemsindvo",
+	"audio.start": "Cala umsindvo",
+	"audio.unavailable": "Umsindvo awutfolakali kuledivayisi.",
 	"common.back": "Emuva",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Khansela",
 	"common.close": "Vala",
 	"common.later": "Kamuva",
@@ -33,6 +43,43 @@ export const swatiGuiMessages = {
 	"common.retry": "Zama futsi",
 	"common.yes": "Yebo",
 	"common.no": "Cha",
+
+	"emoji.search": "Sesha ema-emoji",
+	"emoji.search_label": "Kusesha nge-Emoji",
+	"emoji.pick": "Khetsa i-emoji",
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} umphumela wekuphenya",
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Tigaba te-Emoji",
+	"emoji.reactions": "Kuphendvula kwe-emoji",
+	"emoji.expand_reactions": "Khombisa onkhe ema-emoji",
+	"emoji.loading": "Kulayisha umkhetsi we-emoji ...",
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Phindza uzame kulayisha",
+	"emoji.skinTone.neutral": "Ithoni yesikhumba: ayitsatsi luhlangotsi",
+	"emoji.skinTone.light": "Ithoni yesikhumba: kukhanya",
+	"emoji.skinTone.mediumLight": "Ithoni yesikhumba: kukhanya lokusemkhatsini",
+	"emoji.skinTone.medium": "Ithoni yesikhumba: lesemkhatsini",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "bantfu & umtimba",
+	"emoji.category.animals_nature": "tilwane & imvelo",
+	"emoji.category.food_drink": "kudla nekwekunatsa",
+	"emoji.category.travel_places": "kuhamba & tindzawo",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "tintfo",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "emafulegi",
+	"emoji.category.suggested": "Kusetjentiswa Njalo",
+	"emoji.category.custom": "Ema-Emoji lakhetsiwe",
+	"emoji.category.suggested_recent": "Kusetjentiswa Muva nje",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Umcondzisi wemdlalo",
 	"home.mainMenu": "Imenyu lenkhulu",
@@ -80,6 +127,9 @@ export const swatiGuiMessages = {
 	"loadGame.existingFile": "Ifayela lelikhona",
 	"loadGame.importedFile": "Ifayela lelingenisiwe",
 	"loadGame.overwriteExisting": "Bhala ngetulu kwelifayela lelikhona",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName":
+		"Yenta ikhophi ngeligama lelingasetjentiswa",
 	"loadGame.players": {
 		plural: {
 			one: "{count} umdlali",
@@ -106,8 +156,25 @@ export const swatiGuiMessages = {
 	"scenarios.create": "Dala",
 	"scenarios.newRuleSet": "Umtsetfo lomusha usethwe",
 	"scenarios.invalidRuleSet": "Umtsetfo longasebenti",
-	"scenarios.ruleSetMetadata":
-		"Inguqulo {version} · Emacembu langu-{teams} · Tindzima letingu-{roles}",
+	"scenarios.ruleSetVersion": "Inguqulo {version}",
+	"scenarios.ruleSetTeams": {
+		// Conflicting category constructions remain under linguistic review.
+		integerRanges: [
+			{ min: 2, max: 5, template: "emacembu la-{count}" },
+			{ min: 7, max: 7, template: "emacembu la-{count}" },
+			{ min: 24, max: 24, template: "emacembu langu-{count}" },
+		],
+		plural: {
+			one: "licembu li-{count}",
+			other: "Emacembu langu-{count}", // Fallback count wording remains under linguistic review.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "indzima yi-{count}",
+			other: "tindzima leti-{count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} situlo · {ruleSet}",
@@ -650,7 +717,14 @@ export const swatiGuiMessages = {
 	"scenarioEditor.editDetails": "Hlela imininingwane",
 	"scenarioEditor.closeDetails": "Vala imininingwane yekubuka",
 	"scenarioEditor.displayName": "Ligama lekubonisa ({language})",
+	"scenarioEditor.order": "oda",
 	"scenarioEditor.teamOrder": "I-oda lelicembu",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Sikhatsi lesijwayelekile ebusuku (0 = singapheli)",
 	"scenarioEditor.team": "Licembu",

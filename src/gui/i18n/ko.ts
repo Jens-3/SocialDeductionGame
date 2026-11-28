@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const koreanGuiMessages = {
+	"audio.title": "오디오",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "배경음악",
+	"audio.effects": "효과음",
+	"audio.volume": "볼륨",
+	"audio.musicVolume": "음악 볼륨",
+	"audio.effectsVolume": "효과음볼륨",
+	"audio.start": "오디오 시작",
+	"audio.unavailable": "이 장치에서는 오디오를 사용할 수 없습니다.",
 	"common.back": "뒤로",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "취소",
 	"common.close": "닫기",
 	"common.later": "나중에",
@@ -32,6 +43,42 @@ export const koreanGuiMessages = {
 	"common.retry": "다시 시도",
 	"common.yes": "예",
 	"common.no": "아니요",
+
+	"emoji.search": "이모지 검색",
+	"emoji.search_label": "이모지 검색",
+	"emoji.pick": "이모지 선택",
+	"emoji.no_results": "일치하는 이모티콘이 없습니다.",
+	"emoji.clear_search": "검색 필드 지우기",
+	"emoji.results": {
+		plural: {
+			other: "검색 결과 {count}개",
+		},
+	},
+	"emoji.category_navigation": "이모지 카테고리",
+	"emoji.reactions": "이모지 반응",
+	"emoji.expand_reactions": "이모지 모두 표시",
+	"emoji.loading": "이모지 선택기 로딩 중…",
+	"emoji.loading_error": "이모지 선택기를 로드할 수 없습니다.",
+	"emoji.retry_loading": "다시 불러오기",
+	"emoji.skinTone.neutral": "피부톤 : 뉴트럴",
+	"emoji.skinTone.light": "피부 톤: 밝은",
+	"emoji.skinTone.mediumLight": "피부 톤: 중간 밝은",
+	"emoji.skinTone.medium": "피부 톤: 중간",
+	"emoji.skinTone.mediumDark": "피부 톤: 중간 어두운",
+	"emoji.skinTone.dark": "피부톤 : 어두움",
+
+	"emoji.category.smileys_people": "사람과 몸",
+	"emoji.category.animals_nature": "동물과 자연",
+	"emoji.category.food_drink": "음식 및 음료",
+	"emoji.category.travel_places": "여행 및 장소",
+	"emoji.category.activities": "활동",
+	"emoji.category.objects": "사물",
+	"emoji.category.symbols": "기호",
+	"emoji.category.flags": "깃발",
+	"emoji.category.suggested": "자주 사용하는",
+	"emoji.category.custom": "맞춤 이모티콘",
+	"emoji.category.suggested_recent": "최근 사용한",
+	"emoji.category.preview_mood": "기분이 어때?",
 
 	"home.eyebrow": "게임 진행자",
 	"home.mainMenu": "메인 메뉴",
@@ -78,6 +125,8 @@ export const koreanGuiMessages = {
 	"loadGame.existingFile": "기존 파일",
 	"loadGame.importedFile": "가져온 파일",
 	"loadGame.overwriteExisting": "기존 파일 덮어쓰기",
+	"loadGame.renameToAvailableName": "사용하지 않는 이름으로 변경",
+	"loadGame.duplicateToAvailableName": "사용하지 않는 이름으로 복사본 만들기",
 	"loadGame.players": {
 		plural: {
 			other: "플레이어 {count}명",
@@ -103,7 +152,17 @@ export const koreanGuiMessages = {
 	"scenarios.create": "만들기",
 	"scenarios.newRuleSet": "새 규칙 세트",
 	"scenarios.invalidRuleSet": "유효하지 않은 규칙 세트",
-	"scenarios.ruleSetMetadata": "버전 {version} · 팀 {teams}개 · 역할 {roles}개",
+	"scenarios.ruleSetVersion": "버전 {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "팀 {count}개",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "역할 {count}개",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "좌석 {count}개 · {ruleSet}",
@@ -610,7 +669,14 @@ export const koreanGuiMessages = {
 	"scenarioEditor.editDetails": "세부 정보 편집",
 	"scenarioEditor.closeDetails": "세부 보기 닫기",
 	"scenarioEditor.displayName": "표시 이름 ({language})",
+	"scenarioEditor.order": "순서",
 	"scenarioEditor.teamOrder": "팀 순서",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "기본 지속 시간(밤 단위, 0 = 무제한)",
 	"scenarioEditor.team": "팀",
 	"scenarioEditor.firstNightOrder": "첫째 밤 순서",

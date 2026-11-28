@@ -63,6 +63,23 @@ describe("LoadProblemResolutionService", () => {
 			id: "game_broken_2",
 		};
 
+		const failure = new Error("Löschen fehlgeschlagen");
+		deleteObjectReadProblem.mockRejectedValueOnce(failure);
+		await expect(service.resolve(problem, "delete", true)).rejects.toBe(
+			failure,
+		);
+		expect(service.problemsForDisplay([problem, similar])).toEqual([
+			problem,
+			similar,
+		]);
+		const onApplied = vi.fn();
+		await service.applyRemembered([problem, similar], onApplied);
+		expect(onApplied).not.toHaveBeenCalled();
+		expect(deleteObjectReadProblem).toHaveBeenCalledExactlyOnceWith(
+			problem.value,
+		);
+		deleteObjectReadProblem.mockClear();
+
 		await expect(service.resolve(problem, "delete", true)).resolves.toEqual({
 			applied: true,
 		});

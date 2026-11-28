@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const igboGuiMessages = {
+	"audio.title": "audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Egwu ndabere",
+	"audio.effects": "Mmetụta ụda",
+	"audio.volume": "Mpịakọta",
+	"audio.musicVolume": "Mpịakọta egwu",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Malite ọdịyo",
+	"audio.unavailable": "Odiyo adịghị na ngwaọrụ a.",
 	"common.back": "Laghachi",
+	"common.tutorial": "Nkuzi ngwa",
 	"common.cancel": "Kagbuo",
 	"common.close": "Mechie",
 	"common.later": "E mesịa",
@@ -32,6 +43,42 @@ export const igboGuiMessages = {
 	"common.retry": "Gbalịa ọzọ",
 	"common.yes": "Ee",
 	"common.no": "Mba",
+
+	"emoji.search": "Chọọ emojis",
+	"emoji.search_label": "Ọchịchọ emoji",
+	"emoji.pick": "Họrọ emoji",
+	"emoji.no_results": "Ọnweghị emoji ọ bụla dabara na ahụrụ.",
+	"emoji.clear_search": "Kpochapụ ebe ọchụchọ",
+	"emoji.results": {
+		plural: {
+			other: "{count} rịzọlt ọchụchọ",
+		},
+	},
+	"emoji.category_navigation": "Ụdị emoji",
+	"emoji.reactions": "Mmeghachi omume emoji",
+	"emoji.expand_reactions": "Gosi emoji niile",
+	"emoji.loading": "Na-ebu ihe nhọpụta emoji…",
+	"emoji.loading_error": "Enweghị ike ibunye onye na-ahọrọ emoji.",
+	"emoji.retry_loading": "Nwagharia nbunye",
+	"emoji.skinTone.neutral": "Ụda akpụkpọ: nnọpụiche",
+	"emoji.skinTone.light": "Ụda akpụkpọ: ọkụ",
+	"emoji.skinTone.mediumLight": "Ụda akpụkpọ: ọkara ọkụ",
+	"emoji.skinTone.medium": "Ụda akpụkpọ: ọkara",
+	"emoji.skinTone.mediumDark": "Ụda akpụkpọ: ọkara gbara ọchịchịrị",
+	"emoji.skinTone.dark": "Ụda akpụkpọ: gbara ọchịchịrị",
+
+	"emoji.category.smileys_people": "ndị mmadụ & ahụ",
+	"emoji.category.animals_nature": "anụmanụ & ọdịdị",
+	"emoji.category.food_drink": "nri & ihe ọṅụṅụ",
+	"emoji.category.travel_places": "njem & ebe",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "akara",
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "A na-ejikarị ya eme ihe",
+	"emoji.category.custom": "Emoji omenala",
+	"emoji.category.suggested_recent": "Eji nso nso a",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Onye na-ahụ maka egwuregwu",
 	"home.mainMenu": "Nchịkọta nhọrọ isi",
@@ -78,6 +125,8 @@ export const igboGuiMessages = {
 	"loadGame.existingFile": "Faịlụ dị",
 	"loadGame.importedFile": "Faịlụ ebubatara",
 	"loadGame.overwriteExisting": "Degharịa faịlụ dị",
+	"loadGame.renameToAvailableName": "Kpọgharia aha ka ọ bụrụ aha ejighi ya",
+	"loadGame.duplicateToAvailableName": "Jiri aha ejighi ya mee otu oyiri",
 	"loadGame.players": {
 		plural: {
 			other: "Ndị egwuregwu {count}",
@@ -103,7 +152,17 @@ export const igboGuiMessages = {
 	"scenarios.create": "Mepụta",
 	"scenarios.newRuleSet": "Nchịkọta iwu ọhụrụ",
 	"scenarios.invalidRuleSet": "Nchịkọta iwu na-adịghị mma",
-	"scenarios.ruleSetMetadata": "Ụdị {version} · otu {teams} · ọrụ {roles}",
+	"scenarios.ruleSetVersion": "Ụdị {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "otu {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "ọrụ {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "Oche {count} · {ruleSet}",
@@ -610,7 +669,14 @@ export const igboGuiMessages = {
 	"scenarioEditor.editDetails": "Dezie nkọwa",
 	"scenarioEditor.closeDetails": "Mechie nlele nkọwa",
 	"scenarioEditor.displayName": "Aha ngosipụta ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Usoro otu",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Ogologo oge ndabara n'abalị (0 = enweghị njedebe)",
 	"scenarioEditor.team": "Otu",

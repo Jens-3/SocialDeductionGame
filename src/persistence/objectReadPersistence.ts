@@ -15,6 +15,10 @@ import type { RuleSetObjectPersistence } from "./ruleSetObjectPersistence";
 
 /** Interne Implementierung der lesenden Persistence-Capability. */
 export class ObjectReadPersistence implements ObjectReadPort {
+	clearGameTextCache(): void {
+		this.games.clearTextCache("game");
+	}
+
 	constructor(
 		private readonly games: GameObjectPersistence,
 		private readonly ruleSets: RuleSetObjectPersistence,

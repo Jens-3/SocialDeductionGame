@@ -8,11 +8,115 @@ import {
 	waitFor,
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import type { GamePersistenceService } from "../src/application/gameUseCases";
+import { GamePreparationService } from "../src/application/gamePreparationService";
+import type {
+	GamePersistenceService,
+	GameState,
+} from "../src/application/gameUseCases";
 import type { LibraryBrowseService } from "../src/application/libraryUseCases";
+import { getDisplayName } from "../src/domain/localizedNames";
+import { loadGuiLanguage } from "../src/gui/i18n/translate";
 import { NewGameScreen } from "../src/gui/NewGameScreen";
+import { decodeGameDocument } from "../src/serialization/gameDocument";
+import { createTestObjectPersistence } from "./createTestObjectPersistence";
+import { createFixedDomainServices } from "./fixedClock";
+import { createTestRuleSet } from "./fixtures";
+import { missingRead } from "./storageReadResult";
 
 afterEach(cleanup);
+
+it.each([
+	["de", "Deutsches Regelwerk", "2 Spieler", "Spieler"],
+	["en-US", "English rules", "2 players", "Player"],
+	["fr", "Règles françaises", "2 joueurs", "Joueur"],
+	["it", "Regole italiane", "2 giocatori", "Giocatore"],
+])(
+	"hält die bei der Erstellung gewählten Namen für %s fest",
+	async (language, ruleSetName, countLabel, playerLabel) => {
+		await loadGuiLanguage(language);
+		const ruleSet = createTestRuleSet();
+		ruleSet.names = {
+			de: "Deutsches Regelwerk",
+			en: "English rules",
+			fr: "Règles françaises",
+			it: "Regole italiane",
+		};
+		const onGamePrepared = vi.fn<(game: GameState) => void>();
+		const props = {
+			onBack: vi.fn(),
+			onGamePrepared,
+			gamePreparationService: new GamePreparationService(
+				createFixedDomainServices(),
+			),
+			libraryBrowseService: {
+				listObjects: () => loadedList([ruleSet]),
+				loadRuleSet: () => Promise.resolve(ruleSet),
+			} as unknown as LibraryBrowseService,
+		};
+		const view = render(<NewGameScreen {...props} language={language} />);
+		await waitFor(() =>
+			expect(screen.getByRole<HTMLSelectElement>("combobox").value).toBe(
+				ruleSet.id,
+			),
+		);
+		fireEvent.change(screen.getByRole("spinbutton"), {
+			target: { value: "2" },
+		});
+		fireEvent.click(
+			screen.getByRole("button", {
+				name:
+					language === "de"
+						? "Spiel vorbereiten"
+						: language === "fr"
+							? "Préparer la partie"
+							: language === "it"
+								? "Prepara partita"
+								: "Prepare game",
+			}),
+		);
+		await screen.findByTestId("role-distribution-manual");
+		view.rerender(
+			<NewGameScreen {...props} language={language === "de" ? "en" : "de"} />,
+		);
+		fireEvent.click(screen.getByTestId("role-distribution-manual"));
+		await waitFor(() => expect(onGamePrepared).toHaveBeenCalledOnce());
+		const game = onGamePrepared.mock.calls[0]?.[0];
+		if (!game) throw new Error("Vorbereitetes Spiel fehlt");
+		expect(game.name).toBe(`${ruleSetName} — 2026-07-14 — ${countLabel}`);
+		expect(game.names).toBeUndefined();
+		expect(game.playersById.p_player1?.name).toBe(`${playerLabel} 1`);
+		expect(game.playersById.p_player2?.name).toBe(`${playerLabel} 2`);
+		expect(game.playersById.p_player1?.names).toBeUndefined();
+		const documents = new Map<string, Uint8Array>();
+		const persistence = createTestObjectPersistence(
+			{
+				readInternal: (file) => {
+					const bytes = documents.get(file.fileName);
+					return Promise.resolve(
+						bytes ? { status: "success", bytes } : missingRead(file),
+					);
+				},
+				writeInternal: (file, bytes) => {
+					documents.set(file.fileName, bytes);
+					return Promise.resolve();
+				},
+			},
+			createFixedDomainServices(),
+		);
+		await persistence.write.saveObject(game, { ansiFallbackLocale: language });
+		expect(documents.size).toBe(1);
+		const bytes = [...documents.values()][0];
+		if (!bytes) throw new Error("Gespeicherte Spieldatei fehlt");
+		const saved = decodeGameDocument(
+			JSON.parse(new TextDecoder().decode(bytes)),
+		);
+		expect(saved.name).toBe(`${ruleSetName} — 2026-07-14 — ${countLabel}`);
+		expect(saved.names).toBeUndefined();
+		for (const displayLanguage of ["de", "en", "fr", "it"]) {
+			expect(getDisplayName(saved, displayLanguage)).toBe(game.name);
+		}
+	},
+);
 
 it("bereinigt freien GUI-Text unmittelbar bei der Eingabe", async () => {
 	const gameReadService = {
@@ -39,7 +143,10 @@ it("bereinigt freien GUI-Text unmittelbar bei der Eingabe", async () => {
 	expect(input.value).toBe("AB C");
 });
 
-it("ersetzt eine nicht mehr vorhandene Vorauswahl durch die sichtbare Vorlage", async () => {
+it.each([
+	["gemerkte Vorauswahl", false],
+	["ausdrückliche Auswahl aus der Detailansicht", true],
+])("behandelt eine fehlende Vorlage bei %s", async (_label, explicit) => {
 	const createGameFromTemplate = vi.fn(() =>
 		Promise.reject(new Error("Test nach dem Aufruf beenden.")),
 	);
@@ -69,19 +176,35 @@ it("ersetzt eine nicht mehr vorhandene Vorauswahl durch die sichtbare Vorlage", 
 			gamePersistenceService={gameReadService}
 			libraryBrowseService={libraryReadService}
 			initialSelection={{ type: "template", id: "template_missing.json" }}
+			initialSelectionIsExplicit={explicit}
 		/>,
 	);
 
-	await waitFor(() =>
-		expect(screen.getByRole<HTMLSelectElement>("combobox").value).toBe(
-			"template_available.json",
-		),
-	);
-	fireEvent.click(screen.getByRole("button", { name: "Spiel vorbereiten" }));
+	await screen.findByRole("option", { name: "Verfügbare Vorlage" });
+	const source = screen.getByRole<HTMLSelectElement>("combobox");
+	const prepare = screen.getByRole<HTMLButtonElement>("button", {
+		name: "Spiel vorbereiten",
+	});
+	if (explicit) {
+		expect(source.value).toBe("");
+		expect(screen.getByRole("alert").textContent).toBe(
+			"Das angeforderte Objekt wurde nicht gefunden.",
+		);
+		expect(prepare.disabled).toBe(true);
+		if (!prepare.form) throw new Error("Vorbereitungsformular fehlt");
+		fireEvent.submit(prepare.form);
+		expect(createGameFromTemplate).not.toHaveBeenCalled();
+		fireEvent.change(source, { target: { value: "template_available.json" } });
+		expect(screen.queryByRole("alert")).toBeNull();
+	}
+	expect(source.value).toBe("template_available.json");
+	expect(prepare.disabled).toBe(false);
+	fireEvent.click(prepare);
 	await waitFor(() =>
 		expect(createGameFromTemplate).toHaveBeenCalledWith(
 			"template_available.json",
 			undefined,
+			"de",
 		),
 	);
 });

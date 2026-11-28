@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const englishGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Back",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Cancel",
 	"common.close": "Close",
 	"common.later": "Later",
@@ -32,6 +43,43 @@ export const englishGuiMessages = {
 	"common.retry": "Try again",
 	"common.yes": "Yes",
 	"common.no": "No",
+
+	"emoji.search": "Search emojis",
+	"emoji.search_label": "Emoji search",
+	"emoji.pick": "Select an emoji",
+	"emoji.no_results": "No matching emojis found.",
+	"emoji.clear_search": "Clear search field",
+	"emoji.results": {
+		plural: {
+			one: "{count} search result",
+			other: "{count} search results",
+		},
+	},
+	"emoji.category_navigation": "Emoji categories",
+	"emoji.reactions": "Emoji reactions",
+	"emoji.expand_reactions": "Show all emojis",
+	"emoji.loading": "Loading emoji picker …",
+	"emoji.loading_error": "The emoji picker could not be loaded.",
+	"emoji.retry_loading": "Retry loading",
+	"emoji.skinTone.neutral": "Skin tone: neutral",
+	"emoji.skinTone.light": "Skin tone: light",
+	"emoji.skinTone.mediumLight": "Skin tone: medium light",
+	"emoji.skinTone.medium": "Skin tone: medium",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark",
+	"emoji.skinTone.dark": "Skin tone: dark",
+
+	"emoji.category.smileys_people": "people & body",
+	"emoji.category.animals_nature": "animals & nature",
+	"emoji.category.food_drink": "food & drink",
+	"emoji.category.travel_places": "travel & places",
+	"emoji.category.activities": "activities",
+	"emoji.category.objects": "objects",
+	"emoji.category.symbols": "symbols",
+	"emoji.category.flags": "flags",
+	"emoji.category.suggested": "Frequently Used",
+	"emoji.category.custom": "Custom Emojis",
+	"emoji.category.suggested_recent": "Recently Used",
+	"emoji.category.preview_mood": "What's your mood?",
 
 	"home.eyebrow": "Game moderator",
 	"home.mainMenu": "Main menu",
@@ -79,6 +127,8 @@ export const englishGuiMessages = {
 	"loadGame.existingFile": "Existing file",
 	"loadGame.importedFile": "Imported file",
 	"loadGame.overwriteExisting": "Overwrite existing file",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} player",
@@ -105,8 +155,19 @@ export const englishGuiMessages = {
 	"scenarios.create": "Create",
 	"scenarios.newRuleSet": "New rule set",
 	"scenarios.invalidRuleSet": "Invalid rule set",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} teams · {roles} roles",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} team",
+			other: "{count} teams",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} role",
+			other: "{count} roles",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} seat · {ruleSet}",
@@ -422,7 +483,7 @@ export const englishGuiMessages = {
 	"game.seatActionCancel": "Cancel",
 	"game.unsavedTitle": "Game not saved yet.",
 	"game.saveAndExit": "Save and exit game",
-	"game.exitWithoutSaving": "Exit game without saving",
+	"game.exitWithoutSaving": "Discard unsaved changes",
 	"game.saveFailedTitle": "File could not be saved.",
 	"game.targetExists": "A file with this name already exists.",
 	"game.saveRecoveryQuestion":
@@ -627,7 +688,14 @@ export const englishGuiMessages = {
 	"scenarioEditor.editDetails": "Edit details",
 	"scenarioEditor.closeDetails": "Close detail view",
 	"scenarioEditor.displayName": "Display name ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Team order",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Default duration in nights (0 = infinite)",
 	"scenarioEditor.team": "Team",
 	"scenarioEditor.firstNightOrder": "Order on first night",

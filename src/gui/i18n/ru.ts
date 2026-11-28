@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const russianGuiMessages = {
+	"audio.title": "Аудио",
+	"audio.description":
+		"Нежная музыка днем ​​и ночью, с короткими звуками при смене фаз.",
+	"audio.music": "Фоновая музыка",
+	"audio.effects": "Звуковые эффекты",
+	"audio.volume": "Объем",
+	"audio.musicVolume": "Громкость музыки",
+	"audio.effectsVolume": "Громкость эффектов",
+	"audio.start": "Включить звук",
+	"audio.unavailable": "Аудио недоступно на этом устройстве.",
 	"common.back": "Назад",
+	"common.tutorial": "Учебное пособие",
 	"common.cancel": "Отмена",
 	"common.close": "Закрыть",
 	"common.later": "Позже",
@@ -32,6 +43,45 @@ export const russianGuiMessages = {
 	"common.retry": "Повторить",
 	"common.yes": "Да",
 	"common.no": "Нет",
+
+	"emoji.search": "Поиск смайлов",
+	"emoji.search_label": "Поиск смайлов",
+	"emoji.pick": "Выберите смайлик",
+	"emoji.no_results": "Подходящих смайлов не найдено.",
+	"emoji.clear_search": "Очистить поле поиска",
+	"emoji.results": {
+		plural: {
+			one: "{count} результат поиска",
+			few: "{count} результата поиска",
+			many: "{count} результатов поиска",
+			other: "{count} результатов поиска",
+		},
+	},
+	"emoji.category_navigation": "Категории эмодзи",
+	"emoji.reactions": "Реакция эмодзи",
+	"emoji.expand_reactions": "Показать все смайлы",
+	"emoji.loading": "Загрузка средства выбора смайлов…",
+	"emoji.loading_error": "Не удалось загрузить средство выбора смайлов.",
+	"emoji.retry_loading": "Повторить загрузку",
+	"emoji.skinTone.neutral": "Тон кожи: нейтральный",
+	"emoji.skinTone.light": "Тон кожи: светлый",
+	"emoji.skinTone.mediumLight": "Тон кожи: средне-светлый",
+	"emoji.skinTone.medium": "Тон кожи: средний",
+	"emoji.skinTone.mediumDark": "Тон кожи: средне-темный",
+	"emoji.skinTone.dark": "Тон кожи: темный",
+
+	"emoji.category.smileys_people": "люди и тело",
+	"emoji.category.animals_nature": "животные и природа",
+	"emoji.category.food_drink": "еда и напитки",
+	"emoji.category.travel_places": "путешествия и местности",
+	"emoji.category.activities": "занятия",
+	"emoji.category.objects": "предметы",
+	"emoji.category.symbols": "символы",
+	"emoji.category.flags": "флаги",
+	"emoji.category.suggested": "Часто используемые",
+	"emoji.category.custom": "Пользовательские эмодзи",
+	"emoji.category.suggested_recent": "Недавно использованные",
+	"emoji.category.preview_mood": "Какое у вас настроение?",
 
 	"home.eyebrow": "Ведущий игры",
 	"home.mainMenu": "Главное меню",
@@ -81,6 +131,8 @@ export const russianGuiMessages = {
 	"loadGame.existingFile": "Существующий файл",
 	"loadGame.importedFile": "Импортированный файл",
 	"loadGame.overwriteExisting": "Перезаписать существующий файл",
+	"loadGame.renameToAvailableName": "Переименование на неиспользуемое имя",
+	"loadGame.duplicateToAvailableName": "Создать копию с неиспользуемым именем",
 	"loadGame.players": {
 		plural: {
 			one: "{count} игрок",
@@ -109,8 +161,23 @@ export const russianGuiMessages = {
 	"scenarios.create": "Создать",
 	"scenarios.newRuleSet": "Новый набор правил",
 	"scenarios.invalidRuleSet": "Недопустимый набор правил",
-	"scenarios.ruleSetMetadata":
-		"Версия {version} · {teams} команд · {roles} ролей",
+	"scenarios.ruleSetVersion": "Версия {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} команда",
+			few: "{count} команды",
+			many: "{count} команд",
+			other: "{count} команды",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} роль",
+			few: "{count} роли",
+			many: "{count} ролей",
+			other: "{count} роли",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} место · {ruleSet}",
@@ -185,7 +252,7 @@ export const russianGuiMessages = {
 		"Данное уведомление является лишь кратким изложением и не заменяет полный текст лицензии. Только полный текст лицензии является авторитетным.",
 	"settings.viewLicense": "Посмотреть лицензию",
 	"settings.copyrightHolder": "Правообладатель",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Обратная связь",
 	"settings.softwareLicense": "Лицензия на программное обеспечение",
 	"settings.openSourceLicenses": "Лицензии сторонних разработчиков",
 	"settings.thirdPartyLicensesDescription": "Лицензии используемых библиотек",
@@ -663,7 +730,14 @@ export const russianGuiMessages = {
 	"scenarioEditor.editDetails": "Изменить подробности",
 	"scenarioEditor.closeDetails": "Закрыть подробный вид",
 	"scenarioEditor.displayName": "Отображаемое имя ({language})",
+	"scenarioEditor.order": "Порядок",
 	"scenarioEditor.teamOrder": "Порядок команд",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Длительность по умолчанию в ночах (0 = без ограничения)",
 	"scenarioEditor.team": "Команда",

@@ -47,6 +47,11 @@ public class ReleaseSmokeTest {
         new ActivityScenarioRule<>(MainActivity.class);
 
     @Test
+    public void handlesSavedGameConflictAndDeferredRecovery() throws Exception {
+        runPhase(activityRule.getScenario(), "storageRecovery");
+    }
+
+    @Test
     public void releaseBuildSupportsCriticalNativeAndUserFlows() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Uri exportTarget = createExportTarget(context);

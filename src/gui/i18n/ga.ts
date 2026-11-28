@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const irishGuiMessages = {
+	"audio.title": "Fuaim",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Ceol cúlra",
+	"audio.effects": "Éifeachtaí fuaime",
+	"audio.volume": "Imleabhar",
+	"audio.musicVolume": "Méid ceoil",
+	"audio.effectsVolume": "Méid maisíochtaí fuaime",
+	"audio.start": "Cuir tús le fuaim",
+	"audio.unavailable": "Níl fáil ar fhuaim ar an ngléas seo.",
 	"common.back": "Ar ais",
+	"common.tutorial": "Teagaisc",
 	"common.cancel": "Cealaigh",
 	"common.close": "Dún",
 	"common.later": "Níos déanaí",
@@ -32,6 +43,46 @@ export const irishGuiMessages = {
 	"common.retry": "Bain triail eile as",
 	"common.yes": "Sea",
 	"common.no": "Níl",
+
+	"emoji.search": "Cuardaigh emojis",
+	"emoji.search_label": "Cuardach Emoji",
+	"emoji.pick": "Roghnaigh emoji",
+	"emoji.no_results": "Níor aimsíodh emojis meaitseáilte.",
+	"emoji.clear_search": "Glan an réimse cuardaigh",
+	"emoji.results": {
+		plural: {
+			one: "{count} toradh cuardaigh",
+			two: "{count} thoradh cuardaigh",
+			few: "{count} toradh cuardaigh",
+			many: "{count} dtoradh cuardaigh",
+			other: "{count} toradh cuardaigh",
+		},
+	},
+	"emoji.category_navigation": "Catagóirí Emoji",
+	"emoji.reactions": "Frithghníomhartha Emoji",
+	"emoji.expand_reactions": "Taispeáin gach emoji",
+	"emoji.loading": "Roghnóir emoji á lódáil…",
+	"emoji.loading_error": "Níorbh fhéidir an roghnóir emoji a lódáil.",
+	"emoji.retry_loading": "Athlódáil",
+	"emoji.skinTone.neutral": "Ton craicinn: neodrach",
+	"emoji.skinTone.light": "Ton craicinn: solas",
+	"emoji.skinTone.mediumLight": "Ton craicinn: solas meánach",
+	"emoji.skinTone.medium": "Ton craicinn: meánach",
+	"emoji.skinTone.mediumDark": "Ton craicinn: meán-dorcha",
+	"emoji.skinTone.dark": "Ton craicinn: dorcha",
+
+	"emoji.category.smileys_people": "daoine & corp",
+	"emoji.category.animals_nature": "ainmhithe & nádúr",
+	"emoji.category.food_drink": "bia & deoch",
+	"emoji.category.travel_places": "taisteal & áiteanna",
+	"emoji.category.activities": "gníomhaíochtaí",
+	"emoji.category.objects": "rudaí",
+	"emoji.category.symbols": "siombailí",
+	"emoji.category.flags": "bratacha",
+	"emoji.category.suggested": "Úsáidtear go Minic",
+	"emoji.category.custom": "Emojis Saincheaptha",
+	"emoji.category.suggested_recent": "Úsáidte Le Déanaí",
+	"emoji.category.preview_mood": "Cad é do ghiúmar?",
 
 	"home.eyebrow": "Modhnóir cluiche",
 	"home.mainMenu": "Príomh-roghchlár",
@@ -82,6 +133,8 @@ export const irishGuiMessages = {
 	"loadGame.existingFile": "Comhad atá ann",
 	"loadGame.importedFile": "Comhad iompórtáilte",
 	"loadGame.overwriteExisting": "Forscríobh an comhad atá ann",
+	"loadGame.renameToAvailableName": "Athainm go dtí an t-ainm atá ar fáil",
+	"loadGame.duplicateToAvailableName": "Déan dúblach faoi ainm atá ar fáil",
 	"loadGame.players": {
 		plural: {
 			one: "{count} imreoir",
@@ -112,8 +165,31 @@ export const irishGuiMessages = {
 	"scenarios.create": "Cruthaigh",
 	"scenarios.newRuleSet": "Tacar rialacha nua",
 	"scenarios.invalidRuleSet": "Tacar rialacha neamhbhailí",
-	"scenarios.ruleSetMetadata":
-		"Leagan {version} · {teams} foireann · {roles} ról",
+	"scenarios.ruleSetVersion": "Leagan {version}",
+	"scenarios.ruleSetTeams": {
+		integerRanges: [
+			{ min: 1, max: 6, template: "{count} fhoireann" },
+			{ min: 7, max: 10, template: "{count} bhfoireann" },
+			{ min: 11, max: 16, template: "{count} fhoireann" },
+			{ min: 17, max: 19, template: "{count} bhfoireann" },
+		],
+		plural: {
+			one: "{count} foireann",
+			two: "{count} foireann",
+			few: "{count} foireann",
+			many: "{count} foireann",
+			other: "{count} foireann",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ról",
+			two: "{count} ról",
+			few: "{count} ról",
+			many: "{count} ról",
+			other: "{count} ról",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} suíochán · {ruleSet}",
@@ -682,7 +758,14 @@ export const irishGuiMessages = {
 	"scenarioEditor.editDetails": "Cuir sonraí in eagar",
 	"scenarioEditor.closeDetails": "Dún an radharc sonraí",
 	"scenarioEditor.displayName": "Ainm taispeána ({language})",
+	"scenarioEditor.order": "Ordú",
 	"scenarioEditor.teamOrder": "Ord na bhfoirne",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Fad réamhshocraithe in oícheanta (0 = gan teorainn)",
 	"scenarioEditor.team": "Foireann",

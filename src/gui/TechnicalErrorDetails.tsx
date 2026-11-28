@@ -13,7 +13,7 @@ export function TechnicalErrorDetails({
 	return (
 		<details className="technical-error-details">
 			<summary>{t("error.technicalDetails")}</summary>
-			<pre>{details}</pre>
+			<pre dir="ltr">{details}</pre>
 			<button
 				type="button"
 				onClick={() => {

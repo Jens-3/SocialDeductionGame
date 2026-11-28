@@ -20,9 +20,11 @@ import type { GuiTranslationKey } from "./gui/i18n/de";
 import {
 	createGuiTranslator,
 	type GuiTranslator,
+	getGuiDirection,
 	loadGuiLanguage,
 } from "./gui/i18n/translate";
 import { createObjectPersistence } from "./persistence/objectPersistence";
+import { queueDataFileStorageWrites } from "./persistence/queuedDataFileStorage";
 import { trackDataFileStorageWrites } from "./persistence/trackedDataFileStorage";
 import { observeAndroidSystemBars } from "./platform/androidSystemBars";
 import { createBrowserPreferenceAdapters } from "./platform/browserPreferenceAdapters";
@@ -39,6 +41,7 @@ import { BrowserSettingsStorage } from "./storage/browserSettingsStorage";
 import { CapacitorDataFileStorage } from "./storage/capacitorDataFileStorage";
 import { CapacitorImageResourceStorage } from "./storage/capacitorImageResourceStorage";
 import { CapacitorSettingsStorage } from "./storage/capacitorSettingsStorage";
+import { IndexedDbDataFileStorage } from "./storage/indexedDbDataFileStorage";
 
 export type BootstrapRenderState = Readonly<{
 	effectiveLanguage: string;
@@ -154,13 +157,17 @@ export function createProductionBootstrapServices(): BootstrapApplicationService
 	const persistenceActivity = new PersistenceActivityService();
 	const rawDataFileStorage = isNative
 		? new CapacitorDataFileStorage()
-		: new BrowserDataFileStorage();
+		: import.meta.env.DEV
+			? new BrowserDataFileStorage()
+			: new IndexedDbDataFileStorage();
 	const domainServices = {
 		clock: new SystemClock(),
 		idGenerator: new SystemIdGenerator(),
 	};
 	const dataFileStorage = trackDataFileStorageWrites(
-		rawDataFileStorage,
+		rawDataFileStorage instanceof BrowserDataFileStorage
+			? rawDataFileStorage
+			: queueDataFileStorageWrites(rawDataFileStorage),
 		persistenceActivity,
 	);
 	const objectPersistence = createObjectPersistence(
@@ -178,13 +185,16 @@ export function createProductionBootstrapServices(): BootstrapApplicationService
 	const imageResourceService = new ImageResourceService(
 		isNative
 			? new CapacitorImageResourceStorage()
-			: new BrowserImageResourceStorage(),
+			: import.meta.env.DEV
+				? new BrowserImageResourceStorage()
+				: new CapacitorImageResourceStorage("GET"),
 		appearanceService,
 	);
 
 	return {
 		platformErrors,
-		...(rawDataFileStorage instanceof CapacitorDataFileStorage
+		...(rawDataFileStorage instanceof CapacitorDataFileStorage ||
+		rawDataFileStorage instanceof IndexedDbDataFileStorage
 			? {
 					initializeDataFiles: () => rawDataFileStorage.initializeFromBundle(),
 				}
@@ -224,6 +234,7 @@ export function createProductionBootstrapServices(): BootstrapApplicationService
 
 function setDocumentLanguage(language: string): void {
 	document.documentElement.lang = language;
+	document.documentElement.dir = getGuiDirection(language);
 }
 
 function toErrorMessage(error: unknown, fallback: string): string {

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tibetanGuiMessages = {
+	"audio.title": "སྒྲ།",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "རྒྱབ་ལྗོངས་རོལ་དབྱངས།",
+	"audio.effects": "སྒྲའི་ནུས་པ།",
+	"audio.volume": "སྒྲའི་ཚད་",
+	"audio.musicVolume": "རོལ་དབྱངས་སྒྲ་ཚད།",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "སྒྲ་འགོ་ཚུགས།",
+	"audio.unavailable": "སྒྲ་དེ་འཕྲུལ་ཆས་འདིའི་སྟེང་དུ་མེད།",
 	"common.back": "ལོག་འགྱོ།",
+	"common.tutorial": "བཀོལ་སྤྱོད་སློབ་ཁྲིད།",
 	"common.cancel": "ཆ་མེད་གཏང་།",
 	"common.close": "ཁ་བསྡམ།",
 	"common.later": "ཤུལ་ལས།",
@@ -32,6 +43,42 @@ export const tibetanGuiMessages = {
 	"common.retry": "ལོག་སྟེ་འབད་བལྟ།",
 	"common.yes": "ཨིན།",
 	"common.no": "མེན།",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "ཨི་མོ་ཇི་འཚོལ་ཞིབ།",
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "ཨི་མོ་ཇི་སྡེ་ཚན།",
+	"emoji.reactions": "ཨི་མོ་ཇིའི་ལན་འདེབས།",
+	"emoji.expand_reactions": "Show all emojis", // Not translated yet
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "ཨི་མོ་ཇི་འདེམས་མཁན་དེ་མངོན་ཐུབ་ཀྱི་མིན་འདུག",
+	"emoji.retry_loading": "བསྐྱར་དུ་མངོན་པར་ཚོད་ལྟ་བྱེད།",
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "པགས་པའི་ཁ་དོག:འོད་",
+	"emoji.skinTone.mediumLight": "པགས་པའི་ཁ་དོག:འོད་འབྲིང་།",
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "སྲོག་ཆགས་དང་རང་བྱུང་།",
+	"emoji.category.food_drink": "ཟས་དང་འཐུང་ཆུ།",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "ཡང་ཡང་བེད་སྤྱོད་བྱེད་པ།",
+	"emoji.category.custom": "རང་མོས་ཀྱི་ཨི་མོ་ཇི།",
+	"emoji.category.suggested_recent": "ཉེ་ཆར་བེད་སྤྱོད།",
+	"emoji.category.preview_mood": "ཁྱེད་ཀྱི་སེམས་ཁམས་ག་འདྲ་རེད།",
 
 	"home.eyebrow": "རྩེདམོ་འཛིན་སྐྱོང་པ།",
 	"home.mainMenu": "གཙོ་བོའི་ཐོ་ཡིག",
@@ -78,6 +125,8 @@ export const tibetanGuiMessages = {
 	"loadGame.existingFile": "ཧེ་མ་ལས་ཡོད་པའི་ཡིག་སྣོད།",
 	"loadGame.importedFile": "ནང་འདྲེན་འབད་མི་ཡིག་སྣོད།",
 	"loadGame.overwriteExisting": "ཡོད་པའི་ཡིག་སྣོད་ཚབ་བཙུགས།",
+	"loadGame.renameToAvailableName": "མ་བེད་སྤྱོད་པའི་མིང་ཞིག་ཏུ་བསྐྱར་མིང་འགོད་བྱོས།",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			other: "{count} རྩེད་མི་ཚུ།",
@@ -103,8 +152,17 @@ export const tibetanGuiMessages = {
 	"scenarios.create": "བཟོ།",
 	"scenarios.newRuleSet": "སྒྲིག་གཞི་ཚན་གསརཔ།",
 	"scenarios.invalidRuleSet": "ཆ་མེད་སྒྲིག་གཞི་ཚན།",
-	"scenarios.ruleSetMetadata":
-		"ཐོན་རིམ་ {version} · སྡེ་ཚན་ {teams} · འགན་ཁུར་ {roles}",
+	"scenarios.ruleSetVersion": "ཐོན་རིམ་ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "སྡེ་ཚན་ {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "འགན་ཁུར་ {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} སྡོད་ས་ཚུ་ · {ruleSet}",
@@ -176,7 +234,7 @@ export const tibetanGuiMessages = {
 		"གསལ་བསྒྲགས་འདི་སྙིང་བསྡུས་ཙམ་ཡིན་པ་དང་ཆོག་མཆན་གྱི་ཡིག་ཆ་ཆ་ཚང་གི་ཚབ་བྱེད་ཀྱི་མེད། ཆོག་མཆན་གྱི་ཡིག་ཆ་ཆ་ཚང་ཁོ་ན་དབང་ཆ་ཡོད།",
 	"settings.viewLicense": "ཆོག་མཆན་ལྟ་བ།",
 	"settings.copyrightHolder": "བདག་དབང་གི་བདག་པོ།",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "ཡ་ལན",
 	"settings.softwareLicense": "མཉེན་ཆས་ཆོག་མཆན།",
 	"settings.openSourceLicenses": "Open-source ཆོག་ཐམ་ཚུ།",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -598,7 +656,14 @@ export const tibetanGuiMessages = {
 	"scenarioEditor.editDetails": "རྒྱས་བཤད་ཞུན་དག",
 	"scenarioEditor.closeDetails": "རྒྱས་བཤད་མཐོང་སྣང་ཁ་བསྡམ།",
 	"scenarioEditor.displayName": "སྟོན་མི་མིང་ ({language})",
+	"scenarioEditor.order": "གོ་རིམ",
 	"scenarioEditor.teamOrder": "སྡེ་ཚན་གྱི་གོ་རིམ།",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "མཚན་མོའི་ནང་སྔོན་སྒྲིག་དུས་ཡུན (0 = མཐའ་མེད)",
 	"scenarioEditor.team": "སྡེ་ཚན།",
 	"scenarioEditor.firstNightOrder": "མཚན་མོ་དང་པའི་གོ་རིམ།",

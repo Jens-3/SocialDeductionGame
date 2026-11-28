@@ -101,7 +101,8 @@ describe("ObjectPersistence-Import", () => {
 			decisionKind: "serializationRepair",
 			availableDecisions: ["repair", "cancel"],
 		});
-		if (!("status" in decision)) throw new Error("Entscheidung erwartet.");
+		if (!("status" in decision) || decision.status !== "decisionRequired")
+			throw new Error("Entscheidung erwartet.");
 		const repaired = await persistence.transfer.resolveObjectImport(
 			decision.commandId,
 			"repair",
@@ -115,11 +116,12 @@ describe("ObjectPersistence-Import", () => {
 			new TextEncoder().encode(source.slice(0, -1)),
 		);
 		const decision = await persistence.transfer.importObject({}, decoding);
-		if (!("status" in decision)) throw new Error("Entscheidung erwartet.");
+		if (!("status" in decision) || decision.status !== "decisionRequired")
+			throw new Error("Entscheidung erwartet.");
 
 		await expect(
 			persistence.transfer.resolveObjectImport(decision.commandId, "cancel"),
-		).resolves.toBeUndefined();
+		).resolves.toEqual({ status: "cancelled" });
 		await expect(
 			persistence.transfer.resolveObjectImport(decision.commandId, "repair"),
 		).rejects.toThrow("nicht mehr aktiv");

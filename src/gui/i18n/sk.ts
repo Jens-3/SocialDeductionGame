@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const slovakGuiMessages = {
+	"audio.title": "Zvuk",
+	"audio.description":
+		"Jemná hudba počas dňa a noci s krátkymi zvukmi pri zmene fáz.",
+	"audio.music": "Hudba na pozadí",
+	"audio.effects": "Zvukové efekty",
+	"audio.volume": "Zväzok",
+	"audio.musicVolume": "Hlasitosť hudby",
+	"audio.effectsVolume": "Hlasitosť efektov",
+	"audio.start": "Spustiť zvuk",
+	"audio.unavailable": "Na tomto zariadení nie je k dispozícii zvuk.",
 	"common.back": "Späť",
+	"common.tutorial": "Výukový program",
 	"common.cancel": "Zrušiť",
 	"common.close": "Zavrieť",
 	"common.later": "Neskôr",
@@ -32,6 +43,45 @@ export const slovakGuiMessages = {
 	"common.retry": "Skúsiť znova",
 	"common.yes": "Ano",
 	"common.no": "Ne",
+
+	"emoji.search": "Hľadať emotikony",
+	"emoji.search_label": "Vyhľadávanie emodži",
+	"emoji.pick": "Vyberte emotikon",
+	"emoji.no_results": "Nenašli sa žiadne zodpovedajúce emotikony.",
+	"emoji.clear_search": "Vymazať pole vyhľadávania",
+	"emoji.results": {
+		plural: {
+			one: "{count} výsledok vyhľadávania",
+			few: "{count} výsledky vyhľadávania",
+			many: "{count} výsledkov vyhľadávania",
+			other: "{count} výsledkov vyhľadávania",
+		},
+	},
+	"emoji.category_navigation": "Kategórie emodži",
+	"emoji.reactions": "Reakcie emodži",
+	"emoji.expand_reactions": "Zobraziť všetky emotikony",
+	"emoji.loading": "Načítava sa výber emodži …",
+	"emoji.loading_error": "Výber emodži sa nepodarilo načítať.",
+	"emoji.retry_loading": "Skúsiť načítať znova",
+	"emoji.skinTone.neutral": "Tón pleti: neutrálny",
+	"emoji.skinTone.light": "Odtieň pleti: svetlý",
+	"emoji.skinTone.mediumLight": "Tón pleti: stredne svetlý",
+	"emoji.skinTone.medium": "Tón pleti: stredný",
+	"emoji.skinTone.mediumDark": "Tón pleti: stredne tmavý",
+	"emoji.skinTone.dark": "Tón pleti: tmavý",
+
+	"emoji.category.smileys_people": "ľudia a telo",
+	"emoji.category.animals_nature": "zvieratá a príroda",
+	"emoji.category.food_drink": "jedlo a pitie",
+	"emoji.category.travel_places": "cestovanie a miesta",
+	"emoji.category.activities": "činnosti",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbolov",
+	"emoji.category.flags": "vlajky",
+	"emoji.category.suggested": "Často používané",
+	"emoji.category.custom": "Vlastné emotikony",
+	"emoji.category.suggested_recent": "Nedávno použité",
+	"emoji.category.preview_mood": "akú máš náladu?",
 
 	"home.eyebrow": "Moderátor hry",
 	"home.mainMenu": "Hlavná ponuka",
@@ -81,6 +131,8 @@ export const slovakGuiMessages = {
 	"loadGame.existingFile": "Existujúci súbor",
 	"loadGame.importedFile": "Importovaný súbor",
 	"loadGame.overwriteExisting": "Prepísať existujúci súbor",
+	"loadGame.renameToAvailableName": "Premenovať na dostupný názov",
+	"loadGame.duplicateToAvailableName": "Duplikovať pod dostupným menom",
 	"loadGame.players": {
 		plural: {
 			one: "{count} hráč",
@@ -109,7 +161,23 @@ export const slovakGuiMessages = {
 	"scenarios.create": "Vytvoriť",
 	"scenarios.newRuleSet": "Nový súbor pravidiel",
 	"scenarios.invalidRuleSet": "Neplatný súbor pravidiel",
-	"scenarios.ruleSetMetadata": "Verze {version} · {teams} tímov · {roles} rolí",
+	"scenarios.ruleSetVersion": "Verze {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} tím",
+			few: "{count} tímov",
+			many: "{count} tímov",
+			other: "{count} tímov",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rola",
+			few: "{count} role",
+			many: "{count} role",
+			other: "{count} rolí",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} miesto · {ruleSet}",
@@ -171,7 +239,7 @@ export const slovakGuiMessages = {
 	"settings.textSize.standard": "Štandardná",
 	"settings.textSize.large": "Veľká",
 	"settings.reduceMotion": "Obmedziť pohyb",
-	"settings.data": "Data",
+	"settings.data": "Údaje",
 	"settings.createBackup": "Vytvoriť zálohu",
 	"settings.exportLibrary": "Exportovať knižnicu",
 	"settings.shareBackup": "Zdieľať zálohu",
@@ -186,7 +254,7 @@ export const slovakGuiMessages = {
 		"Toto oznámenie je len zhrnutím a nenahrádza úplný text licencie. Smerodajný je len úplný text licencie.",
 	"settings.viewLicense": "Zobraziť licenciu",
 	"settings.copyrightHolder": "Držiteľ autorských práv",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Spätná väzba",
 	"settings.softwareLicense": "Softvérová licencia",
 	"settings.openSourceLicenses": "Licencie tretích strán",
 	"settings.thirdPartyLicensesDescription": "Licencie použitých knižníc",
@@ -655,7 +723,14 @@ export const slovakGuiMessages = {
 	"scenarioEditor.editDetails": "Upraviť podrobnosti",
 	"scenarioEditor.closeDetails": "Zavrieť podrobné zobrazenie",
 	"scenarioEditor.displayName": "Zobrazovaný názov ({language})",
+	"scenarioEditor.order": "poradie",
 	"scenarioEditor.teamOrder": "Poradie tímov",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Predvolená dĺžka v nociach (0 = bez obmedzenia)",
 	"scenarioEditor.team": "Tím",

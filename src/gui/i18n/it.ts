@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const italianGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Musica dolce durante il giorno e la notte, con suoni brevi al cambio di fase.",
+	"audio.music": "Musica di sottofondo",
+	"audio.effects": "Effetti sonori",
+	"audio.volume": "Volume audio",
+	"audio.musicVolume": "Volume musica",
+	"audio.effectsVolume": "Volume effetti",
+	"audio.start": "Avvia audio",
+	"audio.unavailable": "L'audio non è disponibile su questo dispositivo.",
 	"common.back": "Indietro",
+	"common.tutorial": "Tutorial sull'applicazione",
 	"common.cancel": "Annulla",
 	"common.close": "Chiudi",
 	"common.later": "Più tardi",
@@ -31,7 +42,45 @@ export const italianGuiMessages = {
 	"common.overwrite": "Sovrascrivi",
 	"common.retry": "Riprova",
 	"common.yes": "Sì",
-	"common.no": "No",
+	"common.no": "NO",
+
+	"emoji.search": "Cerca emoji",
+	"emoji.search_label": "Ricerca emoji",
+	"emoji.pick": "Seleziona un'emoji",
+	"emoji.no_results": "Nessun emoji corrispondente trovato.",
+	"emoji.clear_search": "Cancella campo di ricerca",
+	"emoji.results": {
+		plural: {
+			one: "{count} risultato della ricerca",
+			many: "{count} risultati di ricerca",
+			other: "{count} risultati della ricerca",
+		},
+	},
+	"emoji.category_navigation": "Categorie di emoji",
+	"emoji.reactions": "Reazioni emoji",
+	"emoji.expand_reactions": "Mostra tutti gli emoji",
+	"emoji.loading": "Caricamento selettore emoji…",
+	"emoji.loading_error": "Impossibile caricare il selettore emoji.",
+	"emoji.retry_loading": "Riprova caricamento",
+	"emoji.skinTone.neutral": "Tonalità della pelle: neutra",
+	"emoji.skinTone.light": "Tonalità della pelle: chiara",
+	"emoji.skinTone.mediumLight": "Tono della pelle: medio chiaro",
+	"emoji.skinTone.medium": "Tono della pelle: medio",
+	"emoji.skinTone.mediumDark": "Tono della pelle: medio scuro",
+	"emoji.skinTone.dark": "Tonalità della pelle: scura",
+
+	"emoji.category.smileys_people": "persone e corpo",
+	"emoji.category.animals_nature": "animali & natura",
+	"emoji.category.food_drink": "cibo e bevande",
+	"emoji.category.travel_places": "viaggi & luoghi",
+	"emoji.category.activities": "attività",
+	"emoji.category.objects": "oggetti",
+	"emoji.category.symbols": "simboli",
+	"emoji.category.flags": "bandiere",
+	"emoji.category.suggested": "Usati frequentemente",
+	"emoji.category.custom": "Emoji personalizzate",
+	"emoji.category.suggested_recent": "Usati di recente",
+	"emoji.category.preview_mood": "Qual è il tuo umore?",
 
 	"home.eyebrow": "Moderatore di gioco",
 	"home.mainMenu": "Menu principale",
@@ -80,6 +129,8 @@ export const italianGuiMessages = {
 	"loadGame.existingFile": "File esistente",
 	"loadGame.importedFile": "File importato",
 	"loadGame.overwriteExisting": "Sovrascrivi file esistente",
+	"loadGame.renameToAvailableName": "Rinomina con un nome disponibile",
+	"loadGame.duplicateToAvailableName": "Duplica con un nome disponibile",
 	"loadGame.players": {
 		plural: {
 			one: "{count} giocatore",
@@ -107,8 +158,21 @@ export const italianGuiMessages = {
 	"scenarios.create": "Crea",
 	"scenarios.newRuleSet": "Nuovo set di regole",
 	"scenarios.invalidRuleSet": "Set di regole non valido",
-	"scenarios.ruleSetMetadata":
-		"Versione {version} · {teams} squadre · {roles} ruoli",
+	"scenarios.ruleSetVersion": "Versione {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} squadra",
+			many: "{count} squadre",
+			other: "{count} squadre",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ruolo",
+			many: "{count} ruoli",
+			other: "{count} ruoli",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} posto · {ruleSet}",
@@ -227,7 +291,7 @@ export const italianGuiMessages = {
 	"error.details.type": "Tipo di errore",
 	"error.details.message": "Messaggio di errore",
 	"error.details.cause": "Causa",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "Traccia dello stack",
 	"error.unexpected":
 		"Errore imprevisto dell'applicazione. Segnala questo errore.",
 	"error.dataNotFound": "Impossibile trovare i dati salvati.",
@@ -663,7 +727,14 @@ export const italianGuiMessages = {
 	"scenarioEditor.editDetails": "Modifica dettagli",
 	"scenarioEditor.closeDetails": "Chiudi vista dettagli",
 	"scenarioEditor.displayName": "Nome visualizzato ({language})",
+	"scenarioEditor.order": "ordine",
 	"scenarioEditor.teamOrder": "Ordine delle squadre",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Durata predefinita in notti (0 = infinita)",
 	"scenarioEditor.team": "Squadra",

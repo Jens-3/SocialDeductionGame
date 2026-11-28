@@ -8,6 +8,8 @@ export class InternalStorageError extends Error {
 	readonly externalDiagnostic = false;
 }
 
+export class DevStorageInputError extends Error {}
+
 /** Liefert ausschließlich einen an der technischen Grenze empfangenen Fehlertext. */
 export function externalErrorDiagnostic(error: unknown): string | undefined {
 	const message = externalErrorMessage(error);

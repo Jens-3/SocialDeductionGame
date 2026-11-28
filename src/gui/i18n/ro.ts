@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const romanianGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Muzică blândă ziua și noaptea, cu sunete scurte când fazele se schimbă.",
+	"audio.music": "Muzică de fundal",
+	"audio.effects": "Efecte sonore",
+	"audio.volume": "Volum",
+	"audio.musicVolume": "Volumul muzicii",
+	"audio.effectsVolume": "Volum de efecte",
+	"audio.start": "Pornire audio",
+	"audio.unavailable": "Audioul nu este disponibil pe acest dispozitiv.",
 	"common.back": "Înapoi",
+	"common.tutorial": "Tutorial aplicație",
 	"common.cancel": "Anulează",
 	"common.close": "Închide",
 	"common.later": "Mai târziu",
@@ -32,6 +43,44 @@ export const romanianGuiMessages = {
 	"common.retry": "Încearcă din nou",
 	"common.yes": "Da",
 	"common.no": "Nu",
+
+	"emoji.search": "Căutați emoji-uri",
+	"emoji.search_label": "Căutare emoji",
+	"emoji.pick": "Selectați un emoji",
+	"emoji.no_results": "Nu s-au găsit emoji care se potrivesc.",
+	"emoji.clear_search": "Șterge câmpul de căutare",
+	"emoji.results": {
+		plural: {
+			one: "{count} rezultat de căutare",
+			few: "{count} rezultate de căutare",
+			other: "{count} rezultate de căutare",
+		},
+	},
+	"emoji.category_navigation": "Categorii de emoji",
+	"emoji.reactions": "Reacții emoji",
+	"emoji.expand_reactions": "Afișează toate emoji-urile",
+	"emoji.loading": "Se încarcă selectorul de emoji...",
+	"emoji.loading_error": "Selectorul de emoji nu a putut fi încărcat.",
+	"emoji.retry_loading": "Reîncearcă încărcarea",
+	"emoji.skinTone.neutral": "Tanul pielii: neutru",
+	"emoji.skinTone.light": "Tonul pielii: deschis",
+	"emoji.skinTone.mediumLight": "Tonul pielii: mediu deschis",
+	"emoji.skinTone.medium": "Tonul pielii: mediu",
+	"emoji.skinTone.mediumDark": "Tanul pielii: închis mediu",
+	"emoji.skinTone.dark": "Tanul pielii: închis",
+
+	"emoji.category.smileys_people": "oameni și corp",
+	"emoji.category.animals_nature": "animale și natură",
+	"emoji.category.food_drink": "mâncare și băutură",
+	"emoji.category.travel_places": "călătorii și locuri",
+	"emoji.category.activities": "activități",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "simboluri",
+	"emoji.category.flags": "steaguri",
+	"emoji.category.suggested": "Folosit frecvent",
+	"emoji.category.custom": "Emoji personalizate",
+	"emoji.category.suggested_recent": "Folosit recent",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Moderator de joc",
 	"home.mainMenu": "Meniu principal",
@@ -80,6 +129,8 @@ export const romanianGuiMessages = {
 	"loadGame.existingFile": "Fișier existent",
 	"loadGame.importedFile": "Fișier importat",
 	"loadGame.overwriteExisting": "Suprascrie fișierul existent",
+	"loadGame.renameToAvailableName": "Redenumiți la un nume disponibil",
+	"loadGame.duplicateToAvailableName": "Duplicați sub un nume disponibil",
 	"loadGame.players": {
 		plural: {
 			one: "{count} jucător",
@@ -107,8 +158,21 @@ export const romanianGuiMessages = {
 	"scenarios.create": "Creează",
 	"scenarios.newRuleSet": "Set de reguli nou",
 	"scenarios.invalidRuleSet": "Set de reguli nevalid",
-	"scenarios.ruleSetMetadata":
-		"Versiunea {version} · {teams} echipe · {roles} roluri",
+	"scenarios.ruleSetVersion": "Versiunea {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} echipa",
+			few: "{count} echipe",
+			other: "{count} echipe",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			few: "{count} roluri",
+			other: "{count} roluri",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} loc · {ruleSet}",
@@ -652,7 +716,14 @@ export const romanianGuiMessages = {
 	"scenarioEditor.editDetails": "Editează detaliile",
 	"scenarioEditor.closeDetails": "Închide vizualizarea detaliată",
 	"scenarioEditor.displayName": "Nume afișat ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Ordinea echipelor",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Durata implicită în nopți (0 = infinit)",
 	"scenarioEditor.team": "Echipă",
 	"scenarioEditor.firstNightOrder": "Ordinea în prima noapte",

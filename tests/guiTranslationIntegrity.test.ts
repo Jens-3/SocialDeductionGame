@@ -127,6 +127,23 @@ describe("Integrität der GUI-Lokalisierungen", () => {
 						expectedPluralPlaceholders(key, category),
 					);
 				}
+				for (const range of message.integerRanges ?? []) {
+					const context = `${language}.${key}.integerRanges`;
+					expectOnlyValidPlaceholders(range.template, context);
+					expect(countPlaceholders(range.template), context).toEqual(
+						expectedPluralPlaceholders(key, "other"),
+					);
+					expect(Number.isSafeInteger(range.min), context).toBe(true);
+					expect(Number.isSafeInteger(range.max), context).toBe(true);
+					expect(range.min, context).toBeLessThanOrEqual(range.max);
+					for (const other of message.integerRanges ?? []) {
+						if (range === other) continue;
+						expect(
+							range.max < other.min || range.min > other.max,
+							context,
+						).toBe(true);
+					}
+				}
 			}
 		}
 	}, 15_000);

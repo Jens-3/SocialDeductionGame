@@ -1,3 +1,4 @@
+import type { CancelledOperation } from "../../shared/cancelledOperation";
 import type { DataFileCategory, DataFileReference } from "./dataFileTypes";
 
 export type StorageOperation =
@@ -38,7 +39,7 @@ export type StorageFailure = {
 
 export type StorageOperationResult<T> =
 	| { status: "success"; value: T }
-	| { status: "cancelled" }
+	| CancelledOperation
 	| {
 			status: "conflict";
 			reason: "targetExists";

@@ -658,7 +658,8 @@ it.each([
 			resolution,
 		);
 
-		if (resolution === "cancel") expect(result).toBeUndefined();
+		if (resolution === "cancel")
+			expect(result).toEqual({ status: "cancelled" });
 		else
 			expect(result).toMatchObject({
 				status: "imported",
@@ -1112,6 +1113,7 @@ it("verwirft beim Bibliotheksimport nur ungültige Regelwerke", async () => {
 	};
 	const service = new LibraryReadService(storage);
 	const preview = await service.prepareLibraryBackupRestore({});
+	if ("status" in preview) throw new Error("Restore preview expected");
 
 	expect(preview.discardedRuleSetIds).toEqual(["broken", "wrong"]);
 	expect(preview).toMatchObject({
@@ -1156,6 +1158,7 @@ it("behält einen Library-Restore nach einem Schreibfehler zur Wiederholung bei"
 	};
 	const service = new LibraryReadService(storage);
 	const preview = await service.prepareLibraryBackupRestore({});
+	if ("status" in preview) throw new Error("Restore preview expected");
 
 	await expect(
 		service.resolveLibraryBackupRestore(preview.commandId, "replace"),

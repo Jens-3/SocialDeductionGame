@@ -1,7 +1,18 @@
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 export const catalanGuiMessages = {
+	"audio.title": "Àudio",
+	"audio.description":
+		"Música suau durant el dia i la nit, amb sons curts quan canvien de fase.",
+	"audio.music": "Música de fons",
+	"audio.effects": "Efectes de so",
+	"audio.volume": "Volum",
+	"audio.musicVolume": "Volum de la música",
+	"audio.effectsVolume": "Volum d'efectes",
+	"audio.start": "Inicia l'àudio",
+	"audio.unavailable": "L'àudio no està disponible en aquest dispositiu.",
 	"common.back": "Enrere",
+	"common.tutorial": "Tutorial d'aplicació",
 	"common.cancel": "Cancel·lar",
 	"common.close": "Tancar",
 	"common.later": "Més tard",
@@ -31,6 +42,44 @@ export const catalanGuiMessages = {
 	"common.retry": "Tornar-ho a intentar",
 	"common.yes": "Sí",
 	"common.no": "No",
+	"emoji.search": "Cerca emojis",
+	"emoji.search_label": "Cerca d'emojis",
+	"emoji.pick": "Selecciona un emoji",
+	"emoji.no_results": "No s'han trobat emojis coincidents.",
+	"emoji.clear_search": "Esborra el camp de cerca",
+	"emoji.results": {
+		plural: {
+			one: "{count} resultat de la cerca",
+			many: "{count} resultats de cerca",
+			other: "{count} resultats de la cerca",
+		},
+	},
+	"emoji.category_navigation": "Categories d'emoji",
+	"emoji.reactions": "Reaccions emoji",
+	"emoji.expand_reactions": "Mostra tots els emojis",
+	"emoji.loading": "S'està carregant el selector d'emojis...",
+	"emoji.loading_error": "No s'ha pogut carregar el selector d'emojis.",
+	"emoji.retry_loading": "Tornar a carregar",
+	"emoji.skinTone.neutral": "To de pell: neutre",
+	"emoji.skinTone.light": "To de pell: clar",
+	"emoji.skinTone.mediumLight": "To de pell: clar mitjà",
+	"emoji.skinTone.medium": "To de pell: mitjà",
+	"emoji.skinTone.mediumDark": "To de pell: fosc mitjà",
+	"emoji.skinTone.dark": "To de pell: fosc",
+
+	"emoji.category.smileys_people": "persones i cos",
+	"emoji.category.animals_nature": "animals i natura",
+	"emoji.category.food_drink": "menjar i beguda",
+	"emoji.category.travel_places": "viatges i llocs",
+	"emoji.category.activities": "activitats",
+	"emoji.category.objects": "objectes",
+	"emoji.category.symbols": "símbols",
+	"emoji.category.flags": "banderes",
+	"emoji.category.suggested": "S'utilitza amb freqüència",
+	"emoji.category.custom": "Emojis personalitzats",
+	"emoji.category.suggested_recent": "Usat recentment",
+	"emoji.category.preview_mood": "Quin és el teu estat d'ànim?",
+
 	"home.eyebrow": "Moderador del joc",
 	"home.mainMenu": "Menú principal",
 	"home.continueGame": "Continuar partida",
@@ -76,6 +125,8 @@ export const catalanGuiMessages = {
 	"loadGame.existingFile": "Fitxer existent",
 	"loadGame.importedFile": "Fitxer importat",
 	"loadGame.overwriteExisting": "Sobrescriure fitxer existent",
+	"loadGame.renameToAvailableName": "Canvia el nom a un nom disponible",
+	"loadGame.duplicateToAvailableName": "Duplica amb un nom disponible",
 	"loadGame.players": {
 		plural: {
 			one: "{count} jugador",
@@ -102,8 +153,21 @@ export const catalanGuiMessages = {
 	"scenarios.create": "Crear",
 	"scenarios.newRuleSet": "Nou conjunt de regles",
 	"scenarios.invalidRuleSet": "Conjunt de regles no vàlid",
-	"scenarios.ruleSetMetadata":
-		"Versió {version} · {teams} equips · {roles} rols",
+	"scenarios.ruleSetVersion": "Versió {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} equip",
+			many: "{count} d’equips",
+			other: "{count} equips",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rol",
+			many: "{count} de rols",
+			other: "{count} rols",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} seient · {ruleSet}",
@@ -656,7 +720,14 @@ export const catalanGuiMessages = {
 	"scenarioEditor.editDetails": "Edita detalls",
 	"scenarioEditor.closeDetails": "Tancar vista de detalls",
 	"scenarioEditor.displayName": "Nom per mostrar ({language})",
+	"scenarioEditor.order": "ordre",
 	"scenarioEditor.teamOrder": "Ordre d'equips",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Durada predeterminada en nits (0 = infinit)",
 	"scenarioEditor.team": "Equip",

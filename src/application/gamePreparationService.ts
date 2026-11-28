@@ -1,5 +1,9 @@
 import type { DomainServices } from "../domain/domainServices";
-import { createGameFromRuleSet, type GameState } from "../domain/gameFactory";
+import {
+	type CreateGameFromRuleSetParams,
+	createGameFromRuleSet,
+	type GameState,
+} from "../domain/gameFactory";
 import {
 	assignRandomRolesByRoleCounts,
 	assignRandomRolesByTeamCounts,
@@ -16,6 +20,7 @@ export class GamePreparationService {
 		ruleSet: RuleSet;
 		playerCount: number;
 		name?: string;
+		defaultNames?: CreateGameFromRuleSetParams["defaultNames"];
 	}): GameState {
 		return executeApplicationOperationSync(
 			() =>

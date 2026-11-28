@@ -1,7 +1,18 @@
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 export const inuktitutLatinGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Tunu",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Qujanaarniq",
 	"common.close": "Qanittuq",
 	"common.later": "Uattiarukkanniq",
@@ -31,6 +42,44 @@ export const inuktitutLatinGuiMessages = {
 	"common.retry": "Uuktukkannirit",
 	"common.yes": "Ii",
 	"common.no": "Aakka",
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Emoji qinirniq",
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} search result", // Not translated yet
+			two: "{count} search results", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji kiujjutingit",
+	"emoji.expand_reactions": "Show all emojis", // Not translated yet
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Emoji niruagaksaq puuqtaujunnalaunngilaq.",
+	"emoji.retry_loading": "Uukturakkannirlugu puuqqainiq",
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "amiup qanuittuuninga: qitianiittuq taaqtualuk",
+	"emoji.skinTone.dark": "Amiup qanuittuuninga: taaqtualuk",
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "Uumajuit amma nuna",
+	"emoji.category.food_drink": "Niqit imigaillu",
+	"emoji.category.travel_places": "Aullaqattarniq iniksanillu",
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "Kisutuinnait",
+	"emoji.category.symbols": "Nalunaikkutait",
+	"emoji.category.flags": "Saimmatit",
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Maannaruluulauqtuq atuqtaulauqtuq",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
+
 	"home.eyebrow": "Pinnguarniujunik aulattiji",
 	"home.mainMenu": "Nirijaksait",
 	"home.continueGame": "Kajusiluni pinnguarniq",
@@ -79,6 +128,8 @@ export const inuktitutLatinGuiMessages = {
 	"loadGame.existingFile": "Maannaujuq paippaaq",
 	"loadGame.importedFile": "Tikititausimajuq paippaaq",
 	"loadGame.overwriteExisting": "Titirakkannirlugu maannaujuq paippaaq",
+	"loadGame.renameToAvailableName": "atinga asijjirlugu atuinnaujumut atirmut",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} pinnguaqti",
@@ -107,8 +158,21 @@ export const inuktitutLatinGuiMessages = {
 	"scenarios.create": "Sanalutit",
 	"scenarios.newRuleSet": "Nutaaq maligaq aaqqiktausimajuq",
 	"scenarios.invalidRuleSet": "Atunngittuq maligaq aaqqiktausimajuq",
-	"scenarios.ruleSetMetadata":
-		"Aaqqiksimaninga {version} · {teams} tapiriit · {roles} piliriaksat",
+	"scenarios.ruleSetVersion": "Aaqqiksimaninga {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} tapiriit",
+			two: "{count} tapiriit",
+			other: "{count} tapiriit",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} role",
+			two: "{count} roles",
+			other: "{count} roles",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} iksivautaq · {ruleSet}",
@@ -184,7 +248,7 @@ export const inuktitutLatinGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "ᒪᑐᐃᕐᓗᒍ ᖃᕆᑕᐅᔭᒃᑯᑦ ᓚᐃᓴᓐᓯ",
 	"settings.copyrightHolder": "ᑎᑎᕋᖅᑕᐅᓯᒪᔪᓄᑦ ᐱᔪᓐᓇᐅᑎᖃᖅᑎ",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Uqausiujut",
 	"settings.softwareLicense": "ᖃᕆᑕᐅᔭᕐᒧᑦ ᓚᐃᓴᓐᓯ",
 	"settings.openSourceLicenses": "Matuingajut laisansiit",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -699,7 +763,14 @@ export const inuktitutLatinGuiMessages = {
 	"scenarioEditor.editDetails": "Aaqqigiarlugit nalunaijaqsimajut",
 	"scenarioEditor.closeDetails": "Matulugu nalunaijaqsimajuq takunnagaq",
 	"scenarioEditor.displayName": "Takuksautittijuq atinga ({language})",
+	"scenarioEditor.order": "Tilisijjut",
 	"scenarioEditor.teamOrder": "Tapiriit tikisainingit",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Aaqqiksimanirijanga akuniuninga unnukkut (0 = isuqanngittuq)",
 	"scenarioEditor.team": "Piliriqatigiit",

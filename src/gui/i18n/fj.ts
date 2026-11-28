@@ -1,9 +1,19 @@
-// Machine-translated Fijian localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const fijianGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Ivakatagi malumu ena siga kei na bogi, kei na rorogo lekaleka ni veisau na veiwasewase.",
+	"audio.music": "Ivakatagi ni taudaku",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Tekivu na rorogo",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Lesu tale",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Biuta laivi",
 	"common.close": "Voleka",
 	"common.later": "Muri",
@@ -33,6 +43,46 @@ export const fijianGuiMessages = {
 	"common.retry": "Tovolea tale",
 	"common.yes": "Io",
 	"common.no": "Sega",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Vakasaqara na Emoji",
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} search result", // Not translated yet
+			two: "{count} search results", // Not translated yet
+			few: "{count} search results", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Vakaraitaka na emoji kece",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error":
+		"E sega ni rawa ni vakavodoki na dau digitaka na emoji.",
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Tono de la piel: ligera",
+	"emoji.skinTone.mediumLight": "Tono de la piel: luz mediana",
+	"emoji.skinTone.medium": "Tono de piel: medio",
+	"emoji.skinTone.mediumDark": "Tono de piel: medio oscuro",
+	"emoji.skinTone.dark": "Tono de piel: oscuro",
+
+	"emoji.category.smileys_people": "tamata & yago",
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "kakana kei na gunu",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "ka e vakayacori",
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Emoji vakaitaukei",
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Dauniveiliutaki ni qito",
 	"home.mainMenu": "Menu levu",
@@ -84,6 +134,9 @@ export const fijianGuiMessages = {
 	"loadGame.existingFile": "Faile sa tu rawa",
 	"loadGame.importedFile": "Faile vakacurumi",
 	"loadGame.overwriteExisting": "Vola tale na faile sa tu rawa",
+	"loadGame.renameToAvailableName":
+		"Veisautaka na yaca me dua na yaca e sega ni vakayagataki",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} na dauqito",
@@ -112,8 +165,23 @@ export const fijianGuiMessages = {
 	"scenarios.create": "Bulia",
 	"scenarios.newRuleSet": "Lawa vou e vakarautaki",
 	"scenarios.invalidRuleSet": "Lawa sega ni dodonu",
-	"scenarios.ruleSetMetadata":
-		"Itabataba {version} · {teams} timi · {roles} itavi",
+	"scenarios.ruleSetVersion": "Itabataba {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} timi",
+			two: "{count} timi",
+			few: "{count} timi",
+			other: "{count} timi",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} itavi",
+			two: "{count} itavi",
+			few: "{count} itavi",
+			other: "{count} itavi",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} idabedabe · {ruleSet}",
@@ -190,7 +258,7 @@ export const fijianGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "Raica na laiseni",
 	"settings.copyrightHolder": "Taukena na dodonu ni taukeni",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Itukutuku vakalesui",
 	"settings.softwareLicense": "Laiseni ni parokaramu ni komipiuta",
 	"settings.openSourceLicenses": "Laiseni ni ivurevure dolavi",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -683,7 +751,14 @@ export const fijianGuiMessages = {
 	"scenarioEditor.editDetails": "Edita na itukutuku matailalai",
 	"scenarioEditor.closeDetails": "Raica na itukutuku matailalai",
 	"scenarioEditor.displayName": "Vakaraitaka na yaca ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Ota ni timi",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Na balavu ni gauna ena bogi (0 = sega ni vakaiyalayala)",
 	"scenarioEditor.team": "Timi",

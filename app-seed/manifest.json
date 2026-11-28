@@ -1,7 +1,5 @@
 {
-	"files": [
-		"library.json"
-	],
+	"files": ["library.json"],
 	"assets": [
 		"assets/backgrounds/bg_game_dark.png",
 		"assets/backgrounds/bg_game_light.png",

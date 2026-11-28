@@ -9,6 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { InternalStorageCommandQueue } from "../src/persistence/internalStorageCommandQueue";
 import {
 	type DataFileReadResult,
 	RecoverableStorageWriteError,
@@ -75,7 +76,7 @@ describe("Entwicklungs-Storage", () => {
 
 	describe("Spielstände", () => {
 		it("listet ausschließlich JSON-Dateinamen und benennt sie ohne Inhaltslesen um", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const directory = path.resolve("dev-data/game");
 			await mkdir(directory, { recursive: true });
 			await writeFile(path.join(directory, "Test.json"), "kein JSON", "utf8");
@@ -111,7 +112,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("schreibt einen neuen kanonischen Dateinamen vor dem Aufräumen der alten Datei", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const oldFile = {
 				category: "game" as const,
 				fileName: "game_alt.restored.json",
@@ -156,7 +157,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("löscht beim Schlüsselwechsel die alte Datei, wenn kein Backup gewünscht ist", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const oldFile = {
 				category: "game" as const,
 				fileName: "game_alt.json",
@@ -188,7 +189,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("überschreibt beim Umbenennen keine bereits vorhandene Zieldatei", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const directory = path.resolve("dev-data/game");
 			await mkdir(directory, { recursive: true });
 			await writeFile(path.join(directory, "Test.json"), "Quelle", "utf8");
@@ -212,7 +213,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("liefert beliebige sichere JSON-Dateinamen und kann sie gezielt löschen", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const directory = path.resolve("dev-data/game");
 			await mkdir(directory, { recursive: true });
 			await writeFile(
@@ -243,7 +244,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("erkennt ein verwaistes Backup ohne Originaldatei", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const directory = path.resolve("dev-data/game");
 			await mkdir(directory, { recursive: true });
 			await writeFile(
@@ -261,7 +262,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("erkennt einen unvollständigen Speichervorgang und behält auf Wunsch beide Dateien", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const directory = path.resolve("dev-data/game");
 			await mkdir(directory, { recursive: true });
 			const targetPath = path.join(directory, "game_recovery.json");
@@ -293,7 +294,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("verwirft eine doppelte Recovery-Entscheidung ohne weitere Dateiänderung", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const directory = path.resolve("dev-data/game");
 			await mkdir(directory, { recursive: true });
 			await writeFile(
@@ -322,7 +323,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("verwirft eine Recovery, wenn sich die Dateien nach der Anfrage geändert haben", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const directory = path.resolve("dev-data/game");
 			const recoveryPath = path.join(directory, "game_stale.temp.json");
 			const targetPath = path.join(directory, "game_stale.json");
@@ -345,7 +346,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("überschreibt bei createOnly keinen vorhandenen Spielstand", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const original = new TextEncoder().encode('{"name":"Original"}');
 			await storage.writeInternal(
 				{ category: "game", fileName: "game_exclusive.json" },
@@ -379,7 +380,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("setzt eine Zielkollision nach Bestätigung als Überschreiben fort", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const file = {
 				category: "game" as const,
 				fileName: "game_collision.json",
@@ -408,7 +409,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("setzt 'Beide behalten' mit neuer Domain-ID im selben Befehl fort", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const oldFile = {
 				category: "game" as const,
 				fileName: "game_both.json",
@@ -454,7 +455,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("prüft, benennt um und löscht Spielstände über den gemeinsamen Storage", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			await storage.writeInternal(
 				{ category: "game", fileName: "game_original.json" },
 				new TextEncoder().encode('{"id":"game_original","name":"Alt"}'),
@@ -515,7 +516,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("benennt eine Restored-Datei in einen regulären Spielstand um", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const directory = path.resolve("dev-data/game");
 			await mkdir(directory, { recursive: true });
 			await writeFile(
@@ -564,7 +565,7 @@ describe("Entwicklungs-Storage", () => {
 
 	describe("Vorlagen-Recovery", () => {
 		it("findet eine Tempdatei und behält mit keepBoth beide Vorlagen", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const directory = path.resolve("dev-data/template");
 			await mkdir(directory, { recursive: true });
 			await writeFile(
@@ -627,7 +628,7 @@ describe("Entwicklungs-Storage", () => {
 				"utf8",
 			);
 
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			expect(
 				new TextDecoder().decode(
 					await successfulBytes(
@@ -651,7 +652,7 @@ describe("Entwicklungs-Storage", () => {
 		});
 
 		it("legt über die gemeinsame Schreibfunktion ein Backup an", async () => {
-			const storage = new DevDataFileStorage();
+			const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 			const first = new TextEncoder().encode('{"version":1}');
 			const second = new TextEncoder().encode('{"version":2}');
 			await storage.writeInternal(
@@ -682,7 +683,7 @@ describe("Entwicklungs-Storage", () => {
 	});
 
 	it("leitet die Kategorie ausschließlich auf das technische Unterverzeichnis ab", async () => {
-		const storage = new DevDataFileStorage();
+		const storage = new DevDataFileStorage(new InternalStorageCommandQueue());
 		const bytes = new TextEncoder().encode('{"id":"template_demo"}');
 		await storage.writeInternal(
 			{ category: "template", fileName: "template_demo.json" },

@@ -1,13 +1,23 @@
-// Machine-translated Tongan localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tonganGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Mūsika malimali lolotonga e 'aho mo e po, mo e ngaahi le'o nounou 'i he taimi 'oku liliu ai 'a e ngaahi konga.",
+	"audio.music": "Background music",
+	"audio.effects": "Ngaahi ola 'o e le'o",
+	"audio.volume": "Voliume",
+	"audio.musicVolume": "Voliume 'o e mūsika",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Kamata 'a e ongo",
+	"audio.unavailable": "'Oku 'ikai ke ma'u 'a e le'o 'i he me'angaue ko 'eni.",
 	"common.back": "Foki",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Kaniseli",
 	"common.close": "Tāpuni",
 	"common.later": "Kimui ange",
-	"common.import": "Hū mai",
+	"common.import": "HÅ« mai",
 	"common.export": "Fakatau atu ki tu'apule'anga",
 	"common.share": "Vahevahe",
 	"common.rename": "Toe fakahingoa",
@@ -33,6 +43,43 @@ export const tonganGuiMessages = {
 	"common.retry": "Toe feinga .",
 	"common.yes": "ʻIo",
 	"common.no": "ʻIkai",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Fekumi 'a e 'emoji",
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Ma'a 'a e mala'e kumi",
+	"emoji.results": {
+		plural: {
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Ngaahi fa'ahinga 'o e 'Emoji",
+	"emoji.reactions": "Ngaahi tali 'o e 'Emoji",
+	"emoji.expand_reactions": "Faka'ali'ali 'a e ngaahi 'emoji kotoa pe",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error":
+		"Na'e 'ikai lava ke uta 'a e tokotaha fili 'o e emoji.",
+	"emoji.retry_loading": "Toe feinga ke uta",
+	"emoji.skinTone.neutral": "Lanu 'o e kili: tu'u-'ata'ataa",
+	"emoji.skinTone.light": "Lanu 'o e kili: maama",
+	"emoji.skinTone.mediumLight": "Lanu 'o e kili: maama lolotonga",
+	"emoji.skinTone.medium": "Lanu 'o e kili: lolotonga",
+	"emoji.skinTone.mediumDark": "Lanu 'o e kili: fakapo'uli lolotonga",
+	"emoji.skinTone.dark": "Lanu 'o e kili: fakapo'uli",
+
+	"emoji.category.smileys_people": "kakai & sino",
+	"emoji.category.animals_nature": "monumanu & natula",
+	"emoji.category.food_drink": "me'akai & inu",
+	"emoji.category.travel_places": "fononga & ngaahi feitu'u",
+	"emoji.category.activities": "ngaahi ngāue",
+	"emoji.category.objects": "ngaahi meʻa",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "fuka",
+	"emoji.category.suggested": "Faʻa Ngāueʻaki",
+	"emoji.category.custom": "Emojis angamaheni",
+	"emoji.category.suggested_recent": "Fakaʻaongaʻi kimuí ni mai",
+	"emoji.category.preview_mood": "Ko e ha ho'o mood?",
 
 	"home.eyebrow": "Fakatonutonu 'o e va'inga",
 	"home.mainMenu": "Menu tefito",
@@ -80,6 +127,8 @@ export const tonganGuiMessages = {
 	"loadGame.existingFile": "Faile 'oku 'i ai",
 	"loadGame.importedFile": "Faile kuo hū mai",
 	"loadGame.overwriteExisting": "Tohi'i 'a e faile 'oku 'i ai",
+	"loadGame.renameToAvailableName": "Toe fakahingoa ki ha hingoa 'oku ma'u",
+	"loadGame.duplicateToAvailableName": "Toe tatau 'i ha hingoa 'oku ma'u",
 	"loadGame.players": {
 		plural: {
 			other: "{count} kau va'inga",
@@ -106,8 +155,17 @@ export const tonganGuiMessages = {
 	"scenarios.create": "Fa'u .",
 	"scenarios.newRuleSet": "Fo'ou 'o e tu'utu'uni",
 	"scenarios.invalidRuleSet": "Seti tu'utu'uni 'oku 'ikai ke 'aonga",
-	"scenarios.ruleSetMetadata":
-		"Fakakaukau {version} · {teams} ngaahi timi · {roles} ngaahi fatongia",
+	"scenarios.ruleSetVersion": "Fakakaukau {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			other: "{count} ngaahi timi",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			other: "{count} ngaahi fatongia",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			other: "{count} sea · {ruleSet}",
@@ -181,7 +239,7 @@ export const tonganGuiMessages = {
 		"This notice is only a summary and does not replace the full license text. Only the full license text is authoritative.", // This value isn't accurate translated, yet.
 	"settings.viewLicense": "Vakai ki he laiseni",
 	"settings.copyrightHolder": "Tokotaha ma'u totonu pulusi",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Tali fakafoki",
 	"settings.softwareLicense": "Laiseni polokalama fakakomipiuta",
 	"settings.openSourceLicenses":
 		"Ngaahi laiseni ma'u'anga fakamatala 'oku fakaava",
@@ -681,7 +739,14 @@ export const tonganGuiMessages = {
 	"scenarioEditor.editDetails": "Fakatonutonu 'a e ngaahi fakaikiiki",
 	"scenarioEditor.closeDetails": "Tapuni 'a e vakai ki he fakaikiiki",
 	"scenarioEditor.displayName": "Hingoa faka'ali'ali ({language})",
+	"scenarioEditor.order": "hokohoko",
 	"scenarioEditor.teamOrder": "Ko e 'ota 'a e timi",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Lolotonga 'o e default 'i he ngaahi po (0 = ta'efakangatangata)",
 	"scenarioEditor.team": "Timi",

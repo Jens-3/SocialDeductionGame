@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const lugandaGuiMessages = {
+	"audio.title": "Amaloboozi",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Omuziki ogw'emabega",
+	"audio.effects": "Ebikolwa by'amaloboozi",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Tandika amaloboozi",
+	"audio.unavailable": "Amaloboozi tegaliiwo ku kyuma kino.",
 	"common.back": "Mabega",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "okusazaamu",
 	"common.close": "Okuggalawo",
 	"common.later": "Oluvannyuma",
@@ -33,6 +43,43 @@ export const lugandaGuiMessages = {
 	"common.retry": "Gezaako nate",
 	"common.yes": "Yee",
 	"common.no": "Nedda",
+	"emoji.search": "Noonya emojis",
+	"emoji.search_label": "Okunoonya emoji",
+	"emoji.pick": "Londa emoji",
+	"emoji.no_results": "Tewali emojis zikwatagana zizuuliddwa.",
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} ekivudde mu kunoonyereza",
+			other: "{count} ebivudde mu kunoonyereza",
+		},
+	},
+	"emoji.category_navigation": "Ebika bya emoji",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Laga emojis zonna",
+	"emoji.loading": "Okutikka omulonda wa emoji ...",
+	"emoji.loading_error": "Ekilonda emoji tekyasobola kutikkibwa.",
+	"emoji.retry_loading": "Ddamu gezaako okutikka",
+	"emoji.skinTone.neutral": "Embala y'olususu: etaliimu",
+	"emoji.skinTone.light": "Embala y'olususu: kitangaala",
+	"emoji.skinTone.mediumLight": "Embala y’olususu: ekitangaala kya wakati",
+	"emoji.skinTone.medium": "Embala y’olususu: eya wakati",
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Tone y’olususu: enzirugavu",
+
+	"emoji.category.smileys_people": "abantu & omubiri",
+	"emoji.category.animals_nature": "ebisolo & obutonde",
+	"emoji.category.food_drink": "emmere & ebyokunywa",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "ebyokukola",
+	"emoji.category.objects": "ebintu",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Ebitera Okukozesebwa",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Gye buvuddeko Eyakozesebwa",
+	"emoji.category.preview_mood": "Muudu yo eri etya?",
+
 	"home.eyebrow": "Omukubiriza w’emizannyo",
 	"home.mainMenu": "Menyu enkulu",
 	"home.continueGame": "Genda mu maaso n'omuzannyo",
@@ -77,6 +124,9 @@ export const lugandaGuiMessages = {
 	"loadGame.existingFile": "Fayiro eriwo",
 	"loadGame.importedFile": "Fayiro eyingiziddwa mu ggwanga",
 	"loadGame.overwriteExisting": "Wandiika ku fayiro eriwo",
+	"loadGame.renameToAvailableName":
+		"Kyuusa erinnya erifuuke erinnya eritakozesebwa",
+	"loadGame.duplicateToAvailableName": "Kola kkopi n'erinnya eritakozesebwa",
 	"loadGame.players": {
 		plural: {
 			one: "{count}",
@@ -102,8 +152,19 @@ export const lugandaGuiMessages = {
 	"scenarios.create": "Okutonda",
 	"scenarios.newRuleSet": "Amateeka amapya gateekeddwawo",
 	"scenarios.invalidRuleSet": "Amateeka agateekeddwawo agatali matuufu",
-	"scenarios.ruleSetMetadata":
-		"Enkyusa {version} · Ttiimu za {teams} · Emirimu gya {roles}",
+	"scenarios.ruleSetVersion": "Enkyusa {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "ttiimu {count}",
+			other: "ttiimu {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "Emirimu gya {count}", // Fallback count wording remains under linguistic review.
+			other: "Emirimu gya {count}", // Fallback count wording remains under linguistic review.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} · {ruleSet}",
@@ -641,7 +702,14 @@ export const lugandaGuiMessages = {
 	"scenarioEditor.editDetails": "Edit ebikwata ku nsonga eno",
 	"scenarioEditor.closeDetails": "Ggalawo okulaba ebikwata ku nsonga",
 	"scenarioEditor.displayName": "Erinnya ly'okulaga ({language})",
+	"scenarioEditor.order": "Okulagira",
 	"scenarioEditor.teamOrder": "Ekiragiro kya ttiimu",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Obudde obusookerwako mu kiro (0 = obutakoma) .",
 	"scenarioEditor.team": "Ekibinja",

@@ -2,6 +2,10 @@ import {
 	ApplicationInvariantError,
 	ApplicationOperationError,
 } from "../application/applicationError";
+import type {
+	ApplicationExportResult,
+	ExportCompletion,
+} from "../application/exportTypes";
 import type { LibraryLoadProblem } from "../application/libraryUseCaseContracts";
 import type {
 	ApplicationObjectReadProblem,
@@ -267,4 +271,15 @@ export function libraryLoadProblemText(
 		if (key) return t(key);
 	}
 	return applicationFailureReasonText(problem.reason, t);
+}
+
+export function exportStatus(
+	result: ApplicationExportResult,
+	t: GuiTranslator,
+): ExportCompletion["status"] {
+	if (result.status === "expectedFailure")
+		throw new GuiDisplayError(
+			applicationFailureReasonText(result.problem.reason, t),
+		);
+	return result.status;
 }

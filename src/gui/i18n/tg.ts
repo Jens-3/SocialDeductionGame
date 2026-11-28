@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const tajikGuiMessages = {
+	"audio.title": "Аудио",
+	"audio.description":
+		"Мусиқии нарм дар давоми рӯз ва шаб, бо садоҳои кӯтоҳ ҳангоми тағирёбии фазаҳо.",
+	"audio.music": "Мусиқии замина",
+	"audio.effects": "Эффектҳои садоӣ",
+	"audio.volume": "Ҳаҷм",
+	"audio.musicVolume": "Ҳаҷми мусиқӣ",
+	"audio.effectsVolume": "Ҳаҷми эффектҳои садо",
+	"audio.start": "Оғози аудио",
+	"audio.unavailable": "Аудио дар ин дастгоҳ дастрас нест.",
 	"common.back": "Бозгашт",
+	"common.tutorial": "Дарсӣ",
 	"common.cancel": "Бекор кардан",
 	"common.close": "Пӯшидан",
 	"common.later": "Баъдтар",
@@ -32,6 +43,43 @@ export const tajikGuiMessages = {
 	"common.retry": "Аз нав кӯшиш кардан",
 	"common.yes": "Ҳа",
 	"common.no": "Не",
+
+	"emoji.search": "Ҷустуҷӯи эмодзиҳо",
+	"emoji.search_label": "Ҷустуҷӯи эмодзи",
+	"emoji.pick": "Эмоҷи интихоб кунед",
+	"emoji.no_results": "Ягон эмодзиҳои мувофиқ ёфт нашуд.",
+	"emoji.clear_search": "Майдони ҷустуҷӯро тоза кунед",
+	"emoji.results": {
+		plural: {
+			one: "{count} натиҷаи ҷустуҷӯ",
+			other: "{count} натиҷаи ҷустуҷӯ",
+		},
+	},
+	"emoji.category_navigation": "Категорияҳои эмодзи",
+	"emoji.reactions": "Вокунишҳои эмодзи",
+	"emoji.expand_reactions": "Намоиш додани ҳама эмодзиҳо",
+	"emoji.loading": "Боркунии интихобкунандаи эмодзи …",
+	"emoji.loading_error": "Интихобкунандаи эмодзиро бор кардан мумкин нест.",
+	"emoji.retry_loading": "Боркунии дубораро кӯшиш кунед",
+	"emoji.skinTone.neutral": "Оҳанги пӯст: бетараф",
+	"emoji.skinTone.light": "Оҳанги пӯст: сабук",
+	"emoji.skinTone.mediumLight": "Ранги пӯст: миёна-равшан",
+	"emoji.skinTone.medium": "Оҳанги пӯст: миёна",
+	"emoji.skinTone.mediumDark": "Оҳанги пӯст: миёна торик",
+	"emoji.skinTone.dark": "Ранги пӯст: торик",
+
+	"emoji.category.smileys_people": "одамон ва бадан",
+	"emoji.category.animals_nature": "ҳайвонот ва табиат",
+	"emoji.category.food_drink": "хӯрок ва нӯшокӣ",
+	"emoji.category.travel_places": "сафар ва ҷойҳо",
+	"emoji.category.activities": "фаъолият",
+	"emoji.category.objects": "объектхо",
+	"emoji.category.symbols": "рамзҳо",
+	"emoji.category.flags": "байракхо",
+	"emoji.category.suggested": "Зуд-зуд истифода мешавад",
+	"emoji.category.custom": "Эмодзиҳои фармоишӣ",
+	"emoji.category.suggested_recent": "Ба наздикӣ истифода шудааст",
+	"emoji.category.preview_mood": "Кайфияти шумо чӣ гуна аст?",
 
 	"home.eyebrow": "Роҳбари бозӣ",
 	"home.mainMenu": "Менюи асосӣ",
@@ -79,6 +127,8 @@ export const tajikGuiMessages = {
 	"loadGame.existingFile": "Файли мавҷуда",
 	"loadGame.importedFile": "Файли воридшуда",
 	"loadGame.overwriteExisting": "Аз нав навиштани файли мавҷуда",
+	"loadGame.renameToAvailableName": "Тағйир додани ном ба номи дастрас",
+	"loadGame.duplicateToAvailableName": "Дубликат зери номи дастрас",
 	"loadGame.players": {
 		plural: {
 			one: "{count} бозингар",
@@ -105,8 +155,19 @@ export const tajikGuiMessages = {
 	"scenarios.create": "Сохтан",
 	"scenarios.newRuleSet": "Маҷмӯи нави қоидаҳо",
 	"scenarios.invalidRuleSet": "Маҷмӯи қоидаҳои нодуруст",
-	"scenarios.ruleSetMetadata":
-		"Версия {version} · {teams} даста · {roles} нақш",
+	"scenarios.ruleSetVersion": "Версия {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} даста",
+			other: "{count} даста",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} нақш",
+			other: "{count} нақшҳо",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ҷой · {ruleSet}",
@@ -223,7 +284,7 @@ export const tajikGuiMessages = {
 	"error.details.type": "Навъи хато",
 	"error.details.message": "Паёми хато",
 	"error.details.cause": "Сабаб",
-	"error.details.stack": "Stack trace",
+	"error.details.stack": "Пайгирии стек",
 	"error.unexpected":
 		"Дар барнома хатои ғайричашмдошт рух дод. Лутфан дар бораи ин хато хабар диҳед.",
 	"error.dataNotFound": "Маълумоти захирашуда ёфт нашуд.",
@@ -637,7 +698,14 @@ export const tajikGuiMessages = {
 	"scenarioEditor.editDetails": "Таҳрири тафсилот",
 	"scenarioEditor.closeDetails": "Пӯшидани намуди тафсилот",
 	"scenarioEditor.displayName": "Номи намоишӣ ({language})",
+	"scenarioEditor.order": "Тартиб",
 	"scenarioEditor.teamOrder": "Тартиби дастаҳо",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Давомнокии пешфарз бо шабҳо (0 = бемаҳдуд)",
 	"scenarioEditor.team": "Даста",

@@ -1,9 +1,19 @@
-// Machine-translated Xhosa localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const xhosaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Umculo opholileyo emini nasebusuku, onezandi ezimfutshane xa izigaba zitshintsha.",
+	"audio.music": "Umculo ongasemva",
+	"audio.effects": "Iziphumo zesandi",
+	"audio.volume": "Umthamo wesandi",
+	"audio.musicVolume": "Ivolumu yomculo",
+	"audio.effectsVolume": "Umthamo weziphumo zesandi",
+	"audio.start": "Qala iaudio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "Emva",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Rhoxisa",
 	"common.close": "Vala",
 	"common.later": "Kamva",
@@ -32,7 +42,44 @@ export const xhosaGuiMessages = {
 	"common.overwrite": "Bhala ngaphezulu",
 	"common.retry": "Zama kwakhona",
 	"common.yes": "Ewe",
-	"common.no": "No",
+	"common.no": "Hayi",
+
+	"emoji.search": "Khangela i-emojis",
+	"emoji.search_label": "Uphendlo lwe-Emoji",
+	"emoji.pick": "Khetha i-emoji",
+	"emoji.no_results": "Akukho emojis idibanayo ifunyenweyo.",
+	"emoji.clear_search": "Cima ibhokisi yokukhangela",
+	"emoji.results": {
+		plural: {
+			one: "isiphumo sokhangelo esi-{count}",
+			other: "iziphumo zokhangelo ezi-{count}",
+		},
+	},
+	"emoji.category_navigation": "Iindidi ze-Emoji",
+	"emoji.reactions": "Iimpendulo zee-emoji",
+	"emoji.expand_reactions": "Bonisa zonke emoji",
+	"emoji.loading": "Ilayisha isikhethi se-emoji …",
+	"emoji.loading_error": "Isikhethi se-emoji asikwazanga kulayishwa.",
+	"emoji.retry_loading": "Zama kwakhona ukulayisha",
+	"emoji.skinTone.neutral": "Ithoni yolusu: ngathathi hlangothi",
+	"emoji.skinTone.light": "Ithoni yolusu: ukukhanya",
+	"emoji.skinTone.mediumLight": "Ithoni yolusu: ukukhanya okuphakathi",
+	"emoji.skinTone.medium": "Ithoni yolusu: phakathi",
+	"emoji.skinTone.mediumDark": "Ithoni yolusu: mnyama phakathi",
+	"emoji.skinTone.dark": "Ithoni yolusu: mnyama",
+
+	"emoji.category.smileys_people": "abantu kunye nomzimba",
+	"emoji.category.animals_nature": "izilwanyana & indalo",
+	"emoji.category.food_drink": "ukutya & isiselo",
+	"emoji.category.travel_places": "uhambo & neendawo",
+	"emoji.category.activities": "imisebenzi",
+	"emoji.category.objects": "izinto",
+	"emoji.category.symbols": "iisimboli",
+	"emoji.category.flags": "iiflegi",
+	"emoji.category.suggested": "Isetyenziswa Rhoqo",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Esandula Ukusetyenziswa",
+	"emoji.category.preview_mood": "Unjani umoya wakho?",
 
 	"home.eyebrow": "Imodareyitha yomdlalo",
 	"home.mainMenu": "Imenyu ephambili",
@@ -48,6 +95,19 @@ export const xhosaGuiMessages = {
 	"home.exitConfirm": "Phuma",
 	"home.exitAnyway": "Phuma kunjalo",
 	"home.activeWrites": {
+		// Reviewed ranges only; retain existing wording for other counts.
+		integerRanges: [
+			{
+				min: 7,
+				max: 8,
+				template: "Imisebenzi yokugcina esi-{count} isasebenza.",
+			},
+			{
+				min: 20,
+				max: 99,
+				template: "Imisebenzi yokugcina engama-{count} isasebenza.",
+			},
+		],
 		plural: {
 			one: "{count} umsebenzi wogcino usasebenza.",
 			other: "{count} imisebenzi yokugcina isasebenza.",
@@ -80,6 +140,10 @@ export const xhosaGuiMessages = {
 	"loadGame.existingFile": "Ifayile ekhoyo",
 	"loadGame.importedFile": "Ifayile ethathwe ngaphandle",
 	"loadGame.overwriteExisting": "Bhala phezu kwefayile ekhoyo",
+	"loadGame.renameToAvailableName":
+		"Thiya ngokutsha kwigama elingasetyenziswanga",
+	"loadGame.duplicateToAvailableName":
+		"Yenza ikopi negama elingasetyenziswanga",
 	"loadGame.players": {
 		plural: {
 			one: "{count} umdlali",
@@ -106,8 +170,32 @@ export const xhosaGuiMessages = {
 	"scenarios.create": "Yenza",
 	"scenarios.newRuleSet": "Umgaqo omtsha usetiwe",
 	"scenarios.invalidRuleSet": "Umgaqo ongasebenziyo useti",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} amaqela · {roles} iindima",
+	"scenarios.ruleSetVersion": "Uguqulelo {version}",
+	"scenarios.ruleSetTeams": {
+		// User-approved interim wording; deliberately simplified from 20 upwards.
+		integerRanges: [
+			{ min: 0, max: 0, template: "amaqela angu-{count}" },
+			{ min: 2, max: 6, template: "amaqela ama-{count}" },
+			{ min: 7, max: 8, template: "amaqela asi-{count}" },
+			{ min: 9, max: 19, template: "amaqela ali-{count}" },
+		],
+		plural: {
+			one: "iqela eli-{count}",
+			other: "amaqela {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		// User-approved interim wording; deliberately simplified from 20 upwards.
+		integerRanges: [
+			{ min: 0, max: 0, template: "iindima ezingu-{count}" },
+			{ min: 2, max: 8, template: "iindima ezi-{count}" },
+			{ min: 9, max: 19, template: "iindima ezili-{count}" },
+		],
+		plural: {
+			one: "indima e-{count}",
+			other: "iindima {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} isihlalo · {ruleSet}",
@@ -191,6 +279,26 @@ export const xhosaGuiMessages = {
 	"settings.backupCreated": "Ugcino lwethala leencwadi lwenziwe.",
 	"settings.restoreComplete": "Ithala leencwadi libuyiselwe ngokupheleleyo.",
 	"settings.restoreDiscarded": {
+		integerRanges: [
+			{
+				min: 2,
+				max: 8,
+				template:
+					"Ithala leencwadi libuyiselwe. Iiseti zemithetho ezi-{count} ezingasebenziyo zisusiwe.",
+			},
+			{
+				min: 9,
+				max: 19,
+				template:
+					"Ithala leencwadi libuyiselwe. Iiseti zemithetho ezili-{count} ezingasebenziyo zisusiwe.",
+			},
+			{
+				min: 20,
+				max: 99,
+				template:
+					"Ithala leencwadi libuyiselwe. Iiseti zemithetho ezingama-{count} ezingasebenziyo zisusiwe.",
+			},
+		],
 		plural: {
 			one: "Ithala leencwadi libuyiselwe. {count} iseti yomthetho engasebenziyo yalahlwa.",
 			other:
@@ -311,6 +419,28 @@ export const xhosaGuiMessages = {
 
 	"repairReport.title": "Ithala leencwadi lilungisiwe",
 	"repairReport.acceptedRuleSets": {
+		integerRanges: [
+			{
+				min: 2,
+				max: 6,
+				template: "Iiseti zemithetho ezi-{count} zamkelwe.",
+			},
+			{
+				min: 7,
+				max: 8,
+				template: "Iiseti zemithetho ezisi-{count} zamkelwe.",
+			},
+			{
+				min: 9,
+				max: 19,
+				template: "Iiseti zemithetho ezili-{count} zamkelwe.",
+			},
+			{
+				min: 20,
+				max: 99,
+				template: "Iiseti zemithetho ezingama-{count} zamkelwe.",
+			},
+		],
 		plural: {
 			one: "{count} iseti yomthetho yamkelwe.",
 			other: "{count} iiseti zemithetho zamkelwe.",
@@ -339,12 +469,48 @@ export const xhosaGuiMessages = {
 	"repairReport.change.insertedMissingQuote":
 		"Ufake uphawu locaphulo olungekhoyo kwindawo {position}.",
 	"repairReport.change.addedClosingBraces": {
+		integerRanges: [
+			{
+				min: 2,
+				max: 8,
+				template: "Kongezwe iibrayisi ezi-{count} zokuvala ezilahlekileyo.",
+			},
+			{
+				min: 9,
+				max: 19,
+				template: "Kongezwe iibrayisi ezili-{count} zokuvala ezilahlekileyo.",
+			},
+			{
+				min: 20,
+				max: 99,
+				template:
+					"Kongezwe iibrayisi ezingama-{count} zokuvala ezilahlekileyo.",
+			},
+		],
 		plural: {
 			one: "Wongeze ibrace yokuvala enye engekhoyo.",
 			other: "Yongezwe {count} iibrasi zokuvala ezilahlekileyo.",
 		},
 	},
 	"repairReport.change.addedOpeningBraces": {
+		integerRanges: [
+			{
+				min: 2,
+				max: 8,
+				template: "Kongezwe iibrayisi ezi-{count} zokuvula ezilahlekileyo.",
+			},
+			{
+				min: 9,
+				max: 19,
+				template: "Kongezwe iibrayisi ezili-{count} zokuvula ezilahlekileyo.",
+			},
+			{
+				min: 20,
+				max: 99,
+				template:
+					"Kongezwe iibrayisi ezingama-{count} zokuvula ezilahlekileyo.",
+			},
+		],
 		plural: {
 			one: "Wongeze ibrace yokuvula enye engekhoyo.",
 			other: "Yongezwe {count} iibrasi zokuvula ezilahlekileyo.",
@@ -451,15 +617,53 @@ export const xhosaGuiMessages = {
 		"Ubume bobomi be-{player}: {oldState} → {newState}.",
 	"game.log.statusApplied": "Imo efakiweyo {status} ukuya {player}.",
 	"game.log.rolesDistributed": {
+		// User-approved interim role counts; preserve the existing wording for 0 and 1.
+		integerRanges: [
+			{
+				min: 0,
+				max: 0,
+				template: "{count} iindima ezisasazwa ngokungacwangciswanga.",
+			},
+			{
+				min: 2,
+				max: 8,
+				template: "iindima ezi-{count} ezisasazwa ngokungacwangciswanga.",
+			},
+			{
+				min: 9,
+				max: 19,
+				template: "iindima ezili-{count} ezisasazwa ngokungacwangciswanga.",
+			},
+		],
 		plural: {
 			one: "{count} indima isasazwe ngokungacwangciswanga.",
-			other: "{count} iindima ezisasazwa ngokungacwangciswanga.",
+			other: "iindima {count} ezisasazwa ngokungacwangciswanga.",
 		},
 	},
 	"game.log.selectedRolesDistributed": {
+		// User-approved interim role counts; preserve the existing wording for 0 and 1.
+		integerRanges: [
+			{
+				min: 0,
+				max: 0,
+				template: "{count} iindima ezikhethiweyo zisasazwe ngokungaqhelekanga.",
+			},
+			{
+				min: 2,
+				max: 8,
+				template:
+					"iindima ezi-{count} ezikhethiweyo zisasazwe ngokungaqhelekanga.",
+			},
+			{
+				min: 9,
+				max: 19,
+				template:
+					"iindima ezili-{count} ezikhethiweyo zisasazwe ngokungaqhelekanga.",
+			},
+		],
 		plural: {
 			one: "{count} indima ekhethiweyo isasazwe ngokungacwangciswanga.",
-			other: "{count} iindima ezikhethiweyo zisasazwe ngokungaqhelekanga.",
+			other: "iindima {count} ezikhethiweyo zisasazwe ngokungaqhelekanga.",
 		},
 	},
 	"game.log.seatMoved":
@@ -613,10 +817,31 @@ export const xhosaGuiMessages = {
 		},
 	}, // This value isn't accurate translated, yet.
 	"roleDistribution.error.insufficientDistinctRoles": {
+		// User-approved interim role counts; preserve the existing wording for 0 and 1.
+		integerRanges: [
+			{
+				min: 0,
+				max: 0,
+				template:
+					"Iqela “{teamName}” licele {requestedCount} abadlali, kodwa kuphela {count} iindima ezahlukileyo ezifumanekayo kwaye akukho nxaxheba inokuphinda iphindwe, ngoko ukwabiwa kwendima akuphumelelanga.",
+			},
+			{
+				min: 2,
+				max: 8,
+				template:
+					"Iqela “{teamName}” licele {requestedCount} abadlali, kodwa kuphela iindima ezi-{count} ezahlukileyo ezifumanekayo kwaye akukho nxaxheba inokuphinda iphindwe, ngoko ukwabiwa kwendima akuphumelelanga.",
+			},
+			{
+				min: 9,
+				max: 19,
+				template:
+					"Iqela “{teamName}” licele {requestedCount} abadlali, kodwa kuphela iindima ezili-{count} ezahlukileyo ezifumanekayo kwaye akukho nxaxheba inokuphinda iphindwe, ngoko ukwabiwa kwendima akuphumelelanga.",
+			},
+		],
 		plural: {
 			one: "Iqela “{teamName}” licele {requestedCount} abadlali, kodwa kuphela {count} indima eyahlukileyo ekhoyo kwaye akukho ndima inokuphinda iphindwe, ngoko ukwabiwa kwendima akuphumelelanga.",
 			other:
-				"Iqela “{teamName}” licele {requestedCount} abadlali, kodwa kuphela {count} iindima ezahlukileyo ezifumanekayo kwaye akukho nxaxheba inokuphinda iphindwe, ngoko ukwabiwa kwendima akuphumelelanga.",
+				"Iqela “{teamName}” licele {requestedCount} abadlali, kodwa kuphela iindima {count} ezahlukileyo ezifumanekayo kwaye akukho nxaxheba inokuphinda iphindwe, ngoko ukwabiwa kwendima akuphumelelanga.",
 		},
 	},
 	"scenarioEditor.objectType": "Uhlobo lwento",
@@ -647,7 +872,14 @@ export const xhosaGuiMessages = {
 	"scenarioEditor.editDetails": "Hlela iinkcukacha",
 	"scenarioEditor.closeDetails": "Vala imbono yeenkcukacha",
 	"scenarioEditor.displayName": "Igama lokubonisa ({language})",
+	"scenarioEditor.order": "Umyalelo",
 	"scenarioEditor.teamOrder": "Umyalelo weqela",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Ubude bexesha elimiselweyo ebusuku (0 = alinasiphelo)",
 	"scenarioEditor.team": "Iqela",

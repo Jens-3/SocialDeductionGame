@@ -23,6 +23,7 @@ export default defineConfig([
 	globalIgnores([
 		"node_modules/**",
 		"dist/**",
+		"dist-site/**",
 		"coverage/**",
 		"android/**",
 		".git/**",
@@ -37,6 +38,12 @@ export default defineConfig([
 		files: ["**/*.{js,mjs,cjs}"],
 		...js.configs.recommended,
 		languageOptions: { globals: globals.node },
+	},
+	{
+		files: ["website/*.js", "scripts/helpers/android-memory-scenario.js"],
+		languageOptions: {
+			globals: { ...globals.browser, ...globals.serviceworker },
+		},
 	},
 	...tseslint.configs.recommendedTypeChecked.map((config) => ({
 		...config,
@@ -56,6 +63,7 @@ export default defineConfig([
 			globals: globals.node,
 		},
 		rules: {
+			"@typescript-eslint/switch-exhaustiveness-check": "warn",
 			"no-constant-condition": "warn",
 		},
 	},

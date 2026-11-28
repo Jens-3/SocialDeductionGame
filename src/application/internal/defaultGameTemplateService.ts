@@ -2,9 +2,7 @@ import { language } from "../../config";
 import type { DomainServices } from "../../domain/domainServices";
 import { createUniqueNameAndId } from "../../domain/stringSanitizer";
 import { createTemplateFromGame } from "../../domain/templateFactory";
-import { expectedApplicationError } from "../applicationError";
 import type { SaveLoadedGameAsTemplateResult } from "../gameTypes";
-import type { ApplicationObjectWriter } from "./applicationObjectWriter";
 import type { GameCatalog } from "./gameCatalog";
 import type { LoadedGameSession } from "./loadedGameSession";
 import type { PendingGameSaveWorkflow } from "./pendingGameSaveWorkflow";
@@ -16,7 +14,6 @@ export class DefaultGameTemplateService {
 		private readonly domainServices: DomainServices,
 		private readonly session: LoadedGameSession,
 		private readonly catalog: GameCatalog,
-		private readonly writer: ApplicationObjectWriter,
 		private readonly pendingSave: PendingGameSaveWorkflow,
 		private readonly operations: PersistenceOperationRegistry,
 	) {}
@@ -49,29 +46,7 @@ export class DefaultGameTemplateService {
 		return this.operations.run(
 			`save:template:${snapshot.sessionGeneration}:${snapshot.documentRevision}:${result.template.id}`,
 			async () => {
-				const usedIds = await this.catalog.getStoredDocumentIds();
-				if (usedIds.has(result.template.id))
-					throw expectedApplicationError(
-						"save",
-						"template",
-						"targetExists",
-						`id=${result.template.id}`,
-					);
-				try {
-					await this.writer.saveObject(result.template, {
-						previousStorageKey: null,
-						conflictPolicy: "reject",
-					});
-				} catch (error) {
-					this.pendingSave.rememberInterruptedSave(
-						error,
-						"template",
-						result.template,
-						result.template.name,
-						usedIds,
-					);
-					throw error;
-				}
+				await this.pendingSave.saveNewDocument(result.template);
 				return result;
 			},
 		);

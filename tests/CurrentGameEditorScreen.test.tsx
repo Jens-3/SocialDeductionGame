@@ -12,6 +12,10 @@ import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ScenarioEditorFactory } from "../src/application/scenarioEditor";
 import type { GameState } from "../src/domain/gameFactory";
+import {
+	createGuiTranslator,
+	loadGuiLanguage,
+} from "../src/gui/i18n/translate";
 import { CurrentGameEditorScreen as CurrentGameEditorScreenComponent } from "../src/gui/ScenarioLibrary";
 import { createTestGame, createTestLoadedGameDocument } from "./fixtures";
 
@@ -32,6 +36,141 @@ function CurrentGameEditorScreen(
 afterEach(cleanup);
 
 describe("Editor des aktuellen Spiels", () => {
+	it("übernimmt Änderungen über Tabwechsel hinweg erst beim Speichern in eine neue Spielkopie", async () => {
+		const original = createTestGame();
+		const baseline = structuredClone(original);
+		const onSave = vi.fn<(document: GameState) => void>();
+		const onCancel = vi.fn();
+		render(
+			<CurrentGameEditorScreen
+				game={createTestLoadedGameDocument(original, original)}
+				onSave={onSave}
+				onCancel={onCancel}
+			/>,
+		);
+		fireEvent.click(screen.getByRole("button", { name: /^Good/ }));
+		fireEvent.change(screen.getByLabelText("Name"), {
+			target: { value: "Helden" },
+		});
+		fireEvent.click(screen.getByRole("button", { name: "Rollen" }));
+		fireEvent.click(screen.getByRole("button", { name: /Seer/ }));
+		fireEvent.change(screen.getByLabelText("Name"), {
+			target: { value: "Orakel" },
+		});
+		fireEvent.click(screen.getByRole("button", { name: "Teams" }));
+		expect(screen.getByRole("button", { name: /^Helden/ })).toBeDefined();
+		expect(original).toEqual(baseline);
+		expect(onSave).not.toHaveBeenCalled();
+		fireEvent.click(screen.getByRole("button", { name: "Änderung speichern" }));
+		await waitFor(() => expect(onSave).toHaveBeenCalledOnce());
+		const saved = onSave.mock.calls[0][0];
+		expect(
+			saved.ruleSetSnapshot.teams.some((team) => team.name === "Helden"),
+		).toBe(true);
+		expect(
+			saved.ruleSetSnapshot.roles.some((role) => role.name === "Orakel"),
+		).toBe(true);
+		expect(saved.seatOrder).toEqual(baseline.seatOrder);
+		expect(saved.playersById).toEqual(baseline.playersById);
+		expect(original).toEqual(baseline);
+		await waitFor(() => expect(onCancel).toHaveBeenCalledOnce());
+	});
+
+	it("behält die Arbeitskopie nach einem Speicherfehler für einen erneuten Versuch", async () => {
+		const original = createTestGame();
+		const baseline = structuredClone(original);
+		const onSave = vi
+			.fn<(document: GameState) => void>()
+			.mockImplementationOnce(() => {
+				throw new Error("Regression: Übernahme fehlgeschlagen");
+			})
+			.mockImplementationOnce(() => {});
+		const onCancel = vi.fn();
+		render(
+			<CurrentGameEditorScreen
+				game={createTestLoadedGameDocument(original, original)}
+				onSave={onSave}
+				onCancel={onCancel}
+			/>,
+		);
+		fireEvent.click(screen.getByRole("button", { name: /^Good/ }));
+		fireEvent.change(screen.getByLabelText("Name"), {
+			target: { value: "Helden" },
+		});
+		fireEvent.click(screen.getByRole("button", { name: "Übernehmen" }));
+		fireEvent.click(screen.getByRole("button", { name: "Änderung speichern" }));
+		await screen.findByText(/Regression: Übernahme fehlgeschlagen/);
+		expect(onCancel).not.toHaveBeenCalled();
+		expect(original).toEqual(baseline);
+		await waitFor(() =>
+			expect(
+				screen.getByRole<HTMLButtonElement>("button", {
+					name: "Änderung speichern",
+				}).disabled,
+			).toBe(false),
+		);
+		fireEvent.click(screen.getByRole("button", { name: "Änderung speichern" }));
+		await waitFor(() => expect(onCancel).toHaveBeenCalledOnce());
+		expect(onSave).toHaveBeenCalledTimes(2);
+		expect(onSave.mock.calls[1][0]).toEqual(onSave.mock.calls[0][0]);
+		expect(
+			onSave.mock.calls[1][0].ruleSetSnapshot.teams.some(
+				(team) => team.name === "Helden",
+			),
+		).toBe(true);
+		expect(original).toEqual(baseline);
+	});
+
+	it("übernimmt beim Speichern auch das noch geöffnete Objektformular", async () => {
+		const original = createTestGame();
+		const baseline = structuredClone(original);
+		const onSave = vi.fn<(document: GameState) => void>();
+		render(
+			<CurrentGameEditorScreen
+				game={createTestLoadedGameDocument(original, original)}
+				onSave={onSave}
+				onCancel={vi.fn()}
+			/>,
+		);
+		fireEvent.click(screen.getByRole("button", { name: /^Good/ }));
+		fireEvent.change(screen.getByLabelText("Name"), {
+			target: { value: "Helden" },
+		});
+		fireEvent.click(screen.getByRole("button", { name: "Änderung speichern" }));
+		await waitFor(() => expect(onSave).toHaveBeenCalledOnce());
+		expect(
+			onSave.mock.calls[0][0].ruleSetSnapshot.teams.some(
+				(team) => team.name === "Helden",
+			),
+		).toBe(true);
+		expect(original).toEqual(baseline);
+	});
+	it.each(["de", "de-AT", "de-CH", "en", "fr", "it"])(
+		"zeigt die Teamreihenfolge in der Oberflächensprache %s",
+		async (language) => {
+			await loadGuiLanguage(language);
+			const game = createTestGame();
+			render(
+				<CurrentGameEditorScreen
+					game={createTestLoadedGameDocument(game, {
+						id: game.id,
+						name: game.name,
+					})}
+					language={language}
+					onSave={vi.fn()}
+					onCancel={vi.fn()}
+				/>,
+			);
+			const label = createGuiTranslator(language)("scenarioEditor.order");
+			for (const team of game.ruleSetSnapshot.teams) {
+				expect(screen.getByText(`${label} ${team.teamOrder}`)).toBeDefined();
+			}
+			if (!language.startsWith("de")) {
+				expect(screen.queryByText(/Reihenfolge/)).toBeNull();
+			}
+		},
+	);
+
 	it("zeigt alle Bereiche und übernimmt die Arbeitskopie auch ohne Änderung", async () => {
 		const original = createTestGame();
 		const onSave = vi.fn<(document: GameState) => void>();

@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const syriacGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Background music",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "Music volume",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Start audio",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "ܦܢܝ",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "ܒܛܠ",
 	"common.close": "ܐܚܘܕ",
 	"common.later": "ܒܬܪܟܢ",
@@ -32,6 +43,43 @@ export const syriacGuiMessages = {
 	"common.retry": "ܢܣܝ ܬܘܒ",
 	"common.yes": "ܐܝܢ",
 	"common.no": "ܠܐ",
+
+	"emoji.search": "Search emojis", // Not translated yet
+	"emoji.search_label": "Emoji search", // Not translated yet
+	"emoji.pick": "Select an emoji", // Not translated yet
+	"emoji.no_results": "No matching emojis found.", // Not translated yet
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} search result", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji categories", // Not translated yet
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Show all emojis", // Not translated yet
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Skin tone: neutral", // Not translated yet
+	"emoji.skinTone.light": "Skin tone: light", // Not translated yet
+	"emoji.skinTone.mediumLight": "Skin tone: medium light", // Not translated yet
+	"emoji.skinTone.medium": "Skin tone: medium", // Not translated yet
+	"emoji.skinTone.mediumDark": "Skin tone: medium dark", // Not translated yet
+	"emoji.skinTone.dark": "Skin tone: dark", // Not translated yet
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "animals & nature", // Not translated yet
+	"emoji.category.food_drink": "food & drink", // Not translated yet
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "objects", // Not translated yet
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "Frequently Used", // Not translated yet
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Recently Used", // Not translated yet
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "ܡܕܒܪܢܐ ܕܠܥܒܐ",
 	"home.mainMenu": "ܡܢܘ ܪܝܫܝܐ",
@@ -79,6 +127,8 @@ export const syriacGuiMessages = {
 	"loadGame.existingFile": "ܦܐܝܠܐ ܕܐܝܬܘܗܝ",
 	"loadGame.importedFile": "ܦܐܝܠܐ ܕܐܬܐܝܡܦܘܪܛ",
 	"loadGame.overwriteExisting": "ܟܬܘܒ ܥܠ ܦܐܝܠܐ ܕܐܝܬܘܗܝ",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName": "Duplicate under an available name",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ܠܥܘܒܐ",
@@ -105,7 +155,19 @@ export const syriacGuiMessages = {
 	"scenarios.create": "ܒܪܝ",
 	"scenarios.newRuleSet": "ܟܢܘܫܝܐ ܚܕܬܐ ܕܢܡܘܣ̈ܐ",
 	"scenarios.invalidRuleSet": "ܟܢܘܫܝܐ ܠܐ ܫܪܝܪܐ ܕܢܡܘܣ̈ܐ",
-	"scenarios.ruleSetMetadata": "ܢܘܣܚܬܐ {version} · {teams} ܓܘܕ̈ܐ · {roles} ܪܘܠ̈ܐ",
+	"scenarios.ruleSetVersion": "ܢܘܣܚܬܐ {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} ܓܘܕ̈ܐ", // Machine translation not verified; existing wording retained.
+			other: "{count} ܓܘܕ̈ܐ", // Machine translation not verified; existing wording retained.
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} ܪܘܠ̈ܐ", // Machine translation not verified; existing wording retained.
+			other: "{count} ܪܘܠ̈ܐ", // Machine translation not verified; existing wording retained.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ܡܘܬܒܐ · {ruleSet}",
@@ -601,7 +663,14 @@ export const syriacGuiMessages = {
 	"scenarioEditor.editDetails": "ܫܚܠܦ ܦܘܪ̈ܫܢܐ",
 	"scenarioEditor.closeDetails": "ܐܚܘܕ ܚܙܬܐ ܕܦܘܪ̈ܫܢܐ",
 	"scenarioEditor.displayName": "ܫܡܐ ܕܡܬܚܘܐ ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "ܛܟܣܐ ܕܓܘܕ̈ܐ",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "ܙܒܢܐ ܣܛܐܢܕܐܪܛܝܐ ܒܠܠܝ̈ܐ (0 = ܠܐ ܡܣܝܟ)",
 	"scenarioEditor.team": "ܓܘܕܐ",
 	"scenarioEditor.firstNightOrder": "ܛܟܣܐ ܕܠܠܝܐ ܩܕܡܝܐ",

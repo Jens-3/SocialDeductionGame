@@ -1,5 +1,6 @@
 import { language } from "../../config";
 import type { ObjectRecoveryPort } from "../../persistence/ports/objectRecoveryPort";
+import type { ExportCompletion } from "../exportTypes";
 import type { ApplicationObjectReadProblem } from "../objectList";
 import type {
 	ObjectReadProblemRepairAction,
@@ -25,7 +26,7 @@ export class DefaultObjectReadProblemService
 		);
 	}
 
-	export(problem: ApplicationObjectReadProblem): Promise<void> {
+	export(problem: ApplicationObjectReadProblem): Promise<ExportCompletion> {
 		return executeApplicationOperation(
 			() => this.persistence.exportObjectReadProblem(problem),
 			"export",

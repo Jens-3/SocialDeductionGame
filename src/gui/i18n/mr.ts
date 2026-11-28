@@ -1,9 +1,18 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const marathiGuiMessages = {
+	"audio.title": "ऑडिओ",
+	"audio.description": "दिवस आणि रात्री सौम्य संगीत, टप्पे बदलताना लहान ध्वनींसह.",
+	"audio.music": "पार्श्वभूमी संगीत",
+	"audio.effects": "ध्वनी प्रभाव",
+	"audio.volume": "वॉल्यूम",
+	"audio.musicVolume": "संगीत आवाज",
+	"audio.effectsVolume": "इफेक्ट्स आवाज",
+	"audio.start": "ऑडिओ सुरू करा",
+	"audio.unavailable": "या उपकरणावर ऑडिओ उपलब्ध नाही.",
 	"common.back": "मागे",
+	"common.tutorial": "ट्यूटोरियल",
 	"common.cancel": "रद्द करा",
 	"common.close": "बंद करा",
 	"common.later": "नंतर",
@@ -33,6 +42,43 @@ export const marathiGuiMessages = {
 	"common.retry": "पुन्हा प्रयत्न करा",
 	"common.yes": "होय",
 	"common.no": "नाही",
+	"emoji.search": "इमोजी शोधा",
+	"emoji.search_label": "इमोजी शोध",
+	"emoji.pick": "एक इमोजी निवडा",
+	"emoji.no_results": "कोणतेही जुळणारे इमोजी आढळले नाहीत.",
+	"emoji.clear_search": "शोध क्षेत्र साफ करा",
+	"emoji.results": {
+		plural: {
+			one: "{count} शोध परिणाम",
+			other: "{count} शोध परिणाम",
+		},
+	},
+	"emoji.category_navigation": "इमोजी श्रेण्या",
+	"emoji.reactions": "इमोजी प्रतिक्रिया",
+	"emoji.expand_reactions": "सर्व इमोजी दाखवा",
+	"emoji.loading": "इमोजी पिकर लोड करत आहे ...",
+	"emoji.loading_error": "इमोजी पिकर लोड करणे शक्य नाही.",
+	"emoji.retry_loading": "लोड पुन्हा प्रयत्न करा",
+	"emoji.skinTone.neutral": "त्वचा टोन: तटस्थ",
+	"emoji.skinTone.light": "त्वचा टोन: प्रकाश",
+	"emoji.skinTone.mediumLight": "त्वचा टोन: मध्यम प्रकाश",
+	"emoji.skinTone.medium": "त्वचेचा रंग: मध्यम",
+	"emoji.skinTone.mediumDark": "त्वचा टोन: मध्यम गडद",
+	"emoji.skinTone.dark": "त्वचा टोन: गडद",
+
+	"emoji.category.smileys_people": "लोक आणि शरीर",
+	"emoji.category.animals_nature": "प्राणी आणि निसर्ग",
+	"emoji.category.food_drink": "अन्न आणि पेय",
+	"emoji.category.travel_places": "प्रवास आणि ठिकाणे",
+	"emoji.category.activities": "उपक्रम",
+	"emoji.category.objects": "वस्तू",
+	"emoji.category.symbols": "चिन्हे",
+	"emoji.category.flags": "झेंडे",
+	"emoji.category.suggested": "वारंवार वापरलेले",
+	"emoji.category.custom": "सानुकूल इमोजी",
+	"emoji.category.suggested_recent": "अलीकडे वापरले",
+	"emoji.category.preview_mood": "तुमचा मूड काय आहे?",
+
 	"home.eyebrow": "गेम नियंत्रक",
 	"home.mainMenu": "मुख्य मेनू",
 	"home.continueGame": "खेळ सुरू ठेवा",
@@ -77,6 +123,8 @@ export const marathiGuiMessages = {
 	"loadGame.existingFile": "विद्यमान फाइल",
 	"loadGame.importedFile": "आयात केलेली फाइल",
 	"loadGame.overwriteExisting": "विद्यमान फाइल ओव्हरराइट करा",
+	"loadGame.renameToAvailableName": "उपलब्ध नावावर पुनर्नामित करा",
+	"loadGame.duplicateToAvailableName": "उपलब्ध नावाखाली डुप्लिकेट",
 	"loadGame.players": {
 		plural: {
 			one: "{count} प्लेअर",
@@ -102,7 +150,19 @@ export const marathiGuiMessages = {
 	"scenarios.create": "तयार करा",
 	"scenarios.newRuleSet": "नवीन नियम सेट",
 	"scenarios.invalidRuleSet": "अवैध नियम सेट",
-	"scenarios.ruleSetMetadata": "आवृत्ती {version} · {teams} संघ · {roles} भूमिका",
+	"scenarios.ruleSetVersion": "आवृत्ती {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} संघ",
+			other: "{count} संघ",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} भूमिका",
+			other: "{count} भूमिका",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} सीट · {ruleSet}",
@@ -596,7 +656,14 @@ export const marathiGuiMessages = {
 	"scenarioEditor.editDetails": "तपशील संपादित करा",
 	"scenarioEditor.closeDetails": "तपशील दृश्य बंद करा",
 	"scenarioEditor.displayName": "डिस्प्ले नाव ({language})",
+	"scenarioEditor.order": "ऑर्डर करा",
 	"scenarioEditor.teamOrder": "संघ ऑर्डर",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "रात्रीचा डीफॉल्ट कालावधी (0 = अनंत)",
 	"scenarioEditor.team": "संघ",
 	"scenarioEditor.firstNightOrder": "पहिल्या रात्री ऑर्डर करा",

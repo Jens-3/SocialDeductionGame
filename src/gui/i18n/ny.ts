@@ -1,9 +1,19 @@
-// Machine-translated Chichewa localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const chichewaGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "Nyimbo zakumbuyo",
+	"audio.effects": "Sound effects",
+	"audio.volume": "Voliyumu ya mawu",
+	"audio.musicVolume": "Volumu ya nyimbo",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "Yambani zomvera",
+	"audio.unavailable": "Zomvera palibe pa chipangizochi.",
 	"common.back": "Kubwerera",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Chotsani",
 	"common.close": "Tsekani",
 	"common.later": "Pambuyo pake",
@@ -33,6 +43,43 @@ export const chichewaGuiMessages = {
 	"common.retry": "Yesaninso",
 	"common.yes": "Inde",
 	"common.no": "Ayi",
+
+	"emoji.search": "Sakani ma emojis",
+	"emoji.search_label": "Kusaka kwa emoji",
+	"emoji.pick": "Sankhani emoji",
+	"emoji.no_results": "Palibe ma emojis ofananira omwe apezeka.",
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} search result", // Not translated yet
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Magulu a emoji",
+	"emoji.reactions": "Emoji reactions", // Not translated yet
+	"emoji.expand_reactions": "Onetsani ma emojis onse",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "The emoji picker could not be loaded.", // Not translated yet
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "Khungu lakhungu: kusalowerera ndale",
+	"emoji.skinTone.light": "Khungu: kuwala",
+	"emoji.skinTone.mediumLight": "Khungu: kuwala kwapakati",
+	"emoji.skinTone.medium": "Khungu: wapakatikati",
+	"emoji.skinTone.mediumDark": "Khungu: mdima wapakati",
+	"emoji.skinTone.dark": "Khungu: mdima",
+
+	"emoji.category.smileys_people": "anthu & thupi",
+	"emoji.category.animals_nature": "nyama & chilengedwe",
+	"emoji.category.food_drink": "chakudya & zakumwa",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "activities", // Not translated yet
+	"emoji.category.objects": "zinthu",
+	"emoji.category.symbols": "zizindikiro",
+	"emoji.category.flags": "mbendera",
+	"emoji.category.suggested": "Zogwiritsidwa Ntchito pafupipafupi",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "Zogwiritsidwa Ntchito Posachedwapa",
+	"emoji.category.preview_mood": "Kodi mukumva bwanji?",
 
 	"home.eyebrow": "Woyang'anira masewera",
 	"home.mainMenu": "Menyu yayikulu",
@@ -80,6 +127,9 @@ export const chichewaGuiMessages = {
 	"loadGame.existingFile": "Fayilo yomwe ilipo",
 	"loadGame.importedFile": "Fayilo yotumizidwa kunja",
 	"loadGame.overwriteExisting": "Lembani fayilo yomwe ilipo",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName":
+		"Pangani kope ndi dzina losagwiritsidwa ntchito",
 	"loadGame.players": {
 		plural: {
 			one: "{count} wosewera",
@@ -106,8 +156,19 @@ export const chichewaGuiMessages = {
 	"scenarios.create": "Pangani",
 	"scenarios.newRuleSet": "Lamulo latsopano lakhazikitsidwa",
 	"scenarios.invalidRuleSet": "Lamulo losavomerezeka",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} magulu · {roles} maudindo",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "gulu {count}",
+			other: "magulu {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} maudindo", // Fallback count wording remains under linguistic review.
+			other: "{count} maudindo", // Fallback count wording remains under linguistic review.
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} mpando · {ruleSet}",
@@ -642,7 +703,14 @@ export const chichewaGuiMessages = {
 	"scenarioEditor.editDetails": "Sinthani zambiri",
 	"scenarioEditor.closeDetails": "Onani mwatsatanetsatane",
 	"scenarioEditor.displayName": "Dzina lowonetsera ({language})",
+	"scenarioEditor.order": "Order",
 	"scenarioEditor.teamOrder": "Kukonzekera kwamagulu",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration":
 		"Nthawi yofikira mausiku (0 = yopandamalire)",
 	"scenarioEditor.team": "Gulu",

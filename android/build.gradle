@@ -20,7 +20,7 @@ apply from: "variables.gradle"
 // unqualified project properties. Gradle 9.7 deprecates resolving such a
 // property implicitly from the root project. Declare the supported values on
 // every Android subproject until the generated scripts use rootProject.ext
-// explicitly. A matching -P property still takes precedence.
+// explicitly. Resolve overrides on the root first so both forms agree.
 def sharedAndroidPropertyNames = [
     'minSdkVersion',
     'compileSdkVersion',
@@ -38,13 +38,36 @@ def sharedAndroidPropertyNames = [
     'cordovaAndroidVersion',
 ]
 
+def sdkPropertyNames = ['minSdkVersion', 'compileSdkVersion', 'targetSdkVersion'] as Set
+sharedAndroidPropertyNames.each { propertyName ->
+    def overrideValue = providers.gradleProperty(propertyName).orNull
+    def effectiveValue = overrideValue != null ? overrideValue : rootProject.ext.get(propertyName)
+    if (propertyName in sdkPropertyNames) {
+        def sdkValue = effectiveValue.toString().trim()
+        try {
+            if (!(sdkValue ==~ /[0-9]+/)) {
+                throw new NumberFormatException()
+            }
+            effectiveValue = Integer.valueOf(sdkValue)
+            if (effectiveValue < 1) {
+                throw new NumberFormatException()
+            }
+        } catch (NumberFormatException ignored) {
+            throw new GradleException(
+                "Gradle-Property '${propertyName}' muss eine positive Ganzzahl sein (erhalten: '${sdkValue}')."
+            )
+        }
+    }
+    rootProject.ext.set(propertyName, effectiveValue)
+}
+
+if (rootProject.ext.minSdkVersion < 24) {
+    throw new GradleException('minSdkVersion muss für Capacitor 8 mindestens 24 sein.')
+}
+
 subprojects { subproject ->
     sharedAndroidPropertyNames.each { propertyName ->
-        def overrideValue = subproject.providers.gradleProperty(propertyName).orNull
-        subproject.ext.set(
-            propertyName,
-            overrideValue != null ? overrideValue : rootProject.ext.get(propertyName)
-        )
+        subproject.ext.set(propertyName, rootProject.ext.get(propertyName))
     }
 }
 

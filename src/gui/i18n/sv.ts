@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const swedishGuiMessages = {
+	"audio.title": "Ljud",
+	"audio.description":
+		"Mjuk musik dag och natt, med korta ljud när faserna ändras.",
+	"audio.music": "Bakgrundsmusik",
+	"audio.effects": "Ljudeffekter",
+	"audio.volume": "Volym",
+	"audio.musicVolume": "Musikvolym",
+	"audio.effectsVolume": "Ljudeffektvolym",
+	"audio.start": "Starta ljud",
+	"audio.unavailable": "Ljud är inte tillgängligt på den här enheten.",
 	"common.back": "Tillbaka",
+	"common.tutorial": "Ansökningshandledning",
 	"common.cancel": "Avbryt",
 	"common.close": "Stäng",
 	"common.later": "Senare",
@@ -32,6 +43,43 @@ export const swedishGuiMessages = {
 	"common.retry": "Försök igen",
 	"common.yes": "Ja",
 	"common.no": "Nej",
+
+	"emoji.search": "Sök efter emojis",
+	"emoji.search_label": "Emojisökning",
+	"emoji.pick": "Välj en emoji",
+	"emoji.no_results": "Inga matchande emojis hittades.",
+	"emoji.clear_search": "Rensa sökfältet",
+	"emoji.results": {
+		plural: {
+			one: "{count} sökresultat",
+			other: "{count} sökresultat",
+		},
+	},
+	"emoji.category_navigation": "Emojikategorier",
+	"emoji.reactions": "Emoji-reaktioner",
+	"emoji.expand_reactions": "Visa alla emojis",
+	"emoji.loading": "Laddar emojiväljare …",
+	"emoji.loading_error": "Emojiväljaren kunde inte laddas.",
+	"emoji.retry_loading": "Försök ladda igen",
+	"emoji.skinTone.neutral": "Hudton: neutral",
+	"emoji.skinTone.light": "Hudton: ljus",
+	"emoji.skinTone.mediumLight": "Hudton: medium ljus",
+	"emoji.skinTone.medium": "Hudton: medium",
+	"emoji.skinTone.mediumDark": "Hudton: medium mörk",
+	"emoji.skinTone.dark": "Hudton: mörk",
+
+	"emoji.category.smileys_people": "människor & kropp",
+	"emoji.category.animals_nature": "djur & natur",
+	"emoji.category.food_drink": "mat & dryck",
+	"emoji.category.travel_places": "resor & platser",
+	"emoji.category.activities": "aktiviteter",
+	"emoji.category.objects": "objekt",
+	"emoji.category.symbols": "symboler",
+	"emoji.category.flags": "flaggor",
+	"emoji.category.suggested": "Ofta använda",
+	"emoji.category.custom": "Anpassade emojier",
+	"emoji.category.suggested_recent": "Nyligen använda",
+	"emoji.category.preview_mood": "Vad är ditt humör?",
 
 	"home.eyebrow": "Spelledare",
 	"home.mainMenu": "Huvudmeny",
@@ -79,6 +127,8 @@ export const swedishGuiMessages = {
 	"loadGame.existingFile": "Befintlig fil",
 	"loadGame.importedFile": "Importerad fil",
 	"loadGame.overwriteExisting": "Skriv över befintlig fil",
+	"loadGame.renameToAvailableName": "Byt namn till ett tillgängligt namn",
+	"loadGame.duplicateToAvailableName": "Duplicera under ett tillgängligt namn",
 	"loadGame.players": {
 		plural: {
 			one: "{count} spelare",
@@ -105,8 +155,19 @@ export const swedishGuiMessages = {
 	"scenarios.create": "Skapa",
 	"scenarios.newRuleSet": "Ny regeluppsättning",
 	"scenarios.invalidRuleSet": "Ogiltig regeluppsättning",
-	"scenarios.ruleSetMetadata":
-		"Version {version} · {teams} lag · {roles} roller",
+	"scenarios.ruleSetVersion": "Version {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} lag",
+			other: "{count} lag",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} roll",
+			other: "{count} roller",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} plats · {ruleSet}",
@@ -638,7 +699,14 @@ export const swedishGuiMessages = {
 	"scenarioEditor.editDetails": "Redigera detaljer",
 	"scenarioEditor.closeDetails": "Stäng detaljvyn",
 	"scenarioEditor.displayName": "Visningsnamn ({language})",
+	"scenarioEditor.order": "Beställa",
 	"scenarioEditor.teamOrder": "Lagordning",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Standardlängd i nätter (0 = obegränsad)",
 	"scenarioEditor.team": "Lag",
 	"scenarioEditor.firstNightOrder": "Ordning den första natten",

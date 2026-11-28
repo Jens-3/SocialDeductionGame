@@ -2,7 +2,18 @@ import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const hebrewGuiMessages = {
+	"audio.title": "אודיו",
+	"audio.description":
+		"מוזיקה עדינה במהלך היום והלילה, עם צלילים קצרים כשהשלבים משתנים.",
+	"audio.music": "מוסיקת רקע",
+	"audio.effects": "אפקטים קוליים",
+	"audio.volume": "כרך",
+	"audio.musicVolume": "נפח מוזיקה",
+	"audio.effectsVolume": "עוצמת אפקטים קוליים",
+	"audio.start": "התחל אודיו",
+	"audio.unavailable": "השמע אינו זמין במכשיר זה.",
 	"common.back": "חזרה",
+	"common.tutorial": "מדריך",
 	"common.cancel": "ביטול",
 	"common.close": "סגירה",
 	"common.later": "מאוחר יותר",
@@ -32,6 +43,44 @@ export const hebrewGuiMessages = {
 	"common.retry": "נסה שוב",
 	"common.yes": "כן",
 	"common.no": "לא",
+
+	"emoji.search": "חפש אימוג'י",
+	"emoji.search_label": "חיפוש אמוג'י",
+	"emoji.pick": "בחר אימוג'י",
+	"emoji.no_results": "לא נמצאו אימוג'ים תואמים.",
+	"emoji.clear_search": "נקה שדה חיפוש",
+	"emoji.results": {
+		plural: {
+			one: "תוצאת חיפוש: {count}",
+			two: "{count} תוצאות חיפוש",
+			other: "{count} תוצאות חיפוש",
+		},
+	},
+	"emoji.category_navigation": "קטגוריות אמוג'י",
+	"emoji.reactions": "תגובות אמוג'י",
+	"emoji.expand_reactions": "הצג את כל האימוג'י",
+	"emoji.loading": "טוען את בורר האמוג'י…",
+	"emoji.loading_error": "לא ניתן היה לטעון את בוחר האימוג'י.",
+	"emoji.retry_loading": "נסה שוב לטעון",
+	"emoji.skinTone.neutral": "גוון עור: ניטרלי",
+	"emoji.skinTone.light": "גוון עור: בהיר",
+	"emoji.skinTone.mediumLight": "גוון עור: בהיר בינוני",
+	"emoji.skinTone.medium": "גוון עור: בינוני",
+	"emoji.skinTone.mediumDark": "גוון עור: כהה בינוני",
+	"emoji.skinTone.dark": "גוון עור: כהה",
+
+	"emoji.category.smileys_people": "אנשים וגוף",
+	"emoji.category.animals_nature": "בעלי חיים וטבע",
+	"emoji.category.food_drink": "אוכל ושתייה",
+	"emoji.category.travel_places": "נסיעות ומקומות",
+	"emoji.category.activities": "פעילויות",
+	"emoji.category.objects": "חפצים",
+	"emoji.category.symbols": "סמלים",
+	"emoji.category.flags": "דגלים",
+	"emoji.category.suggested": "בשימוש תדיר",
+	"emoji.category.custom": "אמוג'י מותאמים אישית",
+	"emoji.category.suggested_recent": "בשימוש לאחרונה",
+	"emoji.category.preview_mood": "מה מצב הרוח שלך?",
 
 	"home.eyebrow": "מנחה משחק",
 	"home.mainMenu": "תפריט ראשי",
@@ -80,6 +129,8 @@ export const hebrewGuiMessages = {
 	"loadGame.existingFile": "קובץ קיים",
 	"loadGame.importedFile": "קובץ מיובא",
 	"loadGame.overwriteExisting": "החלפת הקובץ הקיים",
+	"loadGame.renameToAvailableName": "שנה את השם לשם זמין",
+	"loadGame.duplicateToAvailableName": "שכפל תחת שם זמין",
 	"loadGame.players": {
 		plural: {
 			one: "{count} שחקן",
@@ -107,8 +158,21 @@ export const hebrewGuiMessages = {
 	"scenarios.create": "יצירה",
 	"scenarios.newRuleSet": "ערכת חוקים חדשה",
 	"scenarios.invalidRuleSet": "ערכת חוקים לא תקינה",
-	"scenarios.ruleSetMetadata":
-		"גרסה {version} · {teams} קבוצות · {roles} תפקידים",
+	"scenarios.ruleSetVersion": "גרסה {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} קבוצה",
+			two: "{count} קבוצות",
+			other: "{count} קבוצות",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} תפקיד",
+			two: "{count} תפקידים",
+			other: "{count} תפקידים",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} מושב · {ruleSet}",
@@ -181,7 +245,7 @@ export const hebrewGuiMessages = {
 		"הודעה זו היא רק תקציר ואינה מחליפה את טקסט הרישיון המלא. רק טקסט הרישיון המלא הוא סמכותי.",
 	"settings.viewLicense": "צפה ברישיון",
 	"settings.copyrightHolder": "בעל זכויות יוצרים",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "מָשׁוֹב",
 	"settings.softwareLicense": "רישיון תוכנה",
 	"settings.openSourceLicenses": "רישיונות צד שלישי",
 	"settings.thirdPartyLicensesDescription": "רישיונות הספריות שבשימוש",
@@ -617,7 +681,14 @@ export const hebrewGuiMessages = {
 	"scenarioEditor.editDetails": "עריכת פרטים",
 	"scenarioEditor.closeDetails": "סגירת תצוגת פרטים",
 	"scenarioEditor.displayName": "שם תצוגה ({language})",
+	"scenarioEditor.order": "סדר",
 	"scenarioEditor.teamOrder": "סדר קבוצות",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "משך ברירת מחדל בלילות (0 = ללא הגבלה)",
 	"scenarioEditor.team": "קבוצה",
 	"scenarioEditor.firstNightOrder": "סדר בלילה הראשון",

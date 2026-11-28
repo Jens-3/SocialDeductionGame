@@ -1,3 +1,4 @@
+import type { ExportCompletion } from "./exportTypes";
 import type { ApplicationObjectReadProblem } from "./objectList";
 import type { ObjectRepairSuccess } from "./objectSuccess";
 
@@ -12,7 +13,7 @@ export type ObjectReadProblemRepairAction =
  */
 export interface ObjectReadProblemService {
 	delete(problem: ApplicationObjectReadProblem): Promise<void>;
-	export(problem: ApplicationObjectReadProblem): Promise<void>;
+	export(problem: ApplicationObjectReadProblem): Promise<ExportCompletion>;
 	repair(
 		problem: ApplicationObjectReadProblem,
 		action: ObjectReadProblemRepairAction,

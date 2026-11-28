@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const uyghurGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Gentle music during day and night, with short sounds when phases change.",
+	"audio.music": "تەگلىك مۇزىكا",
+	"audio.effects": "ئاۋاز ئۈنۈمى",
+	"audio.volume": "Volume",
+	"audio.musicVolume": "مۇزىكا ھەجمى",
+	"audio.effectsVolume": "Effects volume",
+	"audio.start": "ئاۋازنى قوزغىتىش",
+	"audio.unavailable": "Audio is not available on this device.",
 	"common.back": "قايتىش",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "بىكار قىلىش",
 	"common.close": "تاقاش",
 	"common.later": "كېيىنچە",
@@ -33,6 +43,43 @@ export const uyghurGuiMessages = {
 	"common.retry": "قايتا سىناڭ",
 	"common.yes": "ھەئە",
 	"common.no": "ياق",
+	"emoji.search": "ئىزدەش emojis",
+	"emoji.search_label": "Emoji ئىزدەش",
+	"emoji.pick": "emoji نى تاللاڭ",
+	"emoji.no_results": "ماس كېلىدىغان emojis تېپىلمىدى.",
+	"emoji.clear_search": "Clear search field", // Not translated yet
+	"emoji.results": {
+		plural: {
+			one: "{count} ئىزدەش نەتىجىسى",
+			other: "{count} search results", // #Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Emoji تۈرلىرى",
+	"emoji.reactions": "Emoji رېئاكسىيەسى",
+	"emoji.expand_reactions": "بارلىق emojis نى كۆرسەت",
+	"emoji.loading": "emoji تاللىغۇچنى يۈكلەۋاتىدۇ…",
+	"emoji.loading_error": "emoji تاللىغۇچنى يۈكلىگىلى بولمايدۇ.",
+	"emoji.retry_loading": "Retry loading", // Not translated yet
+	"emoji.skinTone.neutral": "تېرە رەڭگى: نېيترال",
+	"emoji.skinTone.light": "تېرە رەڭگى: نۇر",
+	"emoji.skinTone.mediumLight": "تېرە رەڭگى: ئوتتۇرا نۇر",
+	"emoji.skinTone.medium": "تېرە رەڭگى: ئوتتۇرا",
+	"emoji.skinTone.mediumDark": "تېرە رەڭگى: ئوتتۇراھال قاراڭغۇ",
+	"emoji.skinTone.dark": "تېرە رەڭگى: قاراڭغۇ",
+
+	"emoji.category.smileys_people": "people & body", // Not translated yet
+	"emoji.category.animals_nature": "ھايۋانلار ۋە تەبىئەت",
+	"emoji.category.food_drink": "يېمەكلىك ۋە ئىچىملىك",
+	"emoji.category.travel_places": "ساياھەت ۋە جايلار",
+	"emoji.category.activities": "پائالىيەتلەر",
+	"emoji.category.objects": "جىسىملار",
+	"emoji.category.symbols": "بەلگىلەر",
+	"emoji.category.flags": "flags", // Not translated yet
+	"emoji.category.suggested": "دائىم ئىشلىتىلىدۇ",
+	"emoji.category.custom": "Custom Emojis", // Not translated yet
+	"emoji.category.suggested_recent": "يېقىندا ئىشلىتىلدى",
+	"emoji.category.preview_mood": "كەيپىياتىڭىز نېمە؟",
+
 	"home.eyebrow": "ئويۇن رىياسەتچىسى",
 	"home.mainMenu": "ئاساسلىق تىزىملىك",
 	"home.continueGame": "ئويۇننى داۋاملاشتۇرۇڭ",
@@ -77,6 +124,8 @@ export const uyghurGuiMessages = {
 	"loadGame.existingFile": "مەۋجۇت ھۆججەت",
 	"loadGame.importedFile": "ئىمپورت قىلىنغان ھۆججەت",
 	"loadGame.overwriteExisting": "مەۋجۇت ھۆججەتنى قاپلىۋېلىڭ",
+	"loadGame.renameToAvailableName": "ئىشلىتىلمىگەن ئىسىمغا ئۆزگەرتىش",
+	"loadGame.duplicateToAvailableName": "ئىشلىتىلمىگەن ئىسىم بىلەن كۆچۈرۈڭ",
 	"loadGame.players": {
 		plural: {
 			one: "{count} قويغۇچ",
@@ -88,7 +137,7 @@ export const uyghurGuiMessages = {
 	"loadGame.deleteQuestion": "«{name}» نى ئۆچۈرەمسىز؟",
 	"loadGame.setup": "تەڭشەش",
 	"loadGame.night": "كەچلىك {number}",
-	"loadGame.day": "كۈن {number}",
+	"loadGame.day": "ÙƒÛˆÙ† {number}",
 	"loadGame.readError": "ساقلانغان ئويۇننى ئوقۇغىلى بولمىدى.",
 	"scenarios.title": "سىنارىيەنى باشقۇرۇش",
 	"scenarios.filter": "سۈزگۈچ سىنارىيە",
@@ -102,8 +151,19 @@ export const uyghurGuiMessages = {
 	"scenarios.create": "قۇر",
 	"scenarios.newRuleSet": "يېڭى قائىدە",
 	"scenarios.invalidRuleSet": "ئىناۋەتسىز قائىدە",
-	"scenarios.ruleSetMetadata":
-		"نەشرى {version} · {teams} گۇرۇپپىلىرى · {roles} رولى",
+	"scenarios.ruleSetVersion": "نەشرى {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} كوماندا",
+			other: "{count} كوماندا",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} رول",
+			other: "{count} رول",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} ئورۇندۇق · {ruleSet}",
@@ -159,7 +219,7 @@ export const uyghurGuiMessages = {
 	"settings.textSize": "تېكىست چوڭلۇقى",
 	"settings.textSize.small": "كىچىك",
 	"settings.textSize.standard": "ئۆلچەملىك",
-	"settings.textSize.large": "چوڭ",
+	"settings.textSize.large": "Ú†ÙˆÚ­",
 	"settings.reduceMotion": "ھەرىكەتنى ئازايتىش",
 	"settings.data": "سانلىق مەلۇمات",
 	"settings.createBackup": "زاپاسلاش",
@@ -428,7 +488,7 @@ export const uyghurGuiMessages = {
 	"game.decideLater": "كېيىن قارار قىلىڭ",
 	"game.setup": "تەڭشەش",
 	"game.nightNumber": "كەچلىك {number}",
-	"game.dayNumber": "كۈن {number}",
+	"game.dayNumber": "ÙƒÛˆÙ† {number}",
 	"game.backToGame": "ئويۇنغا قايتىش",
 	"game.log.title": "Log",
 	"game.log.empty": "تېخى خاتىرە يوق.",
@@ -627,12 +687,19 @@ export const uyghurGuiMessages = {
 	"scenarioEditor.editDetails": "تەپسىلاتلارنى تەھرىرلەڭ",
 	"scenarioEditor.closeDetails": "تەپسىلاتىنى كۆرۈش",
 	"scenarioEditor.displayName": "كۆرسىتىش ئىسمى ({language})",
+	"scenarioEditor.order": "زاكاز",
 	"scenarioEditor.teamOrder": "گۇرۇپپا تەرتىپى",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "كېچىدىكى سۈكۈتتىكى ۋاقتى (0 = چەكسىز)",
 	"scenarioEditor.team": "Team",
 	"scenarioEditor.firstNightOrder": "بىرىنچى كېچىدە زاكاز قىلىڭ",
 	"scenarioEditor.otherNightOrder": "ئىككىنچى كېچىدىن زاكاز قىلىڭ",
-	"scenarioEditor.unique": "Unique?",
+	"scenarioEditor.unique": "ئۆزگىچەمۇ؟",
 	"scenarioEditor.activeAbilities": "ئاكتىپ ئىقتىدار",
 	"scenarioEditor.canKill": "ئۆلتۈرەلەيدۇ",
 	"scenarioEditor.canResurrect": "تىرىلدۈرەلەيدۇ",

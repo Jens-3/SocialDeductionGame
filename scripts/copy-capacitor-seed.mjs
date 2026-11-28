@@ -1,16 +1,24 @@
-import { copyFile, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import {
+	copyFile,
+	mkdir,
+	readdir,
+	readFile,
+	rm,
+	writeFile,
+} from "node:fs/promises";
 import path from "node:path";
 
 const sourceRoot = path.resolve("app-seed");
-const targetRoot = path.resolve("dist/native-seed");
+const outputDirectory = process.argv[2] ?? "dist";
+const targetRoot = path.resolve(outputDirectory, "native-seed");
 const manifestPath = path.join(sourceRoot, "manifest.json");
 
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 if (!isSeedManifest(manifest))
 	throw new Error("app-seed/manifest.json ist ungültig.");
 
-const selectedFiles = [...manifest.files, ...manifest.assets].sort((left, right) =>
-	left.localeCompare(right),
+const selectedFiles = [...manifest.files, ...manifest.assets].sort(
+	(left, right) => left.localeCompare(right),
 );
 const duplicateFiles = selectedFiles.filter(
 	(file, index) => file === selectedFiles[index - 1],
@@ -26,14 +34,18 @@ const actualFiles = (await collectFiles(sourceRoot)).filter(
 const selectedFileSet = new Set(selectedFiles);
 const actualFileSet = new Set(actualFiles);
 const missingFiles = selectedFiles.filter((file) => !actualFileSet.has(file));
-const unexpectedFiles = actualFiles.filter((file) => !selectedFileSet.has(file));
+const unexpectedFiles = actualFiles.filter(
+	(file) => !selectedFileSet.has(file),
+);
 if (missingFiles.length > 0 || unexpectedFiles.length > 0) {
 	const problems = [];
 	if (missingFiles.length > 0)
 		problems.push(`fehlend: ${missingFiles.join(", ")}`);
 	if (unexpectedFiles.length > 0)
 		problems.push(`nicht im Manifest: ${unexpectedFiles.join(", ")}`);
-	throw new Error(`app-seed stimmt nicht mit dem Manifest überein (${problems.join("; ")}).`);
+	throw new Error(
+		`app-seed stimmt nicht mit dem Manifest überein (${problems.join("; ")}).`,
+	);
 }
 
 await rm(targetRoot, { recursive: true, force: true });

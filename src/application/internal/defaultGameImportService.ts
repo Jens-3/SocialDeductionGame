@@ -7,6 +7,7 @@ import { isObjectStorageError } from "../../persistence/objectPersistenceError";
 import type { ImportedObject } from "../../persistence/objectPersistenceTypes";
 import { isObjectSaveInterruptedError } from "../../persistence/objectSaveInterruptedError";
 import type { ObjectPersistenceCapabilities } from "../../persistence/ports/objectPersistenceCapabilities";
+import type { ImportDecisionAction } from "../applicationDecision";
 import { expectedApplicationError } from "../applicationError";
 import type {
 	SavedGameImportResult,
@@ -15,6 +16,7 @@ import type {
 import { executeApplicationOperation } from "./applicationErrorMapping";
 import type { ApplicationObjectWriter } from "./applicationObjectWriter";
 import type { GameCatalog } from "./gameCatalog";
+import { ImportWriteRecovery } from "./importWriteRecovery";
 
 /** Importiert gespeicherte Spiele und hält offene Importentscheidungen. */
 export class DefaultGameImportService {
@@ -22,6 +24,7 @@ export class DefaultGameImportService {
 	readonly #domainServices: DomainServices;
 	readonly #catalog: GameCatalog;
 	readonly #writer: ApplicationObjectWriter;
+	readonly #writeRecovery: ImportWriteRecovery<SavedGameImportSuccess>;
 	readonly #pendingGameImports = new Map<
 		string,
 		{
@@ -41,6 +44,7 @@ export class DefaultGameImportService {
 		this.#domainServices = domainServices;
 		this.#catalog = catalog;
 		this.#writer = writer;
+		this.#writeRecovery = new ImportWriteRecovery(persistence.recovery);
 	}
 
 	async importSavedGame(selection: unknown): Promise<SavedGameImportResult> {
@@ -51,6 +55,8 @@ export class DefaultGameImportService {
 				}),
 			"import",
 		);
+		if ("status" in imported && imported.status === "cancelled")
+			return imported;
 		if ("status" in imported)
 			return {
 				status: imported.status,
@@ -67,8 +73,13 @@ export class DefaultGameImportService {
 
 	async resolveSavedGameImport(
 		commandId: string,
-		resolution: "overwrite" | "keepBoth" | "repair" | "cancel",
-	): Promise<SavedGameImportResult | undefined> {
+		resolution: ImportDecisionAction,
+	): Promise<SavedGameImportResult> {
+		if (this.#writeRecovery.has(commandId)) {
+			const result = await this.#writeRecovery.resolve(commandId, resolution);
+			if (result?.status === "imported") this.#catalog.clearBrowseCache();
+			return result;
+		}
 		const pending = this.#pendingGameImports.get(commandId);
 		if (!pending) {
 			if (resolution !== "repair" && resolution !== "cancel")
@@ -78,55 +89,47 @@ export class DefaultGameImportService {
 					this.#persistence.transfer.resolveObjectImport(commandId, resolution),
 				"resolve",
 			);
-			if (!repaired) return undefined;
+			if ("status" in repaired) return repaired;
 			return this.importPreparedSavedGame(repaired);
 		}
-		if (resolution === "repair")
+		if (resolution === "repair" || resolution === "retry")
 			throw expectedApplicationError("resolve", "game", "invalidDecision");
 		if (resolution === "cancel") {
 			if (pending.storageCommandId)
-				await executeApplicationOperation(
-					() =>
-						this.#persistence.recovery.continueObjectSave(
-							pending.storageCommandId ?? commandId,
-							"cancel",
-						),
-					"resolve",
+				await this.#writeRecovery.continueStorage(
+					pending.storageCommandId,
+					"cancel",
 				);
 			this.#pendingGameImports.delete(commandId);
-			return undefined;
+			return { status: "cancelled" };
 		}
 		if (resolution === "overwrite") {
-			if (pending.storageCommandId) {
-				await executeApplicationOperation(
-					() =>
-						this.#persistence.recovery.continueObjectSave(
-							pending.storageCommandId ?? commandId,
-							"overwrite",
-						),
-					"resolve",
-				);
-				this.#catalog.clearBrowseCache();
-				this.#pendingGameImports.delete(commandId);
-				return importedGameSuccess(pending.document, pending.name);
-			}
-			const result = await this.storeImportedGame(
-				pending.document,
-				pending.name,
-				false,
-			);
+			const storageCommandId = pending.storageCommandId;
+			const result = storageCommandId
+				? await this.#writeRecovery.write(
+						importedGameSuccess(pending.document, pending.name),
+						() =>
+							this.#writeRecovery.continueStorage(
+								storageCommandId,
+								"overwrite",
+							),
+						true,
+					)
+				: await this.storeImportedGame(
+						pending.document,
+						pending.name,
+						false,
+						true,
+					);
+			if (result.status === "imported") this.#catalog.clearBrowseCache();
 			this.#pendingGameImports.delete(commandId);
 			return result;
 		}
 		let retryablePending = pending;
 		if (pending.storageCommandId) {
-			await executeApplicationOperation(
-				() =>
-					this.#persistence.recovery.continueObjectSave(
-						pending.storageCommandId ?? commandId,
-						"cancel",
-					),
-				"resolve",
+			await this.#writeRecovery.continueStorage(
+				pending.storageCommandId,
+				"cancel",
 			);
 			retryablePending = {
 				document: pending.document,
@@ -151,6 +154,7 @@ export class DefaultGameImportService {
 		const result = await this.storeImportedGame(
 			renamedDocument,
 			renamedDocument.name,
+			true,
 			true,
 		);
 		this.#pendingGameImports.delete(commandId);
@@ -218,18 +222,18 @@ export class DefaultGameImportService {
 		document: GameState,
 		name: string,
 		createOnly: boolean,
-	): Promise<SavedGameImportSuccess> {
-		await this.#writer.saveObject(document, {
-			previousStorageKey: null,
-			conflictPolicy: createOnly ? "reject" : "replace",
-			identityPolicy: "preserve",
-		});
-		return {
-			status: "imported",
-			kind: "game",
-			id: document.id,
-			name,
-		};
+		recoverTargetConflict = false,
+	) {
+		return this.#writeRecovery.write(
+			importedGameSuccess(document, name),
+			() =>
+				this.#writer.saveObject(document, {
+					previousStorageKey: null,
+					conflictPolicy: createOnly ? "reject" : "replace",
+					identityPolicy: "preserve",
+				}),
+			recoverTargetConflict,
+		);
 	}
 }
 

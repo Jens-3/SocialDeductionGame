@@ -1,9 +1,19 @@
-// Machine-translated Sepedi localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const sepediGuiMessages = {
+	"audio.title": "Modumo",
+	"audio.description":
+		"Mmino o boleta mosegare le bošego, ka medumo ye kopana ge dikgato di fetoga.",
+	"audio.music": "Mmino wa morago",
+	"audio.effects": "Ditlamorago tša modumo",
+	"audio.volume": "Bolumo",
+	"audio.musicVolume": "Bophagamo bja mmino",
+	"audio.effectsVolume": "Bophagamo bja ditlamorago tša modumo",
+	"audio.start": "Thoma modumo",
+	"audio.unavailable": "Modumo ga o hwetšagale mo sedirišweng se.",
 	"common.back": "Mora",
+	"common.tutorial": "Tutorial",
 	"common.cancel": "Khansela",
 	"common.close": "Tswalela",
 	"common.later": "Ka morago",
@@ -34,6 +44,43 @@ export const sepediGuiMessages = {
 	"common.retry": "Leka gape",
 	"common.yes": "Ee",
 	"common.no": "Aowa",
+
+	"emoji.search": "Batla di-emojis",
+	"emoji.search_label": "Patla ya emoji",
+	"emoji.pick": "Kgetha emoji",
+	"emoji.no_results": "Ga go na di-emojis tše di swanago tšeo di hweditšwego.",
+	"emoji.clear_search": "Hlwekiša tšhemo ya nyakišišo",
+	"emoji.results": {
+		plural: {
+			one: "{count} sephetho sa nyakišišo",
+			other: "{count} search results", // Not translated yet
+		},
+	},
+	"emoji.category_navigation": "Magoro a emoji",
+	"emoji.reactions": "Dikarabelo tša emoji",
+	"emoji.expand_reactions": "Bontšha di-emoji ka moka",
+	"emoji.loading": "Loading emoji picker …", // Not translated yet
+	"emoji.loading_error": "Mokgethi wa emoji ga se ya kgona go laetšwa.",
+	"emoji.retry_loading": "Leka gape go laetša",
+	"emoji.skinTone.neutral": "Segalo sa letlalo: se se tšeego lehlakore",
+	"emoji.skinTone.light": "Modumo wa letlalo: bobebe",
+	"emoji.skinTone.mediumLight": "Segalo sa letlalo: seetša sa magareng",
+	"emoji.skinTone.medium": "Segalo sa letlalo: sa magareng",
+	"emoji.skinTone.mediumDark": "Segalo sa letlalo: se se lefsifsi sa magareng",
+	"emoji.skinTone.dark": "Modumo wa letlalo: lefifi",
+
+	"emoji.category.smileys_people": "batho & mmele",
+	"emoji.category.animals_nature": "diphoofolo & tlhago",
+	"emoji.category.food_drink": "dijo & dino",
+	"emoji.category.travel_places": "travel & places", // Not translated yet
+	"emoji.category.activities": "mediro",
+	"emoji.category.objects": "dilo",
+	"emoji.category.symbols": "symbols", // Not translated yet
+	"emoji.category.flags": "difolaga",
+	"emoji.category.suggested": "E Dirišwa Gantši",
+	"emoji.category.custom": "Di-Emoji tša Tlwaelo",
+	"emoji.category.suggested_recent": "E sa Tšwago go Dirišwa",
+	"emoji.category.preview_mood": "What's your mood?", // Not translated yet
 
 	"home.eyebrow": "Molaodi wa papadi",
 	"home.mainMenu": "Menu ye kgolo",
@@ -81,6 +128,9 @@ export const sepediGuiMessages = {
 	"loadGame.existingFile": "Faele ye e lego gona",
 	"loadGame.importedFile": "Faele ye e tsentšwego ka ntle",
 	"loadGame.overwriteExisting": "Ngwala godimo faele ye e lego gona",
+	"loadGame.renameToAvailableName": "Rename to an available name",
+	"loadGame.duplicateToAvailableName":
+		"Dira khopi ka leina leo le sa šomišwego",
 	"loadGame.players": {
 		plural: {
 			one: "Sebapadi sa {count}",
@@ -108,8 +158,19 @@ export const sepediGuiMessages = {
 	"scenarios.create": "Hlama",
 	"scenarios.newRuleSet": "Sete ye mpsha ya melao",
 	"scenarios.invalidRuleSet": "Sete ya melao ye e sa šomego",
-	"scenarios.ruleSetMetadata":
-		"Phetolelo {version} · {teams} dihlopha · {roles} dikarolo",
+	"scenarios.ruleSetVersion": "Phetolelo {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "sehlopha se {count}",
+			other: "dihlopha tše {count}",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "karolo e {count}", // Fallback count wording remains under linguistic review.
+			other: "dikarolo tše {count}",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} setulo · {ruleSet}",
@@ -168,7 +229,7 @@ export const sepediGuiMessages = {
 	"settings.textSize.standard": "Maemo a",
 	"settings.textSize.large": "Kgolo",
 	"settings.reduceMotion": "Fokotša tšhišinyego",
-	"settings.data": "Data",
+	"settings.data": "Datha",
 	"settings.createBackup": "Thea bekapo",
 	"settings.exportLibrary": "Romelantle bokgobapuku",
 	"settings.shareBackup": "Abela bekapo",
@@ -183,7 +244,7 @@ export const sepediGuiMessages = {
 		"Tsebišo ye ke kakaretšo fela gomme ga e tšeele sengwalwa sa laesense ka botlalo legato. Ke fela sengwalwa sa laesense ka botlalo seo se nago le taolo.",
 	"settings.viewLicense": "Bula laesense ya software",
 	"settings.copyrightHolder": "Moswari wa tokelo ya ngwalollo",
-	"settings.feedback": "Feedback",
+	"settings.feedback": "Dipoelo",
 	"settings.softwareLicense": "Laesense ya software",
 	"settings.openSourceLicenses": "Dilaesense tša mohlodi wo o bulegilego",
 	"settings.thirdPartyLicensesDescription": "HTML / TXT",
@@ -435,7 +496,7 @@ export const sepediGuiMessages = {
 	"game.playerWithName": "Sebapadi: {name}",
 	"game.deleteQuestion": "phumola?",
 	"game.newSeatAfter": "setulo se sefsa ka morago ga",
-	"game.addQuestion": "add?",
+	"game.addQuestion": "hlakanya?",
 	"game.seatActionCancel": "Khansela",
 	"game.unsavedTitle": "Papali ga se ya bolokwa ga bjale.",
 	"game.saveAndExit": "Boloka le go tšwa papading",
@@ -665,7 +726,14 @@ export const sepediGuiMessages = {
 	"scenarioEditor.editDetails": "Edita dintlha",
 	"scenarioEditor.closeDetails": "Tswalela tebelelo ya dintlha",
 	"scenarioEditor.displayName": "Leina la pontšho ({language})",
+	"scenarioEditor.order": "Tatelano",
 	"scenarioEditor.teamOrder": "Tatelano ya sehlopha",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Nako ya tlwaelo ka mašego (0 = ga e fele)",
 	"scenarioEditor.team": "Sehlopha",
 	"scenarioEditor.firstNightOrder": "Taelo bošegong bja mathomo",
@@ -682,7 +750,7 @@ export const sepediGuiMessages = {
 	"scenarioEditor.useColor": "Šomiša mmala",
 	"scenarioEditor.editColor": "Edita mmala",
 	"scenarioEditor.colorPickerTitle": "Kgetha mmala",
-	"scenarioEditor.colorCode": "RGB hex code",
+	"scenarioEditor.colorCode": "RGB khoutu ya hex",
 	"scenarioEditor.colorPreview": "Tebelelopele ya mmala",
 	"scenarioEditor.apply": "Dira kgopelo",
 	"scenarioEditor.deleteQuestion": "Ka nnete phumola “{name}”?",

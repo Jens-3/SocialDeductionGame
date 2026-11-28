@@ -1,9 +1,19 @@
-// Machine-translated localization; native-speaker review recommended.
 import type { GuiTranslationKey } from "./de";
 import type { GuiTranslationMessage } from "./messages";
 
 export const esperantoGuiMessages = {
+	"audio.title": "Audio",
+	"audio.description":
+		"Milda muziko dum tago kaj nokto, kun mallongaj sonoj kiam fazoj ŝanĝiĝas.",
+	"audio.music": "Fona muziko",
+	"audio.effects": "sonefektoj",
+	"audio.volume": "Volumo",
+	"audio.musicVolume": "Muzika volumo",
+	"audio.effectsVolume": "Volumo de sonefektoj",
+	"audio.start": "Starti audio",
+	"audio.unavailable": "Audio ne disponeblas en ĉi tiu aparato.",
 	"common.back": "Reen",
+	"common.tutorial": "Aplika lernilo",
 	"common.cancel": "Nuligi",
 	"common.close": "Fermu",
 	"common.later": "Poste",
@@ -33,6 +43,43 @@ export const esperantoGuiMessages = {
 	"common.retry": "Provu denove",
 	"common.yes": "Jes",
 	"common.no": "Ne",
+	"emoji.search": "Serĉi emojis",
+	"emoji.search_label": "Emoji-serĉo",
+	"emoji.pick": "Elektu emoji",
+	"emoji.no_results": "Neniu kongrua emojis trovita.",
+	"emoji.clear_search": "Malplenigi serĉkampon",
+	"emoji.results": {
+		plural: {
+			one: "{count} serĉrezulto",
+			other: "{count} serĉrezultoj",
+		},
+	},
+	"emoji.category_navigation": "Emoji-kategorioj",
+	"emoji.reactions": "Emoji-reagoj",
+	"emoji.expand_reactions": "Montri ĉiujn emojis",
+	"emoji.loading": "Ŝarĝante emoji-elektilon ...",
+	"emoji.loading_error": "La emoji-elektilo ne eblis ŝargi.",
+	"emoji.retry_loading": "Reprovi ŝarĝi",
+	"emoji.skinTone.neutral": "Haŭttono: neŭtrala",
+	"emoji.skinTone.light": "Haŭta nuanco: hela",
+	"emoji.skinTone.mediumLight": "Haŭtnuanco: meze hela",
+	"emoji.skinTone.medium": "Haŭttono: meza",
+	"emoji.skinTone.mediumDark": "Haŭta nuanco: meze malhela",
+	"emoji.skinTone.dark": "Haŭttono: malhela",
+
+	"emoji.category.smileys_people": "homoj & korpo",
+	"emoji.category.animals_nature": "bestoj & naturo",
+	"emoji.category.food_drink": "manĝaĵo kaj trinkaĵo",
+	"emoji.category.travel_places": "vojaĝoj kaj lokoj",
+	"emoji.category.activities": "agadoj",
+	"emoji.category.objects": "objektoj",
+	"emoji.category.symbols": "simboloj",
+	"emoji.category.flags": "flagoj",
+	"emoji.category.suggested": "Ofte Uzata",
+	"emoji.category.custom": "Propraj Emojis",
+	"emoji.category.suggested_recent": "Lastatempe Uzita",
+	"emoji.category.preview_mood": "Kia estas via humoro?",
+
 	"home.eyebrow": "Ludmoderatoro",
 	"home.mainMenu": "Ĉefa menuo",
 	"home.continueGame": "Daŭrigu ludon",
@@ -77,6 +124,8 @@ export const esperantoGuiMessages = {
 	"loadGame.existingFile": "Ekzistanta dosiero",
 	"loadGame.importedFile": "Importita dosiero",
 	"loadGame.overwriteExisting": "Anstataŭigu ekzistantan dosieron",
+	"loadGame.renameToAvailableName": "Alinomi al disponebla nomo",
+	"loadGame.duplicateToAvailableName": "Dobligu sub disponebla nomo",
 	"loadGame.players": {
 		plural: {
 			one: "{count} ludanto",
@@ -102,8 +151,19 @@ export const esperantoGuiMessages = {
 	"scenarios.create": "Krei",
 	"scenarios.newRuleSet": "Nova aro de reguloj",
 	"scenarios.invalidRuleSet": "Nevalida regularo",
-	"scenarios.ruleSetMetadata":
-		"Versio {version} · {teams}-teamoj · {roles}-roloj",
+	"scenarios.ruleSetVersion": "Versio {version}",
+	"scenarios.ruleSetTeams": {
+		plural: {
+			one: "{count} teamo",
+			other: "{count} teamoj",
+		},
+	},
+	"scenarios.ruleSetRoles": {
+		plural: {
+			one: "{count} rolo",
+			other: "{count} roloj",
+		},
+	},
 	"scenarios.templateMetadata": {
 		plural: {
 			one: "{count} sidloko · {ruleSet}",
@@ -629,7 +689,14 @@ export const esperantoGuiMessages = {
 	"scenarioEditor.editDetails": "Redaktu detalojn",
 	"scenarioEditor.closeDetails": "Fermu detalan vidon",
 	"scenarioEditor.displayName": "Montrnomo ({language})",
+	"scenarioEditor.order": "ordo",
 	"scenarioEditor.teamOrder": "Teamordo",
+	"scenarioEditor.targetCount": "Number of targets",
+	"scenarioEditor.killTargetCount": "Number of kill targets",
+	"scenarioEditor.resurrectTargetCount": "Number of resurrection targets",
+	"game.night.targetNumber": "Target {number}",
+	"game.night.noTarget": "No target",
+	"game.night.zeroTargets": "This ability has 0 targets.",
 	"scenarioEditor.defaultDuration": "Defaŭlta daŭro en noktoj (0 = senfina)",
 	"scenarioEditor.team": "Teamo",
 	"scenarioEditor.firstNightOrder": "Mendu la unuan nokton",
